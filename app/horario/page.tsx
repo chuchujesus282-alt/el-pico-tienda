@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import HorarioEnVivo from "@/components/horario/HorarioEnVivo";
+import PanelHorario from "@/components/horario/PanelHorario";
 import Contenedor from "@/components/ui/Contenedor";
 import { HORARIO, formatearFranja } from "@/lib/horario";
 import { TIENDA } from "@/lib/tienda";
@@ -46,6 +47,8 @@ export default function PaginaHorario() {
       />
 
       <div className="mx-auto max-w-2xl space-y-6">
+        {/* Panel visual de la jornada (regla de hoy y semana) encima de la tabla de siempre. */}
+        <PanelHorario />
         <HorarioEnVivo />
 
         <Link href="/ubicanos" className="group inline-flex items-center gap-1.5 text-sm font-semibold text-pico-rojo hover:underline">

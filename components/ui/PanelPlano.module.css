@@ -1,0 +1,62 @@
+/*
+ * Panel azul de "plano técnico" (PanelPlano): fondo pico-azul con cuadrícula blanca al 6 % cada 24px y escuadras
+ * amarillo obra de 18px en dos esquinas. Colores: solo tokens de globals.css (sin hex).
+ */
+.panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 24px 20px;
+  color: var(--color-pico-blanco);
+  background-color: var(--color-pico-azul);
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-pico-blanco) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-pico-blanco) 6%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+/* En el teléfono el relleno es menor para que quepa el contenido; desde 640px, el del diseño (30px 34px). */
+@media (min-width: 640px) {
+  .panel {
+    padding: 30px 34px;
+  }
+}
+
+/* Escuadras: arriba a la izquierda y abajo a la derecha, a 14px del borde, 18px de lado y 2px de grosor. */
+.escuadra {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+.escuadra::before,
+.escuadra::after {
+  content: "";
+  position: absolute;
+  background: var(--color-amarillo-obra);
+}
+.escuadra::before {
+  width: 100%;
+  height: 2px;
+}
+.escuadra::after {
+  width: 2px;
+  height: 100%;
+}
+.arriba {
+  top: 14px;
+  left: 14px;
+}
+.arriba::before,
+.arriba::after {
+  top: 0;
+  left: 0;
+}
+.abajo {
+  right: 14px;
+  bottom: 14px;
+}
+.abajo::before,
+.abajo::after {
+  right: 0;
+  bottom: 0;
+}

@@ -19,6 +19,7 @@ Rebranding (logo nuevo): rojo del logo y azul marino de "CENTRO FERRETERO". Apli
 | `texto` | #14202e | Texto principal |
 | `estrella` | #f2a516 | Estrellas de calificación |
 | `estado-abierto` | #15803d | Verde SOLO para estados "abierto" (horario de la tienda). Cerrado usa `pico-rojo`. No usarlo como color de marca |
+| `estado-abierto-claro` | #22c55e | El mismo "abierto", pero sobre fondo oscuro (`pico-azul`), donde el de arriba casi no se ve. Hoy: punto del panel de /horario |
 
 Los tokens `logo-*` (`logo-rojo`, `logo-marino`, `logo-marino-oscuro`, `logo-marino-claro`, `logo-rojo-oscuro`) son los mismos colores con otro nombre; los usan las páginas de persona B.
 

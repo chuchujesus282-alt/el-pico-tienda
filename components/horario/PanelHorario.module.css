@@ -1,0 +1,140 @@
+/*
+ * Panel de jornada de /horario (dentro de PanelPlano). Colores: solo tokens de globals.css (sin hex).
+ * Con "reducir movimiento": sin latido, sin barra que crece y sin barras que bajan (todo aparece quieto).
+ */
+
+/* Punto que late delante de "Abierto/Cerrado ahora": un anillo que crece y se desvanece cada 1,8 s. */
+.punto {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: currentColor;
+}
+.punto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid currentColor;
+  border-radius: 9999px;
+  animation: latido 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+@keyframes latido {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* Regla del día (6:00 a 20:00): línea base, marcas, barra de hoy y "AHORA". */
+.regla {
+  position: relative;
+  height: 46px;
+}
+.base {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background: color-mix(in srgb, var(--color-pico-blanco) 35%, transparent);
+}
+.marca {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  height: 5px;
+  background: color-mix(in srgb, var(--color-pico-blanco) 22%, transparent);
+}
+.marcaHora {
+  height: 11px;
+  background: color-mix(in srgb, var(--color-pico-blanco) 45%, transparent);
+}
+.barraHoy {
+  position: absolute;
+  bottom: 0;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--color-amarillo-obra);
+  transform-origin: left center;
+  animation: crecer 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes crecer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.ahora {
+  position: absolute;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transform: translateX(-50%);
+  color: var(--color-pico-rojo);
+  font-size: 10.5px;
+  line-height: 1;
+}
+/* Triangulito que apunta a la línea. */
+.ahora::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-inline: 5px solid transparent;
+  border-top: 6px solid currentColor;
+}
+
+/* Horas cada 2 h bajo la regla. */
+.horas {
+  position: relative;
+  height: 14px;
+  margin-top: 6px;
+}
+.hora {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* Barras verticales de la semana: bajan en cascada (el retraso va en línea, 70 ms por día). */
+.pista {
+  position: relative;
+  flex: 1;
+}
+.barraDia {
+  position: absolute;
+  left: calc(50% - 4px);
+  width: 8px;
+  border-radius: 3px;
+  background: var(--color-amarillo-obra);
+  transform-origin: top center;
+  animation: bajar 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes bajar {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .punto::after {
+    display: none;
+  }
+  .barraHoy,
+  .barraDia {
+    animation: none;
+  }
+}
