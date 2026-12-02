@@ -3,7 +3,9 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import PlacaIcono from "@/components/icons/pico/PlacaIcono";
 import Plano from "@/components/icons/pico/Plano";
+import { plexMono } from "@/components/tarjetas-categoria/fuentes";
 import type { Calculadora } from "@/lib/calculadoras/tipos";
+import styles from "./TarjetaCalculadora.module.css";
 
 /** Tarjeta del listado de calculadoras: foto del trabajo arriba y toda la tarjeta es el enlace. */
 export default function TarjetaCalculadora({ calculadora, prioritaria = false }: { calculadora: Calculadora; prioritaria?: boolean }) {
@@ -11,7 +13,8 @@ export default function TarjetaCalculadora({ calculadora, prioritaria = false }:
   return (
     <Link
       href={`/calculadoras/${calculadora.slug}`}
-      className="group grupo-icono relative flex h-full flex-col overflow-hidden rounded-tarjeta border border-gris-borde bg-pico-blanco shadow-tarjeta transition duration-300 hover:border-pico-azul/20 hover:shadow-tarjeta-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul motion-safe:hover:-translate-y-1"
+      // Subir, sombra azul, zoom de la foto, capa de plano y nombre: TarjetaCalculadora.module.css (solo con mouse).
+      className={`group grupo-icono relative flex h-full flex-col overflow-hidden rounded-tarjeta border border-gris-borde bg-pico-blanco shadow-tarjeta hover:border-pico-azul/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul ${styles.tarjeta}`}
     >
       {/* Foto de los materiales de ese trabajo (public/calculadoras/); sin foto, fondo azul con el plano del ícono. */}
       <div className="relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-pico-azul to-pico-azul-oscuro">
@@ -23,11 +26,15 @@ export default function TarjetaCalculadora({ calculadora, prioritaria = false }:
             loading={prioritaria ? "eager" : undefined}
             fetchPriority={prioritaria ? "high" : undefined}
             sizes="(min-width: 1280px) 330px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            className="object-cover transition-transform duration-[1400ms] ease-(--curva-suave) motion-safe:group-hover:scale-[1.07]"
+            className={`object-cover ${styles.foto}`}
           />
         ) : (
           <Plano Icono={Icono} className="absolute top-1/2 left-1/2 w-36 -translate-1/2" />
         )}
+        <span className={styles.capa} aria-hidden />
+        <span className={`${plexMono.className} ${styles.nombre}`} aria-hidden>
+          {calculadora.titulo}
+        </span>
         <span className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-pico-rojo transition-transform duration-300 group-hover:scale-x-100" aria-hidden />
       </div>
 
