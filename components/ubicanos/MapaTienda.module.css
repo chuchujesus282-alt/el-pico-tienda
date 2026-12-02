@@ -81,13 +81,3 @@
     display: none;
   }
 }
-
-/* Barrita de escala: línea con dos topes. */
-.barraEscala {
-  position: relative;
-  display: block;
-  width: 36px;
-  height: 6px;
-  border: 1.5px solid currentColor;
-  border-top: 0;
-}

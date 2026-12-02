@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { Hand, Minus, Plus } from "lucide-react";
+import { ArrowUp, Hand, Minus, Plus } from "lucide-react";
 import { Montanas } from "@/components/layout/Logo";
 import { plexMono } from "@/components/tarjetas-categoria/fuentes";
 import { TIENDA } from "@/lib/tienda";
@@ -15,7 +15,7 @@ const [VIA, KM = ""] = TIENDA.direccion[0].split(", ");
 const SECTOR = TIENDA.direccion[1].split(", ").at(-1) ?? "";
 const ESTADO = TIENDA.ciudad.split("estado ").at(-1) ?? "";
 
-/** Pastilla oscura de texto técnico sobre el mapa (escala y etiqueta de ubicación). */
+/** Pastilla oscura de texto técnico sobre el mapa (norte y etiqueta de ubicación). */
 const clasePastilla = `${plexMono.className} pointer-events-none absolute z-20 rounded-chip bg-pico-azul-oscuro/80 px-3 py-1.5 text-[10.5px] leading-[1.45] text-pico-blanco uppercase`;
 
 // Mapa de OpenStreetMap (sin claves ni costos) centrado en la tienda. Nuestro pin va encima, en el centro.
@@ -105,10 +105,11 @@ export default function MapaTienda({ className = "" }: { className?: string }) {
           {SECTOR} · {ESTADO}
         </span>
       </span>
-      {/* Escala. En el teléfono va más arriba para no chocar con "Toca el mapa…", que está abajo al centro. */}
-      <span className={`${clasePastilla} bottom-16 left-3.5 flex items-center gap-2 sm:bottom-3.5`} aria-hidden>
-        <span className={styles.barraEscala} />
-        500 m
+      {/* Norte (el mapa siempre va con el norte arriba). En el teléfono va más arriba para no chocar con
+          "Toca el mapa…", que está abajo al centro. */}
+      <span className={`${clasePastilla} bottom-16 left-3.5 flex items-center gap-1 sm:bottom-3.5`} aria-hidden>
+        <ArrowUp className="size-3.5" strokeWidth={2.5} />
+        N
       </span>
 
       {/* Acercar / alejar (encima del botón). */}
