@@ -1,9 +1,10 @@
 import Image from "next/image";
-import TituloSeccion from "@/components/ui/TituloSeccion";
+import TituloSeccion, { type EtiquetaSeccion } from "@/components/ui/TituloSeccion";
 import type { Marca } from "./contenidoInicio";
 
 type Props = {
   titulo: string;
+  etiqueta?: EtiquetaSeccion;
   marcas: Marca[];
   className?: string;
 };
@@ -23,7 +24,7 @@ const ESTILOS = [
  * Cinta de marcas que avanza sola (marquesina) y se detiene al pasar el mouse. Con "reducir movimiento"
  * queda quieta y se desliza con el dedo o la rueda. Con logo, en gris que se colorea al pasar el mouse.
  */
-export default function CarruselMarcas({ titulo, marcas, className = "" }: Props) {
+export default function CarruselMarcas({ titulo, etiqueta, marcas, className = "" }: Props) {
   if (marcas.length === 0) return null;
   // La lista va dos veces seguidas: al llegar a la mitad, la cinta vuelve al inicio sin que se note el salto.
   // Cada marca lleva su espacio a la derecha (no gap): así las dos mitades miden igual y el bucle no salta.
@@ -31,7 +32,7 @@ export default function CarruselMarcas({ titulo, marcas, className = "" }: Props
 
   return (
     <section className={className}>
-      <TituloSeccion titulo={titulo} />
+      <TituloSeccion titulo={titulo} etiqueta={etiqueta} />
       <div className="group/marcas -mx-[var(--margen-pagina)] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] motion-reduce:overflow-x-auto md:mx-0">
         <ul
           className="flex w-max py-2 group-hover/marcas:[animation-play-state:paused] motion-safe:animate-marquesina"

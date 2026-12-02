@@ -51,13 +51,27 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
   ]);
 
   const todos = [...interesar, ...recomendados, ...productosPorSeccion.flat()];
+  const marcas = marcasDeProductos(todos);
+
+  // Etiquetas numeradas sobre los títulos ("01 / PARA TI"). Solo cuentan las secciones que se ven, así los números
+  // van seguidos aunque una quede vacía. "Te puede interesar" siempre cuenta: el navegador puede llenarla después.
+  let numero = 0;
+  const etiqueta = (texto: string) => ({ numero: String(++numero).padStart(2, "0"), texto });
+  const etiquetaInteresar = etiqueta("Para ti");
+  const etiquetaRecomendados = recomendados.length > 0 ? etiqueta("Selección El Pico") : undefined;
+  const etiquetaMarcas = marcas.length > 0 ? etiqueta("Marcas") : undefined;
 
   const secciones = seccionesCategoria.flatMap((seccion, i) => {
     const categoria = categorias.find((c) => c.slug === seccion.slug);
-    if (!categoria) return [];
+    if (!categoria || productosPorSeccion[i].length === 0) return [];
     return [
       <Revelar key={seccion.slug}>
-        <SeccionCategoria categoria={categoria} productos={productosPorSeccion[i]} imagen={seccion.imagen} />
+        <SeccionCategoria
+          categoria={categoria}
+          etiqueta={etiqueta("Departamento")}
+          productos={productosPorSeccion[i]}
+          imagen={seccion.imagen}
+        />
       </Revelar>,
     ];
   });
@@ -78,7 +92,7 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
       ) : (
         <>
           <Revelar>
-            <TePuedeInteresar inicial={interesar} />
+            <TePuedeInteresar inicial={interesar} etiqueta={etiquetaInteresar} />
           </Revelar>
 
           <Revelar>
@@ -86,11 +100,11 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
           </Revelar>
 
           <Revelar>
-            <CarruselProductos titulo="Nuestros recomendados" productos={recomendados} />
+            <CarruselProductos titulo="Nuestros recomendados" etiqueta={etiquetaRecomendados} productos={recomendados} />
           </Revelar>
 
           <Revelar>
-            <CarruselMarcas titulo="Marcas que encuentras aquí" marcas={marcasDeProductos(todos)} />
+            <CarruselMarcas titulo="Marcas que encuentras aquí" etiqueta={etiquetaMarcas} marcas={marcas} />
           </Revelar>
 
           {/* Las columnas verticales del día, lejos de los horizontales: abren la parte de la página por categorías. */}

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useCarrito } from "@/components/carrito/ProveedorCarrito";
 import CarruselProductos from "@/components/producto/CarruselProductos";
+import type { EtiquetaSeccion } from "@/components/ui/TituloSeccion";
 import { leerSenales } from "@/lib/recomendaciones/almacenPerfil";
 import type { Producto } from "@/types/catalogo";
 
@@ -13,6 +14,8 @@ type Props = {
   /** Lo que se ve primero y lo que ve un cliente nuevo: los más vendidos (los trae el servidor). */
   inicial: Producto[];
   titulo?: string;
+  /** Etiqueta numerada sobre el título (opcional; ver TituloSeccion). */
+  etiqueta?: EtiquetaSeccion;
   className?: string;
 };
 
@@ -22,7 +25,7 @@ type Props = {
  * lib/indiceServidor.ts): el navegador manda lo que el cliente miró y lo que tiene en el carrito, y recibe los 10
  * productos. Sin perfil, mientras responde o si el índice todavía se está armando: los más vendidos.
  */
-export default function TePuedeInteresar({ inicial, titulo = "Te puede interesar", className }: Props) {
+export default function TePuedeInteresar({ inicial, titulo = "Te puede interesar", etiqueta, className }: Props) {
   const { items } = useCarrito();
   const [personales, setPersonales] = useState<Producto[] | null>(null);
 
@@ -47,5 +50,5 @@ export default function TePuedeInteresar({ inicial, titulo = "Te puede interesar
     return () => control.abort();
   }, [enCarrito]);
 
-  return <CarruselProductos titulo={titulo} productos={personales ?? inicial} className={className} />;
+  return <CarruselProductos titulo={titulo} etiqueta={etiqueta} productos={personales ?? inicial} className={className} />;
 }
