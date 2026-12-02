@@ -3,8 +3,20 @@
 import { useCallback, useState } from "react";
 import { Hand, Minus, Plus } from "lucide-react";
 import { Montanas } from "@/components/layout/Logo";
+import { plexMono } from "@/components/tarjetas-categoria/fuentes";
 import { TIENDA } from "@/lib/tienda";
+import styles from "./MapaTienda.module.css";
 import SelectorMapas from "./SelectorMapas";
+
+// Etiqueta de ubicación del mapa, sacada de TIENDA (lib/tienda.ts, el único lugar de la dirección):
+// "Carretera Petare–Santa Lucía, km 6" → km "km 6" y vía; "Sector El Limoncito, Fila de Mariches" → "Fila de Mariches";
+// "Caracas 1073, estado Miranda" → "Miranda". Se muestran en mayúsculas.
+const [VIA, KM = ""] = TIENDA.direccion[0].split(", ");
+const SECTOR = TIENDA.direccion[1].split(", ").at(-1) ?? "";
+const ESTADO = TIENDA.ciudad.split("estado ").at(-1) ?? "";
+
+/** Pastilla oscura de texto técnico sobre el mapa (escala y etiqueta de ubicación). */
+const clasePastilla = `${plexMono.className} pointer-events-none absolute z-20 rounded-chip bg-pico-azul-oscuro/80 px-3 py-1.5 text-[10.5px] leading-[1.45] text-pico-blanco uppercase`;
 
 // Mapa de OpenStreetMap (sin claves ni costos) centrado en la tienda. Nuestro pin va encima, en el centro.
 // Al tocar el mapa se abre el selector para ir con Google Maps, Waze o Apple Maps.
@@ -48,7 +60,7 @@ export default function MapaTienda({ className = "" }: { className?: string }) {
         src={urlMapa(NIVELES[nivel].ancho)}
         title={`Mapa: ${TIENDA.nombre}, ${TIENDA.direccion.join(", ")}`}
         loading="lazy"
-        className="pointer-events-none absolute inset-0 h-full w-full border-0"
+        className={`pointer-events-none absolute inset-0 h-full w-full border-0 ${styles.mapa}`}
       />
 
       {/* Todo el mapa es un botón: abre el selector de apps. */}
@@ -59,6 +71,9 @@ export default function MapaTienda({ className = "" }: { className?: string }) {
         aria-label="Abrir la ubicación de la tienda en Google Maps, Waze o Apple Maps"
         aria-haspopup="dialog"
       >
+        {/* Dos ondas rojas que salen del punto exacto de la tienda (debajo del pin); sin ellas con "reducir movimiento". */}
+        <span className={styles.onda} aria-hidden />
+        <span className={`${styles.onda} ${styles.ondaSegunda}`} aria-hidden />
         {/* Pin de El Pico en el centro exacto (la punta marca la tienda). */}
         <span className="pointer-events-none absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-full flex-col items-center">
           <span className="mb-1.5 rounded-chip bg-pico-azul px-3 py-1 text-xs font-bold whitespace-nowrap text-pico-blanco shadow-tarjeta-hover">
@@ -77,6 +92,24 @@ export default function MapaTienda({ className = "" }: { className?: string }) {
           Toca el mapa para abrirlo en tu app
         </span>
       </button>
+
+      {/* Estilo "plano técnico" encima del mapa. Nada de esto recibe toques (pointer-events: none). */}
+      <span className={`${styles.escuadra} ${styles.escuadraArriba}`} aria-hidden />
+      <span className={`${styles.escuadra} ${styles.escuadraAbajo}`} aria-hidden />
+      {/* Arriba a la izquierda, dentro de la escuadra (el zoom está a la derecha). */}
+      <span className={`${clasePastilla} top-6 left-6 max-w-[calc(100%-6.5rem)]`} aria-hidden>
+        <span className="block">
+          <span className="text-amarillo-obra">{KM}</span> · {VIA}
+        </span>
+        <span className="block">
+          {SECTOR} · {ESTADO}
+        </span>
+      </span>
+      {/* Escala. En el teléfono va más arriba para no chocar con "Toca el mapa…", que está abajo al centro. */}
+      <span className={`${clasePastilla} bottom-16 left-3.5 flex items-center gap-2 sm:bottom-3.5`} aria-hidden>
+        <span className={styles.barraEscala} />
+        500 m
+      </span>
 
       {/* Acercar / alejar (encima del botón). */}
       <div className="absolute top-3 right-3 z-20 flex flex-col overflow-hidden rounded-boton border border-gris-borde shadow-tarjeta">

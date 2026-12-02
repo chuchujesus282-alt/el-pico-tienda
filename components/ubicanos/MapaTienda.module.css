@@ -1,0 +1,93 @@
+/*
+ * Mapa de /ubicanos en tono "plano técnico". Todo lo que va encima lleva pointer-events: none: tocar el mapa sigue
+ * abriendo el selector de apps. Colores: solo tokens de globals.css (sin hex).
+ */
+
+/* Azulado, con las calles legibles. */
+.mapa {
+  filter: grayscale(1) sepia(0.35) hue-rotate(178deg) saturate(2.1) brightness(0.98) contrast(1.05);
+}
+
+/* Escuadras rojas de 22px (borde de 2px) a 14px del borde: arriba a la izquierda y abajo a la derecha. */
+.escuadra {
+  position: absolute;
+  z-index: 20;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+}
+.escuadra::before,
+.escuadra::after {
+  content: "";
+  position: absolute;
+  background: var(--color-pico-rojo);
+}
+.escuadra::before {
+  width: 100%;
+  height: 2px;
+}
+.escuadra::after {
+  width: 2px;
+  height: 100%;
+}
+.escuadraArriba {
+  top: 14px;
+  left: 14px;
+}
+.escuadraArriba::before,
+.escuadraArriba::after {
+  top: 0;
+  left: 0;
+}
+.escuadraAbajo {
+  right: 14px;
+  bottom: 14px;
+}
+.escuadraAbajo::before,
+.escuadraAbajo::after {
+  right: 0;
+  bottom: 0;
+}
+
+/* Dos ondas centradas en la punta del pin (el centro exacto del mapa): crecen de .6 a 4.5 y se desvanecen en 2,2 s. */
+.onda {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 2px solid var(--color-pico-rojo);
+  border-radius: 9999px;
+  opacity: 0;
+  pointer-events: none;
+  animation: onda 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+.ondaSegunda {
+  animation-delay: 1.1s;
+}
+@keyframes onda {
+  0% {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(4.5);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .onda {
+    display: none;
+  }
+}
+
+/* Barrita de escala: línea con dos topes. */
+.barraEscala {
+  position: relative;
+  display: block;
+  width: 36px;
+  height: 6px;
+  border: 1.5px solid currentColor;
+  border-top: 0;
+}
