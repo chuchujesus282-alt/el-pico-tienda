@@ -6,6 +6,7 @@ import { descripcionProducto, tituloProducto } from "@/lib/formato";
 import type { Producto } from "@/types/catalogo";
 import BotonAgregar from "./BotonAgregar";
 import ImagenProducto from "./ImagenProducto";
+import PrecioBs from "./PrecioBs";
 
 type Props = {
   producto: Producto;
@@ -66,6 +67,7 @@ export default function ProductCard({ producto, prioritario = false, className =
           <div className="flex flex-col">
             <span className="text-[11px] leading-none font-semibold text-gris-texto">Desde</span>
             <Precio valor={producto.precio} className="text-lg tabular-nums sm:text-xl" />
+            <PrecioBs usd={producto.precio} />
           </div>
           <Link
             href={`/producto/${producto.id}`}
@@ -81,7 +83,10 @@ export default function ProductCard({ producto, prioritario = false, className =
       ) : (
         <>
           <div className="mt-3 flex items-center justify-between gap-2">
-            <Precio valor={producto.precio} className="text-lg tabular-nums sm:text-xl" />
+            <div className="flex min-w-0 flex-col">
+              <Precio valor={producto.precio} className="text-lg tabular-nums sm:text-xl" />
+              <PrecioBs usd={producto.precio} />
+            </div>
             <BotonAgregar producto={producto} />
           </div>
           {/* Fuera del enlace (un botón no puede ir dentro de <a>), encima de la esquina de la foto. */}

@@ -31,29 +31,44 @@ function textoFecha(fecha: string): string {
   return Number.isNaN(d.getTime()) ? fecha : formatoFecha.format(d);
 }
 
+/** Una consulta compartida por todos los que usan el hook (header, tarjetas de producto, calculadoras). */
+const VIGENCIA_MS = 5 * 60 * 1000;
+let consulta: { promesa: Promise<DatosTasa | null>; desde: number } | null = null;
+
+function pedirTasa(): Promise<DatosTasa | null> {
+  if (consulta && Date.now() - consulta.desde < VIGENCIA_MS) return consulta.promesa;
+  const promesa = fetch("/api/tasa-bcv")
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error("sin tasa"))))
+    .then((dato: unknown) => {
+      if (!esTasa(dato)) throw new Error("respuesta inválida");
+      try {
+        window.localStorage.setItem(CLAVE, JSON.stringify(dato));
+      } catch {
+        // Sin almacenamiento (modo privado): se muestra igual, solo no queda guardada.
+      }
+      return dato;
+    })
+    .catch(() => {
+      consulta = null; // falló: la próxima vez se vuelve a intentar
+      return leerGuardada();
+    });
+  consulta = { promesa, desde: Date.now() };
+  return promesa;
+}
+
 /**
  * Tasa BCV para componentes cliente. Consulta /api/tasa-bcv (que pasa por lib/tasa.ts) y guarda el
- * último valor en el navegador: si la consulta falla, se sigue mostrando ese valor.
+ * último valor en el navegador: si la consulta falla, se sigue mostrando ese valor. Todos los componentes de la
+ * página comparten UNA consulta (vale 5 minutos): las tarjetas de producto lo usan, y serían decenas de pedidos.
  */
 export function useTasaBCV(): { tasa: DatosTasa | null; cargando: boolean } {
   const [estado, setEstado] = useState<{ tasa: DatosTasa | null; cargando: boolean }>({ tasa: null, cargando: true });
 
   useEffect(() => {
     let vigente = true;
-    fetch("/api/tasa-bcv")
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("sin tasa"))))
-      .then((dato: unknown) => {
-        if (!esTasa(dato)) throw new Error("respuesta inválida");
-        try {
-          window.localStorage.setItem(CLAVE, JSON.stringify(dato));
-        } catch {
-          // Sin almacenamiento (modo privado): se muestra igual, solo no queda guardada.
-        }
-        if (vigente) setEstado({ tasa: dato, cargando: false });
-      })
-      .catch(() => {
-        if (vigente) setEstado({ tasa: leerGuardada(), cargando: false });
-      });
+    pedirTasa().then((tasa) => {
+      if (vigente) setEstado({ tasa, cargando: false });
+    });
     return () => {
       vigente = false;
     };
