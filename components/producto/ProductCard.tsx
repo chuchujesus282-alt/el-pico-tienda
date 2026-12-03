@@ -15,6 +15,11 @@ type Props = {
   producto: Producto;
   /** Primeras tarjetas visibles de una grilla: su foto se descarga de inmediato. */
   prioritario?: boolean;
+  /**
+   * Tarjeta mini del inicio en el teléfono ("Te puede interesar", fila de 3): foto de 78px, nombre de 10.5px, precio
+   * de 13px y botón de 28px, sin chip de categoría, marca, descripción ni corazón (no caben en ~110px de ancho).
+   */
+  mini?: boolean;
   className?: string;
 };
 
@@ -29,26 +34,27 @@ type Props = {
  * Tarjeta de un grupo de medidas (`producto.variantes`, lib/agrupaciones.ts): "Desde" + el precio más bajo y, en vez de
  * "Agregar" y el corazón, "N medidas ›" (lleva a su página, donde se elige la medida y se marca favorita).
  */
-export default function ProductCard({ producto, prioritario = false, className = "" }: Props) {
+export default function ProductCard({ producto, prioritario = false, mini = false, className = "" }: Props) {
   const titulo = tituloProducto(producto);
-  const descripcion = descripcionProducto(producto);
+  const descripcion = mini ? null : descripcionProducto(producto);
   const tinte = tinteDeCategoria(producto.categoriaSlug);
-  const categoria = categorias.find((c) => c.slug === producto.categoriaSlug)?.nombre;
+  const categoria = mini ? undefined : categorias.find((c) => c.slug === producto.categoriaSlug)?.nombre;
+  const claseMonto = mini ? "text-[13px]! tabular-nums" : "text-base! tabular-nums sm:text-[22px]!";
 
   return (
     <article
-      className={`group zoom-foto relative flex h-full flex-col overflow-hidden rounded-[22px] bg-pico-blanco sombra-flota sombra-flota-hover ${className}`}
+      className={`group zoom-foto relative flex h-full flex-col overflow-hidden bg-pico-blanco sombra-flota sombra-flota-hover ${mini ? "rounded-2xl" : "rounded-[22px]"} ${className}`}
     >
       {/* Recuadro de la foto: 8px de margen, bordes de 16px, borde interno fino y una sombra interna suave abajo. */}
-      <div className="relative m-2 overflow-hidden rounded-2xl border border-borde-foto bg-pico-blanco">
+      <div className={`relative overflow-hidden border border-borde-foto bg-pico-blanco ${mini ? "m-1.5 rounded-xl" : "m-2 rounded-2xl"}`}>
         <ImagenProducto
           src={producto.imagen}
           alt={titulo}
           categoria={producto.categoriaSlug}
           subcategoria={producto.subcategoria}
           prioritario={prioritario}
-          sizes="(min-width: 1536px) 240px, (min-width: 1024px) 20vw, (min-width: 768px) 30vw, 45vw"
-          className="bg-none! max-sm:aspect-auto max-sm:h-[108px]"
+          sizes={mini ? "33vw" : "(min-width: 1536px) 240px, (min-width: 1024px) 20vw, (min-width: 768px) 30vw, 45vw"}
+          className={`bg-none! ${mini ? "aspect-auto! h-[78px]" : "max-sm:aspect-auto max-sm:h-[108px]"}`}
         />
         <span
           className="pointer-events-none absolute inset-0 shadow-[inset_0_-14px_18px_-16px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_30%,transparent)]"
@@ -65,12 +71,18 @@ export default function ProductCard({ producto, prioritario = false, className =
       </div>
 
       {/* Pie con el degradado del tinte de la categoría. */}
-      <div className={`flex flex-1 flex-col px-3 pt-2 pb-3 sm:px-4 sm:pt-3 sm:pb-4 ${tinte.degradado}`}>
-        <p className={`${plexMono.className} h-4 truncate text-[10px] leading-4 tracking-[0.1em] uppercase sm:text-[10.5px] ${tinte.texto}`}>
-          {producto.marca ?? ""}
-        </p>
+      <div className={`flex flex-1 flex-col ${mini ? "px-2 pt-1 pb-1.5" : "px-3 pt-2 pb-3 sm:px-4 sm:pt-3 sm:pb-4"} ${tinte.degradado}`}>
+        {!mini && (
+          <p className={`${plexMono.className} h-4 truncate text-[10px] leading-4 tracking-[0.1em] uppercase sm:text-[10.5px] ${tinte.texto}`}>
+            {producto.marca ?? ""}
+          </p>
+        )}
         {/* El enlace es el nombre; su ::after cubre toda la tarjeta (foto incluida). */}
-        <h3 className="mt-0.5 line-clamp-2 text-[12px] leading-4 font-semibold text-pico-azul-oscuro sm:text-[15px] sm:leading-5">
+        <h3
+          className={`line-clamp-2 font-semibold text-pico-azul-oscuro ${
+            mini ? "text-[10.5px] leading-[13px]" : "mt-0.5 text-[12px] leading-4 sm:text-[15px] sm:leading-5"
+          }`}
+        >
           <Link
             href={`/producto/${producto.id}`}
             className="outline-none after:absolute after:inset-0 after:rounded-[22px] focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-pico-azul"
@@ -86,36 +98,39 @@ export default function ProductCard({ producto, prioritario = false, className =
 
         {producto.variantes ? (
           // Grupo de medidas (lib/agrupaciones.ts): "Desde" el más barato y se elige la medida en su página.
-          <div className="mt-auto flex items-end justify-between gap-2 pt-2 sm:pt-3">
+          <div className={`mt-auto flex items-end justify-between gap-1.5 ${mini ? "pt-1" : "gap-2 pt-2 sm:pt-3"}`}>
             <div className="flex min-w-0 flex-col">
               <span className="text-[10px] leading-none font-semibold text-gris-texto sm:text-[11px]">Desde</span>
-              <Precio valor={producto.precio} className="text-base! tabular-nums sm:text-[22px]!" />
-              <PrecioBs usd={producto.precio} />
+              <Precio valor={producto.precio} className={claseMonto} />
+              <PrecioBs usd={producto.precio} className={mini ? "text-[9px]! leading-3!" : ""} />
             </div>
             <Link
               href={`/producto/${producto.id}`}
               tabIndex={-1}
               aria-hidden
-              className="relative z-10 inline-flex h-8 shrink-0 items-center gap-1 rounded-[10px] bg-pico-rojo px-2.5 text-xs font-semibold text-pico-blanco shadow-[0_10px_20px_-10px_color-mix(in_srgb,var(--color-pico-rojo)_80%,transparent)] transition-colors duration-200 hover:bg-pico-rojo-oscuro sm:h-[46px] sm:rounded-[14px] sm:px-3 sm:text-sm"
+              className={`relative z-10 inline-flex shrink-0 items-center gap-0.5 bg-pico-rojo font-semibold text-pico-blanco shadow-[0_10px_20px_-10px_color-mix(in_srgb,var(--color-pico-rojo)_80%,transparent)] transition-colors duration-200 hover:bg-pico-rojo-oscuro ${
+                mini ? "h-7 rounded-[8px] px-1.5 text-[10px]" : "h-8 gap-1 rounded-[10px] px-2.5 text-xs sm:h-[46px] sm:rounded-[14px] sm:px-3 sm:text-sm"
+              }`}
             >
-              <span className="sm:hidden">{producto.variantes}</span>
-              <span className="hidden sm:inline">{producto.variantes} medidas</span>
-              <ChevronRight className="size-4" aria-hidden />
+              <span className={mini ? "" : "sm:hidden"}>{producto.variantes}</span>
+              {!mini && <span className="hidden sm:inline">{producto.variantes} medidas</span>}
+              <ChevronRight className={mini ? "size-3" : "size-4"} aria-hidden />
             </Link>
           </div>
         ) : (
-          <div className="mt-auto flex items-end justify-between gap-2 pt-2 sm:pt-3">
+          <div className={`mt-auto flex items-end justify-between gap-1.5 ${mini ? "pt-1" : "gap-2 pt-2 sm:pt-3"}`}>
             <div className="flex min-w-0 flex-col">
-              <Precio valor={producto.precio} className="text-base! tabular-nums sm:text-[22px]!" />
-              <PrecioBs usd={producto.precio} />
+              <Precio valor={producto.precio} className={claseMonto} />
+              <PrecioBs usd={producto.precio} className={mini ? "text-[9px]! leading-3!" : ""} />
             </div>
-            <BotonAgregar producto={producto} />
+            <BotonAgregar producto={producto} mini={mini} />
           </div>
         )}
       </div>
 
-      {/* Corazón arriba a la derecha de la foto (fuera del enlace: un botón no puede ir dentro de <a>). */}
-      {!producto.variantes && <BotonFavorito productoId={producto.id} titulo={titulo} />}
+      {/* Corazón arriba a la derecha de la foto (fuera del enlace: un botón no puede ir dentro de <a>). En la tarjeta
+          mini no va: no cabe sobre una foto de 78px. */}
+      {!producto.variantes && !mini && <BotonFavorito productoId={producto.id} titulo={titulo} />}
     </article>
   );
 }

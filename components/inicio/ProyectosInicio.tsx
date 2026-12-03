@@ -20,7 +20,7 @@ const DEGRADADOS: Record<ProyectoInicio["color"], string> = {
 /**
  * "Proyectos" del inicio: tres tarjetas con la foto de los materiales de cada trabajo (la de su calculadora, en
  * public/calculadoras/) que llevan a esa calculadora. Desde 768px, grilla de 1.4fr 1fr 1fr y 360px de alto; en el
- * teléfono, una columna de tarjetas horizontales de 96px. Cada tarjeta: marco-foto, zoom-foto, degradado de su color,
+ * teléfono (inicio compacto), las 2 primeras lado a lado, de 84px. Cada tarjeta: marco-foto, zoom-foto, degradado de su color,
  * escuadra amarilla y, abajo, "PROYECTO 01 · CONSTRUCCIÓN", el título, los materiales y "Ver materiales →".
  */
 export default function ProyectosInicio({ etiqueta }: { etiqueta?: EtiquetaSeccion }) {
@@ -33,9 +33,10 @@ export default function ProyectosInicio({ etiqueta }: { etiqueta?: EtiquetaSecci
   return (
     <section aria-label="Proyectos">
       <TituloSeccion titulo="Proyectos" etiqueta={etiqueta} href={RUTA_CALCULADORAS} textoEnlace="Ver calculadoras" />
-      <ul className="grid gap-3 md:h-[360px] md:grid-cols-[1.4fr_1fr_1fr] md:gap-5">
+      {/* Teléfono: los 2 primeros, pequeños y lado a lado (84px); el tercero, solo desde 768px. */}
+      <ul className="grid grid-cols-2 gap-2 md:h-[360px] md:grid-cols-[1.4fr_1fr_1fr] md:gap-5">
         {proyectos.map((p, i) => (
-          <li key={p.calculadora} className="h-24 md:h-full">
+          <li key={p.calculadora} className={`h-[84px] md:h-full ${i >= 2 ? "max-md:hidden" : ""}`}>
             <Link
               href={p.href}
               className="group marco-foto zoom-foto relative flex h-full flex-col justify-center text-pico-blanco focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pico-azul md:justify-end"
@@ -54,13 +55,13 @@ export default function ProyectosInicio({ etiqueta }: { etiqueta?: EtiquetaSecci
                 <span className="absolute top-0 left-0 h-[18px] w-0.5 bg-amarillo-obra" />
               </span>
 
-              <span className="relative flex items-center gap-3 px-5 md:block md:p-6">
+              <span className="relative flex items-center gap-2 px-3 md:block md:p-6">
                 <span className="min-w-0 flex-1">
                   <span className={`${plexMono.className} hidden text-[10.5px] tracking-[0.14em] text-amarillo-obra uppercase md:block`}>
                     Proyecto {String(i + 1).padStart(2, "0")} · {categorias.find((c) => c.slug === p.categoria)?.nombre ?? p.categoria}
                   </span>
-                  <span className="block text-lg leading-tight font-bold md:mt-1.5 md:text-[30px]">{p.titulo}</span>
-                  <span className={`${plexMono.className} mt-0.5 block truncate text-[10.5px] text-pico-blanco/80 md:mt-1.5 md:text-[11.5px]`}>
+                  <span className="block text-[14px] leading-tight font-bold md:mt-1.5 md:text-[30px]">{p.titulo}</span>
+                  <span className={`${plexMono.className} mt-0.5 block truncate text-[9.5px] text-pico-blanco/80 md:mt-1.5 md:text-[11.5px]`}>
                     {p.materiales.join(" · ")}
                   </span>
                   <span className="mt-4 hidden h-10 w-fit items-center gap-1.5 rounded-boton bg-pico-blanco px-4 text-sm font-semibold text-pico-azul shadow-[0_12px_24px_-10px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_70%,transparent)] transition duration-200 motion-safe:group-hover:-translate-y-0.5 md:inline-flex">
@@ -68,7 +69,7 @@ export default function ProyectosInicio({ etiqueta }: { etiqueta?: EtiquetaSecci
                     <ArrowRight className="size-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1" aria-hidden />
                   </span>
                 </span>
-                <ChevronRight className="size-5 shrink-0 md:hidden" aria-hidden />
+                <ChevronRight className="size-4 shrink-0 md:hidden" aria-hidden />
               </span>
             </Link>
           </li>

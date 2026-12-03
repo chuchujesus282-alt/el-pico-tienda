@@ -31,7 +31,8 @@ export default function SeccionCategoria({ categoria, etiqueta, productos, image
           <Image src={banner} alt={categoria.nombre} fill sizes="(min-width: 1536px) 1472px, 100vw" className="object-cover" />
         </Link>
       )}
-      <CarruselProductos titulo={categoria.nombre} etiqueta={etiqueta} productos={productos} href={href} />
+      {/* En el teléfono, grilla de 2 columnas (inicio compacto). */}
+      <CarruselProductos titulo={categoria.nombre} etiqueta={etiqueta} productos={productos} href={href} movil="grilla2" />
     </div>
   );
 }

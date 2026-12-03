@@ -36,11 +36,13 @@ export default function TituloSeccion({
 }: Props) {
   return (
     // Al entrar en pantalla (Revelar), la barrita roja se dibuja primero y luego aparece el texto (globals.css).
-    <Revelar className={`${subtitulo ? "mb-5 md:mb-6" : "mb-4"} ${className}`}>
+    // titulo-seccion / titulo-etiqueta / titulo-texto: el inicio compacto del teléfono (.inicio-compacto en
+    // globals.css) achica el margen, la etiqueta y el título con ellas. En las demás páginas no cambian nada.
+    <Revelar className={`titulo-seccion ${subtitulo ? "mb-5 md:mb-6" : "mb-4"} ${className}`}>
       {/* La etiqueta va FUERA de la fila: así "Ver todo" y las flechas se centran con el título, como antes.
           pl-4 = ancho de la barrita roja (6px) + su separación (10px): queda sobre el texto del título. */}
       {etiqueta && (
-        <p className={`${plexMono.className} mb-1 pl-4 text-[11px] leading-none font-normal uppercase tracking-[.18em] text-gris-texto`}>
+        <p className={`${plexMono.className} titulo-etiqueta mb-1 pl-4 text-[11px] leading-none font-normal uppercase tracking-[.18em] text-gris-texto`}>
           <span className="text-pico-rojo">{etiqueta.numero}</span> / {etiqueta.texto}
         </p>
       )}

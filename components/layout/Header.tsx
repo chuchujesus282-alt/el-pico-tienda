@@ -27,7 +27,7 @@ export default function Header() {
           achica un poco (solo transform: el alto no cambia). */}
       <header className="sticky top-0 z-40 bg-pico-blanco sombra-flota transition-[background-color] duration-300 md:border-b md:border-pico-azul/10 [html[data-desplazado]_&]:bg-pico-blanco/90 [html[data-desplazado]_&]:backdrop-blur-md">
         <MarcaDesplazamiento />
-        <Contenedor className="flex items-center gap-2.5 py-2 md:gap-x-6 md:py-4 lg:gap-x-8">
+        <Contenedor className="flex items-center gap-2.5 py-1.5 md:gap-x-6 md:py-4 lg:gap-x-8">
           <span className="shrink-0 origin-left transition-transform duration-300 ease-(--curva-suave) md:[html[data-desplazado]_&]:scale-[0.88]">
             <Logo tamano="compacto" placa={false} nombreMovil />
           </span>

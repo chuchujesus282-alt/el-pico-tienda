@@ -4,26 +4,25 @@ import type { MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { House, LayoutGrid } from "lucide-react";
-import IconoCalculadora from "@/components/icons/pico/IconoCalculadora";
 import IconoCarrito from "@/components/icons/pico/IconoCarrito";
-import IconoCorazon from "@/components/icons/pico/IconoCorazon";
+import IconoMensaje from "@/components/icons/pico/IconoMensaje";
 import FotoCuenta, { usePrimerNombre } from "@/components/cuenta/FotoCuenta";
 import type { ComponenteIcono } from "@/types/icono";
 import { useCarrito } from "@/components/carrito/ProveedorCarrito";
-import { useFavoritos } from "@/components/favoritos/almacenFavoritos";
+import { MENSAJE_CONSULTA, enlaceWhatsApp } from "@/lib/whatsapp";
 
 const subirSuave = () => {
   const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.scrollTo({ top: 0, behavior: reducir ? "auto" : "smooth" });
 };
 
-/** Contador rojo sobre el ícono (carrito y favoritos). Late cada vez que cambia. */
+/** Contador rojo sobre el ícono del carrito. Late cada vez que cambia. */
 function Contador({ valor }: { valor: number }) {
   if (valor <= 0) return null;
   return (
     <span
       key={valor}
-      className="absolute top-0 left-[calc(50%+0.3rem)] flex min-w-[18px] items-center justify-center rounded-chip bg-pico-rojo px-1 text-[10px] leading-[18px] font-bold text-pico-blanco tabular-nums ring-2 ring-pico-blanco motion-safe:animate-latido"
+      className="absolute -top-1.5 left-[calc(50%+0.3rem)] flex min-w-[18px] items-center justify-center rounded-chip bg-pico-rojo px-1 text-[10px] leading-[18px] font-bold text-pico-blanco tabular-nums ring-2 ring-pico-blanco motion-safe:animate-latido"
     >
       <span className="numero-rodante">{valor > 99 ? "99+" : valor}</span>
     </span>
@@ -35,67 +34,46 @@ type PropsPestana = {
   texto: string;
   activa: boolean;
   contador?: number;
-  /** Ícono relleno cuando está activa (el corazón). */
-  rellenoActivo?: boolean;
   /** Marca el ícono como destino de la foto que vuela al carrito (`volarAlCarrito`). */
   destinoCarrito?: boolean;
 };
 
-/** Nombre de la pestaña: corto y en gris; la activa en azul marino y negrita. */
-function Etiqueta({ texto, activa }: { texto: string; activa: boolean }) {
-  return (
-    <span
-      className={`text-[11px] leading-none transition-colors ${
-        activa ? "font-bold text-pico-azul" : "font-medium text-gris-texto group-hover:text-pico-azul"
-      }`}
-    >
-      {texto}
-    </span>
-  );
-}
-
-/**
- * Contenido de cada pestaña: ícono fino en gris y su nombre debajo. La activa lleva el ícono en blanco
- * dentro de un círculo azul marino lleno (como la barra de las apps de tiendas).
- */
-function Pestana({ icono: Icono, texto, activa, contador = 0, rellenoActivo = false, destinoCarrito = false }: PropsPestana) {
+/** Ícono fino y su nombre debajo, en gris; la pestaña activa, en rojo pico. */
+function Pestana({ icono: Icono, texto, activa, contador = 0, destinoCarrito = false }: PropsPestana) {
   return (
     <>
       <span
         data-destino-carrito={destinoCarrito || undefined}
-        className={`relative flex size-11 items-center justify-center rounded-chip transition duration-300 ease-out ${
-          activa
-            ? "bg-pico-azul text-pico-blanco shadow-md shadow-pico-azul/30 [--icono-acento:var(--color-pico-blanco)] [--icono-fondo:var(--color-pico-azul)]"
-            : "text-gris-texto [--icono-acento:currentColor] group-hover:text-pico-azul"
+        className={`relative flex size-7 items-center justify-center transition-colors duration-200 ${
+          activa ? "text-pico-rojo [--icono-acento:currentColor]" : "text-gris-texto [--icono-acento:currentColor] group-hover:text-pico-azul"
         }`}
       >
-        <Icono
-          className={`size-6 transition-transform duration-300 motion-safe:group-active:scale-90 ${
-            activa && rellenoActivo ? "fill-pico-blanco" : ""
-          }`}
-        />
+        <Icono className="size-6 transition-transform duration-300 motion-safe:group-active:scale-90" />
         <Contador valor={contador} />
       </span>
-      <Etiqueta texto={texto} activa={activa} />
+      <span className={`text-[10.5px] leading-none transition-colors ${activa ? "font-bold text-pico-rojo" : "font-medium text-gris-texto"}`}>
+        {texto}
+      </span>
     </>
   );
 }
 
 const clasePestana =
-  "group grupo-icono relative flex h-full w-full cursor-pointer flex-col items-center justify-center gap-0.5 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-pico-azul rounded-tarjeta";
+  "group grupo-icono relative flex h-full w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-tarjeta focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-pico-azul";
 
 /**
- * Barra de navegación fija abajo, SOLO en el teléfono (debajo de 768px), como la de las apps de tiendas: cada
- * pestaña es una página propia (Inicio `/`, Categorías `/categorias`, Calcular `/calculadoras`, Carrito
- * `/carrito`, Favoritos `/favoritos` y Entrar `/iniciar-sesion`); nada se abre encima de la página. Blanca, con la pestaña activa en un círculo azul
- * marino. Reemplaza en móvil a la barra horizontal de categorías y a las bolas flotantes (subir y carrito). Su alto
- * vive en `--alto-barra-inferior` (globals.css) para que el resto de la página y las barras fijas de producto y
- * calculadoras se acomoden encima.
+ * Barra de navegación fija abajo, SOLO en el teléfono (debajo de 768px), en TODAS las páginas (rediseño, paso 9):
+ * blanca, 62px, sombra hacia arriba y cinco lugares: Inicio `/`, Categorías `/categorias`, al centro WhatsApp (cuadro
+ * verde de 48px que sobresale 22px, borde blanco y sombra verde; el mismo enlace del pie de página), Carrito `/carrito`
+ * (con su contador) y Cuenta (`/iniciar-sesion`, o `/mi-cuenta` con la sesión abierta). La pestaña activa va en rojo
+ * pico. Calcular y Favoritos ya no están aquí (decisión de persona B): las calculadoras siguen a un toque desde el
+ * inicio y Favoritos, en Mi cuenta y en el corazón de cada producto.
+ * Su alto vive en `--alto-barra-inferior` (globals.css) y el `div` de abajo lo reserva al final de la página, así el
+ * pie no queda tapado; las barras fijas de producto y calculadoras se apoyan encima.
  */
 export default function BarraInferiorMovil() {
   const ruta = usePathname();
   const { cantidadTotal } = useCarrito();
-  const { cantidad: cantidadFavoritos } = useFavoritos();
   const nombre = usePrimerNombre();
 
   const enCuenta = ruta.startsWith("/iniciar-sesion") || ruta.startsWith("/crear-cuenta") || ruta.startsWith("/mi-cuenta");
@@ -104,38 +82,13 @@ export default function BarraInferiorMovil() {
       ? "inicio"
       : ruta === "/categorias" || ruta.startsWith("/categoria/")
         ? "categorias"
-        : ruta === "/calculadoras" || ruta.startsWith("/calculadoras/")
-          ? "calculadoras"
-          : ruta === "/carrito"
-            ? "carrito"
-            : ruta === "/favoritos"
-              ? "favoritos"
-              : enCuenta
-                ? "entrar"
-                : null;
+        : ruta === "/carrito"
+          ? "carrito"
+          : enCuenta
+            ? "cuenta"
+            : null;
 
-  type Datos = {
-    id: NonNullable<typeof activa>;
-    href: string;
-    icono: ComponenteIcono;
-    texto: string;
-    contador?: number;
-    rellenoActivo?: boolean;
-    destinoCarrito?: boolean;
-  };
-  const pestanas: Datos[] = [
-    { id: "inicio", href: "/", icono: House, texto: "Inicio" },
-    { id: "categorias", href: "/categorias", icono: LayoutGrid, texto: "Categorías" },
-    // Antes en el header del teléfono, al lado de la tasa BCV (pedido de persona A). "Calcular" y no "Calculadoras":
-    // con seis pestañas, la palabra larga no cabe bajo el ícono en teléfonos de 360px.
-    { id: "calculadoras", href: "/calculadoras", icono: IconoCalculadora, texto: "Calcular" },
-    { id: "carrito", href: "/carrito", icono: IconoCarrito, texto: "Carrito", contador: cantidadTotal, destinoCarrito: true },
-    { id: "favoritos", href: "/favoritos", icono: IconoCorazon, texto: "Favoritos", contador: cantidadFavoritos, rellenoActivo: true },
-    // Con la sesión abierta: la foto del cliente y "Mi cuenta" (lleva a /mi-cuenta).
-    { id: "entrar", href: nombre ? "/mi-cuenta" : "/iniciar-sesion", icono: FotoCuenta, texto: nombre ? "Mi cuenta" : "Entrar" },
-  ];
-
-  /** Tocar la pestaña de la página en la que ya estás lleva al principio (reemplaza a la flecha de subir). */
+  /** Tocar la pestaña de la página en la que ya estás lleva al principio. */
   const alTocar = (href: string) => (e: MouseEvent) => {
     if (ruta === href) {
       e.preventDefault();
@@ -143,29 +96,49 @@ export default function BarraInferiorMovil() {
     }
   };
 
+  const enlace = (id: NonNullable<typeof activa>, href: string, props: Omit<PropsPestana, "activa">, etiqueta?: string) => (
+    <li>
+      <Link href={href} onClick={alTocar(href)} aria-current={activa === id ? "page" : undefined} aria-label={etiqueta} className={clasePestana}>
+        <Pestana activa={activa === id} {...props} />
+      </Link>
+    </li>
+  );
+
   return (
     <div className="md:hidden print:hidden">
-      {/* Reserva el alto de la barra al final de la página, así el footer no queda tapado. */}
+      {/* Reserva el alto de la barra al final de la página, así el pie no queda tapado. */}
       <div className="h-(--alto-barra-inferior)" aria-hidden />
 
       <nav
         aria-label="Navegación principal"
-        className="fixed inset-x-0 bottom-0 z-42 border-t border-gris-borde bg-pico-blanco pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_-10px_var(--color-pico-azul-oscuro)]"
+        className="fixed inset-x-0 bottom-0 z-42 bg-pico-blanco pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_20px_-12px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_45%,transparent)]"
       >
-        <ul className="grid h-16 grid-cols-6 px-1">
-          {pestanas.map(({ id, href, texto, ...resto }) => (
-            <li key={id}>
-              <Link
-                href={href}
-                onClick={alTocar(href)}
-                aria-current={activa === id ? "page" : undefined}
-                aria-label={id === "carrito" ? `Carrito (${cantidadTotal} ${cantidadTotal === 1 ? "producto" : "productos"})` : undefined}
-                className={clasePestana}
-              >
-                <Pestana texto={texto} activa={activa === id} {...resto} />
-              </Link>
-            </li>
-          ))}
+        <ul className="grid h-[62px] grid-cols-5 px-1">
+          {enlace("inicio", "/", { icono: House, texto: "Inicio" })}
+          {enlace("categorias", "/categorias", { icono: LayoutGrid, texto: "Categorías" })}
+          <li className="flex flex-col items-center">
+            {/* WhatsApp al centro: sobresale 22px por arriba de la barra. */}
+            <a
+              href={enlaceWhatsApp(MENSAJE_CONSULTA)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Escríbenos por WhatsApp (se abre en una pestaña nueva)"
+              className="group flex flex-col items-center gap-1 focus-visible:outline-none"
+            >
+              <span className="-mt-[22px] flex size-12 items-center justify-center rounded-[14px] border-[3px] border-pico-blanco bg-whatsapp text-whatsapp-texto shadow-[0_10px_20px_-8px_color-mix(in_srgb,var(--color-whatsapp)_85%,transparent)] transition-transform duration-200 [--icono-acento:currentColor] group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-pico-azul motion-safe:group-active:scale-90">
+                <IconoMensaje className="size-6" />
+              </span>
+              <span className="text-[10.5px] leading-none font-medium text-gris-texto">WhatsApp</span>
+            </a>
+          </li>
+          {enlace(
+            "carrito",
+            "/carrito",
+            { icono: IconoCarrito, texto: "Carrito", contador: cantidadTotal, destinoCarrito: true },
+            `Carrito (${cantidadTotal} ${cantidadTotal === 1 ? "producto" : "productos"})`,
+          )}
+          {/* Con la sesión abierta: la foto del cliente y "Mi cuenta". */}
+          {enlace("cuenta", nombre ? "/mi-cuenta" : "/iniciar-sesion", { icono: FotoCuenta, texto: nombre ? "Mi cuenta" : "Cuenta" })}
         </ul>
       </nav>
     </div>

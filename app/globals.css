@@ -286,7 +286,8 @@
 
 @media (width < 48rem) {
   :root {
-    --alto-barra-inferior: calc(4rem + env(safe-area-inset-bottom));
+    /* 62px (rediseño; antes 64px) más la zona del gesto de inicio del iPhone. */
+    --alto-barra-inferior: calc(62px + env(safe-area-inset-bottom));
     --seguro-inferior: 0px;
   }
 }
@@ -480,6 +481,31 @@ p {
     &:hover img {
       transform: scale(1.06);
     }
+  }
+}
+
+/* Inicio compacto en el teléfono (rediseño, paso 9): app/page.tsx envuelve el inicio en .inicio-compacto. Solo bajo
+   768px y solo en el inicio: márgenes laterales de 12px en toda la página (header y pie incluidos, por eso :has),
+   títulos de sección de 17px, etiquetas mono de 9.5px y menos aire bajo los títulos. Desde 768px, nada cambia. */
+@media (width < 48rem) {
+  :root:has(.inicio-compacto) {
+    --margen-pagina: 12px;
+  }
+  .inicio-compacto .titulo-seccion {
+    margin-bottom: 0.5rem;
+  }
+  .inicio-compacto .titulo-seccion .titulo-etiqueta {
+    margin-bottom: 2px;
+  }
+  .inicio-compacto .titulo-texto {
+    font-size: 17px;
+    line-height: 1.2;
+  }
+  .inicio-compacto .titulo-barra {
+    height: 1.125rem;
+  }
+  .inicio-compacto .titulo-etiqueta {
+    font-size: 9.5px;
   }
 }
 

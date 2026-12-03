@@ -78,7 +78,7 @@ export default function SelectorDireccion({
           aria-haspopup="dialog"
           aria-expanded={abierto}
           aria-label={nombre ? `Entregar en ${nombre}. Cambiar dirección` : "Elegir dirección de entrega"}
-          className={`flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-chip bg-pico-azul px-3 text-[11.5px] font-semibold whitespace-nowrap text-pico-blanco focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul ${className}`}
+          className={`flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-chip bg-pico-azul px-3 text-[11.5px] font-semibold whitespace-nowrap text-pico-blanco focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul ${className}`}
         >
           <IconoUbicacion className="size-4" />
           <span className="max-w-36 truncate">Entregar en {nombre ?? "…"}</span>

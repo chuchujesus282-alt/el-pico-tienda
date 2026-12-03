@@ -83,16 +83,20 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
   // Orden (rediseño del 2026-12-03): carrusel con la barra de tareas, 01 Te puede interesar, 02 Proyectos, 03 franja de
   // calculadoras y 04 Marcas (las dos de borde a borde: por eso la página son dos Contenedores con las franjas en
   // medio), 05 Nuestros recomendados, los departamentos (06, 07…) y las garantías. Las etiquetas se numeran solas.
+  // Teléfono (bajo 768px), "inicio compacto" (rediseño, paso 9): todo va dentro de .inicio-compacto (globals.css:
+  // márgenes de 12px, títulos de 17px, etiquetas de 9.5px), con 18px entre secciones; "Te puede interesar" en una fila
+  // de 3 tarjetas mini y recomendados/departamentos en grilla de 2. Así, en 390×844 se ve sin bajar hasta Proyectos.
+  // Desde 768px, nada de esto cambia.
   return (
-    <>
-      <Contenedor className="space-y-10 pt-4 md:space-y-14 md:pt-6">
+    <div className="inicio-compacto">
+      <Contenedor className="space-y-[18px] pt-2.5 md:space-y-14 md:pt-6">
         <h1 className="sr-only">Centro Ferretero El Pico</h1>
 
         <div className="motion-safe:animate-aparecer">
           <BloqueBanners categorias={banners.central} />
           {/* "¿Qué vas a hacer hoy?": desde 1024px montada 34px sobre el borde de abajo del carrusel (con margen a los
               lados, flota); en el teléfono y la tableta, debajo. */}
-          <BarraTareas className="relative z-30 mt-4 lg:mx-8 lg:-mt-[34px]" />
+          <BarraTareas className="relative z-30 mt-3 md:mt-4 lg:mx-8 lg:-mt-[34px]" />
         </div>
 
         {todos.length === 0 ? (
@@ -100,7 +104,7 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
         ) : (
           <>
             <Revelar>
-              <TePuedeInteresar inicial={interesar} etiqueta={etiquetaInteresar} />
+              <TePuedeInteresar inicial={interesar} etiqueta={etiquetaInteresar} movil="fila3" />
             </Revelar>
 
             {/* Proyectos: tres trabajos con la foto de sus materiales, cada uno lleva a su calculadora. */}
@@ -114,7 +118,7 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
       {todos.length > 0 && (
         <>
           {/* Franja de calculadoras (mini cálculo de bloques + seis calculadoras con foto), de borde a borde. */}
-          <Revelar className="mt-10 md:mt-14">
+          <Revelar className="mt-[18px] md:mt-14">
             <FranjaCalculadoras etiqueta={etiquetaCalculadoras} />
           </Revelar>
 
@@ -126,9 +130,9 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
           {/* Orden final del rediseño (2026-12-03): recomendados, departamentos y garantías. Los banners horizontales
               (BannersPromocionales) y las columnas (ColumnasCategorias) ya no van en el inicio (decisión de persona B);
               los componentes siguen, por si vuelven. */}
-          <Contenedor className="space-y-10 pt-10 md:space-y-14 md:pt-14">
+          <Contenedor className="space-y-[18px] pt-[18px] md:space-y-14 md:pt-14">
             <Revelar>
-              <CarruselProductos titulo="Nuestros recomendados" etiqueta={etiquetaRecomendados} productos={recomendados} />
+              <CarruselProductos titulo="Nuestros recomendados" etiqueta={etiquetaRecomendados} productos={recomendados} movil="grilla2" />
             </Revelar>
 
             {secciones}
@@ -139,6 +143,6 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
           </Contenedor>
         </>
       )}
-    </>
+    </div>
   );
 }

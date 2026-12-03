@@ -12,14 +12,15 @@ import { categorias } from "@/lib/categorias";
 export default function ChipsMovil() {
   return (
     <div className="md:hidden">
-      {/* pb-3: la fila recorta por abajo (overflow), así queda lugar para la sombra de los chips. */}
-      <Contenedor className="sin-scrollbar flex gap-2 overflow-x-auto pt-2.5 pb-3">
+      {/* pb-2: la fila recorta por abajo (overflow), así queda lugar para la sombra de los chips. Compacta (inicio
+          compacto del teléfono): chips de 28px. */}
+      <Contenedor className="sin-scrollbar flex gap-2 overflow-x-auto pt-2 pb-2">
         <SelectorDireccion variante="chip" />
         {categorias.map((c) => (
           <Link
             key={c.slug}
             href={`/categoria/${c.slug}`}
-            className="flex h-8 shrink-0 items-center rounded-chip border border-gris-borde bg-pico-blanco px-3 text-[11.5px] font-semibold whitespace-nowrap text-pico-azul sombra-flota"
+            className="flex h-7 shrink-0 items-center rounded-chip border border-gris-borde bg-pico-blanco px-3 text-[11.5px] font-semibold whitespace-nowrap text-pico-azul sombra-flota"
           >
             {c.nombre}
           </Link>

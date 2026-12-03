@@ -16,6 +16,8 @@ type Props = {
   titulo?: string;
   /** Etiqueta numerada sobre el título (opcional; ver TituloSeccion). */
   etiqueta?: EtiquetaSeccion;
+  /** Cómo se ve en el teléfono (ver CarruselProductos); el inicio usa "fila3". */
+  movil?: "carrusel" | "fila3" | "grilla2";
   className?: string;
 };
 
@@ -25,7 +27,7 @@ type Props = {
  * lib/indiceServidor.ts): el navegador manda lo que el cliente miró y lo que tiene en el carrito, y recibe los 10
  * productos. Sin perfil, mientras responde o si el índice todavía se está armando: los más vendidos.
  */
-export default function TePuedeInteresar({ inicial, titulo = "Te puede interesar", etiqueta, className }: Props) {
+export default function TePuedeInteresar({ inicial, titulo = "Te puede interesar", etiqueta, movil, className }: Props) {
   const { items } = useCarrito();
   const [personales, setPersonales] = useState<Producto[] | null>(null);
 
@@ -50,5 +52,5 @@ export default function TePuedeInteresar({ inicial, titulo = "Te puede interesar
     return () => control.abort();
   }, [enCarrito]);
 
-  return <CarruselProductos titulo={titulo} etiqueta={etiqueta} productos={personales ?? inicial} className={className} />;
+  return <CarruselProductos titulo={titulo} etiqueta={etiqueta} productos={personales ?? inicial} movil={movil} className={className} />;
 }

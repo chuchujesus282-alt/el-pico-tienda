@@ -53,10 +53,11 @@ export default function BarraTareas({ className = "" }: { className?: string }) 
               <li key={slug}>
                 <Link
                   href={`/categoria/${slug}`}
-                  className="flex aspect-square h-full flex-col items-center justify-center gap-1.5 rounded-[14px] bg-pico-blanco p-1.5 text-center text-[10.5px] leading-tight font-semibold text-pico-azul sombra-flota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul sm:text-xs"
+                  // 58px de alto en el teléfono (inicio compacto: así entra todo en la primera pantalla); cuadrados en tableta.
+                  className="flex h-[58px] flex-col items-center justify-center gap-1 rounded-[14px] bg-pico-blanco p-1 text-center text-[10.5px] leading-[1.15] font-semibold text-pico-azul sombra-flota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul sm:aspect-square sm:h-full sm:gap-1.5 sm:p-1.5 sm:text-xs"
                 >
-                  <span className={`flex size-8 shrink-0 items-center justify-center rounded-[10px] ${tinte.fondo} ${tinte.texto}`}>
-                    <Icono className="size-[18px]" aria-hidden />
+                  <span className={`flex size-7 shrink-0 items-center justify-center rounded-[9px] sm:size-8 sm:rounded-[10px] ${tinte.fondo} ${tinte.texto}`}>
+                    <Icono className="size-4 sm:size-[18px]" aria-hidden />
                   </span>
                   {texto}
                 </Link>
@@ -66,7 +67,7 @@ export default function BarraTareas({ className = "" }: { className?: string }) 
         </ul>
         <Link
           href={RUTA_CALCULADORAS}
-          className="mt-3 flex h-10 items-center justify-center gap-1.5 rounded-[12px] bg-amarillo-obra px-4 text-[13px] font-bold text-pico-azul-oscuro shadow-[0_10px_20px_-12px_color-mix(in_srgb,var(--color-amarillo-obra)_90%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul"
+          className="mt-2 flex h-10 items-center justify-center sm:mt-3 gap-1.5 rounded-[12px] bg-amarillo-obra px-4 text-[13px] font-bold text-pico-azul-oscuro shadow-[0_10px_20px_-12px_color-mix(in_srgb,var(--color-amarillo-obra)_90%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul"
         >
           ¿Cuánto material te hace falta? <span className="underline-offset-2">Calcular</span>
           <ArrowRight className="size-4" aria-hidden />
