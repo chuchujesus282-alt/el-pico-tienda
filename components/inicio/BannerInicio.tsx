@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import Plano from "@/components/icons/pico/Plano";
+import { plexMono } from "@/components/tarjetas-categoria/fuentes";
 import type { BannerInicio as DatosBanner, VarianteBanner } from "./contenidoInicio";
 import FotoBanner from "./FotoBanner";
 import SeguridadVisible from "./SeguridadVisible";
@@ -19,8 +20,17 @@ type Props = {
   tamano?: "grande" | "lateral" | "normal";
   /** Carga la imagen de inmediato (solo el primer banner visible de la página). */
   prioritario?: boolean;
+  /** Solo carrusel: "01 / CONSTRUCCIÓN", el mismo número y nombre de su estación en la cinta métrica. */
+  etiqueta?: string;
   className?: string;
 };
+
+// Degradado del carrusel (rediseño): de izquierda a derecha, azul pico oscuro al 90 % → al 65 % en el 34 % →
+// transparente en el 62 %, para que el texto se lea sobre cualquier foto.
+const DEGRADADO_HERO =
+  "bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-pico-azul-oscuro)_90%,transparent)_0%,color-mix(in_srgb,var(--color-pico-azul-oscuro)_65%,transparent)_34%,transparent_62%)]";
+// Sombra fuerte del sello rojo y del botón blanco del carrusel.
+const SOMBRA_FUERTE = "shadow-[0_16px_30px_-12px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_85%,transparent)]";
 
 // El rojo queda reservado para Agregar, precios y Enviar pedido: los banners llevan su
 // llamado a la acción en blanco sobre azul, o en azul sobre azul claro.
@@ -69,7 +79,7 @@ function Destino({ href, className, children }: { href: string; className: strin
  * Banner enlazado de la página principal. Con `imagen` la muestra a sangre; sin ella,
  * arma el banner con los colores de marca (título, texto y llamado a la acción).
  */
-export default function BannerInicio({ banner, sizes, tamano = "normal", prioritario = false, className = "" }: Props) {
+export default function BannerInicio({ banner, sizes, tamano = "normal", prioritario = false, etiqueta, className = "" }: Props) {
   const estilo = variantes[banner.variante ?? "azul"];
   const Icono = banner.icono;
   const grande = tamano === "grande";
@@ -78,12 +88,8 @@ export default function BannerInicio({ banner, sizes, tamano = "normal", priorit
   // pantalla, @container) y el texto tiene reservado lo que queda a su izquierda, así ningún texto (el más largo de
   // las 10 categorías) choca con el dibujo, sea cual sea el ancho del banner.
   const conPlano = Boolean(Icono) && !grande && !lateral;
-  // Sobre una foto (escenaFoto), sombra suave y oscura en la frase y la descripción para que el texto blanco se lea
-  // también en fotos claras (Construcción), sin degradados sobre la foto (persona A no los quiere).
-  const sombraTexto =
-    grande && banner.escenaFoto
-      ? "[text-shadow:0_2px_14px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_80%,transparent),0_1px_3px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_60%,transparent)]"
-      : "";
+  // El texto del carrusel se lee gracias al degradado azul de la izquierda (DEGRADADO_HERO; rediseño del 2026-12-02,
+  // reemplazó a la sombra que llevaba el texto sobre las fotos).
   // En el teléfono, los banners con foto que traen `tituloMovil` (Herramientas, Construcción; pedido de persona A: "en
   // lugar de tanto texto") solo llevan el nombre de la sección esquinado arriba a la izquierda, y la foto se ve limpia.
   // Desde `md`, el título, la descripción y el botón de siempre.
@@ -92,9 +98,10 @@ export default function BannerInicio({ banner, sizes, tamano = "normal", priorit
   return (
     <Destino
       href={banner.href}
-      className={`group grupo-icono relative block overflow-hidden rounded-banner ${
-        // Los banners sueltos flotan y se elevan al pasar el mouse; el del carrusel ya lleva su sombra.
-        grande ? "" : "shadow-tarjeta transition duration-200 hover:shadow-tarjeta-hover motion-safe:hover:-translate-y-1"
+      className={`group grupo-icono relative block overflow-hidden ${
+        // Los banners sueltos flotan y se elevan al pasar el mouse; el del carrusel va dentro de su marco (que recorta
+        // las esquinas y lleva la sombra).
+        grande ? "" : "rounded-banner shadow-tarjeta transition duration-200 hover:shadow-tarjeta-hover motion-safe:hover:-translate-y-1"
       } focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul ${
         banner.imagen ? "bg-gris-borde" : estilo.fondo
       } ${conPlano ? "@container" : ""} ${className}`}
@@ -112,7 +119,9 @@ export default function BannerInicio({ banner, sizes, tamano = "normal", priorit
       ) : (
         <div className={`relative flex h-full flex-col justify-center gap-2 ${grande ? "hero-cascada " : ""}${
           grande
-            ? "p-5 md:gap-3 md:px-16 md:py-10 lg:gap-4 lg:px-24 2xl:px-28"
+            ? // Abajo, lugar para la cinta métrica (48px en el teléfono, 64px; desde 1024px va más arriba: la barra de
+              // tareas se monta sobre el borde).
+              "p-5 pb-14 md:gap-3 md:px-16 md:py-10 md:pb-20 lg:gap-4 lg:px-24 lg:pb-28 2xl:px-28"
             : lateral
               ? "p-4 sm:p-5 md:p-6"
               : conPlano
@@ -142,22 +151,34 @@ export default function BannerInicio({ banner, sizes, tamano = "normal", priorit
           {grande && banner.id === "seguridad-visible" && <SeguridadVisible prioritario={prioritario} />}
           {/* Ducha o lavamanos en 3D (según el día) con el agua que sale fría o caliente al pasar el cursor. */}
           {grande && banner.id === "griferia-agua" && <GriferiaAgua />}
+          {/* Degradado azul para leer el texto (en el teléfono, los de foto con `tituloMovil` van limpios). */}
+          {grande && <span className={`pointer-events-none absolute inset-0 ${DEGRADADO_HERO} ${esquina ? "hidden md:block" : ""}`} aria-hidden />}
+          {grande && etiqueta && (
+            <p
+              className={`${plexMono.className} relative text-[10px] leading-none tracking-[0.16em] text-amarillo-obra uppercase md:text-[11px] ${
+                esquina ? "hidden md:block" : ""
+              }`}
+            >
+              {etiqueta}
+            </p>
+          )}
           {grande && banner.tituloPartes ? (
             // Título en dos tiempos: la frase en una línea y la palabra clave enorme, en mayúsculas, sobre un
             // bloque rojo inclinado (el filete de la marca hecho sello). Al pasar el mouse crecen juntos, barra y palabra,
             // desde la izquierda y con el mismo rebote.
-            <p className={`relative font-bold ${estilo.titulo} ${sombraTexto} ${esquina ? "hidden md:block" : ""}`}>
-              <span className="block text-lg leading-none md:text-3xl lg:text-4xl">{banner.tituloPartes[0]}</span>
+            <p className={`relative font-bold ${estilo.titulo} ${esquina ? "hidden md:block" : ""}`}>
+              {/* La frase a 44px y la palabra a 66px desde 1024px (rediseño); las palabras de más de 8 letras, algo menores. */}
+              <span className="block text-base leading-none md:text-3xl lg:text-[44px]">{banner.tituloPartes[0]}</span>
               <span
                 className={`relative isolate mt-2 inline-block origin-left px-2.5 pt-1 leading-[0.92] tracking-[-0.02em] text-[var(--color-sello-texto,var(--color-pico-blanco))] uppercase transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-safe:group-hover:scale-[1.08] md:mt-3 md:px-4 ${
-                  banner.tituloPartes[1].length > 8 ? "text-3xl md:text-5xl lg:text-6xl" : "text-5xl md:text-7xl lg:text-8xl"
+                  banner.tituloPartes[1].length > 8 ? "text-2xl md:text-5xl lg:text-[54px]" : "text-3xl md:text-6xl lg:text-[66px]"
                 }`}
               >
                 {/* Rojo de la marca con letra blanca, salvo que el banner defina --color-sello y --color-sello-texto
                     (la escena de seguridad: placa amarilla con la palabra en azul marino). */}
                 <span
                   data-sello="" // la escena de seguridad le da un resplandor cálido en modo linterna
-                  className="absolute inset-0 -z-10 -skew-x-12 rounded-sm bg-[var(--color-sello,var(--color-pico-rojo))] shadow-boton-hover transition-colors duration-500"
+                  className={`absolute inset-0 -z-10 -skew-x-12 rounded-sm bg-[var(--color-sello,var(--color-pico-rojo))] ${SOMBRA_FUERTE} transition-colors duration-500`}
                   aria-hidden
                 />
                 {banner.tituloPartes[1]}
@@ -174,7 +195,7 @@ export default function BannerInicio({ banner, sizes, tamano = "normal", priorit
               <p
                 className={`relative ${conPlano ? "" : "max-w-[80%]"} font-bold text-balance ${estilo.titulo} ${
                   grande
-                    ? "text-3xl leading-[1.05] tracking-tight md:text-5xl lg:max-w-[55%] lg:text-6xl"
+                    ? "text-2xl leading-[1.05] tracking-tight md:text-5xl lg:max-w-[55%] lg:text-6xl"
                     : lateral
                       ? "text-base leading-tight sm:text-xl"
                       : conPlano
@@ -193,10 +214,11 @@ export default function BannerInicio({ banner, sizes, tamano = "normal", priorit
             <p
               // data-descripcion-banner: la escena de grifería cambia el texto según la escena del día.
               data-descripcion-banner={grande ? "" : undefined}
-              className={`relative ${conPlano ? "" : "max-w-[75%]"} text-sm ${estilo.texto} ${sombraTexto} ${
+              className={`relative ${conPlano ? "" : "max-w-[75%]"} text-sm ${estilo.texto} ${
                 grande
                   ? // hero-descripcion: sin animación de entrada (ver globals.css; animada, Chrome no la pintaba).
-                    `hero-descripcion hidden ${esquina ? "md:line-clamp-2" : "sm:line-clamp-2"} md:text-base lg:max-w-[50%] lg:text-lg ${banner.tituloPartes ? "md:max-w-[50%]" : ""}`
+                    // En el teléfono el carrusel mide 158px: sin descripción.
+                    `hero-descripcion hidden md:line-clamp-2 md:text-base lg:max-w-[50%] lg:text-lg ${banner.tituloPartes ? "md:max-w-[50%]" : ""}`
                   : lateral
                     ? "hidden sm:line-clamp-2"
                     : conPlano
@@ -212,9 +234,12 @@ export default function BannerInicio({ banner, sizes, tamano = "normal", priorit
             // táctil, la escena de seguridad solo deja navegar desde aquí (tocar el resto enciende la linterna).
             <span
               data-boton-banner=""
-              className={`relative mt-1 h-10 w-fit items-center gap-1 rounded-boton px-4 text-sm font-semibold shadow-tarjeta transition duration-200 group-hover:shadow-boton-hover motion-safe:group-hover:-translate-y-0.5 ${estilo.boton} ${
+              className={`relative mt-1 h-10 w-fit items-center gap-1 rounded-boton px-4 text-sm font-semibold transition duration-200 motion-safe:group-hover:-translate-y-0.5 ${
+                grande ? SOMBRA_FUERTE : "shadow-tarjeta group-hover:shadow-boton-hover"
+              } ${estilo.boton} ${
                 grande
-                  ? `${esquina ? "hidden md:inline-flex" : "inline-flex"} md:mt-2 lg:h-12 lg:px-6 lg:text-base`
+                  ? // En el teléfono (158px de alto) sin botón: todo el banner es el enlace.
+                    "hidden md:mt-2 md:inline-flex lg:h-12 lg:px-6 lg:text-base"
                   : lateral
                     ? "hidden sm:inline-flex"
                     : conPlano

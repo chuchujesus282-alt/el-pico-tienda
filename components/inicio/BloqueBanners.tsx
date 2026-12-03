@@ -1,40 +1,29 @@
 import { BannerCentral, nombreDe, tituloCentral } from "./bannersPorCategoria";
 import CarruselBanners from "./CarruselBanners";
-import { textosCategoria } from "./contenidoInicio";
 
 type Props = {
   /** Slugs de las categorías del carrusel central del día (lib/rotacionBanners.ts), en orden. */
   categorias: string[];
-  /** Total de productos de cada una, en el mismo orden (getProductosPorCategoria); null si no hay dato. */
-  totales?: (number | null)[];
 };
 
 /**
- * Banners cuya foto llega a la esquina de arriba a la derecha (el cuñete de Pinturas, el chaleco de Seguridad): ahí la
- * cota va compacta y entre el título y los productos, para no tapar el producto principal.
+ * Carrusel principal a todo el ancho del Contenedor. Cada diapositiva es la variante central de su categoría
+ * (bannersPorCategoria.tsx); solo la primera carga su imagen con prioridad.
+ * Rediseño: dentro de un marco blanco (marco-foto: 4px en el teléfono, 8px desde 768px), con bordes de 30px (18px en
+ * el teléfono) y sombra profunda. Alto: 158px en el teléfono, 360px en tableta y 470px desde 1024px.
+ * Cada diapositiva lleva la etiqueta "01 / CONSTRUCCIÓN": el mismo número y nombre de su estación en la cinta métrica.
  */
-const COTA_COMPACTA = new Set(["pinturas", "seguridad-industrial"]);
-
-/**
- * Carrusel principal a todo el ancho del Contenedor (ya no lleva banners laterales). Cada diapositiva es la variante
- * central de su categoría (bannersPorCategoria.tsx); solo la primera carga su imagen con prioridad.
- * Alto: proporción 16:10 en móvil, 2:1 en tableta y 3:1 en escritorio, para que no crezca de más.
- */
-export default function BloqueBanners({ categorias, totales = [] }: Props) {
+export default function BloqueBanners({ categorias }: Props) {
   if (categorias.length === 0) return null;
+  const nombres = categorias.map(nombreDe);
 
   return (
     <CarruselBanners
-      className="aspect-[16/10] shadow-tarjeta-hover md:aspect-[2/1] lg:aspect-[3/1] 2xl:aspect-[10/3]"
+      className="marco-foto h-[158px] rounded-[18px]! md:h-[360px] md:rounded-[30px]! md:border-8! lg:h-[470px]"
       etiquetas={categorias.map(tituloCentral)}
-      nombres={categorias.map(nombreDe)}
-      cotas={categorias.map((slug, i) => {
-        const total = totales[i];
-        // Sin dato (o 0: la categoría no está en Saint o no cargó), sin caja en ese banner.
-        return total ? { total, descripcion: textosCategoria[slug]?.texto, compacta: COTA_COMPACTA.has(slug) } : null;
-      })}
+      nombres={nombres}
       diapositivas={categorias.map((slug, i) => (
-        <BannerCentral key={slug} slug={slug} prioritario={i === 0} />
+        <BannerCentral key={slug} slug={slug} prioritario={i === 0} etiqueta={`${String(i + 1).padStart(2, "0")} / ${nombres[i]}`} />
       ))}
     />
   );

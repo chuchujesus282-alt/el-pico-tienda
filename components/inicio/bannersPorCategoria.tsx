@@ -29,8 +29,11 @@ import {
 export type FormatoBanner = "central" | "horizontal" | "vertical";
 
 type Variantes = {
-  /** Diapositiva del carrusel central (llena su celda). `prioritario`: solo la primera diapositiva. */
-  central?: (props: { prioritario: boolean }) => ReactNode;
+  /**
+   * Diapositiva del carrusel central (llena su celda). `prioritario`: solo la primera diapositiva. `etiqueta`:
+   * "01 / CONSTRUCCIÓN", el número y nombre de su estación en la cinta métrica.
+   */
+  central?: (props: { prioritario: boolean; etiqueta?: string }) => ReactNode;
   /** Banner horizontal (fila de dos). */
   horizontal?: () => ReactNode;
   /** Columna vertical de 320:470 (fila de cuatro). */
@@ -46,8 +49,10 @@ const LEVANTAR_HORIZONTAL =
 const LEVANTAR_VERTICAL = "transition duration-300 ease-(--curva-suave) motion-safe:hover:-translate-y-1";
 
 function central(banner: DatosBanner): Variantes["central"] {
-  return function Central({ prioritario }) {
-    return <BannerInicio banner={banner} tamano="grande" prioritario={prioritario} sizes={SIZES_CENTRAL} className="h-full" />;
+  return function Central({ prioritario, etiqueta }) {
+    return (
+      <BannerInicio banner={banner} tamano="grande" prioritario={prioritario} etiqueta={etiqueta} sizes={SIZES_CENTRAL} className="h-full" />
+    );
   };
 }
 
@@ -131,11 +136,18 @@ export function tituloCentral(slug: string): string {
 }
 
 /** Diapositiva central. Genérica: solo texto sobre el azul (para las categorías sin diseño propio). */
-export function BannerCentral({ slug, prioritario }: { slug: string; prioritario: boolean }) {
+export function BannerCentral({ slug, prioritario, etiqueta }: { slug: string; prioritario: boolean; etiqueta?: string }) {
   const Propia = bannersPorCategoria[slug]?.central;
-  if (Propia) return <Propia prioritario={prioritario} />;
+  if (Propia) return <Propia prioritario={prioritario} etiqueta={etiqueta} />;
   return (
-    <BannerInicio banner={datosGenericos(slug, "azul")} tamano="grande" prioritario={prioritario} sizes={SIZES_CENTRAL} className="h-full" />
+    <BannerInicio
+      banner={datosGenericos(slug, "azul")}
+      tamano="grande"
+      prioritario={prioritario}
+      etiqueta={etiqueta}
+      sizes={SIZES_CENTRAL}
+      className="h-full"
+    />
   );
 }
 

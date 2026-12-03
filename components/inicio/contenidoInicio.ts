@@ -1,3 +1,4 @@
+import { BrickWall, Droplets, PaintRoller, Zap, type LucideIcon } from "lucide-react";
 import IconoCasco from "@/components/icons/pico/IconoCasco";
 import IconoTornillo from "@/components/icons/pico/IconoTornillo";
 import type { ComponenteIcono } from "@/types/icono";
@@ -68,8 +69,6 @@ export const bannersCentrales: Record<string, BannerInicio> = {
       alt: "Bloques, ladrillos, saco de cemento, cabillas, alambre, manguera y un tobo en una obra",
       ancho: 2172,
       alto: 724,
-      // La izquierda (detrás del texto) se desenfoca de a poco, como el foco de una cámara.
-      profundidad: true,
     },
   },
   herramientas: {
@@ -90,8 +89,6 @@ export const bannersCentrales: Record<string, BannerInicio> = {
       alt: "Taladro, martillo, nivel, cinta métrica, destornilladores y caja de herramientas en un taller organizado",
       ancho: 2172,
       alto: 724,
-      // Como Construcción: la izquierda se desenfoca de a poco (en el teléfono no).
-      profundidad: true,
     },
   },
   pinturas: {
@@ -112,7 +109,6 @@ export const bannersCentrales: Record<string, BannerInicio> = {
       alt: "Cuñetes y galones de pintura, aerosoles, brochas, rodillo y cinta de enmascarar en una casa en renovación",
       ancho: 2172,
       alto: 724,
-      profundidad: true,
     },
   },
   cerrajeria: {
@@ -134,7 +130,6 @@ export const bannersCentrales: Record<string, BannerInicio> = {
       alt: "Cerradura de pomo con llaves, candado, cerradura de embutir, bisagra, riel, rodaja y escuadra sobre una encimera",
       ancho: 2172,
       alto: 724,
-      profundidad: true,
     },
   },
   griferia: {
@@ -230,6 +225,19 @@ export const textosCategoria: Record<string, { texto: string; textoBoton: string
   "seguridad-industrial": { texto: "Cascos, guantes, botas y mascarillas.", textoBoton: "Ver seguridad" },
   vehiculos: { texto: "Aceites, lubricantes y accesorios para tu carro.", textoBoton: "Ver vehículos" },
 };
+
+/**
+ * Accesos de la barra "¿Qué vas a hacer hoy?" (BarraTareas), bajo el carrusel. `slug`: la categoría a la que llevan
+ * (y su tinte en el teléfono, components/ui/tintes.ts).
+ */
+export type TareaInicio = { texto: string; slug: string; icono: LucideIcon };
+
+export const tareasInicio: TareaInicio[] = [
+  { texto: "Levantar una pared", slug: "construccion", icono: BrickWall },
+  { texto: "Reparar una fuga", slug: "griferia", icono: Droplets },
+  { texto: "Pintar la casa", slug: "pinturas", icono: PaintRoller },
+  { texto: "Instalar electricidad", slug: "electricidad", icono: Zap },
+];
 
 export const seccionesCategoria: SeccionCategoriaInicio[] = [
   { slug: "construccion", imagen: null },

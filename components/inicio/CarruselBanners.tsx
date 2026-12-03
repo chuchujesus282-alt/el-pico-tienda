@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { plexMono } from "@/components/tarjetas-categoria/fuentes";
-import CotaProductos, { type DatosCota } from "./CotaProductos";
 
 type Props = {
   /** Banners ya renderizados (uno por diapositiva). */
@@ -13,8 +12,6 @@ type Props = {
   etiquetas: string[];
   /** Nombre corto de cada diapositiva para la cinta métrica ("Pinturas"); si falta, la etiqueta. */
   nombres?: string[];
-  /** Cota con la cantidad de productos de cada diapositiva (null: esa categoría no tiene el dato y no sale caja). */
-  cotas?: (DatosCota | null)[];
   className?: string;
 };
 
@@ -44,7 +41,7 @@ const MARCAS_CINTA = {
  * Indicador: "cinta métrica" a lo ancho del borde de abajo, con una estación por diapositiva, un puntero rojo sobre
  * la activa y una barra amarilla que es el reloj de la diapositiva (la MISMA cuenta que la hace pasar).
  */
-export default function CarruselBanners({ diapositivas, etiquetas, nombres = etiquetas, cotas = [], className = "" }: Props) {
+export default function CarruselBanners({ diapositivas, etiquetas, nombres = etiquetas, className = "" }: Props) {
   const total = diapositivas.length;
   const [indice, setIndice] = useState(0);
   const [encima, setEncima] = useState(false);
@@ -99,7 +96,8 @@ export default function CarruselBanners({ diapositivas, etiquetas, nombres = eti
     <section
       aria-roledescription="carrusel"
       aria-label="Promociones destacadas"
-      className={`relative overflow-hidden rounded-banner ${className}`}
+      // Las esquinas y el marco los pone quien lo usa (BloqueBanners: marco-foto).
+      className={`relative overflow-hidden ${className}`}
       onMouseEnter={() => setEncima(true)}
       onMouseLeave={() => setEncima(false)}
       onFocus={() => setEncima(true)}
@@ -133,14 +131,6 @@ export default function CarruselBanners({ diapositivas, etiquetas, nombres = eti
         ))}
       </div>
 
-      {/* Cota con la cantidad de productos: una por diapositiva, apiladas; solo se ve la de la activa (la de antes sale
-          y luego entra la nueva). Número y nombre, los mismos de la estación de la cinta. */}
-      {cotas.map((cota, i) =>
-        cota ? (
-          <CotaProductos key={i} {...cota} numero={String(i + 1).padStart(2, "0")} nombre={nombres[i] ?? ""} activa={i === indice} />
-        ) : null,
-      )}
-
       {total > 1 && (
         <>
           <button type="button" onClick={() => ir(indice - 1)} className={`${claseFlecha} left-3 lg:left-5`} aria-label="Banner anterior">
@@ -151,9 +141,11 @@ export default function CarruselBanners({ diapositivas, etiquetas, nombres = eti
           </button>
 
           {/* Cinta métrica a lo ancho del borde de abajo (64px; 48px en el teléfono). La franja no recibe toques (el
-              banner de debajo sigue siendo su enlace); solo las estaciones y la pausa. */}
+              banner de debajo sigue siendo su enlace); solo las estaciones y la pausa. Desde 1024px la barra de tareas
+              (BarraTareas) se monta 34px sobre el borde de abajo del carrusel: la franja crece 26px y la regla sube esos
+              26px (pb), así ninguna estación queda tapada. */}
           <div
-            className={`${plexMono.className} pointer-events-none absolute inset-x-0 bottom-0 z-20 flex h-12 items-end gap-2 bg-gradient-to-t from-pico-azul-oscuro/95 to-transparent px-4 md:h-16 md:gap-3 md:px-6`}
+            className={`${plexMono.className} pointer-events-none absolute inset-x-0 bottom-0 z-20 flex h-12 items-end gap-2 bg-gradient-to-t from-pico-azul-oscuro/95 to-transparent px-4 md:h-16 md:gap-3 md:px-6 lg:h-[90px] lg:pb-[26px]`}
           >
             <div className="relative h-full flex-1">
               {/* Regla: línea base con las marcas. */}
