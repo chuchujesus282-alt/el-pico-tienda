@@ -1,7 +1,7 @@
 import IconoCasco from "@/components/icons/pico/IconoCasco";
 import IconoTornillo from "@/components/icons/pico/IconoTornillo";
 import type { ComponenteIcono } from "@/types/icono";
-import type { Banner, Producto } from "@/types/catalogo";
+import type { Banner } from "@/types/catalogo";
 import type { EscenaFoto } from "./FotoBanner";
 
 // Contenido editable de la página principal: banners, asesoría, logos de marcas y
@@ -194,17 +194,23 @@ export const bannersHorizontales: Record<string, BannerInicio> = {
   },
 };
 
-/** Logos por nombre de marca (tal como viene del sistema). Ej.: { AQUAFLEX: "/marcas/aquaflex.png" } */
-export const logosMarcas: Record<string, string> = {};
-
-/** Marcas reales de los productos mostrados (no una lista fija), ordenadas alfabéticamente. */
-export function marcasDeProductos(productos: Producto[], limite = 12): Marca[] {
-  const nombres = [...new Set(productos.map((p) => p.marca).filter((m): m is string => !!m))];
-  return nombres
-    .sort((a, b) => a.localeCompare(b, "es"))
-    .slice(0, limite)
-    .map((nombre) => ({ nombre, logo: logosMarcas[nombre] ?? null }));
-}
+/**
+ * "Marcas que encuentras aquí" del inicio: lista FIJA, en este orden, con su logo (public/marcas/, webp recortado sin
+ * márgenes). La eligió persona B el 2026-12-02 (antes salían las 12 primeras marcas de los productos mostrados, sin
+ * logo). `nombre` es el de la marca (texto alternativo del logo). Para sumar una: su logo en public/marcas/ y una línea aquí.
+ */
+export const marcasInicio: Marca[] = [
+  { nombre: "Caterpillar", logo: "/marcas/caterpillar.webp" },
+  { nombre: "Brufer", logo: "/marcas/brufer.webp" },
+  { nombre: "Fundición Pacífico", logo: "/marcas/fundicion-pacifico.webp" },
+  { nombre: "Bellota", logo: "/marcas/bellota.webp" },
+  { nombre: "Celoven", logo: "/marcas/celoven.webp" },
+  { nombre: "Truper", logo: "/marcas/truper.webp" },
+  { nombre: "Bosch", logo: "/marcas/bosch.webp" },
+  { nombre: "Manpica", logo: "/marcas/manpica.webp" },
+  { nombre: "Montana", logo: "/marcas/montana.webp" },
+  { nombre: "Vimar", logo: "/marcas/vimar.webp" },
+];
 
 /**
  * Texto corto y botón de cada categoría: los usan las columnas verticales (descripción de las tarjetas animadas y de

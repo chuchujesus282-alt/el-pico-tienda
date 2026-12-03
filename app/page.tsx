@@ -7,7 +7,7 @@ import BloqueBanners from "@/components/inicio/BloqueBanners";
 import CarruselMarcas from "@/components/inicio/CarruselMarcas";
 import ColumnasCategorias from "@/components/inicio/ColumnasCategorias";
 import SeccionCategoria from "@/components/inicio/SeccionCategoria";
-import { marcasDeProductos, seccionesCategoria } from "@/components/inicio/contenidoInicio";
+import { marcasInicio, seccionesCategoria } from "@/components/inicio/contenidoInicio";
 import Contenedor from "@/components/ui/Contenedor";
 import Revelar from "@/components/ui/Revelar";
 import { getCategorias, getProductosDestacados, getProductosPorCategoria } from "@/lib/catalogo";
@@ -60,7 +60,7 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
   ]);
 
   const todos = [...interesar, ...recomendados, ...productosPorSeccion.flat()];
-  const marcas = marcasDeProductos(todos);
+  const marcas = marcasInicio;
 
   // Etiquetas numeradas sobre los títulos ("01 / PARA TI"). Solo cuentan las secciones que se ven, así los números
   // van seguidos aunque una quede vacía. "Te puede interesar" siempre cuenta: el navegador puede llenarla después.
