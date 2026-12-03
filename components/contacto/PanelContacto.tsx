@@ -15,7 +15,8 @@ export default function PanelContacto({ whatsapp }: { whatsapp: string }) {
   return (
     <PanelPlano aria-labelledby="contacto-directo" className="h-full">
       <EtiquetaPanel numero="01" texto="CONTACTO DIRECTO" />
-      <h2 id="contacto-directo" className="mt-4 text-[38px] leading-[1.1] font-bold">
+      {/* 38px desde 640px; en el teléfono, 30px para que quepa en dos líneas sin apretar. */}
+      <h2 id="contacto-directo" className="mt-4 text-[30px] leading-[1.1] font-bold text-balance sm:text-[38px]">
         Hablemos de tu obra
       </h2>
       <p className="mt-3 max-w-md text-[15px] leading-relaxed text-pico-blanco/85">

@@ -28,12 +28,13 @@ const ACCESOS: Acceso[] = [
  */
 export default function AccesosContacto() {
   return (
-    <ul className="flex flex-col justify-center gap-3">
+    // Tres filas iguales que llenan el alto de la columna (el del panel de al lado): quedan simétricos con él.
+    <ul className="grid gap-3 md:grid-rows-3 md:gap-4">
       {ACCESOS.map(({ href, titulo, detalle, Icono }) => (
-        <li key={href}>
+        <li key={href} className="min-h-0">
           <Link
             href={href}
-            className="group flex items-center gap-4 rounded-2xl border border-gris-borde bg-pico-blanco/85 px-[18px] py-4 backdrop-blur-[6px] transition duration-300 ease-(--curva-suave) hover:border-pico-rojo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul motion-safe:hover:translate-x-1"
+            className="group flex h-full items-center gap-4 rounded-2xl border border-gris-borde bg-pico-blanco/85 px-[18px] py-4 backdrop-blur-[6px] transition duration-300 ease-(--curva-suave) hover:border-pico-rojo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul motion-safe:hover:translate-x-1"
           >
             <span className="flex size-[46px] shrink-0 items-center justify-center rounded-xl bg-pico-azul-claro text-pico-azul transition-colors duration-300 group-hover:bg-pico-rojo group-hover:text-pico-blanco">
               <Icono className="size-5" aria-hidden />

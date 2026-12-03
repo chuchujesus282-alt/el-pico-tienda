@@ -64,13 +64,15 @@ export default function PaginaContacto() {
         icono={IconoTelefono}
       />
       <Contenedor className="space-y-8 py-6 md:space-y-10 md:py-10">
-        {/* Panel principal y accesos rápidos, encima de la lista de siempre. En el teléfono, uno debajo del otro. */}
-        <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2 md:gap-6">
+        {/* Panel principal y accesos rápidos, encima de la lista de siempre. Todo al mismo ancho que el encabezado
+            (alineado con su título); dos columnas iguales y los accesos llenan el alto del panel. En el teléfono, uno
+            debajo del otro. */}
+        <div className="grid gap-4 md:grid-cols-2 md:gap-6">
           <PanelContacto whatsapp={WHATSAPP} />
           <AccesosContacto />
         </div>
 
-        <div className="mx-auto max-w-2xl space-y-6">
+        <div className="space-y-6">
           <ul className="overflow-hidden rounded-tarjeta border border-gris-borde bg-pico-blanco shadow-tarjeta">
             <Fila
               icono={<IconoMensaje className="size-6" />}
