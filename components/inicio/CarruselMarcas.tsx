@@ -22,7 +22,7 @@ const ESTILOS = [
 
 /**
  * Cinta de marcas que avanza sola (marquesina) y se detiene al pasar el mouse. Con "reducir movimiento"
- * queda quieta y se desliza con el dedo o la rueda. Con logo, en gris que se colorea al pasar el mouse.
+ * queda quieta y se desliza con el dedo o la rueda. Los logos van siempre a todo color (pedido de persona B).
  */
 export default function CarruselMarcas({ titulo, etiqueta, marcas, className = "" }: Props) {
   if (marcas.length === 0) return null;
@@ -45,7 +45,7 @@ export default function CarruselMarcas({ titulo, etiqueta, marcas, className = "
               <li key={`${marca.nombre}-${i}`} aria-hidden={copia || undefined} className={`w-39 shrink-0 pr-3 md:w-48 md:pr-4 ${copia ? "motion-reduce:hidden" : ""}`}>
                 <div className="group relative flex h-20 items-center justify-center overflow-hidden rounded-2xl border border-gris-borde bg-pico-blanco px-4 shadow-tarjeta transition duration-300 ease-(--curva-suave) hover:border-pico-azul/25 hover:shadow-tarjeta-hover motion-safe:hover:-translate-y-1 md:h-24">
                   {marca.logo ? (
-                    <Image src={marca.logo} alt={copia ? "" : marca.nombre} fill sizes="176px" className="object-contain p-4 opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0" />
+                    <Image src={marca.logo} alt={copia ? "" : marca.nombre} fill sizes="176px" className="object-contain p-4" />
                   ) : (
                     <span className="flex items-center gap-2 text-pico-azul/55 transition-colors duration-300 group-hover:text-pico-azul">
                       <span className={`bg-current transition-colors duration-300 group-hover:bg-pico-rojo ${estilo.detalle}`} aria-hidden />
