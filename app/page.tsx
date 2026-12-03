@@ -4,7 +4,7 @@ import AvisoCatalogo from "@/components/inicio/AvisoCatalogo";
 import BannersPromocionales from "@/components/inicio/BannersPromocionales";
 import BarraTareas from "@/components/inicio/BarraTareas";
 import BloqueBanners from "@/components/inicio/BloqueBanners";
-import CarruselMarcas from "@/components/inicio/CarruselMarcas";
+import MarcasRepisa from "@/components/inicio/MarcasRepisa";
 import FranjaCalculadoras from "@/components/inicio/FranjaCalculadoras";
 import ProyectosInicio from "@/components/inicio/ProyectosInicio";
 import ColumnasCategorias from "@/components/inicio/ColumnasCategorias";
@@ -62,8 +62,9 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
   const etiquetaInteresar = etiqueta("Para ti");
   const etiquetaProyectos = etiqueta("Compra por proyecto");
   const etiquetaCalculadoras = etiqueta("Calculadoras gratis");
-  const etiquetaRecomendados = recomendados.length > 0 ? etiqueta("Selección El Pico") : undefined;
+  // Marcas antes que recomendados: en la página van justo después de la franja de calculadoras.
   const etiquetaMarcas = marcas.length > 0 ? etiqueta("Marcas") : undefined;
+  const etiquetaRecomendados = recomendados.length > 0 ? etiqueta("Selección El Pico") : undefined;
 
   const secciones = seccionesCategoria.flatMap((seccion, i) => {
     const categoria = categorias.find((c) => c.slug === seccion.slug);
@@ -118,6 +119,11 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
             <FranjaCalculadoras etiqueta={etiquetaCalculadoras} />
           </Revelar>
 
+          {/* Marcas en repisa, también de borde a borde, pegada a la franja de calculadoras. */}
+          <Revelar>
+            <MarcasRepisa titulo="Marcas que encuentras aquí" etiqueta={etiquetaMarcas} marcas={marcas} />
+          </Revelar>
+
           <Contenedor className="space-y-10 pt-10 md:space-y-14 md:pt-14">
             <Revelar>
               <BannersPromocionales categorias={banners.horizontal} />
@@ -125,10 +131,6 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
 
             <Revelar>
               <CarruselProductos titulo="Nuestros recomendados" etiqueta={etiquetaRecomendados} productos={recomendados} />
-            </Revelar>
-
-            <Revelar>
-              <CarruselMarcas titulo="Marcas que encuentras aquí" etiqueta={etiquetaMarcas} marcas={marcas} />
             </Revelar>
 
             {/* Las columnas verticales del día, lejos de los horizontales: abren la parte de la página por categorías. */}

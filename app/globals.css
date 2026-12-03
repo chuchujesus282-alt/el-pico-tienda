@@ -33,6 +33,10 @@
   --color-fondo-pagina: #eef2f6;
   /* Borde interno fino del recuadro de la foto de ProductCard (gris un poco más claro que gris-borde). */
   --color-borde-foto: #e8edf3;
+  /* "Marcas en repisa" del inicio (MarcasRepisa): fondo de la franja (de pico-azul-claro a este) y la repisa. */
+  --color-repisa-fondo: #dfe7f0;
+  --color-repisa-claro: #c3cfdc;
+  --color-repisa-oscuro: #a9b8c8;
   /* Tintes por categoría: fondo claro / fondo un poco más oscuro / texto. Cuál le toca a cada categoría lo dice
      components/ui/tintes.ts (las que no tienen el suyo usan el de tornillería). */
   --color-tinte-tornilleria: var(--color-pico-azul-claro); /* #e7eef5 */

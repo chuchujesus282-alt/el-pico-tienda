@@ -88,7 +88,7 @@ Ver `app/globals.css`: colores de arriba, radios (`tarjeta` 12px, `boton` 8px, `
 3b. "Te puede interesar" y "Proyectos" (`ProyectosInicio`) en un `Contenedor`; luego la franja de calculadoras de borde a borde (`FranjaCalculadoras`: mini calculadora de bloques y seis calculadoras con foto); después, en otro `Contenedor`, dos banners promocionales, recomendados, marcas, columnas y secciones por categoría.
 4. Sección de productos "Te puede interesar": TituloSeccion + carrusel horizontal de ProductCard.
 6. Sección "Nuestros recomendados": carrusel de productos.
-7. "Busca por marcas": carrusel de logos en recuadros blancos redondeados.
+7. "Marcas que encuentras aquí": "marcas en repisa" (`MarcasRepisa`), franja de borde a borde tras la de calculadoras: etiquetas blancas de anaquel con el logo, una franja de color arriba y "ANAQUEL A-01" con código de barras abajo, en filas de 5 (3 en el teléfono) apoyadas sobre repisas.
 8. Secciones por categoría (ej. "Materiales de construcción", "Jardín"): banner de la categoría + carrusel de sus productos.
 9. Footer (azul): filete rojo con brillo; logo y frase con botón de WhatsApp; columnas Categorías / Conócenos / Ayuda (aparecen en cascada con `Revelar retraso`); línea de derechos con "Volver arriba".
 
