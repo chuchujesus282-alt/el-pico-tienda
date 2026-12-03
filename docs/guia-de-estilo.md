@@ -13,7 +13,8 @@ Rebranding (logo nuevo): rojo del logo y azul marino de "CENTRO FERRETERO". Apli
 | `pico-rojo` | #c4161c | Rojo del logo. Acción y acentos: "Agregar", precios, contador del carrito, filetes de títulos |
 | `pico-rojo-oscuro` | #9e1117 | Hover de elementos rojos |
 | `pico-blanco` | #ffffff | Fondo de tarjetas y del header |
-| `gris-fondo` | #d7dfe8 | Fondo general detrás de las secciones (gris azulado: las tarjetas blancas resaltan) |
+| `fondo-pagina` | #eef2f6 | Fondo de la página (desde el rediseño del 2026-12-02) |
+| `gris-fondo` | #d7dfe8 | Rellenos: campos, esqueletos, chips y franjas grises (antes también era el fondo de la página) |
 | `gris-borde` | #e1e6ec | Bordes de tarjetas, divisores, inputs |
 | `gris-texto` | #586272 | Texto secundario (marca, código, descripciones) |
 | `texto` | #14202e | Texto principal |
@@ -28,6 +29,32 @@ Los tokens `logo-*` (`logo-rojo`, `logo-marino`, `logo-marino-oscuro`, `logo-mar
 Regla de proporción: el azul marino domina la estructura (barra de categorías y footer), el blanco del header deja respirar el logo rojo, y el rojo se reserva para lo que invita a actuar y para pequeños acentos (filete de los títulos, subrayado de la categoría activa). Si todo es rojo, nada destaca.
 
 Logo: `components/layout/Logo.tsx` dibuja en SVG solo las dos montañas del logo nuevo (`Montanas`, exportado). Sobre blanco (header) van rojas (`placa={false}`); sobre azul (footer), en un cuadro rojo con montañas blancas (por defecto). En el footer va acompañado de "CENTRO FERRETERO / EL PICO" en texto.
+
+## Base del rediseño (2026-12-02)
+Rediseño visual en pasos (persona B). Base creada en `app/globals.css`; las secciones la van adoptando paso a paso.
+
+**Fondo de página:** `fondo-pagina` (#eef2f6), parejo (antes `gris-fondo` con un degradado hacia azul claro arriba). `gris-fondo` (#d7dfe8) se queda para rellenos: campos, esqueletos de carga, chips y franjas grises.
+
+**Utilidades** (en `@utility`; el efecto de hover solo con mouse —`hover: hover`— y sin movimiento con "reducir movimiento"):
+
+| Clase | Qué hace | Dónde va |
+|---|---|---|
+| `sombra-flota` | Sombra de dos capas: `0 1px 2px` + `0 14px 30px -16px` del azul pico oscuro (`--shadow-flota`) | Tarjetas que "flotan" sobre el fondo |
+| `sombra-flota-hover` | Al pasar el mouse sube 5px y la sombra pasa a `0 2px 4px` + `0 26px 40px -20px` (`--shadow-flota-hover`); 0,35 s con `--ease-flota` (`cubic-bezier(.2,.7,.2,1)`) | JUNTO con `sombra-flota`, en tarjetas que se pueden tocar |
+| `marco-foto` | Marco blanco de 7px (4px bajo 640px), radio 14px, sombra profunda `0 2px 4px` + `0 30px 44px -22px` (`--shadow-marco`); recorta lo de adentro | El contenedor de una foto grande |
+| `marco-foto-chico` | El mismo marco con 5px (3px bajo 640px) y radio 10px | Fotos de tarjetas pequeñas |
+| `zoom-foto` | Las `<img>` de adentro se acercan a 1.06 al pasar el mouse por el contenedor, en 0,6 s | El contenedor de la foto (con `marco-foto` o `overflow-hidden`) |
+
+**Tintes por categoría** (fondo claro / fondo un poco más oscuro / texto). Úsalos con `tinteDeCategoria(slug)` de `components/ui/tintes.ts`, que da las clases (`fondo`, `fondoFuerte`, `texto`); las categorías sin tinte propio usan el de tornillería.
+
+| Tinte | Fondo | Fondo fuerte | Texto |
+|---|---|---|---|
+| `tinte-tornilleria` (y por defecto) | #e7eef5 (= `pico-azul-claro`) | #dbe5ef | #0c2d4e (= `pico-azul`) |
+| `tinte-cerrajeria` | #fbe7e8 | #f7d7d9 | #9e1117 (= `pico-rojo-oscuro`) |
+| `tinte-pinturas` | #e6f0fb | #d6e5f7 | #1d4f99 |
+| `tinte-construccion` | #fdf3d6 | #fbeab8 | #9a6a00 |
+
+Clases de Tailwind: `bg-tinte-pinturas`, `bg-tinte-pinturas-fuerte`, `text-tinte-pinturas-texto`, etc.
 
 ## Tokens en Tailwind (app/globals.css, Tailwind v4)
 Ver `app/globals.css`: colores de arriba, radios (`tarjeta` 12px, `boton` 8px, `banner` 16px, `chip`), sombras (`tarjeta`, `tarjeta-hover`, `boton-hover`) y animaciones.
