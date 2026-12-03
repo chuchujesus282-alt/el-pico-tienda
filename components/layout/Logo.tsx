@@ -60,7 +60,8 @@ export default function Logo({ tamano = "normal", placa = true, nombreMovil = fa
       aria-label="Centro Ferretero El Pico, ir al inicio"
       className={`group flex shrink-0 items-center justify-center rounded-tarjeta transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 ${
         placa
-          ? "bg-pico-rojo p-2.5 shadow-tarjeta hover:shadow-tarjeta-hover focus-visible:outline-pico-blanco md:p-3"
+          ? // Cuadro rojo con sombra roja (rediseño; hoy solo lo usa el pie de página).
+            "bg-pico-rojo p-2.5 shadow-[0_12px_24px_-10px_color-mix(in_srgb,var(--color-pico-rojo)_75%,transparent)] hover:shadow-[0_16px_30px_-10px_color-mix(in_srgb,var(--color-pico-rojo)_85%,transparent)] focus-visible:outline-pico-blanco md:p-3"
           : "focus-visible:outline-pico-azul"
       } ${tamanos[tamano]} ${className}`}
     >

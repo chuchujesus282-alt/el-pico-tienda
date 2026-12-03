@@ -1,13 +1,12 @@
 import CarruselProductos from "@/components/producto/CarruselProductos";
 import TePuedeInteresar from "@/components/recomendaciones/TePuedeInteresar";
 import AvisoCatalogo from "@/components/inicio/AvisoCatalogo";
-import BannersPromocionales from "@/components/inicio/BannersPromocionales";
 import BarraTareas from "@/components/inicio/BarraTareas";
 import BloqueBanners from "@/components/inicio/BloqueBanners";
 import MarcasRepisa from "@/components/inicio/MarcasRepisa";
 import FranjaCalculadoras from "@/components/inicio/FranjaCalculadoras";
 import ProyectosInicio from "@/components/inicio/ProyectosInicio";
-import ColumnasCategorias from "@/components/inicio/ColumnasCategorias";
+import GarantiasInicio from "@/components/inicio/GarantiasInicio";
 import SeccionCategoria from "@/components/inicio/SeccionCategoria";
 import { marcasInicio, seccionesCategoria } from "@/components/inicio/contenidoInicio";
 import Contenedor from "@/components/ui/Contenedor";
@@ -81,9 +80,9 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
     ];
   });
 
-  // Ritmo: el carrusel abre la página (sin la nota de precios, quitada a pedido de persona B); entre secciones, aire
-  // amplio. Después de Proyectos, la franja de calculadoras va a TODO el ancho de la pantalla: por eso la página son dos
-  // Contenedores con la franja en medio. Los banners se intercalan con los productos en vez de apilarse.
+  // Orden (rediseño del 2026-12-03): carrusel con la barra de tareas, 01 Te puede interesar, 02 Proyectos, 03 franja de
+  // calculadoras y 04 Marcas (las dos de borde a borde: por eso la página son dos Contenedores con las franjas en
+  // medio), 05 Nuestros recomendados, los departamentos (06, 07…) y las garantías. Las etiquetas se numeran solas.
   return (
     <>
       <Contenedor className="space-y-10 pt-4 md:space-y-14 md:pt-6">
@@ -124,21 +123,19 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
             <MarcasRepisa titulo="Marcas que encuentras aquí" etiqueta={etiquetaMarcas} marcas={marcas} />
           </Revelar>
 
+          {/* Orden final del rediseño (2026-12-03): recomendados, departamentos y garantías. Los banners horizontales
+              (BannersPromocionales) y las columnas (ColumnasCategorias) ya no van en el inicio (decisión de persona B);
+              los componentes siguen, por si vuelven. */}
           <Contenedor className="space-y-10 pt-10 md:space-y-14 md:pt-14">
-            <Revelar>
-              <BannersPromocionales categorias={banners.horizontal} />
-            </Revelar>
-
             <Revelar>
               <CarruselProductos titulo="Nuestros recomendados" etiqueta={etiquetaRecomendados} productos={recomendados} />
             </Revelar>
 
-            {/* Las columnas verticales del día, lejos de los horizontales: abren la parte de la página por categorías. */}
-            <Revelar>
-              <ColumnasCategorias categorias={banners.vertical} />
-            </Revelar>
-
             {secciones}
+
+            <Revelar>
+              <GarantiasInicio />
+            </Revelar>
           </Contenedor>
         </>
       )}

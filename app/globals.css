@@ -51,6 +51,8 @@
   --color-tinte-construccion: #fdf3d6;
   --color-tinte-construccion-fuerte: #fbeab8;
   --color-tinte-construccion-texto: #9a6a00;
+  /* Verde claro (tinte del verde de WhatsApp) para fondos pequeños, con estado-abierto como texto: garantías del inicio. */
+  --color-tinte-verde: #e3f6ea;
 
   /* Amarillo industrial (era la placa del antiguo banner de herramientas; hoy la usa la placa de "Trabaja VISIBLE"): el de la señalización de
      obra. Solo para esa placa y su franja de seguridad; el texto encima va en azul marino (≥4,5:1). */
