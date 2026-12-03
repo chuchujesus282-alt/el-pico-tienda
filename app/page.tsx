@@ -1,11 +1,11 @@
 import CarruselProductos from "@/components/producto/CarruselProductos";
 import TePuedeInteresar from "@/components/recomendaciones/TePuedeInteresar";
-import BannerCalculadoras from "@/components/inicio/BannerCalculadorasInicio";
 import AvisoCatalogo from "@/components/inicio/AvisoCatalogo";
 import BannersPromocionales from "@/components/inicio/BannersPromocionales";
 import BarraTareas from "@/components/inicio/BarraTareas";
 import BloqueBanners from "@/components/inicio/BloqueBanners";
 import CarruselMarcas from "@/components/inicio/CarruselMarcas";
+import FranjaCalculadoras from "@/components/inicio/FranjaCalculadoras";
 import ProyectosInicio from "@/components/inicio/ProyectosInicio";
 import ColumnasCategorias from "@/components/inicio/ColumnasCategorias";
 import SeccionCategoria from "@/components/inicio/SeccionCategoria";
@@ -61,6 +61,7 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
   const etiqueta = (texto: string) => ({ numero: String(++numero).padStart(2, "0"), texto });
   const etiquetaInteresar = etiqueta("Para ti");
   const etiquetaProyectos = etiqueta("Compra por proyecto");
+  const etiquetaCalculadoras = etiqueta("Calculadoras gratis");
   const etiquetaRecomendados = recomendados.length > 0 ? etiqueta("Selección El Pico") : undefined;
   const etiquetaMarcas = marcas.length > 0 ? etiqueta("Marcas") : undefined;
 
@@ -79,59 +80,66 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
     ];
   });
 
-  // Ritmo: el carrusel abre la página (sin la nota de precios, quitada a pedido de persona B); entre secciones, aire amplio. Los banners se
-  // intercalan con los productos en vez de apilarse, y el de calculadoras sigue a Construcción
-  // (la primera sección), donde están los materiales que calcula.
+  // Ritmo: el carrusel abre la página (sin la nota de precios, quitada a pedido de persona B); entre secciones, aire
+  // amplio. Después de Proyectos, la franja de calculadoras va a TODO el ancho de la pantalla: por eso la página son dos
+  // Contenedores con la franja en medio. Los banners se intercalan con los productos en vez de apilarse.
   return (
-    <Contenedor className="space-y-10 pt-4 md:space-y-14 md:pt-6">
-      <h1 className="sr-only">Centro Ferretero El Pico</h1>
+    <>
+      <Contenedor className="space-y-10 pt-4 md:space-y-14 md:pt-6">
+        <h1 className="sr-only">Centro Ferretero El Pico</h1>
 
-      <div className="motion-safe:animate-aparecer">
-        <BloqueBanners categorias={banners.central} />
-        {/* "¿Qué vas a hacer hoy?": desde 1024px montada 34px sobre el borde de abajo del carrusel (con margen a los
-            lados, flota); en el teléfono y la tableta, debajo. */}
-        <BarraTareas className="relative z-30 mt-4 lg:mx-8 lg:-mt-[34px]" />
-      </div>
+        <div className="motion-safe:animate-aparecer">
+          <BloqueBanners categorias={banners.central} />
+          {/* "¿Qué vas a hacer hoy?": desde 1024px montada 34px sobre el borde de abajo del carrusel (con margen a los
+              lados, flota); en el teléfono y la tableta, debajo. */}
+          <BarraTareas className="relative z-30 mt-4 lg:mx-8 lg:-mt-[34px]" />
+        </div>
 
-      {todos.length === 0 ? (
-        <AvisoCatalogo />
-      ) : (
+        {todos.length === 0 ? (
+          <AvisoCatalogo />
+        ) : (
+          <>
+            <Revelar>
+              <TePuedeInteresar inicial={interesar} etiqueta={etiquetaInteresar} />
+            </Revelar>
+
+            {/* Proyectos: tres trabajos con la foto de sus materiales, cada uno lleva a su calculadora. */}
+            <Revelar>
+              <ProyectosInicio etiqueta={etiquetaProyectos} />
+            </Revelar>
+          </>
+        )}
+      </Contenedor>
+
+      {todos.length > 0 && (
         <>
-          <Revelar>
-            <TePuedeInteresar inicial={interesar} etiqueta={etiquetaInteresar} />
+          {/* Franja de calculadoras (mini cálculo de bloques + seis calculadoras con foto), de borde a borde. */}
+          <Revelar className="mt-10 md:mt-14">
+            <FranjaCalculadoras etiqueta={etiquetaCalculadoras} />
           </Revelar>
 
-          {/* Proyectos: tres trabajos con la foto de sus materiales, cada uno lleva a su calculadora. */}
-          <Revelar>
-            <ProyectosInicio etiqueta={etiquetaProyectos} />
-          </Revelar>
+          <Contenedor className="space-y-10 pt-10 md:space-y-14 md:pt-14">
+            <Revelar>
+              <BannersPromocionales categorias={banners.horizontal} />
+            </Revelar>
 
-          <Revelar>
-            <BannersPromocionales categorias={banners.horizontal} />
-          </Revelar>
+            <Revelar>
+              <CarruselProductos titulo="Nuestros recomendados" etiqueta={etiquetaRecomendados} productos={recomendados} />
+            </Revelar>
 
-          <Revelar>
-            <CarruselProductos titulo="Nuestros recomendados" etiqueta={etiquetaRecomendados} productos={recomendados} />
-          </Revelar>
+            <Revelar>
+              <CarruselMarcas titulo="Marcas que encuentras aquí" etiqueta={etiquetaMarcas} marcas={marcas} />
+            </Revelar>
 
-          <Revelar>
-            <CarruselMarcas titulo="Marcas que encuentras aquí" etiqueta={etiquetaMarcas} marcas={marcas} />
-          </Revelar>
+            {/* Las columnas verticales del día, lejos de los horizontales: abren la parte de la página por categorías. */}
+            <Revelar>
+              <ColumnasCategorias categorias={banners.vertical} />
+            </Revelar>
 
-          {/* Las columnas verticales del día, lejos de los horizontales: abren la parte de la página por categorías. */}
-          <Revelar>
-            <ColumnasCategorias categorias={banners.vertical} />
-          </Revelar>
-
-          {secciones[0]}
-
-          <Revelar>
-            <BannerCalculadoras />
-          </Revelar>
-
-          {secciones.slice(1)}
+            {secciones}
+          </Contenedor>
         </>
       )}
-    </Contenedor>
+    </>
   );
 }
