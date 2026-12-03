@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import Image from "next/image";
 import { createPortal } from "react-dom";
+import { plexMono } from "@/components/tarjetas-categoria/fuentes";
 import { ChevronDown, ChevronUp, CircleHelp, ShoppingCart, X } from "lucide-react";
 import { useCarrito } from "@/components/carrito/ProveedorCarrito";
 import { useTasaBCV } from "@/components/layout/TasaBCV";
@@ -12,6 +14,7 @@ import type { Calculadora, Campo } from "@/lib/calculadoras/tipos";
 import { numero } from "@/lib/calculadoras/util";
 import ConfirmacionCarrito, { type DatosConfirmacion } from "./ConfirmacionCarrito";
 import Diagrama from "./Diagrama";
+import MuroPlano from "./MuroPlano";
 import { CampoMedida, ExtrasRecomendados, Paso, SelectorOpciones } from "./Formulario";
 import {
   armarLineas,
@@ -152,32 +155,58 @@ function Proyecto({ calculadora, productos }: { calculadora: Calculadora; produc
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-6 pb-24 lg:grid-cols-[minmax(0,1fr)_25rem] lg:items-start lg:pb-0 xl:gap-8">
-        <div className="flex min-w-0 flex-col gap-5">
-          <Paso numero={1} titulo="Ingresa las medidas" detalle="Usa metros; puedes escribir decimales con coma.">
-            <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_17rem] md:items-start">
-              <div className="grid gap-4 sm:grid-cols-2">
-                {calculadora.campos.map((campo) => (
-                  <CampoMedida
-                    key={campo.id}
-                    campo={campo}
-                    etiqueta={etiquetaDe(campo, opciones)}
-                    valor={textos[campo.id] ?? ""}
-                    error={errores[campo.id]}
-                    alCambiar={(valor) => setTextos((t) => ({ ...t, [campo.id]: valor }))}
-                  />
-                ))}
-              </div>
-              <figure className="rounded-tarjeta border border-gris-borde bg-gris-fondo p-3 print:hidden">
-                <Diagrama tipo={calculadora.diagrama} className="w-full" />
-                <figcaption className="mt-2 text-[13px] leading-snug text-gris-texto">
-                  <strong className="font-semibold text-pico-azul">Cómo medir: </strong>
-                  {calculadora.comoMedir}
-                </figcaption>
-              </figure>
-            </div>
-          </Paso>
+      {/* Rediseño: a la derecha (arriba en el teléfono) el PANEL de 430px, fijo al bajar desde 1024px: foto con el nombre,
+          las medidas, el dibujo del muro (calculadoras de paredes) y el resumen (lista con cantidad y subtotal, total en
+          $ y Bs, "Agregar todo al carrito" y "Enviar la lista por WhatsApp"). A la izquierda, las opciones, los extras,
+          cómo medir y cómo calculamos. En el teléfono el resumen sigue en la barra de abajo y su hoja. */}
+      <div className="grid grid-cols-1 gap-6 pb-24 lg:grid-cols-[minmax(0,1fr)_430px] lg:items-start lg:pb-0 xl:gap-8">
+        <aside
+          aria-label={`Calculadora: ${calculadora.titulo}`}
+          className={`${plexMono.variable} flex min-w-0 flex-col overflow-hidden rounded-[22px] bg-pico-blanco sombra-flota motion-safe:animate-aparecer lg:sticky lg:top-[calc(var(--alto-header)+1.5rem)] lg:order-last lg:max-h-[calc(100dvh-var(--alto-header)-3rem)] lg:overflow-y-auto print:static print:max-h-none print:overflow-visible`}
+        >
+          {/* Foto de 120px con degradado y el nombre de la calculadora. */}
+          <div className="relative h-[120px] shrink-0 bg-gradient-to-br from-pico-azul to-pico-azul-oscuro print:hidden">
+            {calculadora.imagen && <Image src={calculadora.imagen} alt="" fill sizes="430px" className="object-cover" priority />}
+            <span className="absolute inset-0 bg-gradient-to-t from-pico-azul-oscuro/90 via-pico-azul-oscuro/40 to-transparent" aria-hidden />
+            <p className="absolute inset-x-4 bottom-3 text-lg leading-tight font-bold text-pico-blanco">{calculadora.titulo}</p>
+          </div>
 
+          <div className="space-y-4 p-4 md:p-5">
+            <p className="flex items-center gap-2 text-sm font-bold text-pico-azul">
+              <span className="flex size-6 items-center justify-center rounded-chip bg-pico-azul text-xs text-pico-blanco" aria-hidden>
+                1
+              </span>
+              Tus medidas
+              <span className="ml-auto text-[12px] font-medium text-gris-texto">en metros; decimales con coma</span>
+            </p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {calculadora.campos.map((campo) => (
+                <CampoMedida
+                  key={campo.id}
+                  campo={campo}
+                  etiqueta={etiquetaDe(campo, opciones)}
+                  valor={textos[campo.id] ?? ""}
+                  error={errores[campo.id]}
+                  alCambiar={(valor) => setTextos((t) => ({ ...t, [campo.id]: valor }))}
+                />
+              ))}
+            </div>
+            {/* Paredes: el muro dibujado a escala, que cambia con las medidas. */}
+            {calculadora.diagrama === "pared" && (
+              <MuroPlano
+                largo={medidas.largo ?? 0}
+                alto={medidas.alto ?? 0}
+                tipo={opciones.tipo === "concreto" ? "concreto" : "arcilla"}
+                className="block w-full overflow-hidden rounded-[14px] print:hidden"
+              />
+            )}
+          </div>
+
+          {/* El resumen va en el panel desde 1024px; en el teléfono, en la barra de abajo y su hoja. */}
+          <div className="hidden flex-col border-t border-gris-borde lg:flex print:flex">{resumen}</div>
+        </aside>
+
+        <div className="flex min-w-0 flex-col gap-5">
           <Paso numero={2} titulo="Elige tus opciones">
             <div className="space-y-5">
               {/* Solo las opciones que hay en la tienda con lo elegido (ej. de arcilla no hay de 20 cm). */}
@@ -197,6 +226,17 @@ function Proyecto({ calculadora, productos }: { calculadora: Calculadora; produc
               <ExtrasRecomendados herramientas={calculadora.herramientas} productos={productos} elegidas={extras} alAlternar={alternarExtra} />
             </Paso>
           </div>
+
+          {/* Cómo medir (antes iba junto a las medidas). */}
+          <figure className="grid gap-4 rounded-banner border border-gris-borde bg-pico-blanco p-4 shadow-tarjeta sm:grid-cols-[14rem_minmax(0,1fr)] sm:items-center md:p-6 print:hidden">
+            <div className="rounded-tarjeta bg-gris-fondo p-3">
+              <Diagrama tipo={calculadora.diagrama} className="w-full" />
+            </div>
+            <figcaption className="text-sm leading-relaxed text-gris-texto">
+              <strong className="block text-base font-bold text-pico-azul">Cómo medir</strong>
+              {calculadora.comoMedir}
+            </figcaption>
+          </figure>
 
           <details className="group rounded-banner border border-gris-borde bg-pico-blanco shadow-tarjeta print:hidden">
             <summary className="flex cursor-pointer list-none items-center gap-3 rounded-banner px-4 py-4 text-lg font-bold text-pico-azul transition-colors hover:bg-gris-fondo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul md:px-6 [&::-webkit-details-marker]:hidden">
@@ -228,15 +268,6 @@ function Proyecto({ calculadora, productos }: { calculadora: Calculadora; produc
             </div>
           </details>
         </div>
-
-        {/* Escritorio: resumen fijo a la derecha. */}
-        <aside
-          aria-label="Resumen de tu proyecto"
-          className="hidden max-h-[calc(100dvh-3rem)] flex-col overflow-hidden rounded-banner border border-gris-borde bg-pico-blanco shadow-tarjeta motion-safe:animate-aparecer lg:sticky lg:top-6 lg:flex print:static print:flex print:max-h-none"
-          style={{ animationDelay: "240ms" }}
-        >
-          {resumen}
-        </aside>
       </div>
 
       {/* Móvil: barra fija con el total; se abre como hoja con el resumen completo. En portal para que nada la encierre. */}

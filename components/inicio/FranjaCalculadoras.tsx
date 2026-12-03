@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { RUTA_CALCULADORAS } from "@/components/calculadoras/rutas";
 import Contenedor from "@/components/ui/Contenedor";
+import { CUADRICULA_AZUL } from "@/components/ui/fondos";
 import { EtiquetaPanel } from "@/components/ui/PanelPlano";
 import type { EtiquetaSeccion } from "@/components/ui/TituloSeccion";
 import { obtenerCalculadora } from "@/lib/calculadoras/registro";
@@ -10,9 +11,6 @@ import MiniCalculadoraBloques from "./MiniCalculadoraBloques";
 /** Las seis calculadoras de la grilla de fotos (slugs de lib/calculadoras/registro.ts); foto, nombre y ruta salen de ahí. */
 const GRILLA = ["cabillas", "contrapiso", "ceramica", "drywall", "techo", "impermeabilizacion"];
 
-// Cuadrícula de 28px en blanco al 4 % sobre el azul pico.
-const CUADRICULA =
-  "bg-pico-azul bg-[linear-gradient(to_right,color-mix(in_srgb,var(--color-pico-blanco)_4%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_srgb,var(--color-pico-blanco)_4%,transparent)_1px,transparent_1px)] bg-[size:28px_28px]";
 
 /**
  * Franja de calculadoras del inicio, a todo el ancho de la pantalla (app/page.tsx la pone entre dos Contenedores).
@@ -27,7 +25,7 @@ export default function FranjaCalculadoras({ etiqueta }: { etiqueta?: EtiquetaSe
   });
 
   return (
-    <section aria-labelledby="franja-calculadoras" className={`${CUADRICULA} py-10 text-pico-blanco md:py-14`}>
+    <section aria-labelledby="franja-calculadoras" className={`${CUADRICULA_AZUL} py-10 text-pico-blanco md:py-14`}>
       <Contenedor className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-12">
         <div>
           {etiqueta && <EtiquetaPanel numero={etiqueta.numero} texto={etiqueta.texto.toUpperCase()} />}

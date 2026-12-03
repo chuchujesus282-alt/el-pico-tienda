@@ -164,34 +164,34 @@ export default function ResumenProyecto({ lineas, datos, tasa, sinCalculo, recie
           {recienAgregado ? <Check className="size-5 motion-safe:animate-latido" aria-hidden /> : <ShoppingCart className="size-5 motion-safe:group-enabled:group-hover:animate-sacudir" aria-hidden />}
           {recienAgregado ? "¡Agregado al carrito!" : "Agregar todo al carrito"}
         </button>
-        <div className="grid grid-cols-2 gap-2 print:hidden">
-          {enlaceCompartir ? (
-            <a
-              href={enlaceCompartir}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`group flex h-10 items-center justify-center gap-1.5 rounded-boton border-2 border-pico-azul bg-pico-blanco text-sm font-semibold text-pico-azul transition duration-200 hover:bg-pico-azul hover:text-pico-blanco ${claseFoco}`}
-            >
-              <IconoMensaje className="size-5 motion-safe:group-hover:animate-sacudir" />
-              Compartir
-              <span className="sr-only"> por WhatsApp (se abre en una pestaña nueva)</span>
-            </a>
-          ) : (
-            <span className="flex h-10 cursor-not-allowed items-center justify-center gap-1.5 rounded-boton border-2 border-gris-borde text-sm font-semibold text-gris-texto/60">
-              <IconoMensaje className="size-5" />
-              Compartir
-            </span>
-          )}
-          <button
-            type="button"
-            onClick={() => window.print()}
-            disabled={lineas.length === 0}
-            className={`flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-boton border-2 border-pico-azul bg-pico-blanco text-sm font-semibold text-pico-azul transition duration-200 enabled:hover:bg-pico-azul enabled:hover:text-pico-blanco disabled:cursor-not-allowed disabled:border-gris-borde disabled:text-gris-texto/60 ${claseFoco}`}
+        {/* "Enviar la lista por WhatsApp": el mismo enlace que antes decía "Compartir" (la lista con las medidas y los
+            materiales, textoParaCompartir de proyecto.ts), ahora como botón verde claro a todo el ancho. */}
+        {enlaceCompartir ? (
+          <a
+            href={enlaceCompartir}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`group flex h-11 w-full items-center justify-center gap-2 rounded-boton bg-tinte-verde text-sm font-semibold text-whatsapp-texto transition-colors duration-200 hover:bg-whatsapp print:hidden ${claseFoco}`}
           >
-            <Printer className="size-4" aria-hidden />
-            Imprimir
-          </button>
-        </div>
+            <IconoMensaje className="size-5 motion-safe:group-hover:animate-sacudir" />
+            Enviar la lista por WhatsApp
+            <span className="sr-only"> (se abre en una pestaña nueva)</span>
+          </a>
+        ) : (
+          <span className="flex h-11 w-full cursor-not-allowed items-center justify-center gap-2 rounded-boton bg-gris-fondo text-sm font-semibold text-gris-texto/70 print:hidden">
+            <IconoMensaje className="size-5" />
+            Enviar la lista por WhatsApp
+          </span>
+        )}
+        <button
+          type="button"
+          onClick={() => window.print()}
+          disabled={lineas.length === 0}
+          className={`mx-auto flex cursor-pointer items-center justify-center gap-1.5 rounded-boton px-2 py-1 text-[13px] font-semibold text-pico-azul transition-colors enabled:hover:text-pico-rojo disabled:cursor-not-allowed disabled:text-gris-texto/60 print:hidden ${claseFoco}`}
+        >
+          <Printer className="size-4" aria-hidden />
+          Imprimir la lista
+        </button>
         <p className="text-xs leading-relaxed text-gris-texto">
           Cálculo referencial. Las cantidades pueden variar según la obra; consulta con tu maestro de obra o con nosotros.
         </p>
