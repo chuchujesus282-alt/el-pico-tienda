@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import BotonFavorito from "@/components/favoritos/BotonFavorito";
+import { plexMono } from "@/components/tarjetas-categoria/fuentes";
 import Precio from "@/components/ui/Precio";
+import { tinteDeCategoria } from "@/components/ui/tintes";
+import { categorias } from "@/lib/categorias";
 import { descripcionProducto, tituloProducto } from "@/lib/formato";
 import type { Producto } from "@/types/catalogo";
 import BotonAgregar from "./BotonAgregar";
@@ -16,83 +19,103 @@ type Props = {
 };
 
 /**
- * La única tarjeta de producto del sitio. Foto en su marco, la marca en versalitas, el nombre en dos líneas
- * de alto fijo (así todos los precios quedan alineados) y abajo el precio con "Agregar" al lado.
- * Toda la tarjeta enlaza al producto, excepto los botones.
+ * La única tarjeta de producto del sitio (rediseño del 2026-12-02). Tarjeta blanca que flota (sombra-flota y
+ * sombra-flota-hover), la foto en su propio recuadro (la foto se acerca al pasar el mouse: zoom-foto) con el chip de
+ * la categoría y el corazón encima, y abajo un pie con el degradado del tinte de su categoría: marca, nombre (dos
+ * líneas), descripción de Saint, precio en $ y en Bs, y el botón cuadrado de agregar.
+ * Toda la tarjeta lleva al producto: el enlace es el nombre y su ::after la cubre entera; el corazón y el botón van
+ * encima (z-10).
+ * Teléfono (bajo 640px): versión compacta, con la foto de 108px de alto, textos de 12px y el botón de 32px.
  * Tarjeta de un grupo de medidas (`producto.variantes`, lib/agrupaciones.ts): "Desde" + el precio más bajo y, en vez de
  * "Agregar" y el corazón, "N medidas ›" (lleva a su página, donde se elige la medida y se marca favorita).
  */
 export default function ProductCard({ producto, prioritario = false, className = "" }: Props) {
   const titulo = tituloProducto(producto);
   const descripcion = descripcionProducto(producto);
+  const tinte = tinteDeCategoria(producto.categoriaSlug);
+  const categoria = categorias.find((c) => c.slug === producto.categoriaSlug)?.nombre;
+
   return (
     <article
-      className={`group relative flex h-full flex-col rounded-2xl border border-gris-borde bg-pico-blanco p-3 shadow-tarjeta transition duration-300 ease-(--curva-suave) hover:border-pico-azul/20 hover:shadow-tarjeta-hover motion-safe:hover:-translate-y-1 ${className}`}
+      className={`group zoom-foto relative flex h-full flex-col overflow-hidden rounded-[22px] bg-pico-blanco sombra-flota sombra-flota-hover ${className}`}
     >
-      {/* Filete rojo que aparece arriba al pasar el mouse. */}
-      <span
-        className="absolute inset-x-5 top-0 h-[3px] origin-center scale-x-0 rounded-b-sm bg-pico-rojo transition-transform duration-300 ease-(--curva-suave) group-hover:scale-x-100"
-        aria-hidden
-      />
-      <Link
-        href={`/producto/${producto.id}`}
-        className="flex flex-1 flex-col rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul"
-      >
-        <div className="mb-3 overflow-hidden rounded-xl">
-          <ImagenProducto
-            src={producto.imagen}
-            alt={titulo}
-            categoria={producto.categoriaSlug}
-            subcategoria={producto.subcategoria}
-            prioritario={prioritario}
-            sizes="(min-width: 1536px) 240px, (min-width: 1024px) 20vw, (min-width: 768px) 30vw, 45vw"
-            className="rounded-xl transition-transform duration-700 ease-(--curva-suave) motion-safe:group-hover:scale-[1.04]"
-          />
-        </div>
-        <p className="h-4 truncate text-[11px] leading-4 font-semibold tracking-[0.14em] text-gris-texto uppercase">{producto.marca ?? ""}</p>
-        {/* Nombre y, debajo, la descripción de Saint (el color, el modelo o "Ref. …"): distingue productos con el mismo
-            nombre. Sin descripción no ocupa lugar; los precios quedan alineados igual (van al pie de la tarjeta). */}
-        <h3 className="mt-1 line-clamp-2 text-[15px] leading-5 font-semibold text-pico-azul-oscuro transition-colors group-hover:text-pico-azul">
-          {titulo}
-        </h3>
-        {/* Casi del tamaño del nombre, en gris, para que se note también en el teléfono; ahí puede usar dos
-            líneas ("Naranja intensidad / vinotinto"), desde 640px una con "…". */}
-        {descripcion && (
-          <p className="mt-0.5 line-clamp-2 text-sm leading-[18px] text-gris-texto sm:line-clamp-1">{descripcion}</p>
+      {/* Recuadro de la foto: 8px de margen, bordes de 16px, borde interno fino y una sombra interna suave abajo. */}
+      <div className="relative m-2 overflow-hidden rounded-2xl border border-borde-foto bg-pico-blanco">
+        <ImagenProducto
+          src={producto.imagen}
+          alt={titulo}
+          categoria={producto.categoriaSlug}
+          subcategoria={producto.subcategoria}
+          prioritario={prioritario}
+          sizes="(min-width: 1536px) 240px, (min-width: 1024px) 20vw, (min-width: 768px) 30vw, 45vw"
+          className="bg-none! max-sm:aspect-auto max-sm:h-[108px]"
+        />
+        <span
+          className="pointer-events-none absolute inset-0 shadow-[inset_0_-14px_18px_-16px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_30%,transparent)]"
+          aria-hidden
+        />
+        {categoria && (
+          <span
+            className={`${plexMono.className} absolute top-2 left-2 flex max-w-[calc(100%-3.25rem)] items-center gap-1 rounded-chip px-2 py-1 text-[9px] leading-none tracking-[0.08em] uppercase sm:top-2.5 sm:left-2.5 sm:text-[10px] ${tinte.fondo} ${tinte.texto}`}
+          >
+            <span aria-hidden>●</span>
+            <span className="truncate">{categoria}</span>
+          </span>
         )}
-      </Link>
-      {producto.variantes ? (
-        // Grupo de medidas (lib/agrupaciones.ts): "Desde" el más barato y se elige la medida en su página.
-        <div className="mt-3 flex items-end justify-between gap-2">
-          <div className="flex flex-col">
-            <span className="text-[11px] leading-none font-semibold text-gris-texto">Desde</span>
-            <Precio valor={producto.precio} className="text-lg tabular-nums sm:text-xl" />
-            <PrecioBs usd={producto.precio} />
-          </div>
+      </div>
+
+      {/* Pie con el degradado del tinte de la categoría. */}
+      <div className={`flex flex-1 flex-col px-3 pt-2 pb-3 sm:px-4 sm:pt-3 sm:pb-4 ${tinte.degradado}`}>
+        <p className={`${plexMono.className} h-4 truncate text-[10px] leading-4 tracking-[0.1em] uppercase sm:text-[10.5px] ${tinte.texto}`}>
+          {producto.marca ?? ""}
+        </p>
+        {/* El enlace es el nombre; su ::after cubre toda la tarjeta (foto incluida). */}
+        <h3 className="mt-0.5 line-clamp-2 text-[12px] leading-4 font-semibold text-pico-azul-oscuro sm:text-[15px] sm:leading-5">
           <Link
             href={`/producto/${producto.id}`}
-            tabIndex={-1}
-            aria-hidden
-            className="inline-flex h-10 shrink-0 items-center gap-1 rounded-chip border-2 border-pico-rojo bg-pico-blanco px-3 text-sm font-semibold text-pico-rojo transition duration-300 ease-(--curva-suave) hover:bg-pico-rojo hover:text-pico-blanco sm:rounded-xl"
+            className="outline-none after:absolute after:inset-0 after:rounded-[22px] focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-pico-azul"
           >
-            <span className="sm:hidden">{producto.variantes}</span>
-            <span className="hidden sm:inline">{producto.variantes} medidas</span>
-            <ChevronRight className="size-4" aria-hidden />
+            {titulo}
           </Link>
-        </div>
-      ) : (
-        <>
-          <div className="mt-3 flex items-center justify-between gap-2">
+        </h3>
+        {/* Descripción de Saint (el color, el modelo o "Ref. …"): distingue productos con el mismo nombre. Sin
+            descripción no ocupa lugar; los precios quedan alineados igual (van al pie de la tarjeta). */}
+        {descripcion && (
+          <p className="mt-0.5 line-clamp-2 text-[11px] leading-[14px] text-gris-texto sm:line-clamp-1 sm:text-sm sm:leading-[18px]">{descripcion}</p>
+        )}
+
+        {producto.variantes ? (
+          // Grupo de medidas (lib/agrupaciones.ts): "Desde" el más barato y se elige la medida en su página.
+          <div className="mt-auto flex items-end justify-between gap-2 pt-2 sm:pt-3">
             <div className="flex min-w-0 flex-col">
-              <Precio valor={producto.precio} className="text-lg tabular-nums sm:text-xl" />
+              <span className="text-[10px] leading-none font-semibold text-gris-texto sm:text-[11px]">Desde</span>
+              <Precio valor={producto.precio} className="text-base! tabular-nums sm:text-[22px]!" />
+              <PrecioBs usd={producto.precio} />
+            </div>
+            <Link
+              href={`/producto/${producto.id}`}
+              tabIndex={-1}
+              aria-hidden
+              className="relative z-10 inline-flex h-8 shrink-0 items-center gap-1 rounded-[10px] bg-pico-rojo px-2.5 text-xs font-semibold text-pico-blanco shadow-[0_10px_20px_-10px_color-mix(in_srgb,var(--color-pico-rojo)_80%,transparent)] transition-colors duration-200 hover:bg-pico-rojo-oscuro sm:h-[46px] sm:rounded-[14px] sm:px-3 sm:text-sm"
+            >
+              <span className="sm:hidden">{producto.variantes}</span>
+              <span className="hidden sm:inline">{producto.variantes} medidas</span>
+              <ChevronRight className="size-4" aria-hidden />
+            </Link>
+          </div>
+        ) : (
+          <div className="mt-auto flex items-end justify-between gap-2 pt-2 sm:pt-3">
+            <div className="flex min-w-0 flex-col">
+              <Precio valor={producto.precio} className="text-base! tabular-nums sm:text-[22px]!" />
               <PrecioBs usd={producto.precio} />
             </div>
             <BotonAgregar producto={producto} />
           </div>
-          {/* Fuera del enlace (un botón no puede ir dentro de <a>), encima de la esquina de la foto. */}
-          <BotonFavorito productoId={producto.id} titulo={titulo} />
-        </>
-      )}
+        )}
+      </div>
+
+      {/* Corazón arriba a la derecha de la foto (fuera del enlace: un botón no puede ir dentro de <a>). */}
+      {!producto.variantes && <BotonFavorito productoId={producto.id} titulo={titulo} />}
     </article>
   );
 }

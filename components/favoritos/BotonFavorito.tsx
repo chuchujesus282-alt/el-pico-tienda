@@ -44,8 +44,11 @@ export default function BotonFavorito({ productoId, titulo, variante = "tarjeta"
       // Claves con prefijo propio: el corazón y el estallido son hermanos, y si compartieran la misma clave
       // (ej. las dos "1") React no sabría cuál quitar y se quedarían corazones viejos al desmarcar.
       key={activo ? `corazon-${toques}` : "corazon-vacio"}
-      className={`transition-colors duration-200 ${variante === "chip" ? "size-3.5" : "size-[18px]"} ${
-        activo ? "fill-pico-rojo text-pico-rojo motion-safe:animate-latido" : ""
+      className={`transition-colors duration-200 ${variante === "chip" ? "size-3.5" : "size-4 sm:size-[18px]"} ${
+        activo
+          ? // En la tarjeta, corazón blanco sobre el botón rojo; en el chip, corazón rojo.
+            `${variante === "chip" ? "fill-pico-rojo text-pico-rojo" : "fill-pico-blanco text-pico-blanco"} motion-safe:animate-latido`
+          : ""
       }`}
       aria-hidden
     />
@@ -75,15 +78,17 @@ export default function BotonFavorito({ productoId, titulo, variante = "tarjeta"
   }
 
   return (
-    // El contenedor va posicionado (absolute) y el botón lleva area-tactil: se ve de 40px y se toca en 44px.
-    <div className={`absolute top-5 right-5 z-10 ${className}`}>
+    // El contenedor va posicionado (absolute) sobre la esquina de la foto de ProductCard y el botón lleva area-tactil:
+    // se ve de 36px (30px en el teléfono) y se toca en 44px. Rediseño: blanco con sombra; marcado, rojo pico con el
+    // corazón blanco.
+    <div className={`absolute top-3.5 right-3.5 z-10 sm:top-4 sm:right-4 ${className}`}>
       <button
         type="button"
         onClick={alTocar}
         aria-pressed={activo}
         aria-label={activo ? `Quitar ${titulo} de favoritos` : `Guardar ${titulo} en favoritos`}
-        className={`area-tactil flex size-10 cursor-pointer items-center justify-center rounded-chip border bg-pico-blanco shadow-tarjeta transition duration-200 hover:shadow-boton-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul motion-safe:active:scale-90 ${
-          activo ? "border-pico-rojo/40 text-pico-rojo" : "border-pico-azul/15 text-pico-azul hover:border-pico-rojo/40 hover:text-pico-rojo"
+        className={`area-tactil flex size-[30px] cursor-pointer items-center justify-center rounded-chip shadow-[0_6px_14px_-6px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_45%,transparent)] transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul motion-safe:active:scale-90 sm:size-9 ${
+          activo ? "bg-pico-rojo text-pico-blanco" : "bg-pico-blanco text-pico-azul hover:text-pico-rojo"
         }`}
       >
         {corazon}

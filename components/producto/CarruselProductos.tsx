@@ -55,7 +55,8 @@ export default function CarruselProductos({ titulo, etiqueta, productos, href, c
           arriba y abajo; así solo va de lado y el gesto vertical mueve la página. */}
       <ul
         ref={fila}
-        className="sin-scrollbar -mx-[var(--margen-pagina)] -mb-7 flex snap-x snap-mandatory scroll-px-[var(--margen-pagina)] gap-3 overflow-x-auto overflow-y-hidden px-[var(--margen-pagina)] pt-1 pb-10 md:mx-0 md:scroll-px-0 md:gap-4 md:px-0"
+        // pt-2 con -mt-1: lugar para que la tarjeta suba 5px al pasar el mouse (sombra-flota-hover) sin cortarse arriba.
+        className="sin-scrollbar -mx-[var(--margen-pagina)] -mt-1 -mb-7 flex snap-x snap-mandatory scroll-px-[var(--margen-pagina)] gap-3 overflow-x-auto overflow-y-hidden px-[var(--margen-pagina)] pt-2 pb-10 md:mx-0 md:scroll-px-0 md:gap-4 md:px-0"
       >
         {productos.map((producto, i) => (
           <li

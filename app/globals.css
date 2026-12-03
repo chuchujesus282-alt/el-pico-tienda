@@ -31,6 +31,8 @@
   /* ── Rediseño (2026-12-02) ── Fondo de página: más claro que gris-fondo, que se queda para rellenos (campos,
      esqueletos, chips). Ver "Base del rediseño" en docs/guia-de-estilo.md. */
   --color-fondo-pagina: #eef2f6;
+  /* Borde interno fino del recuadro de la foto de ProductCard (gris un poco más claro que gris-borde). */
+  --color-borde-foto: #e8edf3;
   /* Tintes por categoría: fondo claro / fondo un poco más oscuro / texto. Cuál le toca a cada categoría lo dice
      components/ui/tintes.ts (las que no tienen el suyo usan el de tornillería). */
   --color-tinte-tornilleria: var(--color-pico-azul-claro); /* #e7eef5 */
