@@ -6,6 +6,7 @@ import BannersPromocionales from "@/components/inicio/BannersPromocionales";
 import BarraTareas from "@/components/inicio/BarraTareas";
 import BloqueBanners from "@/components/inicio/BloqueBanners";
 import CarruselMarcas from "@/components/inicio/CarruselMarcas";
+import ProyectosInicio from "@/components/inicio/ProyectosInicio";
 import ColumnasCategorias from "@/components/inicio/ColumnasCategorias";
 import SeccionCategoria from "@/components/inicio/SeccionCategoria";
 import { marcasInicio, seccionesCategoria } from "@/components/inicio/contenidoInicio";
@@ -59,6 +60,7 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
   let numero = 0;
   const etiqueta = (texto: string) => ({ numero: String(++numero).padStart(2, "0"), texto });
   const etiquetaInteresar = etiqueta("Para ti");
+  const etiquetaProyectos = etiqueta("Compra por proyecto");
   const etiquetaRecomendados = recomendados.length > 0 ? etiqueta("Selección El Pico") : undefined;
   const etiquetaMarcas = marcas.length > 0 ? etiqueta("Marcas") : undefined;
 
@@ -97,6 +99,11 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
         <>
           <Revelar>
             <TePuedeInteresar inicial={interesar} etiqueta={etiquetaInteresar} />
+          </Revelar>
+
+          {/* Proyectos: tres trabajos con la foto de sus materiales, cada uno lleva a su calculadora. */}
+          <Revelar>
+            <ProyectosInicio etiqueta={etiquetaProyectos} />
           </Revelar>
 
           <Revelar>

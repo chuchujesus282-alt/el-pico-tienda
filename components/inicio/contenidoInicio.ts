@@ -239,6 +239,25 @@ export const tareasInicio: TareaInicio[] = [
   { texto: "Instalar electricidad", slug: "electricidad", icono: Zap },
 ];
 
+/**
+ * Tarjetas de "Proyectos" (ProyectosInicio), después de "Te puede interesar". La foto y el enlace salen de la
+ * calculadora (`calculadora`: su slug en lib/calculadoras/registro.ts); `categoria` da el nombre de la etiqueta
+ * "PROYECTO 01 · CONSTRUCCIÓN"; `color`: el degradado que sube desde abajo.
+ */
+export type ProyectoInicio = {
+  titulo: string;
+  calculadora: string;
+  categoria: string;
+  materiales: string[];
+  color: "azul" | "rojo" | "oscuro";
+};
+
+export const proyectosInicio: ProyectoInicio[] = [
+  { titulo: "Levanta tu pared", calculadora: "bloques", categoria: "construccion", materiales: ["Bloques", "mortero", "arena", "cabilla"], color: "azul" },
+  { titulo: "Vacía una losa", calculadora: "concreto", categoria: "construccion", materiales: ["Cemento", "piedra", "arena", "cabillas"], color: "rojo" },
+  { titulo: "Pinta tu casa", calculadora: "pintura", categoria: "pinturas", materiales: ["Pintura", "rodillo", "brocha", "tirro"], color: "oscuro" },
+];
+
 export const seccionesCategoria: SeccionCategoriaInicio[] = [
   { slug: "construccion", imagen: null },
   { slug: "hogar-y-jardin", imagen: null },
