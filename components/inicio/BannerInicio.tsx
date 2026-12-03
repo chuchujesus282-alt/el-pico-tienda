@@ -119,9 +119,8 @@ export default function BannerInicio({ banner, sizes, tamano = "normal", priorit
       ) : (
         <div className={`relative flex h-full flex-col justify-center gap-2 ${grande ? "hero-cascada " : ""}${
           grande
-            ? // Abajo, lugar para la cinta métrica (48px en el teléfono, 64px; desde 1024px va más arriba: la barra de
-              // tareas se monta sobre el borde).
-              "p-5 pb-14 md:gap-3 md:px-16 md:py-10 md:pb-20 lg:gap-4 lg:px-24 lg:pb-28 2xl:px-28"
+            ? // Abajo, lugar para la cinta métrica (48px en el teléfono, 64px desde 768px).
+              "p-5 pb-14 md:gap-3 md:px-16 md:py-10 md:pb-20 lg:gap-4 lg:px-24 2xl:px-28"
             : lateral
               ? "p-4 sm:p-5 md:p-6"
               : conPlano

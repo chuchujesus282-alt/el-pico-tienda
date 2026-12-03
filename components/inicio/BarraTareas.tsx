@@ -7,8 +7,8 @@ import { tareasInicio } from "./contenidoInicio";
 
 /**
  * "¿Qué vas a hacer hoy?": accesos a cuatro categorías por tarea (tareasInicio) y "Calcular material".
- * - Desde 1024px: barra blanca translúcida con desenfoque, montada 34px sobre el borde de abajo del carrusel
- *   (app/page.tsx le da el margen negativo; CarruselBanners sube la cinta métrica para que no quede tapada).
+ * - Desde 1024px: barra blanca (sombra-flota) debajo del carrusel, separada de él (antes iba montada sobre su borde;
+ *   persona B la prefirió aparte).
  * - Por debajo: cuatro botones cuadrados en una fila (ícono con el tinte de su categoría) y una franja amarilla
  *   "¿Cuánto material te hace falta? Calcular →".
  */
@@ -16,7 +16,7 @@ export default function BarraTareas({ className = "" }: { className?: string }) 
   return (
     <nav aria-label="¿Qué vas a hacer hoy?" className={className}>
       {/* Escritorio */}
-      <div className="hidden items-center gap-3 rounded-[20px] bg-pico-blanco/95 p-3 backdrop-blur-md sombra-flota lg:flex">
+      <div className="hidden items-center gap-3 rounded-[20px] bg-pico-blanco p-3 sombra-flota lg:flex">
         <p className={`${plexMono.className} hidden w-28 shrink-0 pl-2 text-[10.5px] leading-snug tracking-[0.12em] text-gris-texto uppercase xl:block`}>
           ¿Qué vas a hacer hoy?
         </p>

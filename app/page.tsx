@@ -94,9 +94,8 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
 
         <div className="motion-safe:animate-aparecer">
           <BloqueBanners categorias={banners.central} />
-          {/* "¿Qué vas a hacer hoy?": desde 1024px montada 34px sobre el borde de abajo del carrusel (con margen a los
-              lados, flota); en el teléfono y la tableta, debajo. */}
-          <BarraTareas className="relative z-30 mt-3 md:mt-4 lg:mx-8 lg:-mt-[34px]" />
+          {/* "¿Qué vas a hacer hoy?": debajo del carrusel, separada (ya no montada sobre su borde: pedido de persona B). */}
+          <BarraTareas className="mt-3 md:mt-6" />
         </div>
 
         {todos.length === 0 ? (

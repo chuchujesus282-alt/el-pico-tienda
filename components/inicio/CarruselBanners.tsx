@@ -141,11 +141,9 @@ export default function CarruselBanners({ diapositivas, etiquetas, nombres = eti
           </button>
 
           {/* Cinta métrica a lo ancho del borde de abajo (64px; 48px en el teléfono). La franja no recibe toques (el
-              banner de debajo sigue siendo su enlace); solo las estaciones y la pausa. Desde 1024px la barra de tareas
-              (BarraTareas) se monta 34px sobre el borde de abajo del carrusel: la franja crece 26px y la regla sube esos
-              26px (pb), así ninguna estación queda tapada. */}
+              banner de debajo sigue siendo su enlace); solo las estaciones y la pausa. */}
           <div
-            className={`${plexMono.className} pointer-events-none absolute inset-x-0 bottom-0 z-20 flex h-12 items-end gap-2 bg-gradient-to-t from-pico-azul-oscuro/95 to-transparent px-4 md:h-16 md:gap-3 md:px-6 lg:h-[90px] lg:pb-[26px]`}
+            className={`${plexMono.className} pointer-events-none absolute inset-x-0 bottom-0 z-20 flex h-12 items-end gap-2 bg-gradient-to-t from-pico-azul-oscuro/95 to-transparent px-4 md:h-16 md:gap-3 md:px-6`}
           >
             <div className="relative h-full flex-1">
               {/* Regla: línea base con las marcas. */}
