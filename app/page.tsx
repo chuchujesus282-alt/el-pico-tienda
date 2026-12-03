@@ -10,7 +10,7 @@ import SeccionCategoria from "@/components/inicio/SeccionCategoria";
 import { marcasDeProductos, seccionesCategoria } from "@/components/inicio/contenidoInicio";
 import Contenedor from "@/components/ui/Contenedor";
 import Revelar from "@/components/ui/Revelar";
-import { getCategorias, getProductosDestacados } from "@/lib/catalogo";
+import { getCategorias, getProductosDestacados, getProductosPorCategoria } from "@/lib/catalogo";
 import { elegirIndice, permiteForzarDia, porFormato, repartoDelIndice, rotacionActiva } from "@/lib/rotacionBanners";
 import type { Producto } from "@/types/catalogo";
 
@@ -43,11 +43,20 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
 
   // Productos reales de Saint: los códigos de datos/destacados.json y, si faltan, la mezcla automática del día
   // (lib/destacados.ts). Mientras no haya "Más vendidos", esto reemplaza a los productos de ejemplo de antes.
-  const [categorias, interesar, recomendados, productosPorSeccion] = await Promise.all([
+  const [categorias, interesar, recomendados, productosPorSeccion, totalesCarrusel] = await Promise.all([
     seguro(getCategorias(), []),
     seguro(getProductosDestacados("te-puede-interesar"), sinProductos), // cliente nuevo; en el navegador se personaliza
     seguro(getProductosDestacados("recomendados"), sinProductos),
     Promise.all(seccionesCategoria.map((s) => seguro(getProductosDestacados(s.slug), sinProductos))),
+    // Cota del carrusel: el MISMO total de la página de categoría ("Mostrando 24 de N"). Si una falla, esa sin caja.
+    Promise.all(
+      banners.central.map((slug) =>
+        seguro(
+          getProductosPorCategoria(slug, { porPagina: 1 }).then((r): number | null => r.total),
+          null,
+        ),
+      ),
+    ),
   ]);
 
   const todos = [...interesar, ...recomendados, ...productosPorSeccion.flat()];
@@ -84,7 +93,7 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
       <h1 className="sr-only">Centro Ferretero El Pico</h1>
 
       <div className="motion-safe:animate-aparecer">
-        <BloqueBanners categorias={banners.central} />
+        <BloqueBanners categorias={banners.central} totales={totalesCarrusel} />
       </div>
 
       {todos.length === 0 ? (

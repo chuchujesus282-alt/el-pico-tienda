@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { plexMono } from "@/components/tarjetas-categoria/fuentes";
+import CotaProductos, { type DatosCota } from "./CotaProductos";
 
 type Props = {
   /** Banners ya renderizados (uno por diapositiva). */
@@ -12,6 +13,8 @@ type Props = {
   etiquetas: string[];
   /** Nombre corto de cada diapositiva para la cinta métrica ("Pinturas"); si falta, la etiqueta. */
   nombres?: string[];
+  /** Cota con la cantidad de productos de cada diapositiva (null: esa categoría no tiene el dato y no sale caja). */
+  cotas?: (DatosCota | null)[];
   className?: string;
 };
 
@@ -41,7 +44,7 @@ const MARCAS_CINTA = {
  * Indicador: "cinta métrica" a lo ancho del borde de abajo, con una estación por diapositiva, un puntero rojo sobre
  * la activa y una barra amarilla que es el reloj de la diapositiva (la MISMA cuenta que la hace pasar).
  */
-export default function CarruselBanners({ diapositivas, etiquetas, nombres = etiquetas, className = "" }: Props) {
+export default function CarruselBanners({ diapositivas, etiquetas, nombres = etiquetas, cotas = [], className = "" }: Props) {
   const total = diapositivas.length;
   const [indice, setIndice] = useState(0);
   const [encima, setEncima] = useState(false);
@@ -129,6 +132,14 @@ export default function CarruselBanners({ diapositivas, etiquetas, nombres = eti
           </div>
         ))}
       </div>
+
+      {/* Cota con la cantidad de productos: una por diapositiva, apiladas; solo se ve la de la activa (la de antes sale
+          y luego entra la nueva). Número y nombre, los mismos de la estación de la cinta. */}
+      {cotas.map((cota, i) =>
+        cota ? (
+          <CotaProductos key={i} {...cota} numero={String(i + 1).padStart(2, "0")} nombre={nombres[i] ?? ""} activa={i === indice} />
+        ) : null,
+      )}
 
       {total > 1 && (
         <>

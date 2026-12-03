@@ -38,6 +38,18 @@ function capitalizar(texto: string): string {
   return texto.charAt(0).toUpperCase() + texto.slice(1).toLowerCase();
 }
 
+const enteroVE = new Intl.NumberFormat("es-VE", { maximumFractionDigits: 0 });
+
+/**
+ * Cantidad aproximada hacia abajo, con "+": a la decena si es menor de 1.000, a la centena desde 1.000.
+ * 857 → "+850"; 2961 → "+2.900". Menos de 10 va exacta (7 → "+7"). Para la cota de productos del carrusel del inicio.
+ */
+export function cifraAproximada(n: number): string {
+  const paso = n < 1000 ? 10 : 100;
+  const redondeada = n < 10 ? n : Math.floor(n / paso) * paso;
+  return `+${enteroVE.format(redondeada)}`;
+}
+
 /** 7043.12 → "Bs. 7.043,12". */
 export function formatearBs(bs: number): string {
   return `Bs. ${numeroVE.format(bs)}`;
