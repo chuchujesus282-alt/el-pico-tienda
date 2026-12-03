@@ -114,7 +114,7 @@ export default function ListaFavoritos() {
       {cargando ? (
         <GrillaProductos productos={[]} cargando cantidadEsqueletos={Math.min(Math.max(ids.length, 4), 8)} />
       ) : sinCatalogo ? (
-        <p className="rounded-tarjeta border border-gris-borde bg-pico-blanco p-6 text-center text-sm text-gris-texto">
+        <p className="rounded-[20px] bg-pico-blanco sombra-flota p-6 text-center text-sm text-gris-texto">
           No pudimos conectar con el catálogo para mostrar tus favoritos. Intenta de nuevo en unos minutos.
         </p>
       ) : productos.length === 0 && !incompletos ? (

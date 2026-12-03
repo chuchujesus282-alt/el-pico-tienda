@@ -228,7 +228,7 @@ function Proyecto({ calculadora, productos }: { calculadora: Calculadora; produc
           </div>
 
           {/* Cómo medir (antes iba junto a las medidas). */}
-          <figure className="grid gap-4 rounded-banner border border-gris-borde bg-pico-blanco p-4 shadow-tarjeta sm:grid-cols-[14rem_minmax(0,1fr)] sm:items-center md:p-6 print:hidden">
+          <figure className="grid gap-4 rounded-[20px] bg-pico-blanco sombra-flota p-4 sm:grid-cols-[14rem_minmax(0,1fr)] sm:items-center md:p-6 print:hidden">
             <div className="rounded-tarjeta bg-gris-fondo p-3">
               <Diagrama tipo={calculadora.diagrama} className="w-full" />
             </div>
@@ -238,7 +238,7 @@ function Proyecto({ calculadora, productos }: { calculadora: Calculadora; produc
             </figcaption>
           </figure>
 
-          <details className="group rounded-banner border border-gris-borde bg-pico-blanco shadow-tarjeta print:hidden">
+          <details className="group rounded-[20px] bg-pico-blanco sombra-flota print:hidden">
             <summary className="flex cursor-pointer list-none items-center gap-3 rounded-banner px-4 py-4 text-lg font-bold text-pico-azul transition-colors hover:bg-gris-fondo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul md:px-6 [&::-webkit-details-marker]:hidden">
               <CircleHelp className="size-5 shrink-0 text-pico-rojo" aria-hidden />
               ¿Cómo calculamos esto?

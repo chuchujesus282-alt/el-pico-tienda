@@ -40,7 +40,7 @@ export default function ListaDirecciones({ bienvenida }: { bienvenida?: string }
       />
 
       {bienvenida && (
-        <div className="relative flex items-start gap-4 overflow-hidden rounded-banner border border-gris-borde bg-pico-blanco p-5 shadow-tarjeta motion-safe:animate-aparecer md:items-center md:p-6">
+        <div className="relative flex items-start gap-4 overflow-hidden rounded-[20px] bg-pico-blanco sombra-flota p-5 motion-safe:animate-aparecer md:items-center md:p-6">
           {/* Filete rojo que recorre el borde de arriba, como el del pie. */}
           <span className="absolute inset-x-0 top-0 h-1 overflow-hidden bg-pico-rojo/15" aria-hidden>
             <span className="block h-full w-1/4 bg-pico-rojo motion-safe:animate-destello" />

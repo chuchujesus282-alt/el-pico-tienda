@@ -62,7 +62,8 @@ export default function GaleriaZoom({ src, alt, categoria, subcategoria }: Props
   // Sin foto no hay nada que ampliar: la imagen genérica en el mismo marco, sin lupa.
   if (!src) {
     return (
-      <div className="overflow-hidden rounded-[1.25rem] border border-gris-borde bg-pico-blanco p-2 shadow-tarjeta md:p-3">
+      // Marco blanco grueso con sombra profunda (rediseño: la estética de marco-foto).
+      <div className="overflow-hidden rounded-[22px] bg-pico-blanco p-2 shadow-marco md:p-3">
         <ImagenProducto src={null} alt={alt} sizes="1px" categoria={categoria} subcategoria={subcategoria} className="rounded-xl" />
       </div>
     );
@@ -76,7 +77,8 @@ export default function GaleriaZoom({ src, alt, categoria, subcategoria }: Props
           onClick={abrir}
           onPointerMove={(e) => e.pointerType === "mouse" && setLupa(origen(e))}
           onPointerLeave={() => setLupa(null)}
-          className="block w-full cursor-zoom-in overflow-hidden rounded-[1.25rem] border border-gris-borde bg-pico-blanco p-2 shadow-tarjeta transition-shadow duration-300 hover:shadow-tarjeta-hover md:p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-logo-marino"
+          // Marco blanco grueso con sombra profunda (rediseño: la estética de marco-foto).
+          className="block w-full cursor-zoom-in overflow-hidden rounded-[22px] bg-pico-blanco p-2 shadow-marco md:p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-logo-marino"
           aria-label={`Ampliar imagen: ${alt}`}
         >
           <div

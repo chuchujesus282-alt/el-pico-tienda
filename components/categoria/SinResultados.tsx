@@ -12,7 +12,7 @@ const claseBoton =
 /** Estado "sin resultados" de la grilla. */
 export default function SinResultados({ hrefLimpiar }: Props) {
   return (
-    <div className="flex flex-col items-center gap-3 rounded-banner border border-gris-borde bg-pico-blanco px-6 py-14 text-center shadow-tarjeta motion-safe:animate-aparecer">
+    <div className="flex flex-col items-center gap-3 rounded-[20px] bg-pico-blanco sombra-flota px-6 py-14 text-center motion-safe:animate-aparecer">
       <span className="flex size-20 items-center justify-center rounded-chip bg-logo-marino-claro">
         <PackageSearch className="size-10 text-logo-marino" strokeWidth={1.5} aria-hidden />
       </span>

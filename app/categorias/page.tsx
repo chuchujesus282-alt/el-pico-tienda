@@ -37,7 +37,7 @@ export default async function PaginaCategorias() {
                 <li key={categoria.slug} className="motion-safe:animate-aparecer" style={{ animationDelay: `${i * 40}ms` }}>
                   <Link
                     href={`/categoria/${categoria.slug}`}
-                    className="group grupo-icono flex h-full flex-col items-center gap-3 rounded-tarjeta border border-gris-borde bg-pico-blanco px-2 py-5 text-center shadow-tarjeta transition duration-200 hover:border-pico-azul/30 hover:shadow-tarjeta-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul motion-safe:active:scale-[0.97]"
+                    className="group grupo-icono flex h-full flex-col items-center gap-3 rounded-[20px] bg-pico-blanco sombra-flota px-2 py-5 text-center transition duration-200 hover:border-pico-azul/30 hover:shadow-flota-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul motion-safe:active:scale-[0.97]"
                   >
                     <span className="flex size-14 items-center justify-center rounded-chip bg-pico-azul text-pico-blanco transition-colors [--icono-fondo:var(--color-pico-azul)] group-hover:bg-pico-rojo group-hover:[--icono-acento:var(--color-pico-blanco)] group-hover:[--icono-fondo:var(--color-pico-rojo)]">
                       <Icono className="size-8" />

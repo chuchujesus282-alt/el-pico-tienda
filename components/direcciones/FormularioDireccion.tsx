@@ -60,7 +60,7 @@ export default function FormularioDireccion({ editarId, volver }: Props) {
 
 function Aviso({ titulo, texto, salida }: { titulo: string; texto: string; salida: string }) {
   return (
-    <div className="flex flex-col items-center gap-3 rounded-banner border border-gris-borde bg-pico-blanco px-6 py-14 text-center shadow-tarjeta">
+    <div className="flex flex-col items-center gap-3 rounded-[20px] bg-pico-blanco sombra-flota px-6 py-14 text-center">
       <MapPinOff className="size-10 text-pico-azul" strokeWidth={1.5} aria-hidden />
       <h2 className="text-xl font-bold text-pico-azul">{titulo}</h2>
       <p className="max-w-sm text-gris-texto">{texto}</p>
@@ -112,7 +112,7 @@ function Formulario({ existente, salida }: { existente?: Direccion; salida: stri
     <form
       onSubmit={enviar}
       noValidate
-      className="overflow-hidden rounded-banner border border-gris-borde bg-pico-blanco shadow-tarjeta-hover motion-safe:animate-aparecer"
+      className="overflow-hidden rounded-[20px] bg-pico-blanco sombra-flota motion-safe:animate-aparecer"
     >
       <MapaElegirPunto inicial={existente ?? null} alMover={alMover} className="h-[46dvh] min-h-72 md:h-[26rem] lg:h-[30rem]" />
 

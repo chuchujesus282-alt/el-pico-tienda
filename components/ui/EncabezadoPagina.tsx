@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import Plano from "@/components/icons/pico/Plano";
 import type { ComponenteIcono } from "@/types/icono";
 import Contenedor from "./Contenedor";
+import { CUADRICULA_AZUL } from "./fondos";
 
 export type Miga = { texto: string; href?: string };
 
@@ -86,17 +87,32 @@ function Ruta({ ruta, claro }: { ruta: Miga[]; claro: boolean }) {
   );
 }
 
-/** Encabezado liviano (sin banner): el de todas las páginas que no son categorías de productos. */
-function EncabezadoLiviano({
+/**
+ * Encabezado liviano (sin banner): el de todas las páginas que no son categorías de productos.
+ * Rediseño: con título, es una FRANJA AZUL a todo el ancho con la cuadrícula de plano (la misma de la cabecera de
+ * /calculadoras y la franja de calculadoras del inicio): ruta en claro, acento amarillo, título blanco y descripción.
+ * Sin título (página de producto y opiniones), solo la ruta sobre el fondo de la página, como antes.
+ */
+function EncabezadoLiviano(props: Pick<Props, "titulo" | "descripcion" | "ruta" | "children" | "lupa" | "sobreOscuro">) {
+  if (!props.titulo) return <EncabezadoClaro {...props} />;
+  return (
+    <section className={`${CUADRICULA_AZUL} print:bg-none`}>
+      <EncabezadoClaro {...props} sobreOscuro enFranja />
+    </section>
+  );
+}
+
+function EncabezadoClaro({
   titulo,
   descripcion,
   ruta,
   children,
   lupa,
   sobreOscuro = false,
-}: Pick<Props, "titulo" | "descripcion" | "ruta" | "children" | "lupa" | "sobreOscuro">) {
+  enFranja = false,
+}: Pick<Props, "titulo" | "descripcion" | "ruta" | "children" | "lupa" | "sobreOscuro"> & { enFranja?: boolean }) {
   return (
-    <Contenedor className="pt-5 md:pt-8">
+    <Contenedor className={enFranja ? "pt-5 pb-7 md:pt-8 md:pb-10" : "pt-5 md:pt-8"}>
       <header className="relative">
         {lupa && (
           // En el teléfono el header con el buscador solo sale en Inicio y /buscar: la lupa lleva a /buscar.
@@ -116,10 +132,15 @@ function EncabezadoLiviano({
           {ruta && <Ruta ruta={ruta} claro={sobreOscuro} />}
           {titulo && (
             <div className={ruta ? "mt-3 md:mt-4" : ""}>
-              <span className="mb-3 block h-1.5 w-12 origin-left -skew-x-[18deg] rounded-[2px] bg-pico-rojo motion-safe:animate-trazo print:hidden" aria-hidden />
+              <span
+                className={`mb-3 block h-1.5 w-12 origin-left -skew-x-[18deg] rounded-[2px] motion-safe:animate-trazo print:hidden ${
+                  enFranja ? "bg-amarillo-obra" : "bg-pico-rojo"
+                }`}
+                aria-hidden
+              />
               <h1
                 className={`max-w-4xl text-[1.75rem] leading-tight font-bold tracking-tight text-balance motion-safe:animate-aparecer md:text-4xl ${
-                  sobreOscuro ? "text-pico-blanco" : "text-pico-azul"
+                  sobreOscuro ? "text-pico-blanco print:text-pico-azul" : "text-pico-azul"
                 }`}
               >
                 {titulo}

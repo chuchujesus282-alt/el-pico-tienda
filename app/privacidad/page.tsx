@@ -99,7 +99,7 @@ export default function PaginaPrivacidad() {
         <div className="grid gap-6 lg:grid-cols-[260px_1fr] lg:gap-10">
           {/* Índice: arriba en móvil, fijo a la izquierda en escritorio. */}
           <nav aria-label="Contenido" className="lg:sticky lg:top-6 lg:self-start">
-            <details className="group rounded-tarjeta border border-gris-borde bg-pico-blanco p-4 shadow-tarjeta lg:pointer-events-none" open>
+            <details className="group rounded-[20px] bg-pico-blanco sombra-flota p-4 lg:pointer-events-none" open>
               <summary className="cursor-pointer list-none text-sm font-bold tracking-[0.15em] text-pico-azul uppercase lg:cursor-default">
                 Contenido
               </summary>
@@ -119,7 +119,7 @@ export default function PaginaPrivacidad() {
             </details>
           </nav>
 
-          <article className="space-y-6 rounded-tarjeta border border-gris-borde bg-pico-blanco p-5 text-sm leading-relaxed text-texto shadow-tarjeta md:p-8 md:text-[15px]">
+          <article className="space-y-6 rounded-[20px] bg-pico-blanco sombra-flota p-5 text-sm leading-relaxed text-texto md:p-8 md:text-[15px]">
             {/* En pocas palabras, para quien no quiera leer todo. */}
             <div className="rounded-tarjeta bg-pico-azul-claro p-4 text-pico-azul md:p-5">
               <p className="font-bold">En pocas palabras</p>

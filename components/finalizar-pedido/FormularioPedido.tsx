@@ -79,7 +79,7 @@ function MarcaPaso({ numero, completo }: { numero: number; completo: boolean }) 
 function Pasos({ estados }: { estados: [boolean, boolean, boolean] }) {
   const nombres = ["Retiro", "Pago", "Enviar"];
   return (
-    <ol className="mb-5 flex items-center rounded-banner border border-gris-borde bg-pico-blanco px-4 py-3 shadow-tarjeta md:px-6" aria-label="Avance del pedido">
+    <ol className="mb-5 flex items-center rounded-[20px] bg-pico-blanco sombra-flota px-4 py-3 md:px-6" aria-label="Avance del pedido">
       {nombres.map((nombre, i) => (
         <li key={nombre} className={`flex items-center ${i < nombres.length - 1 ? "flex-1" : ""}`}>
           <span className="flex items-center gap-2">
@@ -198,7 +198,7 @@ export default function FormularioPedido({ itemsDirectos }: Props) {
       <>
         {/* Si se vació porque sus productos ya no están a la venta, el aviso lo dice (usePedidoEnCuenta). */}
         {aviso}
-        <div className="flex flex-col items-center gap-3 rounded-banner border border-gris-borde bg-pico-blanco px-6 py-14 text-center shadow-tarjeta motion-safe:animate-aparecer">
+        <div className="flex flex-col items-center gap-3 rounded-[20px] bg-pico-blanco sombra-flota px-6 py-14 text-center motion-safe:animate-aparecer">
           <span className="flex size-20 items-center justify-center rounded-chip bg-logo-marino-claro">
             <ShoppingCart className="size-10 text-logo-marino" strokeWidth={1.5} aria-hidden />
           </span>
@@ -334,7 +334,7 @@ export default function FormularioPedido({ itemsDirectos }: Props) {
 
         <aside
           aria-label="Resumen del pedido"
-          className="overflow-hidden rounded-banner border border-gris-borde bg-pico-blanco shadow-tarjeta motion-safe:animate-aparecer lg:sticky lg:top-6"
+          className="overflow-hidden rounded-[20px] bg-pico-blanco sombra-flota motion-safe:animate-aparecer lg:sticky lg:top-6"
           style={{ animationDelay: "240ms" }}
         >
           <div className="flex items-center justify-between bg-logo-marino px-5 py-3">

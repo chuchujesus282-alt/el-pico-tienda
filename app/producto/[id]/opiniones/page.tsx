@@ -52,7 +52,7 @@ export default async function PaginaOpiniones({ params }: PageProps<"/producto/[
         {/* Producto al que pertenecen las opiniones */}
         <Link
           href={hrefProducto}
-          className="group flex items-center gap-4 rounded-banner border border-gris-borde bg-pico-blanco p-3 shadow-tarjeta transition duration-200 hover:shadow-tarjeta-hover motion-safe:animate-aparecer motion-safe:hover:-translate-y-0.5 md:p-4"
+          className="group flex items-center gap-4 rounded-[20px] bg-pico-blanco sombra-flota p-3 transition duration-200 hover:shadow-flota-hover motion-safe:animate-aparecer motion-safe:hover:-translate-y-0.5 md:p-4"
         >
           <ImagenProducto src={producto.imagen} alt={titulo} sizes="96px" className="size-20 shrink-0 rounded-tarjeta md:size-24" />
           <div className="min-w-0 flex-1">

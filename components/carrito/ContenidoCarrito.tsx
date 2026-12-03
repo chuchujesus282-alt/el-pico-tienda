@@ -76,7 +76,7 @@ export default function ContenidoCarrito({ modo, alCerrar, claveCascada }: Props
         {items.map(({ producto, cantidad }, i) => (
           <li
             key={producto.id}
-            className="group/item flex gap-3 rounded-tarjeta border border-gris-borde bg-pico-blanco p-3 shadow-tarjeta transition duration-300 hover:border-pico-azul/20 hover:shadow-tarjeta-hover motion-safe:animate-aparecer"
+            className="group/item flex gap-3 rounded-[20px] bg-pico-blanco sombra-flota p-3 transition duration-300 hover:shadow-flota-hover motion-safe:animate-aparecer"
             style={{ animationDelay: `${150 + Math.min(i, 8) * 60}ms` }}
           >
             <ImagenProducto

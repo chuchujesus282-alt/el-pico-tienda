@@ -204,7 +204,7 @@ export default function PaginaComoComprar() {
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {resumen.map(({ icono: Icono, texto }, i) => (
             <li key={texto}>
-              <Revelar retraso={i * 80} className="grupo-icono flex h-full items-start gap-3 rounded-tarjeta border border-gris-borde bg-pico-blanco p-4 text-sm text-texto shadow-tarjeta">
+              <Revelar retraso={i * 80} className="grupo-icono flex h-full items-start gap-3 rounded-[20px] bg-pico-blanco sombra-flota p-4 text-sm text-texto">
                 <PlacaIcono tamano="sm">
                   <Icono />
                 </PlacaIcono>
@@ -222,7 +222,7 @@ export default function PaginaComoComprar() {
             <li key={titulo}>
               <Revelar
                 retraso={(i % 3) * 100}
-                className="grupo-icono flex h-full flex-col gap-3 rounded-tarjeta border border-gris-borde bg-pico-blanco p-5 shadow-tarjeta md:p-6"
+                className="grupo-icono flex h-full flex-col gap-3 rounded-[20px] bg-pico-blanco sombra-flota p-5 md:p-6"
               >
                 <div className="flex items-center gap-3">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-chip bg-pico-rojo font-titulo text-lg font-bold text-pico-blanco tabular-nums">
@@ -265,7 +265,7 @@ export default function PaginaComoComprar() {
           {preguntas.map(({ pregunta, respuesta }) => (
             <details
               key={pregunta}
-              className="group rounded-tarjeta border border-gris-borde bg-pico-blanco shadow-tarjeta open:border-pico-azul/30"
+              className="group rounded-[20px] bg-pico-blanco sombra-flota"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-base font-semibold text-pico-azul [&::-webkit-details-marker]:hidden">
                 {pregunta}

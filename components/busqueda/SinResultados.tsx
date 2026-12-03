@@ -18,7 +18,7 @@ type Props = {
 export default function SinResultados({ consulta, sugerencia, categoria, productos }: Props) {
   return (
     <div className="space-y-8">
-      <div className="flex flex-col items-center gap-3 rounded-tarjeta border border-gris-borde bg-pico-blanco px-6 py-8 text-center">
+      <div className="flex flex-col items-center gap-3 rounded-[20px] bg-pico-blanco sombra-flota px-6 py-8 text-center">
         <SearchX className="size-10 text-gris-borde" strokeWidth={1.5} aria-hidden />
         <p className="text-lg font-bold text-pico-azul">
           {consulta ? <>No encontramos productos para “{consulta}”</> : "Escribe qué estás buscando"}

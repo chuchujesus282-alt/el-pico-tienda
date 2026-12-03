@@ -73,7 +73,7 @@ export default function PaginaContacto() {
         </div>
 
         <div className="space-y-6">
-          <ul className="overflow-hidden rounded-tarjeta border border-gris-borde bg-pico-blanco shadow-tarjeta">
+          <ul className="overflow-hidden rounded-[20px] bg-pico-blanco sombra-flota">
             <Fila
               icono={<IconoMensaje className="size-6" />}
               titulo="WhatsApp"

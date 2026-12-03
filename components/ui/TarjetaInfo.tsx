@@ -14,10 +14,10 @@ export default function TarjetaInfo({ icono, titulo, className = "", tono = "cla
   const oscuro = tono === "oscuro";
   return (
     <section
-      className={`flex flex-col gap-3 rounded-tarjeta p-5 md:p-6 ${
+      className={`flex flex-col gap-3 rounded-[20px] p-5 md:p-6 ${
         oscuro
-          ? "bg-gradient-to-br from-pico-azul to-pico-azul-oscuro text-pico-blanco shadow-tarjeta-hover"
-          : "border border-gris-borde bg-pico-blanco shadow-tarjeta"
+          ? "bg-gradient-to-br from-pico-azul to-pico-azul-oscuro text-pico-blanco shadow-flota-hover"
+          : "bg-pico-blanco sombra-flota"
       } ${className}`}
     >
       <h2 className={`flex items-center gap-3 text-lg font-bold ${oscuro ? "text-pico-blanco" : "text-pico-azul"}`}>

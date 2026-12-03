@@ -19,7 +19,7 @@ export default function HorarioEnVivo() {
   const estado = minuto === null ? null : estadoTienda(new Date(minuto * 60_000));
 
   return (
-    <section className="overflow-hidden rounded-tarjeta border border-gris-borde bg-pico-blanco shadow-tarjeta">
+    <section className="overflow-hidden rounded-[20px] bg-pico-blanco sombra-flota">
       <div className="flex min-h-14 items-center border-b border-gris-borde px-5 py-3 md:px-6" role="status">
         {estado && (
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 motion-safe:animate-aparecer">

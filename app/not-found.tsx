@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Página no encontrada" };
 export default function NoEncontrada() {
   return (
     <Contenedor className="py-12 md:py-16">
-      <div className="mx-auto flex max-w-lg flex-col items-center gap-3 rounded-banner border border-gris-borde bg-pico-blanco px-6 py-12 text-center shadow-tarjeta motion-safe:animate-aparecer">
+      <div className="mx-auto flex max-w-lg flex-col items-center gap-3 rounded-[20px] bg-pico-blanco sombra-flota px-6 py-12 text-center motion-safe:animate-aparecer">
         <span className="flex size-20 items-center justify-center rounded-chip bg-pico-azul-claro">
           <SearchX className="size-10 text-pico-azul" strokeWidth={1.5} aria-hidden />
         </span>

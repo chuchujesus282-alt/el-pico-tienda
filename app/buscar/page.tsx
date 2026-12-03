@@ -37,7 +37,7 @@ export default async function PaginaBuscar({ searchParams }: PageProps<"/buscar"
         {/* Sin EncabezadoPagina (pedido de persona B): el título queda solo para lectores de pantalla. */}
         <h1 className="sr-only">Buscar productos</h1>
         <Contenedor className="py-8 md:py-12">
-        <p className="rounded-tarjeta border border-gris-borde bg-pico-blanco p-6 text-center text-sm text-gris-texto">
+        <p className="rounded-[20px] bg-pico-blanco sombra-flota p-6 text-center text-sm text-gris-texto">
           No pudimos conectar con el catálogo en este momento. Intenta de nuevo en unos minutos.
         </p>
         </Contenedor>

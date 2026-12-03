@@ -17,7 +17,7 @@ type Props = {
   prioritario?: boolean;
   /**
    * Tarjeta mini del inicio en el teléfono ("Te puede interesar", fila de 3): foto de 78px, nombre de 10.5px, precio
-   * de 13px y botón de 28px, sin chip de categoría, marca, descripción ni corazón (no caben en ~110px de ancho).
+   * de 13px y botón de 28px, sin chip de categoría, marca, descripción, precio en Bs ni corazón (no caben en ~110px).
    */
   mini?: boolean;
   className?: string;
@@ -102,7 +102,8 @@ export default function ProductCard({ producto, prioritario = false, mini = fals
             <div className="flex min-w-0 flex-col">
               <span className="text-[10px] leading-none font-semibold text-gris-texto sm:text-[11px]">Desde</span>
               <Precio valor={producto.precio} className={claseMonto} />
-              <PrecioBs usd={producto.precio} className={mini ? "text-[9px]! leading-3!" : ""} />
+              {/* En la tarjeta mini no va el precio en Bs: no cabe junto al botón y alargaba la tarjeta. */}
+              {!mini && <PrecioBs usd={producto.precio} />}
             </div>
             <Link
               href={`/producto/${producto.id}`}
@@ -121,7 +122,8 @@ export default function ProductCard({ producto, prioritario = false, mini = fals
           <div className={`mt-auto flex items-end justify-between gap-1.5 ${mini ? "pt-1" : "gap-2 pt-2 sm:pt-3"}`}>
             <div className="flex min-w-0 flex-col">
               <Precio valor={producto.precio} className={claseMonto} />
-              <PrecioBs usd={producto.precio} className={mini ? "text-[9px]! leading-3!" : ""} />
+              {/* En la tarjeta mini no va el precio en Bs: no cabe junto al botón y alargaba la tarjeta. */}
+              {!mini && <PrecioBs usd={producto.precio} />}
             </div>
             <BotonAgregar producto={producto} mini={mini} />
           </div>

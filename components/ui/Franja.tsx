@@ -17,9 +17,11 @@ type Props = {
   children: ReactNode;
 };
 
+// Rediseño: la franja "gris" pasa a un azul muy claro con degradado (el de las marcas en repisa del inicio) en vez del
+// gris oscuro de antes, y la blanca pierde los bordes; así las bandas se distinguen sobre el fondo de página.
 const fondos = {
-  gris: "bg-gris-fondo",
-  blanco: "border-y border-gris-borde bg-pico-blanco",
+  gris: "bg-gradient-to-b from-pico-azul-claro to-repisa-fondo",
+  blanco: "bg-pico-blanco",
 };
 
 /**
