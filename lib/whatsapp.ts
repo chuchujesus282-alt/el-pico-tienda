@@ -24,6 +24,9 @@ export function armarMensajePedido(items: ItemCarrito[]): string {
   ].join("\n");
 }
 
+/** Mensaje de las consultas generales (botón del pie de página y "WhatsApp →" de la barra de estado del header). */
+export const MENSAJE_CONSULTA = "¡Hola, El Pico! Tengo una consulta.";
+
 /** Enlace wa.me con el mensaje ya escrito. Sin número configurado, WhatsApp deja elegir el contacto. */
 export function enlaceWhatsApp(mensaje: string): string {
   return `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;

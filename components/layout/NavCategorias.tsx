@@ -37,9 +37,8 @@ export default async function NavCategorias() {
   return (
     <OcultarEnRutas prefijos={SIN_BARRA}>
       {/* Solo desde 768px: en el teléfono las categorías están en la barra inferior (BarraInferiorMovil). */}
-      <nav aria-label="Categorías" className="relative hidden bg-gradient-to-r md:block from-pico-azul-oscuro via-pico-azul to-pico-azul-oscuro shadow-tarjeta">
-        {/* Filete rojo fino abajo, como el del footer. */}
-        <span className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-transparent via-pico-rojo to-transparent" aria-hidden />
+      {/* Azul pico parejo con un borde rojo de 3px abajo (rediseño; antes, degradado azul con un filete rojo fino). */}
+      <nav aria-label="Categorías" className="relative hidden border-b-[3px] border-pico-rojo bg-pico-azul shadow-tarjeta md:block">
         <EnlacesCategorias categorias={categorias} />
       </nav>
     </OcultarEnRutas>

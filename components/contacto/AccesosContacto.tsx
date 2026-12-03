@@ -5,14 +5,13 @@ import { plexMono } from "@/components/tarjetas-categoria/fuentes";
 import { RUTA_CALCULADORAS } from "@/components/calculadoras/rutas";
 import { HORARIO } from "@/lib/horario";
 import { franjaCorta } from "@/lib/jornada";
-import { partesDireccion } from "@/lib/tienda";
+import { direccionCorta } from "@/lib/tienda";
 
 type Acceso = { href: string; titulo: string; detalle: string; Icono: ComponentType<{ className?: string }> };
 
 // Textos sacados de los datos de siempre: la dirección de lib/tienda.ts y las horas de lib/horario.ts.
-const { km, via } = partesDireccion();
 const ACCESOS: Acceso[] = [
-  { href: "/ubicanos", titulo: "Visítanos", detalle: `${km.charAt(0).toUpperCase()}${km.slice(1)} · ${via}`, Icono: MapPin },
+  { href: "/ubicanos", titulo: "Visítanos", detalle: direccionCorta(), Icono: MapPin },
   {
     href: "/horario",
     titulo: "Horario",

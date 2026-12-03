@@ -117,11 +117,12 @@ export default function BuscadorConSugerencias({ className = "", compacto = fals
       <label htmlFor={idCampo} className="sr-only">
         Buscar productos
       </label>
-      {/* Compacto: la barra fija del teléfono (más baja, borde fino, sin botón grande), como en las apps de tiendas. */}
+      {/* Compacto: el del header del teléfono (36px de alto, borde fino, botón chico), como en las apps de tiendas.
+          Los dos con una sombra azul suave debajo (rediseño). */}
       <div
-        className={`group flex items-center rounded-chip bg-pico-blanco transition-shadow duration-200 focus-within:ring-4 focus-within:ring-pico-azul/20 ${
+        className={`group flex items-center rounded-chip bg-pico-blanco shadow-[0_8px_20px_-14px_color-mix(in_srgb,var(--color-pico-azul)_75%,transparent)] transition-shadow duration-200 focus-within:ring-4 focus-within:ring-pico-azul/20 ${
           compacto
-            ? "h-10 border border-pico-azul/20 pr-1 pl-3.5 shadow-tarjeta"
+            ? "h-9 border border-pico-azul/20 pr-1 pl-3"
             : "h-12 border-2 border-pico-azul pr-1 pl-5 focus-within:shadow-tarjeta-hover"
         }`}
       >
@@ -153,7 +154,7 @@ export default function BuscadorConSugerencias({ className = "", compacto = fals
         <button
           type="submit"
           className={`group/buscar area-tactil flex cursor-pointer items-center justify-center gap-2 rounded-chip bg-pico-azul text-sm font-semibold text-pico-blanco transition duration-200 hover:bg-pico-rojo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul ${
-            compacto ? "size-8" : "h-9 px-3 md:px-5"
+            compacto ? "size-7" : "h-9 px-3 md:px-5"
           }`}
         >
           <Search

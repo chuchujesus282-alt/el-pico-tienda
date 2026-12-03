@@ -1,8 +1,8 @@
 import Link from "next/link";
 
 type Props = {
-  /** "normal" para el header; "grande" para el footer. */
-  tamano?: "normal" | "grande";
+  /** "normal" para el header; "grande" para el footer; "compacto": 30px en el teléfono y el normal desde 768px. */
+  tamano?: "normal" | "grande" | "compacto";
   /**
    * Sin placa: montañas rojas (sobre fondo blanco, como en el header).
    * Con placa: cuadro rojo con montañas blancas (sobre fondos azules, como en el footer).
@@ -16,6 +16,7 @@ type Props = {
 const tamanos = {
   normal: "size-11 md:size-14",
   grande: "size-16 md:size-20",
+  compacto: "size-[30px] md:size-14",
 };
 
 /**
@@ -35,7 +36,24 @@ export function Montanas({ className = "" }: { className?: string }) {
 }
 
 /** Logo de la tienda (solo las montañas): lleva al inicio. */
-export default function Logo({ tamano = "normal", placa = true, className = "" }: Props) {
+export default function Logo({ tamano = "normal", placa = true, nombreMovil = false, className = "" }: Props & { nombreMovil?: boolean }) {
+  // Header del teléfono: montañas de 30px + "EL PICO" al lado, en el mismo enlace (desde 768px, solo las montañas).
+  if (nombreMovil) {
+    return (
+      <Link
+        href="/"
+        aria-label="Centro Ferretero El Pico, ir al inicio"
+        className={`group flex shrink-0 items-center gap-1.5 rounded-boton focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul ${className}`}
+      >
+        <span className={`flex items-center justify-center ${tamanos[tamano]}`}>
+          <Montanas className="w-full fill-pico-rojo transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:scale-105" />
+        </span>
+        <span className="text-[15px] leading-none font-bold tracking-[0.04em] whitespace-nowrap text-pico-azul md:hidden" aria-hidden>
+          EL PICO
+        </span>
+      </Link>
+    );
+  }
   return (
     <Link
       href="/"

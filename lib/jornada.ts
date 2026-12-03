@@ -1,7 +1,7 @@
 // Cuentas del panel de jornada de /horario (components/horario/PanelHorario.tsx). Lógica pura, con pruebas.
 // TODO sale de lib/horario.ts (horas, feriados, abierto/cerrado, hora de Caracas): aquí no se escribe ninguna hora.
 
-import { HORARIO, ahoraEnCaracas, estadoTienda, formatearFranja, tipoDeDia, type Franja } from "./horario";
+import { HORARIO, ahoraEnCaracas, estadoTienda, formatearFranja, formatearHora, tipoDeDia, type Franja } from "./horario";
 
 /** La regla del panel va de 6:00 a 20:00 (minutos desde la medianoche). */
 export const INICIO_REGLA = 6 * 60;
@@ -47,6 +47,8 @@ export type Jornada = {
   faltan: number;
   /** "Hoy de 8:00 a. m. a 5:00 p. m. · cierra en 3 h 10 min" */
   subtitulo: string;
+  /** El próximo cambio, corto: "cierra 5:00 p. m.", "abre 8:00 a. m." (hoy) o "abre mañana 9:00 a. m.". */
+  cambio: string;
 };
 
 export function jornadaHoy(ahora: Date): Jornada {
@@ -55,12 +57,18 @@ export function jornadaHoy(ahora: Date): Jornada {
   const { abierta } = estadoTienda(ahora);
 
   let faltan: number;
-  if (abierta) faltan = franja.cierra - hoy.minutos;
-  else if (hoy.minutos < franja.abre) faltan = franja.abre - hoy.minutos;
-  else {
+  let cambio: string;
+  if (abierta) {
+    faltan = franja.cierra - hoy.minutos;
+    cambio = `cierra ${formatearHora(franja.cierra)}`;
+  } else if (hoy.minutos < franja.abre) {
+    faltan = franja.abre - hoy.minutos;
+    cambio = `abre ${formatearHora(franja.abre)}`;
+  } else {
     // Ya cerró: cuenta hasta la apertura de mañana (que puede ser sábado, feriado o domingo).
-    const manana = ahoraEnCaracas(new Date(ahora.getTime() + DIA_MS));
-    faltan = 24 * 60 - hoy.minutos + HORARIO[tipoDeDia(manana)].franja.abre;
+    const abreManana = HORARIO[tipoDeDia(ahoraEnCaracas(new Date(ahora.getTime() + DIA_MS)))].franja.abre;
+    faltan = 24 * 60 - hoy.minutos + abreManana;
+    cambio = `abre mañana ${formatearHora(abreManana)}`;
   }
 
   return {
@@ -69,6 +77,7 @@ export function jornadaHoy(ahora: Date): Jornada {
     minutos: hoy.minutos,
     faltan,
     subtitulo: `Hoy de ${formatearFranja(franja)} · ${abierta ? "cierra" : "abre"} en ${duracion(faltan)}`,
+    cambio,
   };
 }
 

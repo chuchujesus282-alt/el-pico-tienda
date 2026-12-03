@@ -3,60 +3,57 @@ import EnlaceCuenta from "@/components/cuenta/EnlaceCuenta";
 import SelectorDireccion from "@/components/direcciones/SelectorDireccion";
 import EnlaceFavoritos from "@/components/favoritos/EnlaceFavoritos";
 import Contenedor from "@/components/ui/Contenedor";
+import BarraEstado from "./BarraEstado";
 import BotonCarrito from "./BotonCarrito";
+import ChipsMovil from "./ChipsMovil";
 import EnlaceCalculadoras from "./EnlaceCalculadoras";
 import Logo from "./Logo";
 import MarcaDesplazamiento from "./MarcaDesplazamiento";
-import TasaBCV from "./TasaBCV";
 
 /**
- * Header blanco: el logo (las montañas del rebranding) a la izquierda, el buscador como pieza
- * central (borde azul de marca) y a la derecha "Mi cuenta" y el carrito con su texto. En móvil
- * el logo y las píldoras van siempre en una sola fila y el buscador baja a la segunda.
+ * Arriba, la barra de estado (abierto/cerrado, dirección, tasa BCV, WhatsApp), que se va con la página. Debajo, el
+ * header blanco con sombra-flota, fijo arriba al bajar:
+ * - Desde 768px: logo, buscador (con sombra azul suave), "Entregar en", y a la derecha Calculadoras, Favoritos,
+ *   Mi cuenta y el Carrito (botón rojo). Mide lo mismo que antes (--alto-header: 89px).
+ * - En el teléfono: UNA fila compacta (logo de 30px + "EL PICO", buscador de 36px y carrito de 38×36) y debajo una
+ *   fila de chips deslizables ("Entregar en…" y las categorías), que se va con la página.
+ * La tasa BCV ya no va en una píldora del header: está en la barra de estado.
  */
 export default function Header() {
   return (
     <>
-    {/* Desde 768px queda fijo arriba; al bajar la página (html[data-desplazado]) se vuelve translúcido con
-        desenfoque y una sombra más marcada, y el logo se achica un poco (solo transform: el alto no cambia).
-        En el teléfono se va con la página: lo único que queda fijo arriba es la barra del buscador (abajo). */}
-    <header className="relative z-40 bg-pico-azul-claro transition-[background-color,box-shadow] duration-300 md:sticky md:top-0 md:border-b md:border-pico-azul/10 md:shadow-header md:[html[data-desplazado]_&]:bg-pico-azul-claro/85 md:[html[data-desplazado]_&]:shadow-tarjeta-hover md:[html[data-desplazado]_&]:backdrop-blur-md">
-      <MarcaDesplazamiento />
-      {/* En el teléfono es una cuadrícula: la primera fila (logo, tasa, dirección) nunca se parte, aunque la píldora de
-          la tasa crezca o el iPhone tenga el texto/zoom más grande; el buscador va solo en la segunda. */}
-      <Contenedor className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 pt-3 pb-1 min-[400px]:gap-x-3 md:flex md:gap-x-6 md:py-4 lg:gap-x-8">
-        <span className="origin-left transition-transform duration-300 ease-(--curva-suave) md:[html[data-desplazado]_&]:scale-[0.88]">
-          <Logo placa={false} />
-        </span>
+      <BarraEstado />
+      {/* Al bajar la página (html[data-desplazado]) se vuelve translúcido con desenfoque y, desde 768px, el logo se
+          achica un poco (solo transform: el alto no cambia). */}
+      <header className="sticky top-0 z-40 bg-pico-blanco sombra-flota transition-[background-color] duration-300 md:border-b md:border-pico-azul/10 [html[data-desplazado]_&]:bg-pico-blanco/90 [html[data-desplazado]_&]:backdrop-blur-md">
+        <MarcaDesplazamiento />
+        <Contenedor className="flex items-center gap-2.5 py-2 md:gap-x-6 md:py-4 lg:gap-x-8">
+          <span className="shrink-0 origin-left transition-transform duration-300 ease-(--curva-suave) md:[html[data-desplazado]_&]:scale-[0.88]">
+            <Logo tamano="compacto" placa={false} nombreMovil />
+          </span>
 
-        {/* Búsqueda inteligente con sugerencias en vivo (lib/recomendaciones/); Enter lleva a /buscar. En el teléfono
-            va aparte, en la barra fija de abajo. */}
-        <BuscadorConSugerencias className="hidden md:block md:max-w-[45rem] md:min-w-0 md:flex-1" />
+          {/* Búsqueda inteligente con sugerencias en vivo (lib/recomendaciones/); Enter lleva a /buscar. Compacto en el
+              teléfono, grande desde 768px. */}
+          <BuscadorConSugerencias compacto className="min-w-0 flex-1 md:hidden" />
+          <BuscadorConSugerencias className="hidden md:block md:max-w-[45rem] md:min-w-0 md:flex-1" />
 
-        {/* Tasa BCV: píldora que crece con la cifra. En móvil va compacta, en la fila del logo. */}
-        <TasaBCV className="ml-auto md:ml-0" />
+          {/* "Entregar en": la dirección a la que va el pedido. En el teléfono va en la fila de chips (ChipsMovil). */}
+          <div className="hidden md:contents">
+            <SelectorDireccion />
+          </div>
 
-        {/* "Entregar en": la dirección a la que va el pedido, gemela de la píldora de la tasa. */}
-        <SelectorDireccion />
-
-        {/* Calculadoras, favoritos, Mi cuenta y el carrito: en el teléfono viven en la barra inferior
-            (BarraInferiorMovil), así que todo este grupo es solo desde 768px. */}
-        <div className="hidden items-center gap-1 md:ml-auto md:flex md:gap-2">
-          {/* Calculadoras de proyectos: mismo estilo y protagonismo que "Mi cuenta" y el carrito. */}
-          <EnlaceCalculadoras />
-          <EnlaceFavoritos className="hidden md:flex" />
-          <EnlaceCuenta className="hidden md:flex" />
-          <BotonCarrito />
-        </div>
-      </Contenedor>
-    </header>
-    {/* Teléfono: solo el buscador, compacto, queda pegado arriba al bajar (como en las apps de tiendas). La tasa y la
-        dirección se quedan en el header de arriba y se van con la página (la calculadora está en la barra inferior). */}
-    <div className="sticky top-0 z-40 bg-pico-azul-claro/90 py-2 backdrop-blur-md transition-shadow duration-300 md:hidden [html[data-desplazado]_&]:shadow-header">
-      <Contenedor>
-        <BuscadorConSugerencias compacto />
-      </Contenedor>
-    </div>
+          <div className="flex shrink-0 items-center gap-1 md:ml-auto md:gap-2">
+            {/* Calculadoras, favoritos y Mi cuenta: en el teléfono viven en la barra inferior (BarraInferiorMovil). */}
+            <div className="hidden md:contents">
+              <EnlaceCalculadoras />
+              <EnlaceFavoritos className="hidden md:flex" />
+              <EnlaceCuenta className="hidden md:flex" />
+            </div>
+            <BotonCarrito />
+          </div>
+        </Contenedor>
+      </header>
+      <ChipsMovil />
     </>
   );
 }

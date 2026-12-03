@@ -18,7 +18,14 @@ const sinSuscripcion = () => () => {};
  * Con el texto solo en pantallas anchas (2xl), donde sobra ese espacio; antes es solo el círculo, para no
  * apretar el buscador. En el teléfono la lista sube como hoja desde abajo.
  */
-export default function SelectorDireccion({ className = "" }: { className?: string }) {
+export default function SelectorDireccion({
+  className = "",
+  variante = "pildora",
+}: {
+  className?: string;
+  /** "chip": chip pequeño de la fila de chips del teléfono (ChipsMovil), con el texto "Entregar en …". Abre la misma lista. */
+  variante?: "pildora" | "chip";
+}) {
   const { direcciones, elegida, elegir } = useDirecciones();
   const montado = useSyncExternalStore(sinSuscripcion, () => true, () => false);
   const [abierto, setAbierto] = useState(false);
@@ -63,6 +70,21 @@ export default function SelectorDireccion({ className = "" }: { className?: stri
 
   return (
     <>
+      {variante === "chip" ? (
+        <button
+          ref={boton}
+          type="button"
+          onClick={() => (abierto ? setAbierto(false) : abrir())}
+          aria-haspopup="dialog"
+          aria-expanded={abierto}
+          aria-label={nombre ? `Entregar en ${nombre}. Cambiar dirección` : "Elegir dirección de entrega"}
+          className={`flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-chip bg-pico-azul px-3 text-[11.5px] font-semibold whitespace-nowrap text-pico-blanco focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul ${className}`}
+        >
+          <IconoUbicacion className="size-4" />
+          <span className="max-w-36 truncate">Entregar en {nombre ?? "…"}</span>
+          <ChevronDown className={`size-3.5 shrink-0 transition-transform duration-300 ${abierto ? "rotate-180" : ""}`} aria-hidden />
+        </button>
+      ) : (
       <button
         ref={boton}
         type="button"
@@ -100,6 +122,7 @@ export default function SelectorDireccion({ className = "" }: { className?: stri
           aria-hidden
         />
       </button>
+      )}
 
       {montado &&
         createPortal(

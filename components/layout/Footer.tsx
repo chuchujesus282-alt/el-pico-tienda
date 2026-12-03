@@ -8,7 +8,7 @@ import Contenedor from "@/components/ui/Contenedor";
 import Revelar from "@/components/ui/Revelar";
 import { getCategorias } from "@/lib/catalogo";
 import { TIENDA } from "@/lib/tienda";
-import { enlaceWhatsApp } from "@/lib/whatsapp";
+import { MENSAJE_CONSULTA, enlaceWhatsApp } from "@/lib/whatsapp";
 import type { Categoria } from "@/types/catalogo";
 import Logo, { Montanas } from "./Logo";
 
@@ -95,7 +95,7 @@ export default async function Footer() {
           </p>
           <div className="flex flex-col items-start gap-3">
             <Boton
-              href={enlaceWhatsApp("¡Hola, El Pico! Tengo una consulta.")}
+              href={enlaceWhatsApp(MENSAJE_CONSULTA)}
               target="_blank"
               rel="noopener noreferrer"
               className="grupo-icono [--icono-acento:var(--color-pico-blanco)]"

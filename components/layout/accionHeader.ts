@@ -1,6 +1,7 @@
 // Estilo de los accesos de la derecha del header (Calculadoras, Favoritos, Mi cuenta, Carrito): UN solo lugar para que
 // los cuatro se vean igual. Si agregas otro acceso al header, usa claseAccionHeader().
-// - Al pasar el mouse: un tono suave del azul de la marca (el header ya es azul claro; un fondo blanco no combinaba).
+// - Al pasar el mouse: un tono suave del azul de la marca. (Desde el rediseño, el Carrito es el botón rojo de
+//   BotonCarrito y no usa esta clase.)
 // - En su página (Calculadoras y Favoritos): azul marino con letra blanca, como la pestaña activa de la barra inferior.
 
 const BASE =

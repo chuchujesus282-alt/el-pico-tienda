@@ -32,11 +32,13 @@ describe("jornadaHoy", () => {
     const j = jornadaHoy(caracas("2026-12-02", "10:00")); // miércoles
     expect(j.abierta).toBe(true);
     expect(j.subtitulo).toBe("Hoy de 8:00 a. m. a 5:00 p. m. · cierra en 7 h");
+    expect(j.cambio).toBe("cierra 5:00 p. m.");
   });
   it("antes de abrir: cuenta hasta la apertura de hoy", () => {
     const j = jornadaHoy(caracas("2026-12-02", "07:15"));
     expect(j.abierta).toBe(false);
     expect(j.subtitulo).toBe("Hoy de 8:00 a. m. a 5:00 p. m. · abre en 45 min");
+    expect(j.cambio).toBe("abre 8:00 a. m.");
   });
   it("después de cerrar: cuenta hasta la apertura de mañana", () => {
     const j = jornadaHoy(caracas("2026-12-02", "19:08"));
@@ -47,6 +49,7 @@ describe("jornadaHoy", () => {
   it("sábado en la noche: el domingo abre a las 9:00", () => {
     const j = jornadaHoy(caracas("2026-12-05", "20:00"));
     expect(j.subtitulo).toBe("Hoy de 8:00 a. m. a 3:00 p. m. · abre en 13 h");
+    expect(j.cambio).toBe("abre mañana 9:00 a. m.");
   });
 });
 

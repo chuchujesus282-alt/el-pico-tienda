@@ -36,6 +36,12 @@ export function partesDireccion(): { via: string; km: string; sector: string; es
   };
 }
 
+/** "Km 6 · Carretera Petare–Santa Lucía": la dirección en una línea corta (barra de estado del header, Contacto). */
+export function direccionCorta(): string {
+  const { km, via } = partesDireccion();
+  return km ? `${km.charAt(0).toUpperCase()}${km.slice(1)} · ${via}` : via;
+}
+
 export type Telefono = {
   /** Para qué es ese número, ej. "Ventas", "Tienda", "Administración". */
   etiqueta: string;

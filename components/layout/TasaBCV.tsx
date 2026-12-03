@@ -26,6 +26,11 @@ function leerGuardada(): DatosTasa | null {
   }
 }
 
+/** 932.0871 → "932,09": la cifra de la tasa como la muestra la píldora (también la usa la barra de estado del header). */
+export function formatearTasa(tasa: number): string {
+  return formatoTasa.format(tasa);
+}
+
 function textoFecha(fecha: string): string {
   const d = new Date(fecha);
   return Number.isNaN(d.getTime()) ? fecha : formatoFecha.format(d);
