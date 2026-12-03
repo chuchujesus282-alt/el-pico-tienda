@@ -99,7 +99,8 @@ export const bannersPorCategoria: Record<string, Variantes> = {
   vehiculos: { vertical: tarjeta("vehiculos", CategoryCardVehiculos) },
 };
 
-function nombreDe(slug: string): string {
+/** Nombre de la categoría ("Pinturas"); también lo usa la cinta métrica del carrusel (BloqueBanners). */
+export function nombreDe(slug: string): string {
   return categorias.find((c) => c.slug === slug)?.nombre ?? slug;
 }
 

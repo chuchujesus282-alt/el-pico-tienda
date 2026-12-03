@@ -3,12 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { plexMono } from "@/components/tarjetas-categoria/fuentes";
 
 type Props = {
   /** Banners ya renderizados (uno por diapositiva). */
   diapositivas: ReactNode[];
   /** Texto accesible de cada diapositiva, en el mismo orden. */
   etiquetas: string[];
+  /** Nombre corto de cada diapositiva para la cinta métrica ("Pinturas"); si falta, la etiqueta. */
+  nombres?: string[];
   className?: string;
 };
 
@@ -21,16 +24,33 @@ const claseFoco = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-
 // En el teléfono no se muestran (taparían el texto): ahí se pasa deslizando con el dedo.
 const claseFlecha = `absolute top-1/2 z-20 hidden size-11 -translate-y-1/2 items-center justify-center rounded-chip bg-pico-azul-oscuro/25 text-pico-blanco ring-1 ring-pico-blanco/40 backdrop-blur-md transition duration-300 ease-(--curva-suave) hover:bg-pico-blanco hover:text-pico-azul motion-safe:active:scale-95 md:flex ${claseFoco}`;
 
+/** Marcas de la cinta métrica: cortas (6px) cada 10px y largas (14px) cada 50px, sobre la línea base. */
+const MARCAS_CINTA = {
+  backgroundImage: [
+    "repeating-linear-gradient(to right, color-mix(in srgb, var(--color-pico-blanco) 55%, transparent) 0 1px, transparent 1px 50px)",
+    "repeating-linear-gradient(to right, color-mix(in srgb, var(--color-pico-blanco) 35%, transparent) 0 1px, transparent 1px 10px)",
+  ].join(", "),
+  backgroundSize: "100% 14px, 100% 6px",
+  backgroundPosition: "left bottom, left bottom",
+  backgroundRepeat: "no-repeat",
+};
+
 /**
  * Carrusel del banner principal. Pasa solo, salvo que el usuario lo pause, lo navegue a mano
  * o prefiera movimiento reducido; también se detiene mientras el mouse o el foco están encima.
+ * Indicador: "cinta métrica" a lo ancho del borde de abajo, con una estación por diapositiva, un puntero rojo sobre
+ * la activa y una barra amarilla que es el reloj de la diapositiva (la MISMA cuenta que la hace pasar).
  */
-export default function CarruselBanners({ diapositivas, etiquetas, className = "" }: Props) {
+export default function CarruselBanners({ diapositivas, etiquetas, nombres = etiquetas, className = "" }: Props) {
   const total = diapositivas.length;
   const [indice, setIndice] = useState(0);
   const [encima, setEncima] = useState(false);
   const [detenido, setDetenido] = useState(false);
   const inicioToque = useRef<number | null>(null);
+  /** Cuánto lleva la diapositiva actual (ms). Se guarda al pausar, así al reanudar sigue desde ahí. */
+  const transcurrido = useRef(0);
+  /** Barra amarilla de avance: se dibuja desde el mismo reloj, sin volver a dibujar el carrusel en cada cuadro. */
+  const barra = useRef<HTMLSpanElement>(null);
 
   /** Navegación manual: el usuario toma el control y el carrusel deja de pasar solo. */
   const ir = (nuevo: number) => {
@@ -38,19 +58,39 @@ export default function CarruselBanners({ diapositivas, etiquetas, className = "
     setIndice((nuevo + total) % total);
   };
 
-  useEffect(() => {
-    if (encima || detenido || total < 2) return;
-    const temporizador = setTimeout(() => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      setIndice((i) => (i + 1) % total);
-    }, INTERVALO_MS);
-    return () => clearTimeout(temporizador);
-  }, [indice, encima, detenido, total]);
-
-  // La barra del indicador actual se llena solo mientras el carrusel corre de verdad.
+  // Corre solo si nadie lo detuvo y el mouse o el foco no están encima.
   const corriendo = !encima && !detenido && total > 1;
 
+  // Diapositiva nueva: el reloj vuelve a cero.
+  useEffect(() => {
+    transcurrido.current = 0;
+  }, [indice]);
+
+  // EL reloj del carrusel: cuenta el tiempo de la diapositiva, llena la barra con ese mismo valor y, al llegar a
+  // INTERVALO_MS, pasa a la siguiente. Al pausar se detiene y guarda lo que llevaba. Con movimiento reducido no corre
+  // (como antes: no pasa solo).
+  useEffect(() => {
+    if (!corriendo || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const base = transcurrido.current;
+    const inicio = performance.now();
+    let cuadro = requestAnimationFrame(function paso(ahora) {
+      const t = base + Math.max(0, ahora - inicio);
+      transcurrido.current = t;
+      if (barra.current) barra.current.style.transform = `scaleX(${Math.min(1, t / INTERVALO_MS)})`;
+      if (t >= INTERVALO_MS) {
+        setIndice((i) => (i + 1) % total);
+        return;
+      }
+      cuadro = requestAnimationFrame(paso);
+    });
+    return () => cancelAnimationFrame(cuadro);
+  }, [indice, corriendo, total]);
+
   if (total === 0) return null;
+
+  /** Posición de cada estación en la cinta (% del ancho de la regla). */
+  const posicion = (i: number) => 2 + (i * 96) / total;
+  const finAvance = indice < total - 1 ? posicion(indice + 1) : 100;
 
   return (
     <section
@@ -99,42 +139,62 @@ export default function CarruselBanners({ diapositivas, etiquetas, className = "
             <ChevronRight className="size-5" />
           </button>
 
-          {/* Abajo a la derecha para no tapar el título ni el botón del banner. Desde `md`: botón de pausa y una barra
-              por diapositiva que se llena mientras dura. En el teléfono (pedido de persona A): solo puntos pequeños en
-              la esquina, sin pausa ni fondo; el actual en rojo. Deslizar o tocar un punto lo detiene igual. */}
-          <div className="absolute right-2 bottom-2 z-20 flex items-center md:right-3 md:bottom-3 md:gap-0.5 md:rounded-chip md:bg-pico-azul-oscuro/50 md:px-1.5 md:backdrop-blur-sm">
+          {/* Cinta métrica a lo ancho del borde de abajo (64px; 48px en el teléfono). La franja no recibe toques (el
+              banner de debajo sigue siendo su enlace); solo las estaciones y la pausa. */}
+          <div
+            className={`${plexMono.className} pointer-events-none absolute inset-x-0 bottom-0 z-20 flex h-12 items-end gap-2 bg-gradient-to-t from-pico-azul-oscuro/95 to-transparent px-4 md:h-16 md:gap-3 md:px-6`}
+          >
+            <div className="relative h-full flex-1">
+              {/* Regla: línea base con las marcas. */}
+              <span className="absolute inset-x-0 bottom-[22px] h-[14px] border-b border-pico-blanco/40" style={MARCAS_CINTA} aria-hidden />
+
+              {/* Avance: crece de la estación activa a la siguiente (o al final en la última) con el reloj de arriba. */}
+              <span
+                key={indice}
+                ref={barra}
+                className="absolute bottom-[21px] h-[3px] origin-left rounded-full bg-amarillo-obra shadow-[0_0_8px_color-mix(in_srgb,var(--color-amarillo-obra)_70%,transparent)] motion-reduce:hidden"
+                style={{ left: `${posicion(indice)}%`, width: `${finAvance - posicion(indice)}%`, transform: "scaleX(0)" }}
+                aria-hidden
+              />
+
+              {/* Puntero rojo sobre la estación activa; se desliza a la nueva en 0,7 s. */}
+              <span
+                className="absolute bottom-[38px] h-0 w-0 -translate-x-1/2 border-x-[6px] border-t-[8px] border-x-transparent border-t-pico-rojo transition-[left] duration-700 ease-(--curva-suave) motion-reduce:transition-none"
+                style={{ left: `${posicion(indice)}%` }}
+                aria-hidden
+              />
+
+              {/* Estaciones: "01 PINTURAS" (en el teléfono, solo el número). */}
+              {diapositivas.map((_, i) => {
+                const activa = i === indice;
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => ir(i)}
+                    aria-label={`Ir al banner ${i + 1}`}
+                    aria-current={activa ? "true" : undefined}
+                    className={`pointer-events-auto absolute bottom-0 flex h-[22px] items-center truncate text-[11px] leading-none tracking-[.12em] uppercase transition-colors ${
+                      activa ? "text-pico-blanco" : "text-pico-blanco/60 hover:text-pico-blanco"
+                    } ${claseFoco}`}
+                    style={{ left: `${posicion(i)}%`, maxWidth: `${96 / total}%` }}
+                  >
+                    <span className={activa ? "text-amarillo-obra" : ""}>{String(i + 1).padStart(2, "0")}</span>
+                    <span className="hidden truncate md:inline">&nbsp;{nombres[i] ?? ""}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Pausa, al extremo derecho de la regla. */}
             <button
               type="button"
               onClick={() => setDetenido((d) => !d)}
-              className={`hidden size-8 items-center justify-center rounded-chip text-pico-blanco md:flex ${claseFoco}`}
+              className={`pointer-events-auto mb-1 flex size-8 shrink-0 items-center justify-center rounded-chip text-pico-blanco ring-1 ring-pico-blanco/30 transition-colors hover:bg-pico-blanco/15 md:mb-2 ${claseFoco}`}
               aria-label={detenido ? "Reanudar carrusel" : "Pausar carrusel"}
             >
               {detenido ? <Play className="size-3.5" /> : <Pause className="size-3.5" />}
             </button>
-            {diapositivas.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => ir(i)}
-                aria-label={`Ir al banner ${i + 1}`}
-                aria-current={i === indice ? "true" : undefined}
-                className={`group/punto flex h-6 w-5 items-center justify-center rounded-chip md:h-8 md:w-9 ${claseFoco}`}
-              >
-                <span
-                  className={`relative size-1.5 overflow-hidden rounded-chip shadow-[0_0_3px_rgb(0_0_0/0.45)] transition-colors md:h-1 md:w-7 md:bg-pico-blanco/30 md:shadow-none md:group-hover/punto:bg-pico-blanco/50 ${
-                    i === indice ? "bg-pico-rojo" : "bg-pico-blanco/85"
-                  }`}
-                >
-                  {i === indice && (
-                    <span
-                      key={`${indice}-${corriendo}`}
-                      className={`absolute inset-0 hidden origin-left rounded-chip bg-pico-rojo md:block ${corriendo ? "motion-safe:animate-progreso" : ""}`}
-                      style={{ animationDuration: `${INTERVALO_MS}ms` }}
-                    />
-                  )}
-                </span>
-              </button>
-            ))}
           </div>
         </>
       )}

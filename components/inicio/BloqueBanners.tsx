@@ -1,4 +1,4 @@
-import { BannerCentral, tituloCentral } from "./bannersPorCategoria";
+import { BannerCentral, nombreDe, tituloCentral } from "./bannersPorCategoria";
 import CarruselBanners from "./CarruselBanners";
 
 type Props = {
@@ -18,6 +18,7 @@ export default function BloqueBanners({ categorias }: Props) {
     <CarruselBanners
       className="aspect-[16/10] shadow-tarjeta-hover md:aspect-[2/1] lg:aspect-[3/1] 2xl:aspect-[10/3]"
       etiquetas={categorias.map(tituloCentral)}
+      nombres={categorias.map(nombreDe)}
       diapositivas={categorias.map((slug, i) => (
         <BannerCentral key={slug} slug={slug} prioritario={i === 0} />
       ))}
