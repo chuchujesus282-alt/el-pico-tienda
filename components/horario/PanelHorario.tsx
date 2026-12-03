@@ -1,19 +1,14 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import { plexMono } from "@/components/tarjetas-categoria/fuentes";
-import PanelPlano from "@/components/ui/PanelPlano";
+import PanelPlano, { EtiquetaPanel } from "@/components/ui/PanelPlano";
 import { FIN_REGLA, INICIO_REGLA, SEMANA_TIPO, enRegla, franjaCorta, jornadaHoy, semanaActual } from "@/lib/jornada";
 import styles from "./PanelHorario.module.css";
+import PuntoEstado from "./PuntoEstado";
+import { useMinuto } from "./useMinuto";
 
-// Como HorarioEnVivo: la hora es la del navegador (en Caracas, lib/horario.ts), se revisa cada 30 s y el texto
-// cambia cada minuto. En el servidor no se sabe la hora: se dibuja el panel sin estado y la semana de siempre.
-function suscribir(avisar: () => void) {
-  const id = setInterval(avisar, 30_000);
-  return () => clearInterval(id);
-}
-const minutoActual = () => Math.floor(Date.now() / 60_000);
-const enServidor = () => null;
+// Como HorarioEnVivo: la hora es la del navegador (en Caracas, lib/horario.ts) y el texto cambia cada minuto
+// (useMinuto). En el servidor no se sabe la hora: se dibuja el panel sin estado y la semana de siempre.
 
 /** Marcas de la regla: una por cuarto de hora de 6:00 a 20:00; las de hora entera, largas. */
 const MARCAS = Array.from({ length: (FIN_REGLA - INICIO_REGLA) / 15 + 1 }, (_, i) => INICIO_REGLA + i * 15);
@@ -27,18 +22,14 @@ const mono = plexMono.className;
  * 20:00) y la semana. Todo sale de lib/horario.ts a través de lib/jornada.ts (nada escrito a mano aquí).
  */
 export default function PanelHorario() {
-  const minuto = useSyncExternalStore(suscribir, minutoActual, enServidor);
-  const ahora = minuto === null ? null : new Date(minuto * 60_000);
+  const ahora = useMinuto();
   const jornada = ahora ? jornadaHoy(ahora) : null;
   const semana = ahora ? semanaActual(ahora) : SEMANA_TIPO;
   const ahoraEnRegla = jornada && jornada.minutos >= INICIO_REGLA && jornada.minutos <= FIN_REGLA ? jornada.minutos : null;
 
   return (
     <PanelPlano aria-label="Horario de hoy y de la semana">
-      <p className={`${mono} text-[11px] leading-none tracking-[.18em]`}>
-        <span className="text-amarillo-obra">01</span>
-        <span className="text-pico-blanco/60"> / HORARIO · CARACAS UTC−4</span>
-      </p>
+      <EtiquetaPanel numero="01" texto="HORARIO · CARACAS UTC−4" />
 
       {/* Título y subtítulo: solo en el navegador (dependen de la hora); el alto queda reservado. Sin role="status":
           la tabla de abajo (HorarioEnVivo) ya anuncia "Abierto/Cerrado ahora". */}
@@ -46,7 +37,7 @@ export default function PanelHorario() {
         {jornada && (
           <>
             <h2 className="flex items-center gap-3 text-[34px] leading-tight font-bold">
-              <span className={`${styles.punto} ${jornada.abierta ? "text-estado-abierto-claro" : "text-pico-rojo"}`} aria-hidden />
+              <PuntoEstado abierta={jornada.abierta} />
               {jornada.abierta ? "Abierto ahora" : "Cerrado ahora"}
             </h2>
             <p className="mt-1 text-[14.5px] text-pico-blanco/80">{jornada.subtitulo}</p>

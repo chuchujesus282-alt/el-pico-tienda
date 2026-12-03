@@ -24,6 +24,9 @@
   --color-estado-abierto: #15803d;
   /* El mismo "abierto" sobre fondo oscuro (el de arriba casi no se ve sobre pico-azul): punto del panel de /horario. */
   --color-estado-abierto-claro: #22c55e;
+  /* Verde de WhatsApp (botón principal de /contacto) y el verde muy oscuro del texto encima (≥7:1). */
+  --color-whatsapp: #25d366;
+  --color-whatsapp-texto: #053b1c;
 
   /* Amarillo industrial (era la placa del antiguo banner de herramientas; hoy la usa la placa de "Trabaja VISIBLE"): el de la señalización de
      obra. Solo para esa placa y su franja de seguridad; el texto encima va en azul marino (≥4,5:1). */

@@ -43,6 +43,8 @@ export type Jornada = {
   franja: Franja;
   /** Hora actual en Caracas, en minutos desde la medianoche. */
   minutos: number;
+  /** Minutos que faltan para cerrar (si está abierta) o para abrir (si está cerrada). */
+  faltan: number;
   /** "Hoy de 8:00 a. m. a 5:00 p. m. · cierra en 3 h 10 min" */
   subtitulo: string;
 };
@@ -65,6 +67,7 @@ export function jornadaHoy(ahora: Date): Jornada {
     abierta,
     franja,
     minutos: hoy.minutos,
+    faltan,
     subtitulo: `Hoy de ${formatearFranja(franja)} · ${abierta ? "cierra" : "abre"} en ${duracion(faltan)}`,
   };
 }

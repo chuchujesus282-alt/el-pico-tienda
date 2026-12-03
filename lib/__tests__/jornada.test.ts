@@ -41,6 +41,7 @@ describe("jornadaHoy", () => {
   it("después de cerrar: cuenta hasta la apertura de mañana", () => {
     const j = jornadaHoy(caracas("2026-12-02", "19:08"));
     expect(j.abierta).toBe(false);
+    expect(j.faltan).toBe(772);
     expect(j.subtitulo).toBe("Hoy de 8:00 a. m. a 5:00 p. m. · abre en 12 h 52 min");
   });
   it("sábado en la noche: el domingo abre a las 9:00", () => {

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, Clock, MapPin } from "lucide-react";
+import AccesosContacto from "@/components/contacto/AccesosContacto";
+import PanelContacto from "@/components/contacto/PanelContacto";
 import Boton from "@/components/ui/Boton";
 import Contenedor from "@/components/ui/Contenedor";
 import EncabezadoPagina from "@/components/ui/EncabezadoPagina";
@@ -47,6 +49,9 @@ function Dato({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
+/** El mismo enlace de WhatsApp en el panel de arriba y en la fila de la lista. */
+const WHATSAPP = enlaceWhatsApp("¡Hola, El Pico! Tengo una pregunta.");
+
 export default function PaginaContacto() {
   const { correo, telefonos } = CONTACTO;
 
@@ -58,7 +63,13 @@ export default function PaginaContacto() {
         ruta={[{ texto: "Contacto" }]}
         icono={IconoTelefono}
       />
-      <Contenedor className="py-6 md:py-10">
+      <Contenedor className="space-y-8 py-6 md:space-y-10 md:py-10">
+        {/* Panel principal y accesos rápidos, encima de la lista de siempre. En el teléfono, uno debajo del otro. */}
+        <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2 md:gap-6">
+          <PanelContacto whatsapp={WHATSAPP} />
+          <AccesosContacto />
+        </div>
+
         <div className="mx-auto max-w-2xl space-y-6">
           <ul className="overflow-hidden rounded-tarjeta border border-gris-borde bg-pico-blanco shadow-tarjeta">
             <Fila
@@ -66,7 +77,7 @@ export default function PaginaContacto() {
               titulo="WhatsApp"
               detalle="La forma más rápida. Te respondemos en horario de tienda."
             >
-              <Boton href={enlaceWhatsApp("¡Hola, El Pico! Tengo una pregunta.")} target="_blank" rel="noopener noreferrer">
+              <Boton href={WHATSAPP} target="_blank" rel="noopener noreferrer">
                 <IconoMensaje className="size-5" />
                 Escríbenos
               </Boton>

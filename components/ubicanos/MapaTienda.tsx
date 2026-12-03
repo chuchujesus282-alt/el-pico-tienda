@@ -4,16 +4,12 @@ import { useCallback, useState } from "react";
 import { ArrowUp, Hand, Minus, Plus } from "lucide-react";
 import { Montanas } from "@/components/layout/Logo";
 import { plexMono } from "@/components/tarjetas-categoria/fuentes";
-import { TIENDA } from "@/lib/tienda";
+import { TIENDA, partesDireccion } from "@/lib/tienda";
 import styles from "./MapaTienda.module.css";
 import SelectorMapas from "./SelectorMapas";
 
-// Etiqueta de ubicación del mapa, sacada de TIENDA (lib/tienda.ts, el único lugar de la dirección):
-// "Carretera Petare–Santa Lucía, km 6" → km "km 6" y vía; "Sector El Limoncito, Fila de Mariches" → "Fila de Mariches";
-// "Caracas 1073, estado Miranda" → "Miranda". Se muestran en mayúsculas.
-const [VIA, KM = ""] = TIENDA.direccion[0].split(", ");
-const SECTOR = TIENDA.direccion[1].split(", ").at(-1) ?? "";
-const ESTADO = TIENDA.ciudad.split("estado ").at(-1) ?? "";
+// Etiqueta de ubicación del mapa, sacada de lib/tienda.ts (el único lugar de la dirección); se muestra en mayúsculas.
+const { via: VIA, km: KM, sector: SECTOR, estado: ESTADO } = partesDireccion();
 
 /** Pastilla oscura de texto técnico sobre el mapa (norte y etiqueta de ubicación). */
 const clasePastilla = `${plexMono.className} pointer-events-none absolute z-20 rounded-chip bg-pico-azul-oscuro/80 px-3 py-1.5 text-[10.5px] leading-[1.45] text-pico-blanco uppercase`;

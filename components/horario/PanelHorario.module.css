@@ -1,36 +1,9 @@
 /*
  * Panel de jornada de /horario (dentro de PanelPlano). Colores: solo tokens de globals.css (sin hex).
- * Con "reducir movimiento": sin latido, sin barra que crece y sin barras que bajan (todo aparece quieto).
+ * Con "reducir movimiento": sin barra que crece y sin barras que bajan (todo aparece quieto; el latido, en PuntoEstado).
  */
 
-/* Punto que late delante de "Abierto/Cerrado ahora": un anillo que crece y se desvanece cada 1,8 s. */
-.punto {
-  position: relative;
-  display: inline-block;
-  flex-shrink: 0;
-  width: 12px;
-  height: 12px;
-  border-radius: 9999px;
-  background: currentColor;
-}
-.punto::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 2px solid currentColor;
-  border-radius: 9999px;
-  animation: latido 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
-}
-@keyframes latido {
-  0% {
-    transform: scale(1);
-    opacity: 0.9;
-  }
-  100% {
-    transform: scale(2.8);
-    opacity: 0;
-  }
-}
+/* El punto que late está en PuntoEstado (lo comparte con el panel de /contacto). */
 
 /* Regla del día (6:00 a 20:00): línea base, marcas, barra de hoy y "AHORA". */
 .regla {
@@ -130,9 +103,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .punto::after {
-    display: none;
-  }
   .barraHoy,
   .barraDia {
     animation: none;

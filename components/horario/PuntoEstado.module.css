@@ -1,0 +1,31 @@
+/* Punto que late de "abierto/cerrado": un anillo que crece y se desvanece cada 1,8 s. Sin latido con "reducir movimiento". */
+.punto {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: currentColor;
+}
+.punto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid currentColor;
+  border-radius: 9999px;
+  animation: latido 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+@keyframes latido {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .punto::after {
+    display: none;
+  }
+}

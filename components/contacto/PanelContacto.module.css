@@ -1,0 +1,70 @@
+/*
+ * Botón grande de WhatsApp del panel de /contacto. Colores: tokens de globals.css (sin hex).
+ * Un brillo diagonal lo recorre cada 3 s; con mouse, sube 2px con sombra verde suave. Con "reducir movimiento": sin
+ * brillo y sin subir.
+ */
+.whatsapp {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 52px;
+  padding: 0 1.5rem;
+  border-radius: 14px;
+  background: var(--color-whatsapp);
+  color: var(--color-whatsapp-texto);
+  font-size: 16px;
+  font-weight: 700;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.whatsapp:focus-visible {
+  outline: 2px solid var(--color-pico-blanco);
+  outline-offset: 3px;
+}
+
+/* Brillo diagonal: cruza en el primer 40 % de cada ciclo de 3 s y descansa el resto. */
+.whatsapp::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(
+    105deg,
+    transparent,
+    color-mix(in srgb, var(--color-pico-blanco) 55%, transparent),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  animation: brillo 3s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes brillo {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  40%,
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+@media (hover: hover) {
+  .whatsapp:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -10px color-mix(in srgb, var(--color-whatsapp) 70%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp::after {
+    display: none;
+  }
+  .whatsapp:hover {
+    transform: none;
+  }
+}

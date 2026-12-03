@@ -21,6 +21,21 @@ export const TIENDA = {
   googlePlaceId: "ChIJv1SRgrpXKowRj0RRuhF8vmM",
 } as const;
 
+/**
+ * La dirección en partes, para etiquetas cortas (mapa de /ubicanos, accesos de /contacto). Sale de los textos de
+ * arriba: "Carretera Petare–Santa Lucía, km 6" → vía y km; el final de la 2.ª línea → sector; "…estado Miranda" →
+ * estado. Si cambias el formato de esos textos, revisa esto.
+ */
+export function partesDireccion(): { via: string; km: string; sector: string; estado: string } {
+  const [via, km = ""] = TIENDA.direccion[0].split(", ");
+  return {
+    via,
+    km,
+    sector: TIENDA.direccion[1].split(", ").at(-1) ?? "",
+    estado: TIENDA.ciudad.split("estado ").at(-1) ?? "",
+  };
+}
+
 export type Telefono = {
   /** Para qué es ese número, ej. "Ventas", "Tienda", "Administración". */
   etiqueta: string;
