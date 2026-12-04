@@ -79,23 +79,6 @@
   pointer-events: none;
 }
 
-/* Bajo 1024px el círculo va al lado de los botones: en la tableta solo asoma la 1.ª cápsula y en el teléfono
-   ninguna (se meterían debajo de los botones); el siguiente crece igual desde su lugar. */
-@media (width < 64rem) {
-  .puesto2,
-  .puesto3,
-  .puesto4 {
-    opacity: 0;
-  }
-}
-@media (width < 48rem) {
-  .puesto1 {
-    opacity: 0;
-  }
-  .pildora {
-    padding: 4px 10px 5px;
-  }
-}
 
 .ilustracion {
   position: absolute;
@@ -207,6 +190,25 @@
   }
   to {
     transform: scaleX(1);
+  }
+}
+
+/* Bajo 1024px el afiche es una franja baja con un círculo chico: sin cápsulas, sin precio ni contador (sigue pasando
+   solo y todo el círculo lleva al producto) y la foto centrada en el círculo. Va al final para ganarles a las reglas
+   de arriba. */
+@media (width < 64rem) {
+  .puesto1,
+  .puesto2,
+  .puesto3,
+  .puesto4 {
+    opacity: 0;
+  }
+  .pildora,
+  .contador {
+    display: none;
+  }
+  .foto {
+    inset: 15%;
   }
 }
 

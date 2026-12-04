@@ -50,7 +50,9 @@ export default function AficheCategoria({ slug, nombre, total, hrefMasVendido, p
   const boton2 =
     afiche.boton.tipo === "calculadora" ? (
       <Link href={afiche.boton.href} className={`${estilos.boton} ${afiche.oscuro ? estilos.botonOscuro : estilos.botonClaro}`}>
-        {afiche.boton.texto}
+        {/* En el teléfono solo la primera palabra ("Calcular"): el botón va al lado del círculo. */}
+        {afiche.boton.texto.split(" ")[0]}
+        <span className={estilos.soloAncho}>{afiche.boton.texto.split(" ").slice(1).join(" ")}</span>
         <ArrowRight className="size-4" aria-hidden />
       </Link>
     ) : (
@@ -61,7 +63,7 @@ export default function AficheCategoria({ slug, nombre, total, hrefMasVendido, p
         className={`${estilos.boton} ${afiche.oscuro ? estilos.botonOscuro : estilos.botonClaro}`}
       >
         {/* En el teléfono solo "WhatsApp": el botón va al lado del círculo y no cabe la frase entera. */}
-        <span className={estilos.soloAncho}>Pregunta por&nbsp;</span>
+        <span className={estilos.soloAncho}>Pregunta por</span>
         WhatsApp
       </a>
     );
@@ -78,9 +80,15 @@ export default function AficheCategoria({ slug, nombre, total, hrefMasVendido, p
       <div className={estilos.texto}>
         <p className={`${plexMono.className} ${estilos.linea}`}>
           {afiche.numero && <span className={estilos.numero}>{afiche.numero}</span>}
-          <span>
-            Categoría{total !== null && <> · {miles.format(total)} productos</>}
-          </span>
+          {total === null ? (
+            <span>Categoría</span>
+          ) : (
+            <span>
+              {/* En el teléfono solo "2.713 productos": la línea va al lado del círculo y la lupa. */}
+              <span className={estilos.desdeTableta}>Categoría · </span>
+              {miles.format(total)} productos
+            </span>
+          )}
         </p>
         <h1 id="titulo-categoria" className={estilos.titulo}>
           {nombre}

@@ -1,24 +1,27 @@
 /* Afiche de la página de categoría (AficheCategoria.tsx). Los colores llegan como variables desde
    lib/afiches-categoria.ts (--af-fondo, --af-texto, --af-acento: siempre tokens de globals.css).
-   Bajo 1024px (teléfono y tableta): alto automático, texto arriba y el círculo de 200px abajo a la derecha, asomando
-   por el borde, con sus cápsulas a la izquierda. Desde 1024px: 330px de alto, texto a la izquierda y el círculo a la
-   derecha, centrado en vertical (260px a 40px del borde; 300px a 60px desde 1280px).
-   --c: diámetro del círculo (lo usa también CarruselCirculo). --reserva: lo que ocupan a la derecha el círculo y su
-   fila de cápsulas (que llega a 0.74 × --c a su izquierda), más el margen del texto: el título y la descripción nunca
-   lo pisan (el título se achica antes de partirse). */
+   Bajo 1024px (teléfono y tableta), una franja BAJA (pedido de persona B: "muchísimo más pequeño"; ~130px en el
+   teléfono): a la izquierda la línea "01 · CATEGORÍA · …", el nombre y los dos botones chicos en una fila; a la derecha
+   el círculo (100px; 150px en la tableta), centrado en vertical, sin precio ni contador. Sin descripción en el teléfono.
+   Desde 1024px: 330px de alto, texto a la izquierda y el círculo a la derecha, centrado en vertical (260px a 40px del
+   borde; 300px a 60px desde 1280px).
+   --c: diámetro del círculo (lo usa también CarruselCirculo). --reserva: lo que ocupan a la derecha el círculo (y desde
+   1024px su fila de cápsulas, que llega a 0.74 × --c a su izquierda), más el margen del texto: el título y la
+   descripción nunca lo pisan (el título se achica antes de partirse). */
 
 .afiche {
-  --reserva: 36px;
-  /* Teléfono: círculo chico (≈150px en 390px), a la derecha de los botones. */
-  --c: clamp(124px, 38vw, 176px);
+  --c: 100px;
+  /* 100cqw ya es el ancho sin el relleno: aquí solo el círculo y su margen. */
+  --reserva: calc(var(--c) + 24px);
   container-type: inline-size;
   position: relative;
   overflow: hidden;
-  border-radius: 24px;
+  border-radius: 20px;
   background: var(--af-fondo);
   color: var(--af-texto);
   box-shadow: var(--shadow-afiche);
-  padding: 18px 18px 16px;
+  padding: 14px 16px 18px;
+  min-height: calc(var(--c) + 32px);
 }
 
 .brillo {
@@ -36,13 +39,15 @@
 .linea {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 11px;
+  gap: 6px;
+  font-size: 9.5px;
   line-height: 1;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  /* La lupa del teléfono va arriba a la derecha. */
-  padding-right: 48px;
+  white-space: nowrap;
+  /* La lupa del teléfono va al final de esta línea, antes del círculo. */
+  max-width: calc(100cqw - var(--c) - 54px);
+  overflow: hidden;
 }
 .numero {
   padding: 3px 5px;
@@ -54,7 +59,7 @@
 }
 
 .titulo {
-  margin-top: 12px;
+  margin-top: 10px;
   font-weight: 700;
   line-height: 0.86;
   letter-spacing: -0.035em;
@@ -64,6 +69,8 @@
 }
 
 .descripcion {
+  /* En el teléfono no va: el afiche es una franja baja. */
+  display: none;
   margin-top: 12px;
   max-width: min(440px, 100cqw - var(--reserva));
   font-size: 14px;
@@ -72,26 +79,21 @@
   opacity: 0.82;
 }
 
-/* Teléfono: los dos botones apilados, del mismo ancho, a la izquierda del círculo; la columna mide lo mismo que el
-   círculo (y su contador), así el afiche queda parejo y compacto. */
+/* Teléfono: los dos botones chicos en una fila, a la izquierda del círculo. */
 .botones {
-  margin-top: 14px;
+  margin-top: 12px;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: stretch;
-  gap: 8px;
-  width: fit-content;
-  min-height: calc(var(--c) + 18px);
+  gap: 6px;
+  max-width: calc(100cqw - var(--c) - 6px);
 }
 .boton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 11px 14px;
-  border-radius: 12px;
-  font-size: 13px;
+  padding: 8px 9px;
+  border-radius: 9px;
+  font-size: min(12px, 3.5cqw);
   line-height: 1;
   font-weight: 600;
   white-space: nowrap;
@@ -122,28 +124,31 @@
   color: var(--af-texto);
 }
 
+/* Lupa del teléfono: chica, arriba, justo antes del círculo. */
 .lupa {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  top: 8px;
+  right: calc(var(--c) + 22px);
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 30px;
+  height: 30px;
   border-radius: 9999px;
   background: color-mix(in srgb, var(--color-pico-blanco) 18%, transparent);
   color: var(--af-texto);
 }
 
-/* Círculo: bajo 1024px, abajo a la derecha (al lado de los botones), con su contador debajo. */
+/* Círculo: bajo 1024px, a la derecha, centrado en vertical (sobre la franja de abajo). */
 .circulo {
   position: absolute;
   z-index: 2;
-  right: 18px;
-  bottom: 34px;
+  right: 14px;
+  top: calc(50% - 5px);
+  transform: translateY(-50%);
 }
-.soloAncho {
+.soloAncho,
+.desdeTableta {
   display: none;
 }
 
@@ -163,20 +168,33 @@
   background: repeating-linear-gradient(-45deg, var(--color-pico-azul-oscuro) 0 12px, transparent 12px 24px);
 }
 
-/* Tableta: el mismo orden del teléfono, con más aire y un título más grande. */
+/* Tableta: la misma franja, con círculo de 150px, título más grande y la descripción. */
 @media (width >= 48rem) {
   .afiche {
-    --reserva: 72px;
-    padding: 28px 36px 18px;
+    --c: 150px;
+    --reserva: calc(var(--c) + 36px);
+    padding: 22px 24px 24px;
   }
   .titulo {
     font-size: min(var(--af-titulo-tableta), calc((100cqw - var(--reserva)) / var(--af-em)));
   }
   .descripcion {
-    font-size: 16px;
+    display: block;
+    font-size: 15px;
+  }
+  .linea {
+    font-size: 10.5px;
+  }
+  .desdeTableta,
+  .soloAncho {
+    display: inline;
+  }
+  .boton {
+    padding: 10px 14px;
+    font-size: 13px;
   }
   .circulo {
-    right: 36px;
+    right: 24px;
   }
 }
 
@@ -186,10 +204,18 @@
     --derecha: 40px;
     --reserva: calc(48px + var(--derecha) + var(--c) * 1.74 + 24px);
     height: 330px;
+    min-height: 0;
+    border-radius: 28px;
     padding: 40px 0 0 48px;
   }
   .linea {
-    padding-right: 0;
+    max-width: none;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+  }
+  .descripcion {
+    display: block;
   }
   .titulo {
     margin-top: 14px;
@@ -204,12 +230,12 @@
     flex-direction: row;
     align-items: center;
     gap: 10px;
-    width: auto;
-    min-height: 0;
+    max-width: none;
   }
   .boton {
     gap: 6px;
     padding: 12px 18px;
+    border-radius: 12px;
     font-size: 14px;
   }
   .soloAncho {
