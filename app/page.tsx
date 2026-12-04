@@ -1,7 +1,6 @@
 import CarruselProductos from "@/components/producto/CarruselProductos";
 import TePuedeInteresar from "@/components/recomendaciones/TePuedeInteresar";
 import AvisoCatalogo from "@/components/inicio/AvisoCatalogo";
-import BarraTareas from "@/components/inicio/BarraTareas";
 import BloqueBanners from "@/components/inicio/BloqueBanners";
 import MarcasRepisa from "@/components/inicio/MarcasRepisa";
 import FranjaCalculadoras from "@/components/inicio/FranjaCalculadoras";
@@ -93,9 +92,8 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
         <h1 className="sr-only">Centro Ferretero El Pico</h1>
 
         <div className="motion-safe:animate-aparecer">
+          {/* La barra "¿Qué vas a hacer hoy?" (BarraTareas) se quitó del inicio (pedido de persona B, 2026-12-04). */}
           <BloqueBanners categorias={banners.central} />
-          {/* "¿Qué vas a hacer hoy?": debajo del carrusel, separada (ya no montada sobre su borde: pedido de persona B). */}
-          <BarraTareas className="mt-3 md:mt-6" />
         </div>
 
         {todos.length === 0 ? (
