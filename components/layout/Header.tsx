@@ -13,8 +13,10 @@ import MarcaDesplazamiento from "./MarcaDesplazamiento";
 /**
  * Arriba, la barra de estado (abierto/cerrado, dirección, tasa BCV, WhatsApp), que se va con la página. Debajo, el
  * header blanco con sombra-flota, fijo arriba al bajar:
- * - Desde 768px: logo, buscador (con sombra azul suave), "Entregar en", y a la derecha Calculadoras, Favoritos,
- *   Mi cuenta y el Carrito (botón rojo). Mide lo mismo que antes (--alto-header: 89px).
+ * - Desde 768px: logo, buscador (fondo `campo`, borde fino), "Entregar en" (camión en cuadrito amarillo claro), y a la
+ *   derecha Calculadoras, Favoritos y Mi cuenta (ícono en un cuadrito de 38px con el nombre debajo) y el Carrito
+ *   (botón rojo con "CARRITO" y el total). Íconos duotono de components/icons/IconosPico.tsx (rediseño del
+ *   2026-12-04). Mide lo mismo que antes (--alto-header: 89px).
  * - En el teléfono: UNA fila compacta (logo de 30px + "EL PICO", buscador de 36px y carrito de 38×36) y debajo una
  *   fila de chips deslizables ("Entregar en…" y las categorías), que se va con la página.
  * La tasa BCV ya no va en una píldora del header: está en la barra de estado.

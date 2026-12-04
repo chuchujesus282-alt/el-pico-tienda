@@ -25,7 +25,13 @@ Rebranding (logo nuevo): rojo del logo y azul marino de "CENTRO FERRETERO". Apli
 | `whatsapp-texto` | #053b1c | Texto sobre `whatsapp` (verde muy oscuro) |
 | `afiche-tornilleria` | #dfe6ee | Fondo del afiche de Tornillería (página de categoría) |
 | `afiche-vehiculos` | #2b3440 | Fondo del afiche de Vehículos (página de categoría) |
-| `gris-azulado` | #6a85a3 | Cantidad de cada pastilla de subcategoría bajo el afiche |
+| `gris-azulado` | #6a85a3 | Cantidad de cada pastilla de subcategoría bajo el afiche; "ENTREGAR EN" del header |
+| `campo` | #f2f6fa | Fondo del buscador del header y de los cuadritos de Calculadoras, Favoritos y Mi cuenta |
+| `campo-borde` | #dbe5ef | Borde fino del buscador y de "Entregar en" |
+| `amarillo-claro` | #fff6dc | Cuadrito del camión de "Entregar en" y hover/activo de los accesos del header |
+| `corazon-claro` | #fbd6d8 | Relleno del corazón duotono (Favoritos) |
+
+Íconos del header: duotono, en `components/icons/IconosPico.tsx` (línea `pico-azul` de 1.8 redondeada + un relleno de color).
 
 Sombras del afiche de categoría: `--shadow-afiche` (el bloque) y `--shadow-circulo` (el círculo blanco y sus cápsulas). Colores de cada afiche: `lib/afiches-categoria.ts`, siempre como `var(--color-…)`.
 

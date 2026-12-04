@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Search } from "lucide-react";
+import { IconoLupa } from "@/components/icons/IconosPico";
 import ImagenProducto from "@/components/producto/ImagenProducto";
 import Precio from "@/components/ui/Precio";
 import { descripcionProducto, tituloProducto } from "@/lib/formato";
@@ -117,19 +118,17 @@ export default function BuscadorConSugerencias({ className = "", compacto = fals
       <label htmlFor={idCampo} className="sr-only">
         Buscar productos
       </label>
-      {/* Compacto: el del header del teléfono (36px de alto, borde fino, botón chico), como en las apps de tiendas.
-          Los dos con una sombra azul suave debajo (rediseño). */}
+      {/* Compacto: el del header del teléfono (36px de alto, borde fino, botón chico), como en las apps de tiendas, con
+          una sombra azul suave. Grande (desde 768px, rediseño del 2026-12-04): fondo `campo`, borde fino `campo-borde`
+          (sin el borde grueso azul) y el botón "Buscar" azul pico. Los dos con la lupa de IconosPico. */}
       <div
-        className={`group flex items-center rounded-chip bg-pico-blanco shadow-[0_8px_20px_-14px_color-mix(in_srgb,var(--color-pico-azul)_75%,transparent)] transition-shadow duration-200 focus-within:ring-4 focus-within:ring-pico-azul/20 ${
+        className={`group flex items-center transition-shadow duration-200 focus-within:ring-4 focus-within:ring-pico-azul/20 ${
           compacto
-            ? "h-9 border border-pico-azul/20 pr-1 pl-3"
-            : "h-12 border-2 border-pico-azul pr-1 pl-5 focus-within:shadow-tarjeta-hover"
+            ? "h-9 rounded-chip border border-pico-azul/20 bg-pico-blanco pr-1 pl-3 shadow-[0_8px_20px_-14px_color-mix(in_srgb,var(--color-pico-azul)_75%,transparent)]"
+            : "h-[46px] gap-2.5 rounded-[14px] border-[1.5px] border-campo-borde bg-campo pr-1.5 pl-3.5 focus-within:bg-pico-blanco"
         }`}
       >
-        <Search
-          className="mr-2 size-4 shrink-0 text-gris-texto transition-colors group-focus-within:text-pico-azul"
-          aria-hidden
-        />
+        <IconoLupa className={`shrink-0 ${compacto ? "mr-2 size-4" : "size-5"}`} />
         <input
           id={idCampo}
           name="q"
@@ -153,15 +152,17 @@ export default function BuscadorConSugerencias({ className = "", compacto = fals
         />
         <button
           type="submit"
-          className={`group/buscar area-tactil flex cursor-pointer items-center justify-center gap-2 rounded-chip bg-pico-azul text-sm font-semibold text-pico-blanco transition duration-200 hover:bg-pico-rojo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul ${
-            compacto ? "size-7" : "h-9 px-3 md:px-5"
+          className={`group/buscar area-tactil flex cursor-pointer items-center justify-center gap-2 bg-pico-azul font-semibold text-pico-blanco transition duration-200 hover:bg-pico-azul-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul ${
+            compacto ? "size-7 rounded-chip text-sm" : "h-[34px] rounded-[10px] px-4 text-[13.5px]"
           }`}
         >
-          <Search
-            className="size-4 transition-transform duration-300 motion-safe:group-hover/buscar:scale-110 motion-safe:group-hover/buscar:-rotate-12"
-            aria-hidden
-          />
-          <span className="sr-only md:not-sr-only">Buscar</span>
+          {compacto && (
+            <Search
+              className="size-4 transition-transform duration-300 motion-safe:group-hover/buscar:scale-110 motion-safe:group-hover/buscar:-rotate-12"
+              aria-hidden
+            />
+          )}
+          <span className={compacto ? "sr-only" : ""}>Buscar</span>
         </button>
       </div>
 

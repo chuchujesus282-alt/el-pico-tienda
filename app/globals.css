@@ -58,6 +58,12 @@
   --color-afiche-vehiculos: #2b3440;
   /* Cantidad de productos de cada pastilla de subcategoría bajo el afiche (gris azulado, más suave que gris-texto). */
   --color-gris-azulado: #6a85a3;
+  /* Cabecera (desde 768px) e íconos duotono (components/icons/IconosPico.tsx): fondo del buscador y de los cuadritos
+     de los accesos, su borde, el amarillo claro del hover y de "Entregar en", y el rosado del corazón. */
+  --color-campo: #f2f6fa;
+  --color-campo-borde: #dbe5ef;
+  --color-amarillo-claro: #fff6dc;
+  --color-corazon-claro: #fbd6d8;
 
   /* Amarillo industrial (era la placa del antiguo banner de herramientas; hoy la usa la placa de "Trabaja VISIBLE"): el de la señalización de
      obra. Solo para esa placa y su franja de seguridad; el texto encima va en azul marino (≥4,5:1). */

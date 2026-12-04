@@ -1,14 +1,18 @@
-// Estilo de los accesos de la derecha del header (Calculadoras, Favoritos, Mi cuenta, Carrito): UN solo lugar para que
-// los cuatro se vean igual. Si agregas otro acceso al header, usa claseAccionHeader().
-// - Al pasar el mouse: un tono suave del azul de la marca. (Desde el rediseño, el Carrito es el botón rojo de
-//   BotonCarrito y no usa esta clase.)
-// - En su página (Calculadoras y Favoritos): azul marino con letra blanca, como la pestaña activa de la barra inferior.
+// Estilo de los accesos de la derecha del header (Calculadoras, Favoritos, Mi cuenta): UN solo lugar para que los
+// tres se vean igual. Si agregas otro acceso al header, usa claseAccionHeader() y claseCuadritoHeader().
+// Rediseño del 2026-12-04: el ícono (components/icons/IconosPico.tsx) va arriba dentro de un cuadrito de 38px
+// (`campo`, radio 12px) y el nombre debajo en 12px (desde 1024px; antes, solo para lectores de pantalla). Al pasar el
+// mouse, el cuadrito se pone amarillo claro y sube 2px. En su página (Calculadoras y Favoritos) el cuadrito queda
+// amarillo claro con un borde amarillo. El Carrito es el botón rojo de BotonCarrito y no usa estas clases.
 
-const BASE =
-  "group grupo-icono items-center gap-2 rounded-boton p-2.5 text-sm font-semibold cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul";
+export function claseAccionHeader(): string {
+  return "group relative flex flex-col items-center gap-[3px] rounded-[12px] px-2 text-[12px] leading-none font-semibold text-pico-azul cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul";
+}
 
-export function claseAccionHeader(activo = false): string {
-  return `${BASE} ${activo ? "bg-pico-azul text-pico-blanco hover:bg-pico-azul-oscuro" : "text-pico-azul hover:bg-pico-azul/8"}`;
+export function claseCuadritoHeader(activo = false): string {
+  return `grid size-[38px] place-items-center rounded-[12px] transition duration-200 group-hover:bg-amarillo-claro motion-safe:group-hover:-translate-y-0.5 ${
+    activo ? "bg-amarillo-claro ring-1 ring-amarillo-obra" : "bg-campo"
+  }`;
 }
 
 /** ¿La página actual es esa sección (o una de sus páginas)? Ej.: "/calculadoras/bloques" está en "/calculadoras". */

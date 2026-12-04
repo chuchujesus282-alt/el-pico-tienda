@@ -2,11 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { claseAccionHeader, estaEn } from "@/components/layout/accionHeader";
-import IconoCorazon from "@/components/icons/pico/IconoCorazon";
+import { IconoFavorito } from "@/components/icons/IconosPico";
+import { claseAccionHeader, claseCuadritoHeader, estaEn } from "@/components/layout/accionHeader";
+import { plexMono } from "@/components/tarjetas-categoria/fuentes";
 import { useFavoritos } from "./almacenFavoritos";
 
-/** "Favoritos" del header (desde 768px; en el teléfono está en la barra inferior), con su contador rojo. En /favoritos queda marcado. */
+/**
+ * "Favoritos" del header (desde 768px; en el teléfono está en la barra inferior): corazón en su cuadrito y, si hay
+ * favoritos, una burbuja roja con la cantidad real (useFavoritos). En /favoritos queda marcado.
+ */
 export default function EnlaceFavoritos({ className = "" }: { className?: string }) {
   const { cantidad } = useFavoritos();
   const activo = estaEn(usePathname(), "/favoritos");
@@ -15,19 +19,19 @@ export default function EnlaceFavoritos({ className = "" }: { className?: string
       href="/favoritos"
       aria-label={`Favoritos (${cantidad} ${cantidad === 1 ? "producto" : "productos"})`}
       aria-current={activo ? "page" : undefined}
-      className={`${claseAccionHeader(activo)} ${className}`}
+      className={`${claseAccionHeader()} ${className}`}
     >
-      <span className="relative">
-        <IconoCorazon className="size-7" />
-        {cantidad > 0 && (
-          <span
-            key={cantidad}
-            className="absolute -top-2 -right-2.5 flex min-w-5 items-center justify-center rounded-chip bg-pico-rojo px-1 text-[11px] leading-5 font-bold text-pico-blanco tabular-nums ring-2 ring-pico-blanco motion-safe:animate-latido"
-          >
-            {cantidad > 99 ? "99+" : cantidad}
-          </span>
-        )}
+      <span className={claseCuadritoHeader(activo)}>
+        <IconoFavorito className="size-6" />
       </span>
+      {cantidad > 0 && (
+        <span
+          key={cantidad}
+          className={`${plexMono.className} absolute -top-1 right-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-chip border-2 border-pico-blanco bg-pico-rojo px-1 text-[10px] font-semibold text-pico-blanco tabular-nums motion-safe:animate-latido`}
+        >
+          {cantidad > 99 ? "99+" : cantidad}
+        </span>
+      )}
       <span className="hidden lg:inline">Favoritos</span>
     </Link>
   );

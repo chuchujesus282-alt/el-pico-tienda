@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import IconoCarrito from "@/components/icons/pico/IconoCarrito";
+import { IconoCarritoBlanco } from "@/components/icons/IconosPico";
+import { plexMono } from "@/components/tarjetas-categoria/fuentes";
+import Precio from "@/components/ui/Precio";
 import BotonCarritoFlotante from "@/components/carrito/BotonCarritoFlotante";
 import { useCarrito } from "@/components/carrito/ProveedorCarrito";
 import BotonSubir from "./BotonSubir";
 
 export default function BotonCarrito() {
-  const { cantidadTotal, abrir } = useCarrito();
+  const { cantidadTotal, total, abrir } = useCarrito();
   const boton = useRef<HTMLButtonElement>(null);
   const [enVista, setEnVista] = useState(true);
 
@@ -26,25 +28,28 @@ export default function BotonCarrito() {
         ref={boton}
         type="button"
         onClick={abrir}
-        // Botón rojo con sombra roja (rediseño). En el teléfono, 38×36 en la fila compacta del header (abrir() lleva
-        // a /carrito, como la pestaña de la barra inferior); desde 768px, con el texto "Carrito" desde 1024px.
-        className="group grupo-icono flex h-9 w-[38px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-boton bg-pico-rojo text-sm font-semibold text-pico-blanco shadow-[0_10px_20px_-10px_color-mix(in_srgb,var(--color-pico-rojo)_80%,transparent)] transition-colors duration-200 [--icono-acento:var(--color-pico-blanco)] hover:bg-pico-rojo-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul md:h-11 md:w-auto md:px-3 lg:px-4"
+        // Botón rojo con sombra roja. En el teléfono, 38×36 en la fila compacta del header (abrir() lleva a /carrito,
+        // como la pestaña de la barra inferior). Desde 768px (rediseño del 2026-12-04): el carrito en un cuadrito blanco
+        // translúcido con la burbuja amarilla de la cantidad y, desde 1024px, "CARRITO" y el total real en $.
+        className="group flex h-9 w-[38px] shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-boton bg-pico-rojo text-pico-blanco shadow-[0_10px_20px_-10px_color-mix(in_srgb,var(--color-pico-rojo)_80%,transparent)] transition-colors duration-200 hover:bg-pico-rojo-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul md:h-[50px] md:w-auto md:rounded-[14px] md:py-2 md:pr-2 md:pl-2 lg:pr-3.5 lg:pl-2.5"
         aria-label={`Abrir carrito (${cantidadTotal} ${cantidadTotal === 1 ? "producto" : "productos"})`}
       >
-        <span className="relative" data-destino-carrito>
-          <IconoCarrito className="size-5 md:size-6" />
+        <span className="relative grid place-items-center md:size-[34px] md:rounded-[10px] md:bg-pico-blanco/15" data-destino-carrito>
+          <IconoCarritoBlanco className="size-5 md:size-[22px]" />
           {cantidadTotal > 0 && (
-            // key: cada vez que cambia la cantidad, el contador vuelve a montarse y "late". Blanco con número rojo
-            // (sobre el botón rojo).
+            // key: cada vez que cambia la cantidad, la burbuja vuelve a montarse y "late". Amarilla con número azul.
             <span
               key={cantidadTotal}
-              className="absolute -top-2.5 -right-3 flex min-w-5 items-center justify-center rounded-chip bg-pico-blanco px-1 text-[11px] leading-5 font-bold text-pico-rojo tabular-nums ring-2 ring-pico-rojo motion-safe:animate-latido"
+              className={`${plexMono.className} absolute -top-2.5 -right-3 flex h-[18px] min-w-[18px] items-center justify-center rounded-chip bg-amarillo-obra px-1 text-[10px] font-semibold text-pico-azul-oscuro tabular-nums motion-safe:animate-latido md:-top-1.5 md:-right-1.5`}
             >
               <span className="numero-rodante">{cantidadTotal > 99 ? "99+" : cantidadTotal}</span>
             </span>
           )}
         </span>
-        <span className="hidden lg:inline">Carrito</span>
+        <span className="hidden text-left lg:block" aria-hidden>
+          <span className={`${plexMono.className} block text-[9.5px] leading-none tracking-[0.12em] opacity-80`}>CARRITO</span>
+          <Precio valor={total} className="mt-[3px] block text-[15px]! leading-none text-pico-blanco! tabular-nums" />
+        </span>
       </button>
       <BotonSubir visible={!enVista} />
       <BotonCarritoFlotante visible={!enVista} />

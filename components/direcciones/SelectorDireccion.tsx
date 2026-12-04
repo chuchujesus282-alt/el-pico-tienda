@@ -6,6 +6,8 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { Check, ChevronDown, MapPinPlus, X } from "lucide-react";
 import IconoUbicacion from "@/components/icons/pico/IconoUbicacion";
+import { IconoEntrega } from "@/components/icons/IconosPico";
+import { plexMono } from "@/components/tarjetas-categoria/fuentes";
 import Boton from "@/components/ui/Boton";
 import { useDirecciones } from "./almacenDirecciones";
 
@@ -80,7 +82,10 @@ export default function SelectorDireccion({
           aria-label={nombre ? `Entregar en ${nombre}. Cambiar dirección` : "Elegir dirección de entrega"}
           className={`flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-chip bg-pico-azul px-3 text-[11.5px] font-semibold whitespace-nowrap text-pico-blanco focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul ${className}`}
         >
-          <IconoUbicacion className="size-4" />
+          {/* Teléfono: el mismo chip de siempre; solo cambió el ícono (el camión de IconosPico, en su cuadrito). */}
+          <span className="-ml-1.5 grid size-5 place-items-center rounded-chip bg-amarillo-claro">
+            <IconoEntrega className="size-4" />
+          </span>
           <span className="max-w-36 truncate">Entregar en {nombre ?? "…"}</span>
           <ChevronDown className={`size-3.5 shrink-0 transition-transform duration-300 ${abierto ? "rotate-180" : ""}`} aria-hidden />
         </button>
@@ -92,35 +97,24 @@ export default function SelectorDireccion({
         aria-haspopup="dialog"
         aria-expanded={abierto}
         aria-label={nombre ? `Entregar en ${nombre}. Cambiar dirección` : "Elegir dirección de entrega"}
-        className={`group/dir grupo-icono flex h-12 shrink-0 cursor-pointer items-center gap-2.5 rounded-chip border-2 border-gris-borde bg-pico-blanco p-1.5 shadow-tarjeta transition duration-200 hover:border-pico-azul/25 hover:shadow-tarjeta-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul 2xl:pr-4 ${className}`}
+        // Rediseño del 2026-12-04: blanco con borde fino, el camión (IconosPico) en un cuadrito amarillo claro y, desde
+        // 1280px, "ENTREGAR EN" en mono y la dirección con una flechita roja. Sin el punto rojo de antes.
+        className={`group/dir flex h-[46px] shrink-0 cursor-pointer items-center gap-2.5 rounded-[14px] border-[1.5px] border-campo-borde bg-pico-blanco p-1.5 transition duration-200 hover:border-pico-azul/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul xl:pr-3.5 ${className}`}
       >
-        {/* Placa azul clara con el pin; al pasar el mouse (o abierta) se vuelve azul marino y el pin da un saltito. */}
-        <span
-          className={`relative flex size-9 shrink-0 items-center justify-center rounded-chip ring-1 transition-colors duration-300 ${
-            abierto
-              ? "bg-pico-azul text-pico-blanco ring-pico-azul"
-              : "bg-gradient-to-b from-pico-azul-claro to-pico-blanco text-pico-azul ring-pico-azul/15 group-hover/dir:bg-pico-azul group-hover/dir:from-pico-azul group-hover/dir:to-pico-azul group-hover/dir:text-pico-blanco"
-          }`}
-        >
-          <IconoUbicacion className="size-6" />
-          {/* Punto rojo que late: aún no hay dirección elegida. */}
-          {montado && !elegida && (
-            <span className="absolute -top-0.5 -right-0.5 flex size-3" aria-hidden>
-              <span className="absolute inset-0 rounded-chip bg-pico-rojo opacity-60 motion-safe:animate-ping" />
-              <span className="relative size-3 rounded-chip bg-pico-rojo ring-2 ring-pico-blanco" />
-            </span>
-          )}
+        <span className="grid size-[34px] shrink-0 place-items-center rounded-[10px] bg-amarillo-claro">
+          <IconoEntrega className="size-[22px]" />
         </span>
-        <span className="hidden min-w-0 flex-col items-start leading-none 2xl:flex" aria-hidden>
-          <span className="mb-0.5 text-[10px] font-semibold tracking-[0.14em] text-gris-texto uppercase">Entregar en</span>
-          <span key={nombre ?? "-"} className="max-w-40 truncate text-sm font-bold text-pico-azul motion-safe:animate-aparecer">
-            {nombre ?? "Elige dirección"}
+        <span className="hidden min-w-0 flex-col items-start leading-none xl:flex" aria-hidden>
+          <span className={`${plexMono.className} text-[9.5px] leading-none tracking-[0.14em] text-gris-azulado`}>ENTREGAR EN</span>
+          <span key={nombre ?? "-"} className="mt-[3px] flex items-center gap-1.5 text-sm font-semibold text-pico-azul">
+            <span className="max-w-40 truncate">{nombre ?? "Elige dirección"}</span>
+            <ChevronDown
+              className={`size-3.5 shrink-0 text-pico-rojo transition-transform duration-300 ${abierto ? "rotate-180" : ""}`}
+              strokeWidth={3}
+              aria-hidden
+            />
           </span>
         </span>
-        <ChevronDown
-          className={`hidden size-4 shrink-0 text-pico-azul transition-transform duration-300 2xl:block ${abierto ? "rotate-180" : ""}`}
-          aria-hidden
-        />
       </button>
       )}
 
