@@ -53,6 +53,11 @@
   --color-tinte-construccion-texto: #9a6a00;
   /* Verde claro (tinte del verde de WhatsApp) para fondos pequeños, con estado-abierto como texto: garantías del inicio. */
   --color-tinte-verde: #e3f6ea;
+  /* Afiches de la página de categoría (lib/afiches-categoria.ts): los dos fondos que no salen de otro token. */
+  --color-afiche-tornilleria: #dfe6ee;
+  --color-afiche-vehiculos: #2b3440;
+  /* Cantidad de productos de cada pastilla de subcategoría bajo el afiche (gris azulado, más suave que gris-texto). */
+  --color-gris-azulado: #6a85a3;
 
   /* Amarillo industrial (era la placa del antiguo banner de herramientas; hoy la usa la placa de "Trabaja VISIBLE"): el de la señalización de
      obra. Solo para esa placa y su franja de seguridad; el texto encima va en azul marino (≥4,5:1). */
@@ -95,6 +100,9 @@
   --shadow-flota: 0 1px 2px rgb(7 29 51 / 0.06), 0 14px 30px -16px rgb(7 29 51 / 0.28);
   --shadow-flota-hover: 0 2px 4px rgb(7 29 51 / 0.06), 0 26px 40px -20px rgb(7 29 51 / 0.45);
   --shadow-marco: 0 2px 4px rgb(7 29 51 / 0.08), 0 30px 44px -22px rgb(7 29 51 / 0.55);
+  /* Afiche de la página de categoría y su círculo blanco (components/categoria/afiche/). */
+  --shadow-afiche: 0 1px 2px rgb(7 29 51 / 0.06), 0 20px 40px -24px rgb(7 29 51 / 0.45);
+  --shadow-circulo: 0 30px 50px -24px rgb(7 29 51 / 0.55);
   /* Curva de las tarjetas que flotan y del zoom de las fotos. */
   --ease-flota: cubic-bezier(0.2, 0.7, 0.2, 1);
 

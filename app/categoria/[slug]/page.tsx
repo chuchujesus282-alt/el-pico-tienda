@@ -12,11 +12,13 @@ import SinResultados from "@/components/categoria/SinResultados";
 import { hrefCategoria, leerEstado, OPCIONES_ORDEN } from "@/components/categoria/rutas";
 import GrillaProductos from "@/components/producto/GrillaProductos";
 import Contenedor from "@/components/ui/Contenedor";
-import { bannerDeCategoria } from "@/components/categoria/banner/CategoriaBanner";
 import IrAlListado from "@/components/categoria/IrAlListado";
-import EncabezadoPagina from "@/components/ui/EncabezadoPagina";
-import { iconoDeCategoria } from "@/components/icons/pico/porCategoria";
-import { getCategorias, getProductosPorCategoria } from "@/lib/catalogo";
+import AficheCategoria from "@/components/categoria/afiche/AficheCategoria";
+import type { ProductoCirculo } from "@/components/categoria/afiche/CarruselCirculo";
+import PastillasSubcategorias from "@/components/categoria/afiche/PastillasSubcategorias";
+import { aficheDe, elegirParaCarrusel } from "@/lib/afiches-categoria";
+import { getCategorias, getListadoCategoria, getProductosPorCategoria, getResumenCategoria } from "@/lib/catalogo";
+import { tituloProducto } from "@/lib/formato";
 import { ErrorSaint } from "@/lib/saint";
 import type { ResultadoCategoria } from "@/types/catalogo";
 
@@ -28,23 +30,42 @@ import type { ResultadoCategoria } from "@/types/catalogo";
 /** Categorías que muestran el banner de las calculadoras de obra al final. */
 const CON_CALCULADORAS = new Set(["construccion", "pinturas", "tornilleria"]);
 
-/** Banner propio de la categoría (plano técnico que reemplaza al encabezado, o fotos reales a la derecha); sin él, el plano con su ícono de siempre. */
-function EncabezadoCategoria({ slug, nombre, banner: imagen }: { slug: string; nombre: string; banner: string | null }) {
-  const banner = bannerDeCategoria(slug);
-  return banner?.Propio ? (
-    <banner.Propio nombre={nombre} />
-  ) : (
-    <EncabezadoPagina
-      banner // las categorías de productos son las ÚNICAS páginas con banner (pedido de persona B)
-      etiqueta="Categoría"
-      titulo={nombre}
-      descripcion={banner?.texto}
-      tituloPartes={banner?.tituloPartes}
-      ruta={[{ texto: nombre }]}
-      imagen={banner ? null : imagen}
-      icono={iconoDeCategoria(slug)}
-      escena={banner?.Escena && <banner.Escena />}
-    />
+/**
+ * Afiche de la categoría (components/categoria/afiche/; datos en lib/afiches-categoria.ts). Reemplazó a los banners
+ * de plano técnico (BannerPlano y components/categoria/banner/ siguen en el proyecto, sin usarse aquí). El carrusel del
+ * círculo sale de la propia categoría (elegirParaCarrusel: con foto, sin los excluidos, los fijos primero y el resto al
+ * azar en cada visita). Si Saint no responde, sale sin cantidad ni carrusel (con su ilustración).
+ */
+async function datosAfiche(slug: string) {
+  try {
+    const [resumen, listado] = await Promise.all([getResumenCategoria(slug), getListadoCategoria(slug)]);
+    // Hasta 20 con foto, distintos en cada visita (la página se arma en cada visita: lee searchParams). Al navegador
+    // solo viaja lo que muestra el círculo.
+    const productos: ProductoCirculo[] = elegirParaCarrusel(listado, aficheDe(slug)).map((p) => ({
+      id: p.id,
+      titulo: tituloProducto(p),
+      imagen: p.imagen!,
+      precio: p.precio,
+      desde: !!p.variantes,
+    }));
+    return { resumen, productos };
+  } catch (error) {
+    if (!(error instanceof ErrorSaint)) throw error;
+    return { resumen: null, productos: [] };
+  }
+}
+
+function Afiche({ slug, nombre, total, productos }: { slug: string; nombre: string; total: number | null; productos: ProductoCirculo[] }) {
+  return (
+    <Contenedor className="pt-4 md:pt-6">
+      <AficheCategoria
+        slug={slug}
+        nombre={nombre}
+        total={total}
+        hrefMasVendido={`${hrefCategoria(slug, leerEstado({}))}#listado`}
+        productos={productos}
+      />
+    </Contenedor>
   );
 }
 
@@ -87,7 +108,7 @@ export default async function PaginaCategoria({ params, searchParams }: PageProp
     console.error(`[categoria] ${error.message}`);
     return (
       <div>
-        <EncabezadoCategoria slug={slug} nombre={categoria.nombre} banner={categoria.banner} />
+        <Afiche slug={slug} nombre={categoria.nombre} total={null} productos={[]} />
         <Contenedor className="py-10 md:py-14">
           <SinCatalogo hrefReintentar={hrefCategoria(slug, estado, { pagina: estado.pagina })} />
         </Contenedor>
@@ -118,9 +139,28 @@ export default async function PaginaCategoria({ params, searchParams }: PageProp
   // Cambia con cada filtro/orden/página: la grilla se vuelve a montar y repite su animación de entrada.
   const claveVista = hrefCategoria(slug, estado, { pagina: estado.pagina });
 
+  // Afiche y pastillas: las pastillas llevan a la MISMA URL que la barra lateral (?sub=código del primer nivel) y la
+  // activa es la del primer nivel en el que se está (o "Todas").
+  const { resumen, productos: destacados } = await datosAfiche(slug);
+  const aNivel = (sub: number | undefined) => hrefCategoria(slug, estado, { sub, subcategoria: undefined });
+  const raizActual = resultado.navegacion?.ruta[0]?.codigo;
+
   return (
     <div>
-      <EncabezadoCategoria slug={slug} nombre={categoria.nombre} banner={categoria.banner} />
+      <Afiche slug={slug} nombre={categoria.nombre} total={resumen?.total ?? null} productos={destacados} />
+      {resumen && resumen.subcategorias.length > 0 && (
+        <Contenedor className="mt-4">
+          <PastillasSubcategorias
+            todas={{ etiqueta: "Todas", cantidad: resumen.total, href: aNivel(undefined), activa: !nivel }}
+            subcategorias={resumen.subcategorias.map((s) => ({
+              etiqueta: s.nombre,
+              cantidad: s.cantidad,
+              href: aNivel(s.codigo),
+              activa: s.codigo === raizActual,
+            }))}
+          />
+        </Contenedor>
+      )}
       {/* Evento para análisis (persona A, lib/eventos/): no dibuja nada. */}
       <RegistrarEvento evento={{ tipo: "categoria_vista", categoria: slug, subcategoria: nivel ? String(nivel.codigo) : undefined }} />
 

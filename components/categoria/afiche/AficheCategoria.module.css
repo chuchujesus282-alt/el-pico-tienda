@@ -1,0 +1,233 @@
+/* Afiche de la página de categoría (AficheCategoria.tsx). Los colores llegan como variables desde
+   lib/afiches-categoria.ts (--af-fondo, --af-texto, --af-acento: siempre tokens de globals.css).
+   Bajo 1024px (teléfono y tableta): alto automático, texto arriba y el círculo de 200px abajo a la derecha, asomando
+   por el borde, con sus cápsulas a la izquierda. Desde 1024px: 330px de alto, texto a la izquierda y el círculo a la
+   derecha, centrado en vertical (260px a 40px del borde; 300px a 60px desde 1280px).
+   --c: diámetro del círculo (lo usa también CarruselCirculo). --reserva: lo que ocupan a la derecha el círculo y su
+   fila de cápsulas (que llega a 0.74 × --c a su izquierda), más el margen del texto: el título y la descripción nunca
+   lo pisan (el título se achica antes de partirse). */
+
+.afiche {
+  --reserva: 40px;
+  --c: 200px;
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--af-fondo);
+  color: var(--af-texto);
+  box-shadow: var(--shadow-afiche);
+  padding: 24px 20px calc(var(--c) + 56px);
+}
+
+.brillo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(60% 120% at 85% 40%, color-mix(in srgb, var(--color-pico-blanco) 22%, transparent), transparent 60%);
+}
+
+.texto {
+  position: relative;
+  z-index: 1;
+}
+
+.linea {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  /* La lupa del teléfono va arriba a la derecha. */
+  padding-right: 48px;
+}
+.numero {
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: var(--af-texto);
+  color: var(--af-fondo);
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+.titulo {
+  margin-top: 12px;
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  font-size: min(var(--af-titulo-movil), calc((100cqw - var(--reserva)) / var(--af-em)));
+  animation: entrar 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.descripcion {
+  margin-top: 12px;
+  max-width: min(440px, 100cqw - var(--reserva));
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 600;
+  opacity: 0.82;
+}
+
+/* Teléfono: los dos botones siempre uno al lado del otro (la letra se ajusta al ancho del afiche). */
+.botones {
+  margin-top: 16px;
+  display: flex;
+  gap: 6px;
+}
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 11px;
+  border-radius: 12px;
+  font-size: min(13px, 3.3cqw);
+  line-height: 1;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    transform 0.2s var(--ease-flota),
+    box-shadow 0.2s var(--ease-flota);
+}
+.boton:focus-visible {
+  outline: 2px solid var(--af-texto);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .boton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 18px -10px color-mix(in srgb, var(--color-pico-azul-oscuro) 60%, transparent);
+  }
+}
+.botonPrincipal {
+  background: var(--af-texto);
+  color: var(--af-fondo);
+}
+.botonOscuro {
+  background: color-mix(in srgb, var(--color-pico-blanco) 14%, transparent);
+  color: var(--af-texto);
+}
+.botonClaro {
+  background: color-mix(in srgb, var(--color-pico-blanco) 85%, transparent);
+  color: var(--af-texto);
+}
+
+.lupa {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-pico-blanco) 18%, transparent);
+  color: var(--af-texto);
+}
+
+/* Círculo grande: bajo 1024px, abajo a la derecha, asomando por el borde derecho. */
+.circulo {
+  position: absolute;
+  z-index: 2;
+  right: -24px;
+  bottom: 34px;
+}
+
+.franjaLinea,
+.franjaObra {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+}
+.franjaLinea {
+  background: var(--af-acento);
+}
+.franjaObra {
+  background: repeating-linear-gradient(-45deg, var(--color-pico-azul-oscuro) 0 12px, transparent 12px 24px);
+}
+
+/* Tableta: el mismo orden del teléfono, con más aire y un título más grande. */
+@media (width >= 48rem) {
+  .afiche {
+    --reserva: 72px;
+    padding: 32px 36px calc(var(--c) + 56px);
+  }
+  .titulo {
+    font-size: min(var(--af-titulo-tableta), calc((100cqw - var(--reserva)) / var(--af-em)));
+  }
+  .descripcion {
+    font-size: 16px;
+  }
+  .circulo {
+    right: 40px;
+  }
+}
+
+@media (width >= 64rem) {
+  .afiche {
+    --c: 260px;
+    --derecha: 40px;
+    --reserva: calc(48px + var(--derecha) + var(--c) * 1.74 + 24px);
+    height: 330px;
+    padding: 40px 0 0 48px;
+  }
+  .linea {
+    padding-right: 0;
+  }
+  .titulo {
+    margin-top: 14px;
+    font-size: min(var(--af-titulo), calc((100cqw - var(--reserva)) / var(--af-em)));
+  }
+  .descripcion {
+    margin-top: 12px;
+    line-height: 1.3;
+  }
+  .botones {
+    margin-top: 18px;
+    gap: 10px;
+  }
+  .boton {
+    gap: 6px;
+    padding: 12px 18px;
+    font-size: 14px;
+  }
+  .lupa {
+    display: none;
+  }
+  .circulo {
+    right: var(--derecha);
+    bottom: auto;
+    /* Centrado en vertical, un poco arriba: abajo va el contador "03 / 20". */
+    top: calc(50% - 16px);
+    transform: translateY(-50%);
+  }
+}
+
+@media (width >= 80rem) {
+  .afiche {
+    --c: 300px;
+    --derecha: 60px;
+  }
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateX(-48px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titulo {
+    animation: none;
+  }
+  .boton {
+    transition: none;
+  }
+}

@@ -23,6 +23,11 @@ Rebranding (logo nuevo): rojo del logo y azul marino de "CENTRO FERRETERO". Apli
 | `estado-abierto-claro` | #22c55e | El mismo "abierto", pero sobre fondo oscuro (`pico-azul`), donde el de arriba casi no se ve. Hoy: punto de los paneles de /horario y /contacto |
 | `whatsapp` | #25d366 | Verde de WhatsApp: SOLO el botón grande de WhatsApp de /contacto |
 | `whatsapp-texto` | #053b1c | Texto sobre `whatsapp` (verde muy oscuro) |
+| `afiche-tornilleria` | #dfe6ee | Fondo del afiche de Tornillería (página de categoría) |
+| `afiche-vehiculos` | #2b3440 | Fondo del afiche de Vehículos (página de categoría) |
+| `gris-azulado` | #6a85a3 | Cantidad de cada pastilla de subcategoría bajo el afiche |
+
+Sombras del afiche de categoría: `--shadow-afiche` (el bloque) y `--shadow-circulo` (el círculo blanco y sus cápsulas). Colores de cada afiche: `lib/afiches-categoria.ts`, siempre como `var(--color-…)`.
 
 Los tokens `logo-*` (`logo-rojo`, `logo-marino`, `logo-marino-oscuro`, `logo-marino-claro`, `logo-rojo-oscuro`) son los mismos colores con otro nombre; los usan las páginas de persona B.
 

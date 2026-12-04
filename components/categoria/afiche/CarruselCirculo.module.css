@@ -1,0 +1,202 @@
+/* Círculo del afiche de la categoría (CarruselCirculo.tsx). --c: diámetro del círculo (lo pone el afiche: 200px en
+   el teléfono, 260px desde 1024px, 300px desde 1280px). Las cápsulas se miden en proporción a él: los números son
+   los de 300px (108×138 en left -84 / top 118, 86×110 en -160 / 146, 68×88 en -222 / 168). --af-texto lo pone el
+   afiche. Cada ficha (el círculo o una cápsula) cambia de puesto con una transición de .8s. */
+
+.escena {
+  position: relative;
+  width: var(--c);
+  height: var(--c);
+  touch-action: pan-y;
+}
+
+.ficha {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--color-pico-blanco);
+  box-shadow: var(--shadow-circulo);
+  transition-property: left, top, width, height, border-radius, opacity;
+  transition-duration: 0.8s;
+  transition-timing-function: cubic-bezier(0.3, 1.12, 0.5, 1);
+}
+.quieto {
+  transition: none;
+}
+
+.puesto0 {
+  z-index: 10;
+  left: 0;
+  top: 0;
+  width: var(--c);
+  height: var(--c);
+  opacity: 1;
+}
+.puesto1 {
+  z-index: 5;
+  left: calc(var(--c) * -84 / 300);
+  top: calc(var(--c) * 118 / 300);
+  width: calc(var(--c) * 108 / 300);
+  height: calc(var(--c) * 138 / 300);
+  opacity: 0.6;
+}
+.puesto2 {
+  z-index: 4;
+  left: calc(var(--c) * -160 / 300);
+  top: calc(var(--c) * 146 / 300);
+  width: calc(var(--c) * 86 / 300);
+  height: calc(var(--c) * 110 / 300);
+  opacity: 0.32;
+}
+.puesto3 {
+  z-index: 3;
+  left: calc(var(--c) * -222 / 300);
+  top: calc(var(--c) * 168 / 300);
+  width: calc(var(--c) * 68 / 300);
+  height: calc(var(--c) * 88 / 300);
+  opacity: 0.12;
+}
+/* La que va a entrar: más a la izquierda, invisible; al avanzar pasa al puesto 3 desde opacidad 0. */
+.puesto4 {
+  z-index: 2;
+  left: calc(var(--c) * -272 / 300);
+  top: calc(var(--c) * 186 / 300);
+  width: calc(var(--c) * 54 / 300);
+  height: calc(var(--c) * 70 / 300);
+  opacity: 0;
+}
+.oculta {
+  opacity: 0;
+}
+/* El que se va: se achica y se desvanece hacia la derecha, por encima del que entra. */
+.sale {
+  z-index: 12;
+  left: calc(var(--c) * 0.42);
+  top: calc(var(--c) * 0.25);
+  width: calc(var(--c) * 0.5);
+  height: calc(var(--c) * 0.5);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ilustracion {
+  position: absolute;
+  inset: 16%;
+  width: 68%;
+  height: 68%;
+}
+
+/* Foto: en proporción a su ficha (al crecer, cae justo donde va en el círculo). */
+.foto {
+  position: absolute;
+  top: 13%;
+  left: 18.7%;
+  right: 18.7%;
+  bottom: 27%;
+}
+
+/* Precio del actual: aparece 0.5s después del cambio. */
+.pildora {
+  position: absolute;
+  bottom: 9%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 5px 13px 6px;
+  border-radius: 9999px;
+  background: var(--color-pico-azul-oscuro);
+  white-space: nowrap;
+  animation: pildora 0.35s ease-out 0.5s both;
+}
+
+.enlace {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: 9999px;
+  outline: none;
+}
+.enlace:focus-visible {
+  outline: 3px solid var(--af-texto, var(--color-pico-azul));
+  outline-offset: 4px;
+}
+
+/* "03 / 20" con su barrita, bajo el círculo. */
+.contador {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  z-index: 20;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--af-texto, var(--color-pico-azul));
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+.flecha {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  opacity: 0.7;
+  cursor: pointer;
+}
+.flecha::before {
+  content: "";
+  position: absolute;
+  inset: -12px -6px;
+}
+.flecha:hover {
+  opacity: 1;
+}
+.flecha:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.riel {
+  position: relative;
+  overflow: hidden;
+  width: 56px;
+  height: 2px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, currentColor 25%, transparent);
+}
+.progreso {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  background: currentColor;
+  animation: progreso 4s linear forwards;
+}
+
+@keyframes pildora {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+}
+@keyframes progreso {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ficha {
+    transition: none;
+  }
+  .pildora {
+    animation: none;
+  }
+}

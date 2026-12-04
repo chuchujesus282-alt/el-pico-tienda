@@ -114,6 +114,45 @@ export async function getProductosPorCategoria(
   };
 }
 
+export type ResumenCategoria = {
+  /** Tarjetas de la categoría completa (sin filtros): el mismo total de la grilla en "Todas". */
+  total: number;
+  /** Primer nivel del árbol de Saint, en su orden, con cuántas tarjetas tiene cada uno (con lo de abajo). */
+  subcategorias: { codigo: number; nombre: string; cantidad: number }[];
+};
+
+const resumenes = new WeakMap<CategoriaSaint, ResumenCategoria>();
+
+/** Total y subcategorías de primer nivel con su cantidad (pastillas del afiche de la categoría). Una vez por lista. */
+export async function getResumenCategoria(slug: string): Promise<ResumenCategoria> {
+  if (!esCategoriaSaint(slug)) return { total: 0, subcategorias: [] };
+  const saint = await getCategoriaSaint(slug);
+  let resumen = resumenes.get(saint);
+  if (!resumen) {
+    const cantidades = new Map<number, number>();
+    for (const enLaRuta of saint.ancestrosListado) {
+      for (const codigo of enLaRuta) cantidades.set(codigo, (cantidades.get(codigo) ?? 0) + 1);
+    }
+    resumen = {
+      total: saint.listado.length,
+      subcategorias: saint.arbol.raices
+        .map((codigo) => ({ codigo, nombre: saint.arbol.nodos.get(codigo)!.nombre, cantidad: cantidades.get(codigo) ?? 0 }))
+        .filter((s) => s.cantidad > 0),
+    };
+    resumenes.set(saint, resumen);
+  }
+  return resumen;
+}
+
+/**
+ * La lista completa de la categoría (todas sus subcategorías), la MISMA de la grilla en "Todas": cada grupo de medidas
+ * es una tarjeta. Solo carga esa categoría. No la mandes entera al navegador: elige antes lo que se va a mostrar.
+ */
+export async function getListadoCategoria(slug: string): Promise<Producto[]> {
+  if (!esCategoriaSaint(slug)) return [];
+  return (await getCategoriaSaint(slug)).listado;
+}
+
 /** Por código, para encontrar un producto de Saint sin recorrer la lista (una vez por lista). */
 const porCodigo = new WeakMap<CategoriaSaint, Map<string, Producto>>();
 function buscarEnSaint(lista: CategoriaSaint, id: string): Producto | undefined {
