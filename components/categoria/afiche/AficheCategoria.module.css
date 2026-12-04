@@ -8,16 +8,17 @@
    lo pisan (el título se achica antes de partirse). */
 
 .afiche {
-  --reserva: 40px;
-  --c: 200px;
+  --reserva: 36px;
+  /* Teléfono: círculo chico (≈150px en 390px), a la derecha de los botones. */
+  --c: clamp(124px, 38vw, 176px);
   container-type: inline-size;
   position: relative;
   overflow: hidden;
-  border-radius: 28px;
+  border-radius: 24px;
   background: var(--af-fondo);
   color: var(--af-texto);
   box-shadow: var(--shadow-afiche);
-  padding: 24px 20px calc(var(--c) + 56px);
+  padding: 18px 18px 16px;
 }
 
 .brillo {
@@ -71,19 +72,26 @@
   opacity: 0.82;
 }
 
-/* Teléfono: los dos botones siempre uno al lado del otro (la letra se ajusta al ancho del afiche). */
+/* Teléfono: los dos botones apilados, del mismo ancho, a la izquierda del círculo; la columna mide lo mismo que el
+   círculo (y su contador), así el afiche queda parejo y compacto. */
 .botones {
-  margin-top: 16px;
+  margin-top: 14px;
   display: flex;
-  gap: 6px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 8px;
+  width: fit-content;
+  min-height: calc(var(--c) + 18px);
 }
 .boton {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
-  padding: 10px 11px;
+  padding: 11px 14px;
   border-radius: 12px;
-  font-size: min(13px, 3.3cqw);
+  font-size: 13px;
   line-height: 1;
   font-weight: 600;
   white-space: nowrap;
@@ -128,12 +136,15 @@
   color: var(--af-texto);
 }
 
-/* Círculo grande: bajo 1024px, abajo a la derecha, asomando por el borde derecho. */
+/* Círculo: bajo 1024px, abajo a la derecha (al lado de los botones), con su contador debajo. */
 .circulo {
   position: absolute;
   z-index: 2;
-  right: -24px;
+  right: 18px;
   bottom: 34px;
+}
+.soloAncho {
+  display: none;
 }
 
 .franjaLinea,
@@ -156,7 +167,7 @@
 @media (width >= 48rem) {
   .afiche {
     --reserva: 72px;
-    padding: 32px 36px calc(var(--c) + 56px);
+    padding: 28px 36px 18px;
   }
   .titulo {
     font-size: min(var(--af-titulo-tableta), calc((100cqw - var(--reserva)) / var(--af-em)));
@@ -165,7 +176,7 @@
     font-size: 16px;
   }
   .circulo {
-    right: 40px;
+    right: 36px;
   }
 }
 
@@ -190,12 +201,19 @@
   }
   .botones {
     margin-top: 18px;
+    flex-direction: row;
+    align-items: center;
     gap: 10px;
+    width: auto;
+    min-height: 0;
   }
   .boton {
     gap: 6px;
     padding: 12px 18px;
     font-size: 14px;
+  }
+  .soloAncho {
+    display: inline;
   }
   .lupa {
     display: none;

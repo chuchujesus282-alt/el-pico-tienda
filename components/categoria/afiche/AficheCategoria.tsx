@@ -60,7 +60,9 @@ export default function AficheCategoria({ slug, nombre, total, hrefMasVendido, p
         rel="noopener noreferrer"
         className={`${estilos.boton} ${afiche.oscuro ? estilos.botonOscuro : estilos.botonClaro}`}
       >
-        Pregunta por WhatsApp
+        {/* En el teléfono solo "WhatsApp": el botón va al lado del círculo y no cabe la frase entera. */}
+        <span className={estilos.soloAncho}>Pregunta por&nbsp;</span>
+        WhatsApp
       </a>
     );
 

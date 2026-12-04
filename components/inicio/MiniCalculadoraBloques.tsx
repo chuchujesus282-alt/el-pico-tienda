@@ -47,11 +47,11 @@ export default function MiniCalculadoraBloques() {
   ];
 
   const claseCampo =
-    "mt-1 h-11 w-full rounded-boton border border-gris-borde bg-pico-blanco px-3 text-base font-semibold text-texto tabular-nums outline-none focus:border-pico-azul focus:ring-4 focus:ring-pico-azul/15";
+    "mt-1 h-10 w-full rounded-boton sm:h-11 border border-gris-borde bg-pico-blanco px-3 text-base font-semibold text-texto tabular-nums outline-none focus:border-pico-azul focus:ring-4 focus:ring-pico-azul/15";
 
   return (
-    <div className="rounded-[20px] bg-pico-blanco p-4 text-texto sombra-flota sm:p-5">
-      <div className="grid grid-cols-2 gap-3">
+    <div className="rounded-[18px] bg-pico-blanco p-3 text-texto sombra-flota sm:rounded-[20px] sm:p-5">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
         <label htmlFor={`${id}-largo`} className="text-sm font-semibold text-pico-azul">
           Largo (m)
           <input id={`${id}-largo`} inputMode="decimal" value={largo} onChange={(e) => setLargo(e.target.value)} className={claseCampo} />
@@ -62,23 +62,23 @@ export default function MiniCalculadoraBloques() {
         </label>
       </div>
 
-      <dl className="mt-4 grid grid-cols-3 gap-2" aria-live="polite">
+      <dl className="mt-3 grid grid-cols-3 gap-2 sm:mt-4" aria-live="polite">
         {resultados.map((r) => (
-          <div key={r.etiqueta} className="flex flex-col-reverse rounded-[12px] bg-fondo-pagina px-2 py-2.5 text-center">
-            <dt className={`${plexMono.className} text-[10.5px] leading-tight text-gris-texto`}>{r.etiqueta}</dt>
-            <dd className={`text-2xl leading-none font-bold tabular-nums sm:text-[28px] ${r.rojo ? "text-pico-rojo" : "text-pico-azul"}`}>
+          <div key={r.etiqueta} className="flex flex-col-reverse rounded-[12px] bg-fondo-pagina px-1.5 py-2 text-center sm:px-2 sm:py-2.5">
+            <dt className={`${plexMono.className} text-[10px] leading-tight text-gris-texto sm:text-[10.5px]`}>{r.etiqueta}</dt>
+            <dd className={`text-xl leading-none font-bold tabular-nums sm:text-[28px] ${r.rojo ? "text-pico-rojo" : "text-pico-azul"}`}>
               {r.valor !== undefined ? numero(r.valor) : "—"}
             </dd>
           </div>
         ))}
       </dl>
-      <p className="mt-2 text-[12px] text-gris-texto">
+      <p className="mt-2 text-[11px] text-gris-texto sm:text-[12px]">
         Bloque de {TIPO.toLowerCase()} de {ESPESOR}, con desperdicio incluido.
       </p>
 
       <Link
         href={`${RUTA_CALCULADORAS}/${bloques.slug}`}
-        className="group mt-4 flex h-11 items-center justify-center gap-1.5 rounded-boton bg-pico-rojo px-4 text-sm font-semibold text-pico-blanco shadow-[0_10px_20px_-10px_color-mix(in_srgb,var(--color-pico-rojo)_80%,transparent)] transition-colors hover:bg-pico-rojo-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul"
+        className="group mt-3 flex h-10 items-center sm:mt-4 sm:h-11 justify-center gap-1.5 rounded-boton bg-pico-rojo px-4 text-sm font-semibold text-pico-blanco shadow-[0_10px_20px_-10px_color-mix(in_srgb,var(--color-pico-rojo)_80%,transparent)] transition-colors hover:bg-pico-rojo-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul"
       >
         Ver el cálculo completo
         <ArrowRight className="size-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1" aria-hidden />
