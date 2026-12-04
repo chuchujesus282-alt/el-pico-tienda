@@ -46,6 +46,9 @@ const TINTES: Record<string, Tinte> = {
   },
 };
 
+/** El tinte azul (el de tornillería): el ÚNICO que usa ProductCard (pedido de persona B: nada de colores por categoría). */
+export const TINTE_AZUL = TORNILLERIA;
+
 /** El tinte de una categoría por su slug (lib/categorias.ts); sin uno propio, el de tornillería. */
 export function tinteDeCategoria(slug: string): Tinte {
   return TINTES[slug] ?? TORNILLERIA;

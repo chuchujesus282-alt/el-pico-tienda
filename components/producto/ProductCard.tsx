@@ -3,7 +3,7 @@ import { ChevronRight } from "lucide-react";
 import BotonFavorito from "@/components/favoritos/BotonFavorito";
 import { plexMono } from "@/components/tarjetas-categoria/fuentes";
 import Precio from "@/components/ui/Precio";
-import { tinteDeCategoria } from "@/components/ui/tintes";
+import { TINTE_AZUL } from "@/components/ui/tintes";
 import { categorias } from "@/lib/categorias";
 import { descripcionProducto, tituloProducto } from "@/lib/formato";
 import type { Producto } from "@/types/catalogo";
@@ -26,7 +26,7 @@ type Props = {
 /**
  * La única tarjeta de producto del sitio (rediseño del 2026-12-02). Tarjeta blanca que flota (sombra-flota y
  * sombra-flota-hover), la foto en su propio recuadro (la foto se acerca al pasar el mouse: zoom-foto) con el chip de
- * la categoría y el corazón encima, y abajo un pie con el degradado del tinte de su categoría: marca, nombre (dos
+ * la categoría y el corazón encima, y abajo un pie con el degradado azul claro (el mismo en todas): marca, nombre (dos
  * líneas), descripción de Saint, precio en $ y en Bs, y el botón cuadrado de agregar.
  * Toda la tarjeta lleva al producto: el enlace es el nombre y su ::after la cubre entera; el corazón y el botón van
  * encima (z-10).
@@ -37,7 +37,9 @@ type Props = {
 export default function ProductCard({ producto, prioritario = false, mini = false, className = "" }: Props) {
   const titulo = tituloProducto(producto);
   const descripcion = mini ? null : descripcionProducto(producto);
-  const tinte = tinteDeCategoria(producto.categoriaSlug);
+  // Todas las tarjetas con el mismo azul claro, sea cual sea la categoría (pedido de persona B: el amarillo, el rojo y
+  // el celeste por categoría se veían como un color difuminado).
+  const tinte = TINTE_AZUL;
   const categoria = mini ? undefined : categorias.find((c) => c.slug === producto.categoriaSlug)?.nombre;
   const claseMonto = mini ? "text-[13px]! tabular-nums" : "text-base! tabular-nums sm:text-[22px]!";
 
@@ -70,7 +72,7 @@ export default function ProductCard({ producto, prioritario = false, mini = fals
         )}
       </div>
 
-      {/* Pie con el degradado del tinte de la categoría. */}
+      {/* Pie con el degradado azul claro (TINTE_AZUL, el mismo en todas las tarjetas). */}
       <div className={`flex flex-1 flex-col ${mini ? "px-2 pt-1 pb-1.5" : "px-3 pt-2 pb-3 sm:px-4 sm:pt-3 sm:pb-4"} ${tinte.degradado}`}>
         {!mini && (
           <p className={`${plexMono.className} h-4 truncate text-[10px] leading-4 tracking-[0.1em] uppercase sm:text-[10.5px] ${tinte.texto}`}>

@@ -20,21 +20,18 @@ function anaquel(i: number): string {
   return `Anaquel ${String.fromCharCode(65 + Math.floor(i / 5))}-${String((i % 5) + 1).padStart(2, "0")}`;
 }
 
-/** Corta la lista en filas de `n`. */
-function filas<T>(lista: T[], n: number): T[][] {
-  return Array.from({ length: Math.ceil(lista.length / n) }, (_, i) => lista.slice(i * n, i * n + n));
-}
-
 // Código de barras pequeño, solo decorativo: barras finas y gruesas del color del texto.
 const CODIGO_BARRAS =
   "bg-[repeating-linear-gradient(90deg,var(--color-texto)_0_1px,transparent_1px_3px,var(--color-texto)_3px_5px,transparent_5px_6px,var(--color-texto)_6px_7px,transparent_7px_9px)]";
 
-function Etiqueta({ marca, i }: { marca: Marca; i: number }) {
+/** Una etiqueta de la cinta. `copia`: la segunda vuelta de la cinta (oculta a lectores de pantalla y al teclado). */
+function Etiqueta({ marca, i, copia }: { marca: Marca; i: number; copia: boolean }) {
   return (
-    <li className="min-w-0">
+    <li aria-hidden={copia || undefined} className={`w-40 shrink-0 pr-3 sm:w-52 sm:pr-5 ${copia ? "motion-reduce:hidden" : ""}`}>
       {/* Lleva a los productos de la marca: la búsqueda de siempre (el índice busca también por marca). */}
       <Link
         href={`/buscar?q=${encodeURIComponent(marca.nombre)}`}
+        tabIndex={copia ? -1 : undefined}
         aria-label={`Ver productos ${marca.nombre}`}
         className="flex h-full flex-col overflow-hidden rounded-[14px] bg-pico-blanco sombra-flota transition-[transform,box-shadow] duration-300 ease-(--ease-flota) hover:shadow-flota-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul motion-safe:hover:-translate-y-[5px] motion-safe:hover:-rotate-[1.2deg]"
       >
@@ -55,7 +52,7 @@ function Etiqueta({ marca, i }: { marca: Marca; i: number }) {
   );
 }
 
-/** La repisa en la que se "apoyan" las etiquetas de una fila. */
+/** La repisa en la que se "apoyan" las etiquetas de la cinta. */
 function Repisa() {
   return (
     <div
@@ -66,37 +63,33 @@ function Repisa() {
 }
 
 /**
- * "Marcas en repisa" del inicio, de borde a borde (app/page.tsx la pone entre Contenedores, después de la franja de
- * calculadoras): las marcas como etiquetas de anaquel apoyadas sobre repisas. Filas de 5 (de 3 en el teléfono), cada
- * una sobre su repisa. Cada etiqueta lleva a la búsqueda de esa marca. Reemplazó a la cinta CarruselMarcas (borrada).
+ * "Marcas que encuentras aquí" del inicio, de borde a borde (app/page.tsx la pone entre Contenedores, después de la
+ * franja de calculadoras): las marcas como etiquetas grandes de anaquel en una CINTA QUE AVANZA SOLA (marquesina) sobre
+ * una repisa; se detiene al pasar el mouse (pedido de persona B: más viva que las filas quietas). Con "reducir
+ * movimiento" queda quieta y se desliza con el dedo o la rueda. Cada etiqueta lleva a la búsqueda de esa marca.
  */
 export default function MarcasRepisa({ titulo, etiqueta, marcas }: Props) {
   if (marcas.length === 0) return null;
-  const conIndice = marcas.map((marca, i) => ({ marca, i }));
-
-  // Dos versiones de las filas (de 3 y de 5): solo se ve una según el ancho (la otra está oculta, también para los
-  // lectores de pantalla).
-  const estante = (n: number, clase: string) => (
-    <div className={`space-y-8 ${clase}`}>
-      {filas(conIndice, n).map((fila) => (
-        <div key={fila[0].i}>
-          <ul className={`grid gap-3 sm:gap-5 ${n === 3 ? "grid-cols-3" : "grid-cols-5"}`}>
-            {fila.map(({ marca, i }) => (
-              <Etiqueta key={marca.nombre} marca={marca} i={i} />
-            ))}
-          </ul>
-          <Repisa />
-        </div>
-      ))}
-    </div>
-  );
+  // La lista va dos veces seguidas: al llegar a la mitad, la cinta vuelve al inicio sin que se note el salto. Cada
+  // etiqueta lleva su espacio a la derecha (no gap): así las dos mitades miden igual y el bucle no salta.
+  const cinta = [...marcas, ...marcas];
 
   return (
     <section className="bg-gradient-to-b from-pico-azul-claro to-repisa-fondo py-10 md:py-14">
       <Contenedor>
         <TituloSeccion titulo={titulo} etiqueta={etiqueta} />
-        {estante(3, "md:hidden")}
-        {estante(5, "hidden md:block")}
+        {/* pt/pb: lugar para que la etiqueta suba y gire al pasar el mouse sin cortarse (la cinta recorta). */}
+        <div className="group/marcas -mx-[var(--margen-pagina)] overflow-hidden pt-3 pb-1 [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)] motion-reduce:overflow-x-auto">
+          <ul
+            className="flex w-max group-hover/marcas:[animation-play-state:paused] motion-safe:animate-marquesina"
+            style={{ animationDuration: `${Math.max(marcas.length * 4, 30)}s` }}
+          >
+            {cinta.map((marca, i) => (
+              <Etiqueta key={`${marca.nombre}-${i}`} marca={marca} i={i % marcas.length} copia={i >= marcas.length} />
+            ))}
+          </ul>
+        </div>
+        <Repisa />
       </Contenedor>
     </section>
   );
