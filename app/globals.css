@@ -64,6 +64,8 @@
   --color-campo-borde: #dbe5ef;
   --color-amarillo-claro: #fff6dc;
   --color-corazon-claro: #fbd6d8;
+  /* Logo de "Divisas" en finalizar pedido (billete verde; components/finalizar-pedido/LogosPedido.tsx). */
+  --color-logo-divisas: #1f8a4c;
 
   /* Amarillo industrial (era la placa del antiguo banner de herramientas; hoy la usa la placa de "Trabaja VISIBLE"): el de la señalización de
      obra. Solo para esa placa y su franja de seguridad; el texto encima va en azul marino (≥4,5:1). */

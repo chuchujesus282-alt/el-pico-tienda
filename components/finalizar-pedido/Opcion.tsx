@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import CheckDibujado from "@/components/icons/pico/CheckDibujado";
-import PlacaIcono from "@/components/icons/pico/PlacaIcono";
 
 type Props = {
   tipo: "radio" | "checkbox";
@@ -8,6 +7,7 @@ type Props = {
   valor: string;
   marcada: boolean;
   alCambiar: () => void;
+  /** Logo de 30px (LogosPedido.tsx): va dentro de un cuadrito gris claro de 46px. */
   icono?: ReactNode;
   titulo: string;
   detalle?: ReactNode;
@@ -15,52 +15,40 @@ type Props = {
 };
 
 /**
- * Opción seleccionable en forma de tarjeta. El input real (radio o checkbox) sigue ahí para el teclado y los
- * lectores de pantalla, pero oculto: se ve un indicador propio (círculo con punto, o casilla con ✓).
- * Elegida: borde azul de 2px, fondo azul claro, el ícono invertido con su "pop" y un check que se dibuja en
- * la esquina. Todas miden lo mismo (`h-full` con un mínimo común) y el contenido va centrado en vertical.
+ * Opción seleccionable en forma de tarjeta (rediseño del 2026-12-05): el logo en su cuadrito, el título, un texto
+ * pequeño y un círculo a la derecha. Elegida: borde azul pico, halo suave, el cuadrito del logo en amarillo claro y el
+ * círculo amarillo con ✓. El input real (radio o checkbox) sigue ahí para el teclado y los lectores de pantalla.
  */
 export default function Opcion({ tipo, nombre, valor, marcada, alCambiar, icono, titulo, detalle, className = "" }: Props) {
   return (
     <label
-      className={`group grupo-icono relative flex h-full min-h-16 cursor-pointer items-center gap-3 rounded-2xl border-2 px-3 py-3 transition duration-300 ease-(--curva-suave) has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-pico-azul/60 motion-safe:hover:-translate-y-0.5 ${
+      className={`group relative flex h-full min-h-[70px] cursor-pointer items-center gap-3 rounded-2xl border-[1.5px] bg-pico-blanco px-3.5 py-3 transition duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-pico-azul/60 motion-safe:hover:-translate-y-px ${
         marcada
-          ? "border-pico-azul bg-pico-azul-claro shadow-tarjeta"
-          : "border-gris-borde bg-pico-blanco hover:border-pico-azul/40 hover:shadow-tarjeta-hover"
+          ? "border-pico-azul shadow-[0_0_0_3px_var(--color-pico-azul-claro),0_12px_22px_-16px_color-mix(in_srgb,var(--color-pico-azul)_60%,transparent)]"
+          : "border-gris-borde hover:border-campo-borde"
       } ${className}`}
     >
       <input type={tipo} name={nombre} value={valor} checked={marcada} onChange={alCambiar} className="peer sr-only" />
-      {/* Indicador propio: círculo (radio) o casilla (checkbox). En el teléfono se omite: la tarjeta ya cambia. */}
-      <span
-        className={`hidden size-5 shrink-0 items-center justify-center border-2 transition duration-300 ease-(--curva-suave) sm:flex ${
-          tipo === "radio" ? "rounded-chip" : "rounded-md"
-        } ${marcada ? "border-pico-azul bg-pico-azul text-pico-blanco" : "border-gris-texto/40 bg-pico-blanco group-hover:border-pico-azul/60"}`}
-        aria-hidden
-      >
-        {marcada &&
-          (tipo === "radio" ? (
-            <span className="size-2 rounded-chip bg-pico-blanco motion-safe:animate-pop" />
-          ) : (
-            <CheckDibujado className="size-3.5" grosor={3.5} />
-          ))}
-      </span>
       {icono && (
-        // Placa del ícono propio: azul claro; al elegir, azul marino con el ícono en blanco y su "pop".
-        // Al pasar el mouse, el ícono hace su animación (la moto avanza, el camión rebota…).
-        <PlacaIcono activo={marcada}>{icono}</PlacaIcono>
-      )}
-      <span className="min-w-0 flex-1">
-        <span className="block text-[13px] leading-tight font-semibold text-balance hyphens-auto text-pico-azul sm:text-sm">{titulo}</span>
-        {detalle && <span className="mt-0.5 block text-[13px] leading-snug text-gris-texto">{detalle}</span>}
-      </span>
-      {marcada && (
         <span
-          className="absolute -top-2.5 -right-2.5 flex size-6 items-center justify-center rounded-chip bg-pico-azul text-pico-blanco shadow-tarjeta ring-2 ring-pico-blanco motion-safe:animate-pop"
+          className={`grid size-[46px] shrink-0 place-items-center rounded-[13px] transition-colors duration-200 ${marcada ? "bg-amarillo-claro" : "bg-campo"}`}
           aria-hidden
         >
-          <CheckDibujado className="size-3.5" />
+          {icono}
         </span>
       )}
+      <span className="min-w-0 flex-1">
+        <b className="block text-[15px] leading-tight font-bold text-pico-azul">{titulo}</b>
+        {detalle && <small className="mt-0.5 block text-xs leading-snug text-gris-azulado">{detalle}</small>}
+      </span>
+      <span
+        className={`grid size-[22px] shrink-0 place-items-center border-[1.5px] transition-colors duration-200 ${
+          tipo === "radio" ? "rounded-full" : "rounded-md"
+        } ${marcada ? "border-amarillo-obra bg-amarillo-obra text-pico-azul-oscuro" : "border-campo-borde bg-pico-blanco"}`}
+        aria-hidden
+      >
+        {marcada && <CheckDibujado className="size-3" grosor={3.4} />}
+      </span>
     </label>
   );
 }

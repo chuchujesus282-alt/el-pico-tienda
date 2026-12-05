@@ -54,6 +54,8 @@ type Props = {
   banner?: boolean;
   /** Encabezado liviano sobre un fondo azul (ej. FondoCalculadora): ruta, título y descripción en blanco. */
   sobreOscuro?: boolean;
+  /** Solo en la franja azul (sin banner): algo a la derecha del título, alineado abajo (ej. los pasos de finalizar pedido). */
+  derecha?: ReactNode;
 };
 
 /** Ruta de navegación ("Inicio › Herramientas › …") en claro (sobre la tarjeta azul) u oscuro (sobre el fondo gris). */
@@ -93,7 +95,7 @@ function Ruta({ ruta, claro }: { ruta: Miga[]; claro: boolean }) {
  * /calculadoras y la franja de calculadoras del inicio): ruta en claro, acento amarillo, título blanco y descripción.
  * Sin título (página de producto y opiniones), solo la ruta sobre el fondo de la página, como antes.
  */
-function EncabezadoLiviano(props: Pick<Props, "titulo" | "descripcion" | "ruta" | "children" | "lupa" | "sobreOscuro">) {
+function EncabezadoLiviano(props: Pick<Props, "titulo" | "descripcion" | "ruta" | "children" | "lupa" | "sobreOscuro" | "derecha">) {
   if (!props.titulo) return <EncabezadoClaro {...props} />;
   return (
     <section className={`${CUADRICULA_AZUL} print:bg-none`}>
@@ -110,7 +112,8 @@ function EncabezadoClaro({
   lupa,
   sobreOscuro = false,
   enFranja = false,
-}: Pick<Props, "titulo" | "descripcion" | "ruta" | "children" | "lupa" | "sobreOscuro"> & { enFranja?: boolean }) {
+  derecha,
+}: Pick<Props, "titulo" | "descripcion" | "ruta" | "children" | "lupa" | "sobreOscuro" | "derecha"> & { enFranja?: boolean }) {
   return (
     <Contenedor className={enFranja ? "pt-5 pb-7 md:pt-8 md:pb-10" : "pt-5 md:pt-8"}>
       <header className="relative">
@@ -131,7 +134,8 @@ function EncabezadoClaro({
         <div className={lupa ? "max-md:pr-12" : ""}>
           {ruta && <Ruta ruta={ruta} claro={sobreOscuro} />}
           {titulo && (
-            <div className={ruta ? "mt-3 md:mt-4" : ""}>
+            <div className={`${ruta ? "mt-3 md:mt-4" : ""} ${derecha ? "flex flex-wrap items-end justify-between gap-x-8 gap-y-4" : ""}`}>
+            <div className={derecha ? "min-w-0" : "contents"}>
               <span
                 className={`mb-3 block h-1.5 w-12 origin-left -skew-x-[18deg] rounded-[2px] motion-safe:animate-trazo print:hidden ${
                   enFranja ? "bg-amarillo-obra" : "bg-pico-rojo"
@@ -151,6 +155,8 @@ function EncabezadoClaro({
                 </p>
               )}
               {children && <div className="mt-4">{children}</div>}
+            </div>
+            {derecha}
             </div>
           )}
         </div>
@@ -180,10 +186,11 @@ export default function EncabezadoPagina({
   tituloPartes,
   banner = false,
   sobreOscuro = false,
+  derecha,
 }: Props) {
   if (!banner)
     return (
-      <EncabezadoLiviano titulo={titulo} descripcion={descripcion} ruta={ruta} lupa={lupa} sobreOscuro={sobreOscuro}>
+      <EncabezadoLiviano titulo={titulo} descripcion={descripcion} ruta={ruta} lupa={lupa} sobreOscuro={sobreOscuro} derecha={derecha}>
         {children}
       </EncabezadoLiviano>
     );

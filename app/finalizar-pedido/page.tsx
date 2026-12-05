@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 import FormularioPedido from "@/components/finalizar-pedido/FormularioPedido";
-import Contenedor from "@/components/ui/Contenedor";
-import EncabezadoPagina from "@/components/ui/EncabezadoPagina";
 import { getProducto } from "@/lib/catalogo";
 import type { ItemCarrito } from "@/types/carrito";
-import IconoLista from "@/components/icons/pico/IconoLista";
 
 // Finalizar pedido — responsable: persona B (rama `finalizar-pedido`).
 // /finalizar-pedido                         → pedido con lo que hay en el carrito.
@@ -31,24 +26,14 @@ export default async function PaginaFinalizarPedido({ searchParams }: PageProps<
     itemsDirectos = [{ producto, cantidad: Number.isFinite(cantidad) ? Math.min(999, Math.max(1, cantidad)) : 1 }];
   }
 
+  // La franja azul (con los pasos), las secciones y el resumen los arma FormularioPedido: los pasos dependen de lo
+  // que el cliente va eligiendo.
   return (
     <div>
-      <EncabezadoPagina
-        titulo="Finalizar pedido"
-        descripcion="Elige cómo lo recibes y cómo pagas. Te llevamos a WhatsApp con todo listo."
-        ruta={[{ texto: "Finalizar pedido" }]}
-        icono={IconoLista}
+      <FormularioPedido
+        itemsDirectos={itemsDirectos}
+        volver={id ? { href: `/producto/${encodeURIComponent(id)}`, texto: "Volver al producto" } : { href: "/", texto: "Seguir comprando" }}
       />
-      <Contenedor className="py-6 md:py-10">
-        <Link
-          href={id ? `/producto/${encodeURIComponent(id)}` : "/"}
-          className="group mb-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-gris-texto hover:text-logo-marino"
-        >
-          <ArrowLeft className="size-3.5 transition-transform motion-safe:group-hover:-translate-x-1" aria-hidden />
-          {id ? "Volver al producto" : "Seguir comprando"}
-        </Link>
-        <FormularioPedido itemsDirectos={itemsDirectos} />
-      </Contenedor>
     </div>
   );
 }

@@ -102,3 +102,55 @@ export function IconoLupa({ className }: Props) {
     </Svg>
   );
 }
+
+/** Carrito (cabecera del panel "Mi carrito"): la canasta amarilla. */
+export function IconoCarritoPico({ className }: Props) {
+  return (
+    <Svg className={className}>
+      <path d="M6.6 7h13.2l-1.7 7.2a1.5 1.5 0 0 1-1.5 1.2H9.1a1.5 1.5 0 0 1-1.5-1.2z" fill={AMARILLO} />
+      <path d="M2.8 4h2.6l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h7.5a1.5 1.5 0 0 0 1.5-1.2L19.8 7H6.1" fill="none" {...LINEA} />
+      <circle cx="9.5" cy="19.2" r="1.5" fill={AZUL} />
+      <circle cx="16.5" cy="19.2" r="1.5" fill={AZUL} />
+    </Svg>
+  );
+}
+
+/** Quitar del carrito: papelera con relleno rosado. */
+export function IconoPapelera({ className }: Props) {
+  return (
+    <Svg className={className}>
+      <path d="M5 7h14l-1.2 12.2a1.6 1.6 0 0 1-1.6 1.3H7.8a1.6 1.6 0 0 1-1.6-1.3z" fill={ROSADO} />
+      <path d="M4 7h16M9 7V4.5h6V7M6.2 7l1 12.2a1.6 1.6 0 0 0 1.6 1.3h6.4a1.6 1.6 0 0 0 1.6-1.3l1-12.2M10 11v6M14 11v6" fill="none" {...LINEA} />
+    </Svg>
+  );
+}
+
+/** "No cobramos en la web": candado con el cuerpo amarillo. */
+export function IconoCandado({ className }: Props) {
+  return (
+    <Svg className={className}>
+      <rect x="5" y="10.5" width="14" height="10" rx="2.5" fill={AMARILLO} {...LINEA} />
+      <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" {...LINEA} />
+    </Svg>
+  );
+}
+
+/** Dirección de la tienda: pin con relleno rosado y el punto rojo. */
+export function IconoPin({ className }: Props) {
+  return (
+    <Svg className={className}>
+      <path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z" fill={ROSADO} {...LINEA} />
+      <circle cx="12" cy="9.8" r="2.3" fill="var(--color-pico-rojo)" />
+    </Svg>
+  );
+}
+
+/** Horario: reloj con relleno amarillo claro. */
+export function IconoReloj({ className }: Props) {
+  return (
+    <Svg className={className}>
+      <circle cx="12" cy="12" r="8.5" fill="var(--color-amarillo-claro)" {...LINEA} />
+      <path d="M12 7.5V12l3 2" fill="none" {...LINEA} />
+    </Svg>
+  );
+}
