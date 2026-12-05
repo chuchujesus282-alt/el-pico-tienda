@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import BannerCalculadoras from "@/components/calculadoras/BannerCalculadoras";
 import RegistrarEvento from "@/components/eventos/RegistrarEvento";
 import FiltrosActivos from "@/components/categoria/FiltrosActivos";
 import FiltrosCategoria from "@/components/categoria/FiltrosCategoria";
@@ -26,9 +25,6 @@ import type { ResultadoCategoria } from "@/types/catalogo";
 // Si el catálogo falla, el error llega a error.tsx; mientras carga se muestra loading.tsx.
 // Datos (persona A): las categorías de lib/categoriasSaint.ts (hoy Herramientas) traen los productos reales de Saint
 // vía lib/catalogo.ts; filtro, búsqueda (?q=), orden y página se resuelven en el servidor y solo llegan 24 productos.
-
-/** Categorías que muestran el banner de las calculadoras de obra al final. */
-const CON_CALCULADORAS = new Set(["construccion", "pinturas", "tornilleria"]);
 
 /**
  * Afiche de la categoría (components/categoria/afiche/; datos en lib/afiches-categoria.ts). Reemplazó a los banners
@@ -216,8 +212,6 @@ export default async function PaginaCategoria({ params, searchParams }: PageProp
           </div>
         </div>
       </Contenedor>
-
-      {CON_CALCULADORAS.has(slug) && <BannerCalculadoras />}
     </div>
   );
 }
