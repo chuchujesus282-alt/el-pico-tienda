@@ -1,40 +1,30 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { ArrowRight, Check, Minus, Plus, ShoppingBag, ShoppingCart } from "lucide-react";
+import { ArrowRight, Check, Minus, Plus } from "lucide-react";
 import { useCarrito } from "@/components/carrito/ProveedorCarrito";
-import Precio from "@/components/ui/Precio";
 import { volarAlCarrito } from "@/components/carrito/volarAlCarrito";
+import { IconoCarritoBlanco } from "@/components/icons/IconosPico";
+import Precio from "@/components/ui/Precio";
 import type { Producto } from "@/types/catalogo";
 
 const sinSuscripcion = () => () => {};
 const CANTIDAD_MAXIMA = 999;
 const MS_AGREGADO = 1600;
 
-// Botones propios de la página de producto (colores del rebranding + animaciones).
-// motion-safe: quien pidió menos movimiento en su sistema no ve las animaciones.
-const baseBoton =
-  "group relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden rounded-boton px-5 text-base font-semibold transition duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-logo-marino";
+const focoVisible = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul";
 
-/** Destello que cruza el botón al pasar el mouse. */
-function Brillo() {
-  return (
-    <span
-      className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-pico-blanco/25 transition-transform duration-700 ease-out motion-safe:group-hover:translate-x-[450%]"
-      aria-hidden
-    />
-  );
-}
-
-/** Cantidad + "Agregar al carrito" (abre el panel del carrito) + "Comprar ahora" (va a finalizar pedido solo con este producto). */
+/**
+ * Cantidad + "Agregar · $ total" (rojo, el total cambia con la cantidad) en la misma línea y, debajo, "Comprar ahora →"
+ * en azul pico (va a finalizar pedido solo con este producto). En el teléfono, además, una barra fija abajo con el
+ * precio y "Agregar", siempre a la mano (sobre la barra inferior).
+ */
 export default function AccionesCompra({ producto }: { producto: Producto }) {
   const { agregar } = useCarrito();
   const [cantidad, setCantidad] = useState(1);
   const [agregado, setAgregado] = useState(false);
-  const [barraVisible, setBarraVisible] = useState(false);
-  const botones = useRef<HTMLDivElement>(null);
   const montado = useSyncExternalStore(sinSuscripcion, () => true, () => false);
 
   const cambiar = (valor: number) => setCantidad(Math.min(CANTIDAD_MAXIMA, Math.max(1, Math.floor(valor) || 1)));
@@ -52,32 +42,19 @@ export default function AccionesCompra({ producto }: { producto: Producto }) {
     return () => clearTimeout(t);
   }, [agregado]);
 
-  // En móvil, cuando los botones salen de la pantalla aparece una barra fija abajo.
-  useEffect(() => {
-    const el = botones.current;
-    if (!el) return;
-    const medir = () => setBarraVisible(el.getBoundingClientRect().bottom < 0);
-    medir();
-    window.addEventListener("scroll", medir, { passive: true });
-    window.addEventListener("resize", medir);
-    return () => {
-      window.removeEventListener("scroll", medir);
-      window.removeEventListener("resize", medir);
-    };
-  }, []);
+  const total = producto.precio * cantidad;
 
-  const botonAgregar = (compacto = false, clase = "") => (
+  const botonAgregar = (clase: string, conTotal: boolean) => (
     <button
       type="button"
       onClick={alAgregar}
-      className={`${baseBoton} ${compacto ? "h-11 px-4 text-sm" : ""} ${clase} ${
-        agregado
-          ? "bg-logo-marino text-pico-blanco motion-safe:animate-latido"
-          : "bg-logo-rojo text-pico-blanco hover:bg-logo-rojo-oscuro hover:shadow-boton-hover"
-      }`}
       aria-live="polite"
+      className={`inline-flex items-center justify-center gap-2.5 rounded-[14px] font-bold text-pico-blanco transition duration-200 motion-safe:active:scale-[0.98] ${focoVisible} ${clase} ${
+        agregado
+          ? "bg-pico-azul motion-safe:animate-latido"
+          : "bg-pico-rojo shadow-[0_14px_24px_-14px_color-mix(in_srgb,var(--color-pico-rojo)_90%,transparent)] hover:bg-pico-rojo-oscuro motion-safe:hover:-translate-y-0.5"
+      }`}
     >
-      {!agregado && <Brillo />}
       {agregado ? (
         <>
           <Check className="size-5" aria-hidden />
@@ -85,33 +62,31 @@ export default function AccionesCompra({ producto }: { producto: Producto }) {
         </>
       ) : (
         <>
-          <ShoppingCart
-            className="size-5 transition-transform duration-300 motion-safe:group-hover:-translate-x-0.5 motion-safe:group-hover:-rotate-12"
-            aria-hidden
-          />
-          {compacto ? "Agregar" : "Agregar al carrito"}
+          <IconoCarritoBlanco className="size-[22px] shrink-0" />
+          {conTotal ? (
+            <span className="truncate">
+              Agregar · <Precio valor={total} tono="hereda" className="text-[length:inherit]!" />
+            </span>
+          ) : (
+            "Agregar"
+          )}
         </>
       )}
     </button>
   );
 
   return (
-    // Teléfono: una fila con la cantidad y "Agregar al carrito" (rojo, lo principal) y debajo "Comprar ahora" con borde
-    // (lo segundo), todo del mismo alto y bien claro (pedido de persona B). PC: como siempre.
-    <div className="flex flex-col gap-3 md:gap-4">
-      <div className="flex items-center gap-3">
-        <span className="text-sm font-semibold text-logo-marino max-md:sr-only" id="etiqueta-cantidad">
-          Cantidad
-        </span>
-        <div className="flex shrink-0 items-center overflow-hidden rounded-boton border border-gris-borde bg-pico-blanco">
+    <div className="mt-4">
+      <div className="flex gap-2.5">
+        <div className="flex shrink-0 items-center rounded-[14px] bg-pico-blanco shadow-[inset_0_0_0_1.5px_var(--color-campo-borde)]">
           <button
             type="button"
             onClick={() => cambiar(cantidad - 1)}
             disabled={cantidad <= 1}
-            className="flex size-10 items-center justify-center text-logo-marino transition-colors hover:bg-logo-marino-claro disabled:cursor-not-allowed disabled:opacity-40 max-md:h-12"
+            className={`grid h-14 w-11 place-items-center rounded-l-[14px] text-gris-azulado transition-colors hover:text-pico-azul disabled:cursor-not-allowed disabled:opacity-40 ${focoVisible}`}
             aria-label="Quitar una unidad"
           >
-            <Minus className="size-4" />
+            <Minus className="size-5" />
           </button>
           <input
             type="number"
@@ -120,59 +95,52 @@ export default function AccionesCompra({ producto }: { producto: Producto }) {
             max={CANTIDAD_MAXIMA}
             value={cantidad}
             onChange={(e) => cambiar(Number(e.target.value))}
-            aria-labelledby="etiqueta-cantidad"
-            className="h-10 w-12 max-md:h-12 max-md:w-10 [appearance:textfield] border-x border-gris-borde text-center font-titulo text-base font-bold text-logo-marino tabular-nums focus-visible:outline-2 focus-visible:outline-logo-marino [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+            aria-label="Cantidad"
+            className="h-14 w-9 [appearance:textfield] bg-transparent text-center text-[17px] font-bold text-pico-azul tabular-nums focus-visible:outline-2 focus-visible:outline-pico-azul [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
           />
           <button
             type="button"
             onClick={() => cambiar(cantidad + 1)}
             disabled={cantidad >= CANTIDAD_MAXIMA}
-            className="flex size-10 items-center justify-center text-logo-marino transition-colors hover:bg-logo-marino-claro disabled:cursor-not-allowed disabled:opacity-40 max-md:h-12"
+            className={`grid h-14 w-11 place-items-center rounded-r-[14px] text-gris-azulado transition-colors hover:text-pico-azul disabled:cursor-not-allowed disabled:opacity-40 ${focoVisible}`}
             aria-label="Agregar una unidad"
           >
-            <Plus className="size-4" />
+            <Plus className="size-5" />
           </button>
         </div>
-        {/* Teléfono: "Agregar al carrito" al lado de la cantidad, ocupando el resto de la fila. */}
-        {botonAgregar(false, "min-w-0 flex-1 px-3 text-[15px] md:hidden")}
+        {botonAgregar("h-14 min-w-0 flex-1 px-4 text-[16.5px]", true)}
       </div>
 
-      <div ref={botones} className="grid gap-3 lg:grid-cols-2">
-        {botonAgregar(false, "max-md:hidden")}
-        <Link
-          href={`/finalizar-pedido?producto=${encodeURIComponent(producto.id)}&cantidad=${cantidad}`}
-          className={`${baseBoton} bg-logo-marino text-pico-blanco hover:bg-logo-marino-oscuro hover:shadow-boton-hover max-md:border-2 max-md:border-logo-marino max-md:bg-pico-blanco max-md:text-logo-marino max-md:hover:bg-logo-marino-claro max-md:hover:shadow-none`}
-        >
-          <Brillo />
-          <ShoppingBag className="size-5" aria-hidden />
-          Comprar ahora
-          <ArrowRight
-            className="size-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1"
-            aria-hidden
-          />
-        </Link>
-      </div>
-
-      {/* Barra fija en móvil. Portal al <body>: la animación de entrada de la columna haría que "fixed" quede encerrado en ella. */}
-      {montado && createPortal(
-      <div
-        className={`fixed inset-x-0 bottom-(--alto-barra-inferior) z-40 border-t border-gris-borde bg-pico-blanco/95 px-4 pt-3 pb-[calc(0.75rem+var(--seguro-inferior))] shadow-tarjeta-hover backdrop-blur transition-transform duration-300 md:hidden ${
-          barraVisible ? "translate-y-0" : "translate-y-full"
-        }`}
-        inert={!barraVisible}
+      <Link
+        href={`/finalizar-pedido?producto=${encodeURIComponent(producto.id)}&cantidad=${cantidad}`}
+        className={`group mt-2.5 flex h-[50px] items-center justify-center gap-1.5 rounded-[14px] bg-pico-azul text-[15px] font-semibold text-pico-blanco transition-colors hover:bg-pico-azul-oscuro ${focoVisible}`}
       >
-        <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <p className="truncate text-[13px] text-gris-texto">
-              {cantidad} {cantidad === 1 ? "unidad" : "unidades"}
-            </p>
-            <Precio valor={producto.precio * cantidad} tono="logo" className="font-titulo" />
+        Comprar ahora
+        <ArrowRight className="size-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1" aria-hidden />
+      </Link>
+
+      {/* Teléfono: barra fija con el precio y "Agregar", siempre visible (sobre la barra inferior) y un relleno al final
+          de la página para que no tape nada. Portal al <body>: la animación de entrada de la columna haría que "fixed"
+          quede encerrado en ella. */}
+      {montado &&
+        createPortal(
+          <>
+            {/* Relleno al final del <body> (después del pie): así la barra no tapa lo último de la página. */}
+            <div className="h-[76px] md:hidden" aria-hidden />
+          <div className="fixed inset-x-0 bottom-(--alto-barra-inferior) z-40 border-t border-gris-borde bg-pico-blanco/95 px-4 pt-2.5 pb-[calc(0.625rem+var(--seguro-inferior))] shadow-tarjeta-hover backdrop-blur md:hidden">
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="truncate text-[12.5px] text-gris-texto">
+                  {cantidad} {cantidad === 1 ? "unidad" : "unidades"}
+                </p>
+                <Precio valor={total} className="text-[22px]! leading-tight" />
+              </div>
+              {botonAgregar("h-12 shrink-0 px-6 text-base", false)}
+            </div>
           </div>
-          {botonAgregar(true)}
-        </div>
-      </div>,
-      document.body,
-      )}
+          </>,
+          document.body,
+        )}
     </div>
   );
 }

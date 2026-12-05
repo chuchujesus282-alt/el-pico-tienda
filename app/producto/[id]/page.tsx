@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, House } from "lucide-react";
-import BotonFavorito from "@/components/favoritos/BotonFavorito";
 import { CalificacionesProducto, EstrellasProducto } from "@/components/opiniones/CalificacionesVivas";
 import AccionesCompra from "@/components/producto-detalle/AccionesCompra";
 import BloquePrecio from "@/components/producto-detalle/BloquePrecio";
-import CodigoCompartir from "@/components/producto-detalle/CodigoCompartir";
 import CompraConVariantes from "@/components/producto-detalle/CompraConVariantes";
+import { ComoLoRecibo, FavoritoFoto, FichaTecnica, LineaCodigo } from "@/components/producto-detalle/DetalleProducto";
 import GaleriaZoom from "@/components/producto-detalle/GaleriaZoom";
+import { type DatosMedida, ProveedorMedida } from "@/components/producto-detalle/MedidaElegida";
+import { plexMono } from "@/components/tarjetas-categoria/fuentes";
 import ProductosRelacionados from "@/components/recomendaciones/ProductosRelacionados";
 import RegistrarSenal from "@/components/recomendaciones/RegistrarSenal";
 import RegistrarEvento from "@/components/eventos/RegistrarEvento";
@@ -17,7 +17,14 @@ import EncabezadoPagina from "@/components/ui/EncabezadoPagina";
 import { getCategorias, getGrupo, getProducto } from "@/lib/catalogo";
 import { descripcionProducto, tituloProducto } from "@/lib/formato";
 import { getOpiniones } from "@/lib/opiniones";
-import type { Categoria } from "@/types/catalogo";
+import { direccionCorta } from "@/lib/tienda";
+import type { Categoria, Producto } from "@/types/catalogo";
+
+/** La referencia del fabricante, si la descripción de Saint es una ("Ref. 05708" → "05708"). */
+function referenciaDe(producto: Producto): string | null {
+  const descripcion = descripcionProducto(producto);
+  return descripcion?.startsWith("Ref. ") ? descripcion.slice(5) : null;
+}
 
 // Página de producto — responsable: persona B (rama `producto`).
 // Si el catálogo falla al buscar el producto, el error llega a error.tsx; mientras carga se muestra loading.tsx.
@@ -59,10 +66,18 @@ export default async function PaginaProducto({ params, searchParams }: PageProps
     getOpiniones(producto.id).catch(() => []),
   ]);
   const titulo = tituloProducto(producto);
+  // La descripción de Saint: si es una referencia ("Ref. 05708") va en la línea del código y en la ficha; si no (el
+  // color, el modelo), completa bajo el título. En un grupo de medidas, la de cada medida (CompraConVariantes).
   const descripcion = grupo ? null : descripcionProducto(producto);
+  const detalle = descripcion && !referenciaDe(producto) ? descripcion : null;
 
-  const enlaceSecundario =
-    "group inline-flex items-center gap-1.5 rounded-boton text-sm font-semibold text-logo-marino hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-logo-marino";
+  // Lo que cambia con la medida elegida (en un producto suelto, una sola entrada).
+  const datos: Record<string, DatosMedida> = grupo
+    ? Object.fromEntries(
+        grupo.variantes.map((v) => [v.id, { titulo: tituloProducto(v.producto), referencia: referenciaDe(v.producto), medida: v.etiqueta }]),
+      )
+    : { [producto.id]: { titulo, referencia: referenciaDe(producto), medida: null } };
+  const codigo = (grupo && seleccion) || producto.id;
 
   return (
     <div>
@@ -70,68 +85,69 @@ export default async function PaginaProducto({ params, searchParams }: PageProps
         ruta={[...(categoria ? [{ texto: categoria.nombre, href: `/categoria/${categoria.slug}` }] : []), { texto: titulo }]}
       />
       <Contenedor className="py-6 md:py-8">
-        <article className="grid gap-6 md:grid-cols-2 md:gap-8 lg:gap-12">
-          <div className="motion-safe:animate-aparecer md:sticky md:top-6 md:self-start">
-            <GaleriaZoom src={producto.imagen} alt={titulo} categoria={producto.categoriaSlug} subcategoria={producto.subcategoria} />
-          </div>
-
-          <div className="flex flex-col gap-4 motion-safe:animate-aparecer motion-safe:[animation-delay:60ms] md:gap-5">
-            <div className="flex flex-col gap-3">
-              <div className="flex flex-wrap items-center gap-2">
-                {producto.marca && (
-                  <span className="rounded-chip bg-logo-marino px-3 py-1 font-titulo text-xs font-bold tracking-[0.12em] text-pico-blanco uppercase">
-                    {producto.marca}
-                  </span>
-                )}
-                {grupo ? (
-                  // Código y favorito van con la medida elegida (CompraConVariantes).
-                  <span className="rounded-chip bg-logo-marino-claro px-3 py-1 text-xs font-semibold text-logo-marino">
-                    {grupo.variantes.length} medidas
-                  </span>
-                ) : (
+        <ProveedorMedida inicial={codigo}>
+          {/* Escritorio: la foto y la ficha técnica a la izquierda; la compra a la derecha, fija al bajar. Teléfono: foto
+              arriba, la compra debajo y la ficha al final. */}
+          <article className="grid items-start gap-6 lg:grid-cols-[1.08fr_1fr] lg:gap-x-10">
+            <div className="relative motion-safe:animate-aparecer lg:col-start-1 lg:row-start-1">
+              <GaleriaZoom
+                src={producto.imagen}
+                alt={titulo}
+                categoria={producto.categoriaSlug}
+                subcategoria={producto.subcategoria}
+                encima={
                   <>
-                    <CodigoCompartir codigo={producto.id} titulo={titulo} />
-                    <BotonFavorito productoId={producto.id} titulo={titulo} variante="chip" />
+                    <div className="pointer-events-none absolute top-4 left-4 flex flex-wrap gap-2 pr-16 md:top-[18px] md:left-[18px]">
+                      {producto.marca && (
+                        <span className="rounded-[9px] bg-pico-azul-oscuro px-[11px] py-1.5 text-[13px] font-bold text-pico-blanco">{producto.marca}</span>
+                      )}
+                      {categoria && (
+                        <span className={`${plexMono.className} rounded-[9px] bg-pico-azul-claro px-2.5 py-[7px] text-[10.5px] tracking-[0.1em] text-pico-azul uppercase`}>
+                          ● {categoria.nombre}
+                        </span>
+                      )}
+                    </div>
+                    <FavoritoFoto codigo={codigo} datos={datos} />
                   </>
-                )}
+                }
+              />
+            </div>
+
+            <div className="flex flex-col motion-safe:animate-aparecer motion-safe:[animation-delay:60ms] lg:sticky lg:top-[calc(var(--alto-header)+1.25rem)] lg:col-start-2 lg:row-span-2 lg:row-start-1">
+              <h1 className="text-[26px] leading-[1.08] font-bold tracking-[-0.01em] text-pico-azul md:text-[34px]">{titulo}</h1>
+              {detalle && <p className="mt-2 text-lg leading-snug text-gris-texto">{detalle}</p>}
+              <div className="mt-3 flex flex-col gap-2">
+                <LineaCodigo codigo={codigo} datos={datos} />
+                <EstrellasProducto productoId={producto.id} opiniones={opiniones} />
               </div>
-              <h1 className="font-titulo text-[1.75rem] leading-tight font-bold text-logo-marino md:text-4xl">{titulo}</h1>
-              {/* Descripción de Saint (el color, el modelo o "Ref. …"), completa. En un grupo de medidas va la de la
-                  medida elegida, en CompraConVariantes. */}
-              {descripcion && (
-                <p className="-mt-1 font-titulo text-xl leading-snug text-gris-texto md:text-2xl">{descripcion}</p>
+
+              {grupo && seleccion ? (
+                // Precio de la medida elegida + barra de medidas + cantidad y "Agregar".
+                <CompraConVariantes variantes={grupo.variantes} seleccionInicial={seleccion} />
+              ) : (
+                <>
+                  <BloquePrecio producto={producto} />
+                  <AccionesCompra producto={producto} />
+                </>
               )}
-              <EstrellasProducto productoId={producto.id} opiniones={opiniones} />
-            </div>
 
-            {grupo && seleccion ? (
-              // Precio de la medida elegida + barra de medidas + cantidad y "Agregar al carrito".
-              <CompraConVariantes variantes={grupo.variantes} seleccionInicial={seleccion} />
-            ) : (
-              <>
-                <BloquePrecio producto={producto} />
-                <AccionesCompra producto={producto} />
-              </>
-            )}
-
-            {/* Sin el panel de Pick-up / Delivery / Flete (pedido de persona B): eso se elige al finalizar el pedido.
-                Los enlaces de abajo solo en PC: en el teléfono ya está la barra de abajo. */}
-            <div className="hidden flex-wrap items-center gap-x-6 gap-y-2 border-t border-gris-borde pt-4 md:flex">
-              {categoria && (
-                <Link href={`/categoria/${categoria.slug}`} className={enlaceSecundario}>
-                  <ArrowLeft className="size-4 transition-transform motion-safe:group-hover:-translate-x-1" aria-hidden />
-                  Ver más de {categoria.nombre}
+              <ComoLoRecibo codigo={codigo} datos={datos} direccion={direccionCorta()} />
+              <p className="mt-3 text-center text-[12.5px] text-gris-azulado">
+                No cobramos en la web ·{" "}
+                <Link href="/como-comprar" className="border-b border-campo-borde font-semibold text-pico-azul hover:border-pico-azul">
+                  ¿Cómo se compra?
                 </Link>
-              )}
-              <Link href="/" className={enlaceSecundario}>
-                <House className="size-4" aria-hidden />
-                Volver al inicio
-              </Link>
+              </p>
             </div>
-          </div>
-        </article>
 
-        <CalificacionesProducto productoId={producto.id} opiniones={opiniones} className="mt-10 md:mt-14" />
+            <div className="lg:col-start-1 lg:row-start-2">
+              <FichaTecnica codigo={codigo} datos={datos} marca={producto.marca} tipo={producto.subcategoria} />
+            </div>
+          </article>
+        </ProveedorMedida>
+
+        {/* La sección grande de calificaciones solo cuando hay opiniones; mientras tanto, las estrellas bajo el título. */}
+        <CalificacionesProducto productoId={producto.id} opiniones={opiniones} className="mt-10 md:mt-14" soloConOpiniones />
 
         {/* "También te puede servir": complementarios + similares (lib/recomendaciones/). */}
         <ProductosRelacionados

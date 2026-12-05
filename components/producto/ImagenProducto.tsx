@@ -16,6 +16,8 @@ type Props = {
   /** Sin foto: se muestra el ícono de la subcategoría (o de la categoría) con las montañas de El Pico. */
   categoria?: string;
   subcategoria?: string | null;
+  /** Sin el fondo degradado ni el filete: la foto sobre lo que la rodee (la tarjeta grande de la página de producto). */
+  sinFondo?: boolean;
 };
 
 /**
@@ -24,11 +26,11 @@ type Props = {
  * recuadros se funden con el marco (mix-blend-multiply), así la grilla se ve pareja aunque las fotos no lo sean.
  * Mientras carga, la silueta de las montañas del logo con un brillo que pasa; luego la foto aparece suave.
  */
-export default function ImagenProducto({ src, alt, sizes, prioritario = false, className = "", categoria, subcategoria }: Props) {
+export default function ImagenProducto({ src, alt, sizes, prioritario = false, className = "", categoria, subcategoria, sinFondo = false }: Props) {
   const [cargada, setCargada] = useState(false);
 
   return (
-    <div className={`relative aspect-square overflow-hidden bg-gradient-to-b from-pico-blanco to-pico-azul-claro/60 ${className}`}>
+    <div className={`relative aspect-square overflow-hidden ${sinFondo ? "" : "bg-gradient-to-b from-pico-blanco to-pico-azul-claro/60"} ${className}`}>
       {src ? (
         <>
           {!cargada && <Esqueleto />}
@@ -50,7 +52,7 @@ export default function ImagenProducto({ src, alt, sizes, prioritario = false, c
       ) : (
         <SinFoto alt={alt} categoria={categoria} subcategoria={subcategoria} />
       )}
-      <span className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-pico-azul/8 ring-inset" aria-hidden />
+      {!sinFondo && <span className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-pico-azul/8 ring-inset" aria-hidden />}
     </div>
   );
 }

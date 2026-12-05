@@ -1,8 +1,9 @@
 "use client";
 
-import { type PointerEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { type PointerEvent, type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import { Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
+import { X, ZoomIn, ZoomOut } from "lucide-react";
+import { IconoLupa } from "@/components/icons/IconosPico";
 import ImagenProducto from "@/components/producto/ImagenProducto";
 
 type Props = {
@@ -11,7 +12,23 @@ type Props = {
   /** Para la imagen genérica cuando no hay foto (ícono de la subcategoría). */
   categoria?: string;
   subcategoria?: string | null;
+  /** Lo que va encima de la foto, en las esquinas (marca, categoría, favorito): fuera del botón de ampliar. */
+  encima?: ReactNode;
 };
+
+// Tarjeta blanca grande (radio 26px) con un degradado muy suave hacia gris claro abajo, la foto centrada con
+// "multiply" (el fondo blanco de la foto se funde) y una sombra ovalada de piso debajo del producto.
+const MARCO =
+  "relative block w-full overflow-hidden rounded-[26px] bg-gradient-to-b from-pico-blanco from-55% to-campo shadow-[0_1px_2px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_6%,transparent),0_20px_40px_-26px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_40%,transparent)]";
+
+function Piso() {
+  return (
+    <span
+      className="pointer-events-none absolute inset-x-[22%] bottom-[11%] h-[6%] rounded-[50%] bg-[radial-gradient(color-mix(in_srgb,var(--color-pico-azul-oscuro)_15%,transparent),transparent_70%)]"
+      aria-hidden
+    />
+  );
+}
 
 const sinSuscripcion = () => () => {};
 const ZOOM_LUPA = 2;
@@ -28,7 +45,7 @@ function origen(e: { clientX: number; clientY: number; currentTarget: Element })
  * - Con mouse: lupa que amplía la zona bajo el cursor.
  * - Clic / toque: abre la imagen a pantalla completa, donde se puede acercar y recorrer.
  */
-export default function GaleriaZoom({ src, alt, categoria, subcategoria }: Props) {
+export default function GaleriaZoom({ src, alt, categoria, subcategoria, encima }: Props) {
   const [lupa, setLupa] = useState<string | null>(null); // transform-origin mientras el mouse está encima
   const [abierta, setAbierta] = useState(false);
   // La imagen grande se monta la primera vez que se abre (y queda para la animación de cierre):
@@ -62,9 +79,12 @@ export default function GaleriaZoom({ src, alt, categoria, subcategoria }: Props
   // Sin foto no hay nada que ampliar: la imagen genérica en el mismo marco, sin lupa.
   if (!src) {
     return (
-      // Marco blanco grueso con sombra profunda (rediseño: la estética de marco-foto).
-      <div className="overflow-hidden rounded-[22px] bg-pico-blanco p-2 shadow-marco md:p-3">
-        <ImagenProducto src={null} alt={alt} sizes="1px" categoria={categoria} subcategoria={subcategoria} className="rounded-xl" />
+      <div className="relative">
+        <div className={`${MARCO} p-[13%] pb-[15%]`}>
+          <Piso />
+          <ImagenProducto src={null} alt={alt} sizes="1px" categoria={categoria} subcategoria={subcategoria} className="relative" sinFondo />
+        </div>
+        {encima}
       </div>
     );
   }
@@ -77,20 +97,21 @@ export default function GaleriaZoom({ src, alt, categoria, subcategoria }: Props
           onClick={abrir}
           onPointerMove={(e) => e.pointerType === "mouse" && setLupa(origen(e))}
           onPointerLeave={() => setLupa(null)}
-          // Marco blanco grueso con sombra profunda (rediseño: la estética de marco-foto).
-          className="block w-full cursor-zoom-in overflow-hidden rounded-[22px] bg-pico-blanco p-2 shadow-marco md:p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-logo-marino"
+          className={`${MARCO} cursor-zoom-in p-[11%] pb-[14%] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul`}
           aria-label={`Ampliar imagen: ${alt}`}
         >
+          <Piso />
           <div
-            className="transition-transform duration-200 ease-out"
+            className="relative mix-blend-multiply transition-transform duration-200 ease-out"
             style={lupa ? { transform: `scale(${ZOOM_LUPA})`, transformOrigin: lupa } : undefined}
           >
-            <ImagenProducto src={src} alt={alt} sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw" prioritario className="rounded-xl" />
+            <ImagenProducto src={src} alt={alt} sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw" prioritario sinFondo />
           </div>
         </button>
-        <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-chip bg-logo-marino/90 px-3 py-1.5 text-xs font-semibold text-pico-blanco shadow-tarjeta transition-opacity duration-200 group-hover:opacity-0">
-          <Maximize2 className="size-3.5" aria-hidden />
-          <span className="hidden md:inline">Pasa el mouse o haz clic para ampliar</span>
+        {encima}
+        <span className="pointer-events-none absolute bottom-4 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-pico-blanco/85 px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-gris-azulado transition-opacity duration-200 group-hover:opacity-0">
+          <IconoLupa className="size-4" />
+          <span className="hidden md:inline">Pasa el mouse para ampliar</span>
           <span className="md:hidden">Toca para ampliar</span>
         </span>
       </div>

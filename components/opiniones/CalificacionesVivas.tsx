@@ -21,8 +21,14 @@ export function EstrellasProducto({ productoId, opiniones }: Props) {
 }
 
 /** Sección "Calificaciones" de la página de producto, con accesos a ver y escribir opiniones. */
-export function CalificacionesProducto({ productoId, opiniones, className }: Props & { className?: string }) {
+export function CalificacionesProducto({
+  productoId,
+  opiniones,
+  className,
+  soloConOpiniones = false,
+}: Props & { className?: string; /** No se dibuja mientras el producto no tenga opiniones (página de producto). */ soloConOpiniones?: boolean }) {
   const { resumen } = useOpinionesProducto(productoId, opiniones);
+  if (soloConOpiniones && resumen.total === 0) return null;
   return (
     <SeccionCalificaciones
       resumen={resumen}

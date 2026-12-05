@@ -1,3 +1,4 @@
+import { plexMono } from "@/components/tarjetas-categoria/fuentes";
 import Precio from "@/components/ui/Precio";
 import { formatearBs } from "@/lib/formato";
 import type { Producto } from "@/types/catalogo";
@@ -5,25 +6,35 @@ import type { Producto } from "@/types/catalogo";
 const tasaVE = new Intl.NumberFormat("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 /**
- * Precio de la página de producto: la cifra manda, sin caja ni franja; en Bs (productos de Saint) y la nota debajo.
- * Lo usan la página (producto suelto) y CompraConVariantes (cambia con la medida elegida).
+ * Tarjeta de precio de la página de producto (rediseño del 2026-12-05): blanca, filo rojo a la izquierda, partida en
+ * dos. A la izquierda "PRECIO" y el precio en $ grande en rojo (centavos más pequeños); a la derecha, tras una línea
+ * fina, "EN BOLÍVARES", el monto en Bs (el de Saint, con IVA) y "Tasa BCV … · IVA incluido". Lo usan la página
+ * (producto suelto) y CompraConVariantes (cambia con la medida elegida).
  */
 export default function BloquePrecio({ producto }: { producto: Producto }) {
+  const conBs = producto.precioBs !== undefined && producto.tasa !== undefined;
+  const etiqueta = `${plexMono.className} block text-[10px] font-medium tracking-[0.14em] text-gris-azulado uppercase`;
   return (
-    // En el teléfono, más corto: el precio, los bolívares y nada más (la tasa y la nota, solo en PC).
-    <div className="md:border-y md:border-gris-borde md:py-4">
-      <Precio valor={producto.precio} tamano="grande" tono="logo" className="text-[2rem] tracking-tight tabular-nums md:text-5xl" />
-      {/* Productos de Saint: también en bolívares (con IVA), con la tasa BCV que usó Saint. */}
-      {producto.precioBs !== undefined && producto.tasa !== undefined && (
-        <p className="mt-0.5 text-[15px] font-semibold text-texto tabular-nums md:mt-1 md:text-base">
-          {formatearBs(producto.precioBs)}{" "}
-          <span className="hidden text-[13px] font-normal text-gris-texto md:inline">· Tasa BCV {tasaVE.format(producto.tasa)} Bs/$</span>
-          <span className="text-[13px] font-normal text-gris-texto md:hidden">· IVA incluido</span>
+    <div className="mt-5 flex items-center justify-between gap-4 rounded-[20px] border-l-[5px] border-pico-rojo bg-pico-blanco px-5 py-4 shadow-[0_1px_2px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_6%,transparent)] md:px-[22px] md:py-[18px]">
+      <div className="min-w-0">
+        <span className={etiqueta}>Precio</span>
+        <p className="mt-1">
+          <Precio
+            valor={producto.precio}
+            centavos="text-[24px] md:text-[32px]"
+            className="block text-[40px]! leading-none tracking-[-0.02em] tabular-nums md:text-[56px]!"
+          />
         </p>
+      </div>
+      {conBs && (
+        <div className="shrink-0 border-l border-gris-borde/70 pl-4 text-right md:pl-[22px]">
+          <span className={etiqueta}>En bolívares</span>
+          <b className="mt-1.5 block text-lg text-pico-azul tabular-nums md:text-[22px]">{formatearBs(producto.precioBs!)}</b>
+          <span className={`${plexMono.className} mt-1 block text-[10.5px] text-gris-azulado`}>
+            Tasa BCV {tasaVE.format(producto.tasa!)} · IVA incluido
+          </span>
+        </div>
       )}
-      <p className="mt-1.5 hidden text-[13px] text-gris-texto md:block">
-        {producto.precioBs !== undefined ? "Precio referencial, IVA incluido" : "Precio referencial en dólares"} · No cobramos en la web.
-      </p>
     </div>
   );
 }
