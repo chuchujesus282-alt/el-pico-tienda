@@ -19,7 +19,7 @@ const DEGRADADOS: Record<ProyectoInicio["color"], string> = {
 
 /**
  * "Proyectos" del inicio: tres tarjetas con la foto de los materiales de cada trabajo (la de su calculadora, en
- * public/calculadoras/) que llevan a esa calculadora. Desde 768px, grilla de 1.4fr 1fr 1fr y 360px de alto; en el
+ * public/calculadoras/) que llevan a esa calculadora. Desde 768px, tres columnas IGUALES (antes la primera era más ancha: a persona B no le gustó) y 360px de alto; en el
  * teléfono (inicio compacto), las 2 primeras lado a lado, de 84px. Cada tarjeta: marco-foto, zoom-foto, degradado de su color,
  * escuadra amarilla y, abajo, "PROYECTO 01 · CONSTRUCCIÓN", el título, los materiales y "Ver materiales →".
  */
@@ -34,7 +34,7 @@ export default function ProyectosInicio({ etiqueta }: { etiqueta?: EtiquetaSecci
     <section aria-label="Proyectos">
       <TituloSeccion titulo="Proyectos" etiqueta={etiqueta} href={RUTA_CALCULADORAS} textoEnlace="Ver calculadoras" />
       {/* Teléfono: los 2 primeros, pequeños y lado a lado (84px); el tercero, solo desde 768px. */}
-      <ul className="grid grid-cols-2 gap-2 md:h-[360px] md:grid-cols-[1.4fr_1fr_1fr] md:gap-5">
+      <ul className="grid grid-cols-2 gap-2 md:h-[360px] md:grid-cols-3 md:gap-5">
         {proyectos.map((p, i) => (
           <li key={p.calculadora} className={`h-[84px] md:h-full ${i >= 2 ? "max-md:hidden" : ""}`}>
             <Link
@@ -45,7 +45,7 @@ export default function ProyectosInicio({ etiqueta }: { etiqueta?: EtiquetaSecci
                 src={p.imagen}
                 alt=""
                 fill
-                sizes="(min-width: 768px) 40vw, 100vw"
+                sizes="(min-width: 768px) 33vw, 50vw"
                 className="object-cover"
               />
               <span className={`pointer-events-none absolute inset-0 ${DEGRADADOS[p.color]}`} aria-hidden />
