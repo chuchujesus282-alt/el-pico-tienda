@@ -14,9 +14,11 @@ import estilos from "./GriferiaAgua.module.css";
 // - El render (WebGL) se crea la primera vez que la diapositiva está activa, se pausa cuando deja de estarlo y se
 //   reutiliza al volver; se libera (dispose) solo al salir del inicio. Sin WebGL, el banner queda sin escena.
 // - Solo dibuja mientras el agua corre o cambia: con el agua cerrada queda una imagen quieta.
-// - Mouse: al entrar se abre el agua; a la izquierda sale fría y a la derecha caliente (pomos, luz, vapor, etiqueta de
-//   temperatura y el sello del título, que se vuelve azul con agua fría). Al salir se cierra.
-// - Táctil: se abre sola al verse; tocar o arrastrar cambia la temperatura y NO navega (solo el botón).
+// - El agua corre SIEMPRE mientras la diapositiva está activa (pedido de persona B, 2026-12-05: antes había que pasar
+//   el mouse): se abre sola al verse, tibia. Con el mouse, a la izquierda sale fría y a la derecha caliente (pomos,
+//   luz, vapor, etiqueta de temperatura y el sello del título, que se vuelve azul con agua fría); al salir vuelve a
+//   tibia, sin cerrarse.
+// - Táctil: tocar o arrastrar cambia la temperatura y NO navega (solo el botón).
 // - Movimiento reducido: los cambios son instantáneos y el agua no se anima.
 
 const CARGAS = {
@@ -49,7 +51,6 @@ export default function GriferiaAgua() {
     enlace.classList.add(estilos.conAgua);
     enlace.style.touchAction = "pan-y"; // el gesto horizontal lo usa el carrusel para pasar
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const sinHover = window.matchMedia("(hover: none)").matches;
 
     // Se descarga ya el código de la escena del día (sin crear nada): al activarse la diapositiva entra rápido.
     const modulo = CARGAS[nombre]();
@@ -200,7 +201,8 @@ export default function GriferiaAgua() {
       mover(desdeX(e));
     };
     const salir = (e: PointerEvent) => {
-      if (e.pointerType === "mouse") agua(false);
+      // El agua sigue corriendo: solo vuelve a tibia.
+      if (e.pointerType === "mouse") mover(0.5);
     };
     const clic = (e: MouseEvent) => {
       if (tipoPuntero !== "touch" && tipoPuntero !== "pen") return;
@@ -211,10 +213,9 @@ export default function GriferiaAgua() {
     const alCambiarDiapositiva = () => {
       if (!activa()) return pausar();
       void crear();
-      if (sinHover) {
-        clearTimeout(espera);
-        espera = window.setTimeout(() => agua(true), 900);
-      }
+      // Se abre sola al verse (con mouse o sin él), apenas un momento después de entrar la diapositiva.
+      clearTimeout(espera);
+      espera = window.setTimeout(() => agua(true), 900);
     };
     const observador = new MutationObserver(alCambiarDiapositiva);
     if (diapositiva) observador.observe(diapositiva, { attributes: true, attributeFilter: ["data-activa"] });
