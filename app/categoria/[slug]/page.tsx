@@ -15,7 +15,6 @@ import Contenedor from "@/components/ui/Contenedor";
 import IrAlListado from "@/components/categoria/IrAlListado";
 import AficheCategoria from "@/components/categoria/afiche/AficheCategoria";
 import type { ProductoCirculo } from "@/components/categoria/afiche/CarruselCirculo";
-import PastillasSubcategorias from "@/components/categoria/afiche/PastillasSubcategorias";
 import { aficheDe, elegirParaCarrusel } from "@/lib/afiches-categoria";
 import { getCategorias, getListadoCategoria, getProductosPorCategoria, getResumenCategoria } from "@/lib/catalogo";
 import { tituloProducto } from "@/lib/formato";
@@ -139,28 +138,12 @@ export default async function PaginaCategoria({ params, searchParams }: PageProp
   // Cambia con cada filtro/orden/página: la grilla se vuelve a montar y repite su animación de entrada.
   const claveVista = hrefCategoria(slug, estado, { pagina: estado.pagina });
 
-  // Afiche y pastillas: las pastillas llevan a la MISMA URL que la barra lateral (?sub=código del primer nivel) y la
-  // activa es la del primer nivel en el que se está (o "Todas").
+  // Afiche. Las pastillas de subcategorías (PastillasSubcategorias) se quitaron el 2026-12-05: repetían los filtros.
   const { resumen, productos: destacados } = await datosAfiche(slug);
-  const aNivel = (sub: number | undefined) => hrefCategoria(slug, estado, { sub, subcategoria: undefined });
-  const raizActual = resultado.navegacion?.ruta[0]?.codigo;
 
   return (
     <div>
       <Afiche slug={slug} nombre={categoria.nombre} total={resumen?.total ?? null} productos={destacados} />
-      {resumen && resumen.subcategorias.length > 0 && (
-        <Contenedor className="mt-4">
-          <PastillasSubcategorias
-            todas={{ etiqueta: "Todas", cantidad: resumen.total, href: aNivel(undefined), activa: !nivel }}
-            subcategorias={resumen.subcategorias.map((s) => ({
-              etiqueta: s.nombre,
-              cantidad: s.cantidad,
-              href: aNivel(s.codigo),
-              activa: s.codigo === raizActual,
-            }))}
-          />
-        </Contenedor>
-      )}
       {/* Evento para análisis (persona A, lib/eventos/): no dibuja nada. */}
       <RegistrarEvento evento={{ tipo: "categoria_vista", categoria: slug, subcategoria: nivel ? String(nivel.codigo) : undefined }} />
 
