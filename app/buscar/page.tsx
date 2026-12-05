@@ -1,31 +1,83 @@
 import type { Metadata } from "next";
 
 import Link from "next/link";
+import SelectorOrden from "@/components/categoria/SelectorOrden";
 import SinResultados from "@/components/busqueda/SinResultados";
 import GrillaProductos from "@/components/producto/GrillaProductos";
 import RegistrarSenal from "@/components/recomendaciones/RegistrarSenal";
 import RegistrarEvento from "@/components/eventos/RegistrarEvento";
+import { plexMono } from "@/components/tarjetas-categoria/fuentes";
 import Contenedor from "@/components/ui/Contenedor";
 import { getCategorias } from "@/lib/catalogo";
+import { tituloProducto } from "@/lib/formato";
 import { indice } from "@/lib/indiceServidor";
 import { buscar, type IndiceBusqueda } from "@/lib/recomendaciones/busqueda";
+import {
+  contarPorCategoria,
+  filtrarYOrdenar,
+  leerOrdenBusqueda,
+  OPCIONES_ORDEN_BUSQUEDA,
+  type OrdenBusqueda,
+  ordenarPorCoincidencia,
+} from "@/lib/resultadosBusqueda";
 import type { Categoria } from "@/types/catalogo";
 
-// Resultados de búsqueda (/buscar?q=…) — responsable: persona A. Usa la búsqueda inteligente de lib/recomendaciones/
-// con el índice compartido del servidor (lib/indiceServidor.ts; el mismo de las sugerencias del header).
+// Resultados de búsqueda (/buscar?q=…&cat=…&orden=…) — responsable: persona A. Usa la búsqueda inteligente de
+// lib/recomendaciones/ con el índice compartido del servidor (lib/indiceServidor.ts; el mismo de las sugerencias del
+// header). Encima, lib/resultadosBusqueda.ts: orden por coincidencia, cantidades por categoría, filtro y orden por precio.
 
-async function leerConsulta(searchParams: PageProps<"/buscar">["searchParams"]): Promise<string> {
-  const { q } = await searchParams;
-  return (Array.isArray(q) ? q[0] : (q ?? "")).trim().slice(0, 100);
+/** Cuántas tarjetas se muestran (como antes; las cantidades de las pastillas cuentan TODOS los resultados). */
+const MOSTRADOS = 60;
+
+type Parametros = Awaited<PageProps<"/buscar">["searchParams"]>;
+const primero = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+
+function leerConsulta(parametros: Parametros): string {
+  return (primero(parametros.q) ?? "").trim().slice(0, 100);
+}
+
+function hrefBuscar(consulta: string, cambios: { cat?: string; orden?: OrdenBusqueda }): string {
+  const p = new URLSearchParams({ q: consulta });
+  if (cambios.cat) p.set("cat", cambios.cat);
+  if (cambios.orden && cambios.orden !== "relevancia") p.set("orden", cambios.orden);
+  return `/buscar?${p}`;
 }
 
 export async function generateMetadata({ searchParams }: PageProps<"/buscar">): Promise<Metadata> {
-  const consulta = await leerConsulta(searchParams);
+  const consulta = leerConsulta(await searchParams);
   return { title: consulta ? `Resultados para “${consulta}”` : "Buscar productos", robots: { index: false } };
 }
 
+/** "BÚSQUEDA" y "Resultados para “palabra”" (la palabra en rojo). */
+function Titulo({ consulta, cantidad }: { consulta: string; cantidad?: number }) {
+  return (
+    <div className="min-w-0">
+      <p className={`${plexMono.className} text-[10.5px] tracking-[0.16em] text-gris-azulado uppercase`}>
+        Búsqueda
+        {cantidad !== undefined && cantidad > 0 && (
+          <span>
+            {" "}
+            · {cantidad.toLocaleString("es-VE")} {cantidad === 1 ? "resultado" : "resultados"}
+          </span>
+        )}
+      </p>
+      <h1 className="mt-1.5 text-[26px] leading-tight font-bold break-words text-pico-azul md:text-[34px]">
+        {consulta ? (
+          <>
+            Resultados para “<span className="text-pico-rojo">{consulta}</span>”
+          </>
+        ) : (
+          "Buscar productos"
+        )}
+      </h1>
+    </div>
+  );
+}
+
 export default async function PaginaBuscar({ searchParams }: PageProps<"/buscar">) {
-  const consulta = await leerConsulta(searchParams);
+  const parametros = await searchParams;
+  const consulta = leerConsulta(parametros);
+  const orden = leerOrdenBusqueda(primero(parametros.orden));
 
   let indiceBusqueda: IndiceBusqueda;
   let categorias: Categoria[] = [];
@@ -33,30 +85,76 @@ export default async function PaginaBuscar({ searchParams }: PageProps<"/buscar"
     [{ indice: indiceBusqueda }, categorias] = await Promise.all([indice(), getCategorias().catch(() => [])]);
   } catch {
     return (
-      <>
-        {/* Sin EncabezadoPagina (pedido de persona B): el título queda solo para lectores de pantalla. */}
-        <h1 className="sr-only">Buscar productos</h1>
-        <Contenedor className="py-8 md:py-12">
+      <Contenedor className="space-y-6 py-6 md:py-10">
+        <Titulo consulta={consulta} />
         <p className="rounded-[20px] bg-pico-blanco sombra-flota p-6 text-center text-sm text-gris-texto">
           No pudimos conectar con el catálogo en este momento. Intenta de nuevo en unos minutos.
         </p>
-        </Contenedor>
-      </>
+      </Contenedor>
     );
   }
 
-  const resultado = buscar(indiceBusqueda, consulta);
+  // TODOS los resultados (para contar bien por categoría); se muestran los primeros 60 del filtro elegido.
+  const resultado = buscar(indiceBusqueda, consulta, Number.POSITIVE_INFINITY);
+  const todos = ordenarPorCoincidencia(resultado.productos, consulta, tituloProducto);
+  const porCategoria = contarPorCategoria(todos);
+  const pedida = primero(parametros.cat);
+  const cat = porCategoria.some((c) => c.slug === pedida) ? pedida : undefined;
+  const visibles = filtrarYOrdenar(todos, { categoria: cat, orden }).slice(0, MOSTRADOS);
+  const total = todos.length;
   const categoria = categorias.find((c) => c.slug === resultado.categoriaCercana) ?? null;
-  const cantidad = resultado.productos.length;
+  const nombreDe = (slug: string) => categorias.find((c) => c.slug === slug)?.nombre ?? slug;
+
+  const pastillas = [
+    { slug: undefined, nombre: "Todo", cantidad: total },
+    ...porCategoria.map((c) => ({ slug: c.slug, nombre: nombreDe(c.slug), cantidad: c.cantidad })),
+  ];
 
   return (
-    <>
-      {/* Sin EncabezadoPagina (pedido de persona B): el título queda solo para lectores de pantalla. */}
-      <h1 className="sr-only">{consulta ? `Resultados para “${consulta}”` : "Buscar productos"}</h1>
-    <Contenedor className="space-y-6 py-6 md:py-10">
+    <Contenedor className="space-y-5 py-6 md:py-10">
       {consulta && <RegistrarSenal senales={[{ tipo: "busqueda", termino: consulta }]} />}
-      {/* Evento para análisis (lib/eventos/). "resultados" llega hasta 60 (el tope de buscar()): 60 = "60 o más". */}
-      {consulta && <RegistrarEvento evento={{ tipo: "busqueda", termino: consulta, resultados: cantidad }} />}
+      {/* Evento para análisis (lib/eventos/). "resultados" llega hasta 60: 60 = "60 o más" (como siempre). */}
+      {consulta && <RegistrarEvento evento={{ tipo: "busqueda", termino: consulta, resultados: Math.min(total, MOSTRADOS) }} />}
+
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <Titulo consulta={consulta} cantidad={total} />
+        {total > 0 && (
+          <SelectorOrden
+            actual={orden}
+            opciones={OPCIONES_ORDEN_BUSQUEDA.map((o) => ({ ...o, href: hrefBuscar(consulta, { cat, orden: o.valor }) }))}
+          />
+        )}
+      </div>
+
+      {/* Pastillas por categoría con la cantidad real; en el teléfono, una fila que se desliza de lado. */}
+      {total > 0 && porCategoria.length > 0 && (
+        <nav aria-label="Filtrar por categoría" className="-mx-(--margen-pagina) overflow-x-auto px-(--margen-pagina) [scrollbar-width:none] md:mx-0 md:overflow-visible md:px-0">
+          <ul className="flex w-max gap-2 md:w-auto md:flex-wrap">
+            {pastillas.map((p) => {
+              const activa = p.slug === cat;
+              return (
+                <li key={p.slug ?? "todo"}>
+                  <Link
+                    href={hrefBuscar(consulta, { cat: p.slug, orden })}
+                    scroll={false}
+                    aria-current={activa ? "true" : undefined}
+                    className={`inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-[13px] font-semibold whitespace-nowrap transition-colors ${
+                      activa
+                        ? "bg-pico-azul-oscuro text-pico-blanco"
+                        : "bg-pico-blanco text-pico-azul shadow-[0_1px_2px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_8%,transparent)] hover:bg-campo"
+                    }`}
+                  >
+                    {p.nombre}
+                    <span className={`${plexMono.className} text-[11px] ${activa ? "text-amarillo-obra" : "text-gris-azulado"}`}>
+                      {p.cantidad.toLocaleString("es-VE")}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      )}
 
       {resultado.tipo === "parcial" && (
         <p className="rounded-boton bg-pico-azul-claro px-4 py-3 text-sm text-texto">
@@ -77,17 +175,17 @@ export default async function PaginaBuscar({ searchParams }: PageProps<"/buscar"
         </p>
       )}
 
-      {cantidad > 0 ? (
-        <GrillaProductos productos={resultado.productos} titulo="Resultados" />
+      {visibles.length > 0 ? (
+        <GrillaProductos productos={visibles} titulo="Resultados" />
       ) : (
         <SinResultados
           consulta={consulta}
           sugerencia={resultado.sugerencia}
           categoria={categoria}
           productos={resultado.alternativos}
+          populares={categorias.slice(0, 4)}
         />
       )}
     </Contenedor>
-    </>
   );
 }
