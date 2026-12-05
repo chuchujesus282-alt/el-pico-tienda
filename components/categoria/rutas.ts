@@ -1,4 +1,4 @@
-import type { OrdenProductos } from "@/types/catalogo";
+import type { OpcionesCategoria, OrdenProductos } from "@/types/catalogo";
 
 // Los filtros, la búsqueda, el orden y la página viven en la URL (?q=&sub=&marca=&pmin=&pmax=&orden=&pagina=)
 // para que se puedan compartir y el botón "atrás" funcione. `sub` es el CÓDIGO de la instancia de Saint (el nivel del
@@ -70,4 +70,18 @@ export function hrefCategoria(slug: string, estado: EstadoCategoria, cambios: Pa
   if (final.pagina > 1) busqueda.set("pagina", String(final.pagina));
   const texto = busqueda.toString();
   return `/categoria/${encodeURIComponent(slug)}${texto ? `?${texto}` : ""}`;
+}
+
+/** Lo que se le pide al catálogo (getProductosPorCategoria) para este estado: la página y "Cargar más" piden lo mismo. */
+export function opcionesDeEstado(estado: EstadoCategoria): OpcionesCategoria {
+  return {
+    pagina: estado.pagina,
+    marcas: estado.marcas,
+    precioMin: estado.precioMin,
+    precioMax: estado.precioMax,
+    subcategoria: estado.subcategoria,
+    sub: estado.sub,
+    orden: estado.orden,
+    q: estado.q,
+  };
 }

@@ -9,7 +9,8 @@ import PanelFiltrosMovil from "@/components/categoria/PanelFiltrosMovil";
 import SelectorOrden from "@/components/categoria/SelectorOrden";
 import SinCatalogo from "@/components/categoria/SinCatalogo";
 import SinResultados from "@/components/categoria/SinResultados";
-import { hrefCategoria, leerEstado, OPCIONES_ORDEN } from "@/components/categoria/rutas";
+import { hrefCategoria, leerEstado, OPCIONES_ORDEN, opcionesDeEstado } from "@/components/categoria/rutas";
+import CargarMas from "@/components/producto/CargarMas";
 import GrillaProductos from "@/components/producto/GrillaProductos";
 import Contenedor from "@/components/ui/Contenedor";
 import IrAlListado from "@/components/categoria/IrAlListado";
@@ -103,16 +104,7 @@ export default async function PaginaCategoria({ params, searchParams }: PageProp
   // grilla (SinCatalogo). Los demás errores siguen llegando a error.tsx.
   let resultado: ResultadoCategoria;
   try {
-    resultado = await getProductosPorCategoria(slug, {
-      pagina: estado.pagina,
-      marcas: estado.marcas,
-      precioMin: estado.precioMin,
-      precioMax: estado.precioMax,
-      subcategoria: estado.subcategoria,
-      sub: estado.sub,
-      orden: estado.orden,
-      q: estado.q,
-    });
+    resultado = await getProductosPorCategoria(slug, opcionesDeEstado(estado));
   } catch (error) {
     if (!(error instanceof ErrorSaint)) throw error;
     console.error(`[categoria] ${error.message}`);
@@ -202,10 +194,19 @@ export default async function PaginaCategoria({ params, searchParams }: PageProp
           <div className="min-w-0 lg:col-start-2 lg:row-start-2">
             {resultado.productos.length > 0 ? (
               <div key={claveVista} className="motion-safe:animate-aparecer">
-                <GrillaProductos productos={resultado.productos} titulo={`Productos de ${categoria.nombre}`} />
-                <div className="mt-8">
+                {/* Sin la etiqueta de categoría en las tarjetas: aquí todas son de la misma. */}
+                <GrillaProductos productos={resultado.productos} titulo={`Productos de ${categoria.nombre}`} sinCategoria />
+                {/* Computadora: la paginación con números. Teléfono: "Cargar más" (los siguientes 24 debajo). */}
+                <div className="mt-8 max-md:hidden">
                   <Paginacion slug={slug} estado={estado} totalPaginas={totalPaginas} />
                 </div>
+                <CargarMas
+                  key={claveVista}
+                  mostrados={(resultado.pagina - 1) * resultado.porPagina + resultado.productos.length}
+                  total={resultado.total}
+                  url={`/api/listado?tipo=categoria&slug=${encodeURIComponent(slug)}&${hrefCategoria(slug, estado).split("?")[1] ?? ""}`}
+                  sinCategoria
+                />
               </div>
             ) : (
               <SinResultados

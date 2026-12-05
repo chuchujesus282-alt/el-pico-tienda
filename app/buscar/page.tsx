@@ -8,18 +8,10 @@ import RegistrarSenal from "@/components/recomendaciones/RegistrarSenal";
 import RegistrarEvento from "@/components/eventos/RegistrarEvento";
 import { plexMono } from "@/components/tarjetas-categoria/fuentes";
 import Contenedor from "@/components/ui/Contenedor";
+import CargarMas from "@/components/producto/CargarMas";
+import { resultadosDeBusqueda, type ResultadosPagina } from "@/lib/busquedaPagina";
 import { getCategorias } from "@/lib/catalogo";
-import { tituloProducto } from "@/lib/formato";
-import { indice } from "@/lib/indiceServidor";
-import { buscar, type IndiceBusqueda } from "@/lib/recomendaciones/busqueda";
-import {
-  contarPorCategoria,
-  filtrarYOrdenar,
-  leerOrdenBusqueda,
-  OPCIONES_ORDEN_BUSQUEDA,
-  type OrdenBusqueda,
-  ordenarPorCoincidencia,
-} from "@/lib/resultadosBusqueda";
+import { leerOrdenBusqueda, OPCIONES_ORDEN_BUSQUEDA, type OrdenBusqueda } from "@/lib/resultadosBusqueda";
 import type { Categoria } from "@/types/catalogo";
 
 // Resultados de búsqueda (/buscar?q=…&cat=…&orden=…) — responsable: persona A. Usa la búsqueda inteligente de
@@ -28,6 +20,8 @@ import type { Categoria } from "@/types/catalogo";
 
 /** Cuántas tarjetas se muestran (como antes; las cantidades de las pastillas cuentan TODOS los resultados). */
 const MOSTRADOS = 60;
+/** En el teléfono se ven de a 24. */
+const POR_TANDA = 24;
 
 type Parametros = Awaited<PageProps<"/buscar">["searchParams"]>;
 const primero = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
@@ -79,10 +73,11 @@ export default async function PaginaBuscar({ searchParams }: PageProps<"/buscar"
   const consulta = leerConsulta(parametros);
   const orden = leerOrdenBusqueda(primero(parametros.orden));
 
-  let indiceBusqueda: IndiceBusqueda;
+  const pedida = primero(parametros.cat);
+  let datos: ResultadosPagina;
   let categorias: Categoria[] = [];
   try {
-    [{ indice: indiceBusqueda }, categorias] = await Promise.all([indice(), getCategorias().catch(() => [])]);
+    [datos, categorias] = await Promise.all([resultadosDeBusqueda(consulta, pedida, orden), getCategorias().catch(() => [])]);
   } catch {
     return (
       <Contenedor className="space-y-6 py-6 md:py-10">
@@ -94,14 +89,10 @@ export default async function PaginaBuscar({ searchParams }: PageProps<"/buscar"
     );
   }
 
-  // TODOS los resultados (para contar bien por categoría); se muestran los primeros 60 del filtro elegido.
-  const resultado = buscar(indiceBusqueda, consulta, Number.POSITIVE_INFINITY);
-  const todos = ordenarPorCoincidencia(resultado.productos, consulta, tituloProducto);
-  const porCategoria = contarPorCategoria(todos);
-  const pedida = primero(parametros.cat);
-  const cat = porCategoria.some((c) => c.slug === pedida) ? pedida : undefined;
-  const visibles = filtrarYOrdenar(todos, { categoria: cat, orden }).slice(0, MOSTRADOS);
-  const total = todos.length;
+  // Cuenta TODOS los resultados (pastillas); se muestran los primeros 60 del filtro elegido (24 en el teléfono, y
+  // "Cargar más" trae los siguientes de a 24, de la misma lista: lib/busquedaPagina.ts).
+  const { resultado, total, porCategoria, categoria: cat, lista } = datos;
+  const visibles = lista.slice(0, MOSTRADOS);
   const categoria = categorias.find((c) => c.slug === resultado.categoriaCercana) ?? null;
   const nombreDe = (slug: string) => categorias.find((c) => c.slug === slug)?.nombre ?? slug;
 
@@ -176,7 +167,16 @@ export default async function PaginaBuscar({ searchParams }: PageProps<"/buscar"
       )}
 
       {visibles.length > 0 ? (
-        <GrillaProductos productos={visibles} titulo="Resultados" />
+        <>
+          <GrillaProductos productos={visibles} titulo="Resultados" limiteMovil={POR_TANDA} />
+          {/* Teléfono: 24 y "Cargar más" (en la computadora, los 60 de siempre). */}
+          <CargarMas
+            key={`${consulta}|${cat}|${orden}`}
+            mostrados={Math.min(POR_TANDA, lista.length)}
+            total={lista.length}
+            url={`/api/listado?${new URLSearchParams({ tipo: "buscar", q: consulta, ...(cat ? { cat } : {}), orden })}`}
+          />
+        </>
       ) : (
         <SinResultados
           consulta={consulta}

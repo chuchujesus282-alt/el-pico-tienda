@@ -10,6 +10,10 @@ type Props = {
   cantidadEsqueletos?: number;
   /** Encabezado solo para lectores de pantalla (h2): las tarjetas son h3 y no deben quedar bajo el h1 sin un h2. */
   titulo?: string;
+  /** Sin la etiqueta de categoría en las tarjetas (página de una categoría: todas son de la misma). */
+  sinCategoria?: boolean;
+  /** En el teléfono solo se ven las primeras N (el resto llega con "Cargar más"); desde 768px, todas. */
+  limiteMovil?: number;
   className?: string;
 };
 
@@ -22,6 +26,8 @@ export default function GrillaProductos({
   cargando = false,
   cantidadEsqueletos = 8,
   titulo,
+  sinCategoria = false,
+  limiteMovil,
   className = "",
 }: Props) {
   return (
@@ -35,10 +41,10 @@ export default function GrillaProductos({
             </li>
           ))
         : productos.map((producto, i) => (
-            <li key={producto.id}>
+            <li key={producto.id} className={limiteMovil !== undefined && i >= limiteMovil ? "max-md:hidden" : undefined}>
               {/* Aparecen en cascada por fila al bajar (50ms entre tarjetas). */}
               <Revelar className="h-full" retraso={(i % 5) * 50}>
-                <ProductCard producto={producto} prioritario={i < PRIORITARIAS} />
+                <ProductCard producto={producto} prioritario={i < PRIORITARIAS} sinCategoria={sinCategoria} />
               </Revelar>
             </li>
           ))}

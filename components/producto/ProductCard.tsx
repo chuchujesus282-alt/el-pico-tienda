@@ -20,6 +20,8 @@ type Props = {
    * de 13px y botón de 28px, sin chip de categoría, marca, descripción, precio en Bs ni corazón (no caben en ~110px).
    */
   mini?: boolean;
+  /** Sin la etiqueta "● CATEGORÍA" sobre la foto: dentro de una página de categoría todas son de la misma. */
+  sinCategoria?: boolean;
   className?: string;
 };
 
@@ -34,13 +36,13 @@ type Props = {
  * Tarjeta de un grupo de medidas (`producto.variantes`, lib/agrupaciones.ts): "Desde" + el precio más bajo y, en vez de
  * "Agregar" y el corazón, "N medidas ›" (lleva a su página, donde se elige la medida y se marca favorita).
  */
-export default function ProductCard({ producto, prioritario = false, mini = false, className = "" }: Props) {
+export default function ProductCard({ producto, prioritario = false, mini = false, sinCategoria = false, className = "" }: Props) {
   const titulo = tituloProducto(producto);
   const descripcion = mini ? null : descripcionProducto(producto);
   // Todas las tarjetas con el mismo azul claro, sea cual sea la categoría (pedido de persona B: el amarillo, el rojo y
   // el celeste por categoría se veían como un color difuminado).
   const tinte = TINTE_AZUL;
-  const categoria = mini ? undefined : categorias.find((c) => c.slug === producto.categoriaSlug)?.nombre;
+  const categoria = mini || sinCategoria ? undefined : categorias.find((c) => c.slug === producto.categoriaSlug)?.nombre;
   const claseMonto = mini ? "text-[13px]! tabular-nums" : "text-base! tabular-nums sm:text-[22px]!";
 
   return (
