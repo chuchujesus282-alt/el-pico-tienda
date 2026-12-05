@@ -37,16 +37,18 @@ export default function Header() {
           {/* Búsqueda inteligente con sugerencias en vivo (lib/recomendaciones/); Enter lleva a /buscar. Compacto en el
               teléfono, grande desde 768px. */}
           <BuscadorConSugerencias compacto className="min-w-0 flex-1 md:hidden" />
-          <BuscadorConSugerencias className="hidden md:block md:max-w-[45rem] md:min-w-0 md:flex-1" />
+          {/* Más ancho en pantallas grandes: con 45rem fijos quedaba un hueco grande antes de los accesos (2026-12-05). */}
+          <BuscadorConSugerencias className="hidden md:block md:max-w-[45rem] md:min-w-0 md:flex-1 xl:max-w-[54rem] 2xl:max-w-[64rem]" />
 
           {/* "Entregar en": la dirección a la que va el pedido. En el teléfono va en la fila de chips (ChipsMovil). */}
           <div className="hidden md:contents">
             <SelectorDireccion />
           </div>
 
-          <div className="flex shrink-0 items-center gap-1 md:ml-auto md:gap-2">
-            {/* Calculadoras, favoritos y Mi cuenta: en el teléfono viven en la barra inferior (BarraInferiorMovil). */}
-            <div className="hidden md:contents">
+          <div className="flex shrink-0 items-center gap-1 md:ml-auto md:gap-3 lg:gap-6 xl:gap-8">
+            {/* Calculadoras, favoritos y Mi cuenta: en el teléfono viven en la barra inferior (BarraInferiorMovil). Separados
+                entre sí parejo (gap-2 → gap-5) y del carrito por el gap de afuera. */}
+            <div className="hidden md:flex md:items-center md:gap-2 lg:gap-4 xl:gap-5">
               <EnlaceCalculadoras />
               <EnlaceFavoritos className="hidden md:flex" />
               <EnlaceCuenta className="hidden md:flex" />
