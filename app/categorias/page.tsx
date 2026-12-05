@@ -3,14 +3,14 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { RUTA_CALCULADORAS } from "@/components/calculadoras/rutas";
 import IconoCalculadora from "@/components/icons/pico/IconoCalculadora";
-import { iconoDeCategoria } from "@/components/icons/pico/porCategoria";
+import IconoCategoria from "@/components/icons/IconosCategoria";
 import Contenedor from "@/components/ui/Contenedor";
 import EncabezadoPagina from "@/components/ui/EncabezadoPagina";
 import { getCategorias } from "@/lib/catalogo";
 import type { Categoria } from "@/types/catalogo";
 
 // Todas las categorías — responsable: persona A. Es la pestaña "Categorías" de la barra inferior del teléfono
-// (en escritorio las categorías están en la barra azul de arriba, pero esta página también funciona ahí).
+// (en escritorio las categorías están en la barra de categorías de arriba, pero esta página también funciona ahí).
 
 export const metadata: Metadata = {
   title: "Categorías",
@@ -30,23 +30,22 @@ export default async function PaginaCategorias() {
       <EncabezadoPagina titulo="Categorías" ruta={[{ texto: "Categorías" }]} />
       <Contenedor className="py-6 md:py-10">
         {categorias.length > 0 ? (
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {categorias.map((categoria, i) => {
-              const Icono = iconoDeCategoria(categoria.slug);
-              return (
-                <li key={categoria.slug} className="motion-safe:animate-aparecer" style={{ animationDelay: `${i * 40}ms` }}>
-                  <Link
-                    href={`/categoria/${categoria.slug}`}
-                    className="group grupo-icono flex h-full flex-col items-center gap-3 rounded-[20px] bg-pico-blanco sombra-flota px-2 py-5 text-center transition duration-200 hover:border-pico-azul/30 hover:shadow-flota-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul motion-safe:active:scale-[0.97]"
-                  >
-                    <span className="flex size-14 items-center justify-center rounded-chip bg-pico-azul text-pico-blanco transition-colors [--icono-fondo:var(--color-pico-azul)] group-hover:bg-pico-rojo group-hover:[--icono-acento:var(--color-pico-blanco)] group-hover:[--icono-fondo:var(--color-pico-rojo)]">
-                      <Icono className="size-8" />
-                    </span>
-                    <span className="text-sm leading-tight font-semibold text-pico-azul">{categoria.nombre}</span>
-                  </Link>
-                </li>
-              );
-            })}
+          // Rediseño del 2026-12-05: los mismos cuadritos de color de la barra de categorías (IconosCategoria), en una
+          // tarjeta blanca; 4 columnas en el teléfono (40px), 5 desde 640px (56px desde 768px).
+          <ul className="grid grid-cols-4 gap-x-2.5 gap-y-4 rounded-[28px] bg-pico-blanco px-4 py-[18px] sombra-flota sm:grid-cols-5 md:gap-y-6 md:p-8">
+            {categorias.map((categoria, i) => (
+              <li key={categoria.slug} className="motion-safe:animate-aparecer" style={{ animationDelay: `${i * 30}ms` }}>
+                <Link
+                  href={`/categoria/${categoria.slug}`}
+                  className="group flex h-full flex-col items-center gap-1.5 rounded-xl p-1 text-center text-[11.5px] leading-[1.15] font-semibold text-pico-azul focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul motion-safe:active:scale-[0.97] md:gap-2.5 md:text-sm"
+                >
+                  <span className="rounded-xl shadow-[0_8px_14px_-10px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_60%,transparent)] transition-transform duration-200 motion-safe:group-hover:-translate-y-0.5">
+                    <IconoCategoria slug={categoria.slug} className="size-10 md:size-14" />
+                  </span>
+                  <span>{categoria.nombre}</span>
+                </Link>
+              </li>
+            ))}
           </ul>
         ) : (
           <p className="rounded-tarjeta bg-pico-blanco p-4 text-center text-sm text-gris-texto">

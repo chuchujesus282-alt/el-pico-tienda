@@ -30,6 +30,10 @@ Rebranding (logo nuevo): rojo del logo y azul marino de "CENTRO FERRETERO". Apli
 | `campo-borde` | #dbe5ef | Borde fino del buscador y de "Entregar en" |
 | `amarillo-claro` | #fff6dc | Cuadrito del camión de "Entregar en" y hover/activo de los accesos del header |
 | `corazon-claro` | #fbd6d8 | Relleno del corazón duotono (Favoritos) |
+| `cat-tornilleria` | #7d8b99 | Cuadrito de Tornillería (barra de categorías y /categorias; `IconosCategoria.tsx`) |
+| `cat-pinturas` | #5b3d9a | Cuadrito de Pinturas (ídem) |
+| `cat-jardin` | #2f7d5b | Cuadrito de Hogar y jardín (ídem) |
+| `menu-fondo` | #f8fafc | Parte derecha (marcas) del menú desplegable de la barra de categorías |
 | `logo-divisas` | #1f8a4c | Verde del billete del logo de Divisas en finalizar pedido (`LogosPedido.tsx`); no usarlo en otra cosa |
 
 Íconos del header: duotono, en `components/icons/IconosPico.tsx` (línea `pico-azul` de 1.8 redondeada + un relleno de color).
@@ -93,7 +97,7 @@ Ver `app/globals.css`: colores de arriba, radios (`tarjeta` 12px, `boton` 8px, `
 
 ## Distribución de la página principal (de arriba a abajo)
 1. Header (blanco): logo oficial sin placa a la izquierda, píldora "Tasa BCV" (círculo rojo "Bs" + cifra, a la derecha del buscador; compacta en móvil), buscador ancho al centro (fondo blanco, borde de 2px `pico-azul`, radio completo, botón azul "Buscar"), "Mi cuenta" y "Carrito" en azul con su texto (desde 1024px) y contador rojo a la derecha. En móvil el buscador baja a una segunda fila.
-2. Barra de categorías (`pico-azul`): las categorías en una fila, solo desde 768px. En el teléfono no existe: las categorías se abren desde la barra inferior.
+2. Barra de categorías (blanca, con la línea roja/amarilla/azul abajo, desde el 2026-12-05): las categorías en una fila con su cuadrito de color (`IconosCategoria`) y un menú desplegable al pasar el mouse, solo desde 768px. En el teléfono no existe: las categorías se abren desde la barra inferior.
 2b. Teléfono: barra inferior fija (degradado azul marino, 64px): Inicio, Categorías, Carrito (al centro, botón rojo redondo que sobresale), Favoritos y Entrar; ícono en una píldora (roja llena y con el filete rojo inclinado arriba en la pestaña activa), nombre en mayúsculas debajo y contador en carrito y favoritos. Reemplaza a las bolas flotantes de subir y de carrito.
 3. Banner principal: un carrusel a todo el ancho del Contenedor, dentro de un marco blanco (`marco-foto`: 4px en el teléfono, 8px desde 768px; bordes de 18px / 30px); 158px de alto en el teléfono, 360px en tableta y 470px desde 1024px. Foto a pantalla completa con el foco a la derecha, degradado azul a la izquierda, etiqueta "01 / CATEGORÍA" en mono amarilla y la cinta métrica abajo.
 3a. (Quitada del inicio el 2026-12-04; el componente sigue) Barra "¿Qué vas a hacer hoy?" (`BarraTareas`): desde 1024px, blanca y separada, debajo del carrusel, con 4 accesos y "Calcular material →" amarillo; en el teléfono, 4 botones cuadrados y una franja amarilla "¿Cuánto material te hace falta? Calcular →".
