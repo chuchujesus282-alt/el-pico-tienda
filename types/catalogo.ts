@@ -1,4 +1,5 @@
 import type { NavegacionArbol } from "@/lib/arbolSaint";
+import type { FacetasCategoria } from "@/lib/filtrosCategoria";
 
 // Contrato de datos: ver docs/datos.md. Si cambia, avisa al compañero.
 
@@ -37,6 +38,8 @@ export type ResultadoCategoria = {
   cantidades?: Record<string, number>; // productos de cada subcategoría (Saint), al lado del filtro
   /** Árbol de subcategorías de Saint en el nivel pedido (`sub`): ruta, opciones del panel y el nivel actual. */
   navegacion?: NavegacionArbol;
+  /** Cuentas del panel "Filtros": por nivel del árbol, por marca y por precio (lib/filtrosCategoria.ts). */
+  facetas?: FacetasCategoria;
 };
 
 export type OrdenProductos = "relevancia" | "precio-asc" | "precio-desc" | "nombre";
@@ -45,6 +48,11 @@ export type OpcionesCategoria = {
   pagina?: number;
   porPagina?: number;
   marca?: string;
+  /** Varias marcas a la vez (casillas del panel): el producto tiene que ser de una de ellas. */
+  marcas?: string[];
+  /** Rango de precio en $ (incluye los bordes). */
+  precioMin?: number;
+  precioMax?: number;
   subcategoria?: string;
   /** Nivel del árbol de Saint (código de instancia): esa instancia y todas las de abajo. Gana sobre `subcategoria`. */
   sub?: number;

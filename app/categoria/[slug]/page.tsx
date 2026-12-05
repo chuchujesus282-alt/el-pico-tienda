@@ -68,6 +68,15 @@ function Afiche({ slug, nombre, total, productos }: { slug: string; nombre: stri
   );
 }
 
+/** "Mostrando 184 resultados" (encima de la grilla). */
+function TextoResultados({ total }: { total: number }) {
+  return (
+    <p className="mr-1.5 text-[13.5px] text-pico-azul">
+      Mostrando <b>{total.toLocaleString("es-VE")}</b> {total === 1 ? "resultado" : "resultados"}
+    </p>
+  );
+}
+
 async function buscarCategoria(slug: string) {
   const categorias = await getCategorias();
   return categorias.find((c) => c.slug === slug) ?? null;
@@ -96,7 +105,9 @@ export default async function PaginaCategoria({ params, searchParams }: PageProp
   try {
     resultado = await getProductosPorCategoria(slug, {
       pagina: estado.pagina,
-      marca: estado.marca,
+      marcas: estado.marcas,
+      precioMin: estado.precioMin,
+      precioMax: estado.precioMax,
       subcategoria: estado.subcategoria,
       sub: estado.sub,
       orden: estado.orden,
@@ -118,11 +129,11 @@ export default async function PaginaCategoria({ params, searchParams }: PageProp
   const totalPaginas = Math.ceil(resultado.total / resultado.porPagina);
   // Nivel del árbol de subcategorías en el que está (null: "Todas"). Si el ?sub= no es de esta categoría, es null.
   const nivel = resultado.navegacion?.actual ?? null;
-  const filtrosActivos = [estado.marca, nivel].filter(Boolean).length;
-  const hrefLimpiar =
-    filtrosActivos || estado.q
-      ? hrefCategoria(slug, estado, { marca: undefined, subcategoria: undefined, sub: undefined, q: undefined })
-      : undefined;
+  const conPrecio = estado.precioMin !== undefined || estado.precioMax !== undefined;
+  const filtrosActivos = (nivel ? 1 : 0) + estado.marcas.length + (conPrecio ? 1 : 0);
+  // Quita subcategoría, marcas y precio (y, para "Sin resultados", también la búsqueda).
+  const sinFiltros = { marcas: [], precioMin: undefined, precioMax: undefined, subcategoria: undefined, sub: undefined };
+  const hrefLimpiar = filtrosActivos || estado.q ? hrefCategoria(slug, estado, { ...sinFiltros, q: undefined }) : undefined;
 
   const filtros = (
     <FiltrosCategoria
@@ -131,7 +142,10 @@ export default async function PaginaCategoria({ params, searchParams }: PageProp
       nombreCategoria={categoria.nombre}
       navegacion={resultado.navegacion}
       subcategorias={resultado.subcategorias}
-      marcas={resultado.marcas}
+      facetas={resultado.facetas}
+      total={resultado.total}
+      activos={filtrosActivos}
+      hrefLimpiar={hrefCategoria(slug, estado, sinFiltros)}
     />
   );
 
@@ -153,36 +167,36 @@ export default async function PaginaCategoria({ params, searchParams }: PageProp
         {/* #listado: al cambiar de subcategoría, orden o filtro, IrAlListado trae la página aquí si estaba más abajo
             (si no, una subcategoría corta dejaba al cliente en el pie de página). */}
         <IrAlListado clave={claveVista} />
-        <div id="listado" className="scroll-mt-[calc(var(--alto-header)+1.5rem)] lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-x-8">
+        <div id="listado" className="scroll-mt-[calc(var(--alto-header)+1.5rem)] lg:grid lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-x-7 xl:grid-cols-[18rem_minmax(0,1fr)]">
           {/* Al menos el alto de la pantalla bajo el header: con pocos productos (ej. Tablillas, 3) la columna medía lo mismo
               que la caja, la caja no tenía espacio para pegarse y subía con la página hasta meterse bajo el header; así
               queda en el mismo lugar que en una subcategoría larga (pedido de persona A). */}
           <aside aria-label="Filtros" className="hidden lg:col-start-1 lg:row-start-2 lg:block lg:min-h-[calc(100dvh-var(--alto-header))]">
             {/* Pegada debajo del header fijo (no detrás: antes era top-6 y el header le tapaba el comienzo). Nunca más
                 alta que la pantalla libre: en una pantalla baja se desplaza por dentro en vez de cortarse abajo. */}
-            <div className="sticky top-[calc(var(--alto-header)+1.5rem)] max-h-[calc(100dvh-var(--alto-header)-3rem)] overflow-y-auto rounded-[20px] bg-pico-blanco sombra-flota p-5 motion-safe:animate-aparecer [animation-delay:60ms]">
+            <div className="lista-filtros sticky top-[calc(var(--alto-header)+1.5rem)] max-h-[calc(100dvh-var(--alto-header)-3rem)] overflow-y-auto overscroll-contain rounded-[20px] bg-pico-blanco sombra-flota motion-safe:animate-aparecer [animation-delay:60ms]">
               {filtros}
             </div>
           </aside>
 
-          <div className="min-w-0 lg:col-start-2 lg:row-start-1">
-            <div className="mb-4 flex items-center justify-between gap-3">
+          {/* Encima de la grilla: "Mostrando N resultados", las pastillas de los filtros puestos (con su ×) y "Ordenar" a
+              la derecha. En el teléfono, arriba "Filtros" y "Ordenar"; debajo, la cantidad y las pastillas. */}
+          <div className="mb-4 min-w-0 lg:col-start-2 lg:row-start-1">
+            <div className="flex items-start justify-between gap-3">
               <PanelFiltrosMovil activos={filtrosActivos}>{filtros}</PanelFiltrosMovil>
-              <p className="hidden text-sm text-gris-texto lg:block">
-                {resultado.total > 0 ? (
-                  <>
-                    Mostrando <span className="font-semibold text-logo-marino">{resultado.productos.length}</span> de{" "}
-                    <span className="font-semibold text-logo-marino">{resultado.total}</span>
-                  </>
-                ) : null}
-              </p>
+              <div className="hidden min-w-0 flex-1 flex-wrap items-center gap-2 lg:flex">
+                <TextoResultados total={resultado.total} />
+                <FiltrosActivos slug={slug} estado={estado} nivel={nivel?.nombre} />
+              </div>
               <SelectorOrden
                 actual={estado.orden}
                 opciones={OPCIONES_ORDEN.map((o) => ({ ...o, href: hrefCategoria(slug, estado, { orden: o.valor }) }))}
               />
             </div>
-
-            <FiltrosActivos slug={slug} estado={estado} nivel={nivel?.nombre} />
+            <div className="mt-3 flex flex-wrap items-center gap-2 lg:hidden">
+              <TextoResultados total={resultado.total} />
+              <FiltrosActivos slug={slug} estado={estado} nivel={nivel?.nombre} />
+            </div>
           </div>
 
           <div className="min-w-0 lg:col-start-2 lg:row-start-2">

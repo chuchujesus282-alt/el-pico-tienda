@@ -1,0 +1,79 @@
+/* Barra de rango de precio del panel "Filtros" (FiltrosVivos.tsx): dos <input type="range"> encimados; solo sus
+   controles reciben el puntero. --desde y --hasta (0 a 1) los pone el componente. */
+
+.rango {
+  position: relative;
+  height: 26px;
+  margin: 2px 6px 0;
+}
+
+.riel,
+.relleno {
+  position: absolute;
+  top: 11px;
+  height: 4px;
+  border-radius: 2px;
+}
+.riel {
+  left: 0;
+  right: 0;
+  background: var(--color-gris-borde);
+}
+/* El centro de un control nativo va de 9px a (ancho − 9px): el relleno sigue esa misma cuenta. */
+.relleno {
+  left: calc(9px + var(--desde) * (100% - 18px));
+  right: calc(9px + (1 - var(--hasta)) * (100% - 18px));
+  background: var(--color-pico-azul);
+}
+
+.control {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 26px;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.control:focus {
+  outline: none;
+}
+.control::-webkit-slider-runnable-track {
+  height: 26px;
+  background: none;
+}
+.control::-moz-range-track {
+  background: none;
+}
+.control::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  pointer-events: auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+  border-radius: 9999px;
+  background: var(--color-pico-blanco);
+  border: 3px solid var(--color-pico-azul);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--color-pico-azul-oscuro) 25%, transparent);
+  cursor: grab;
+}
+.control::-moz-range-thumb {
+  pointer-events: auto;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--color-pico-blanco);
+  border: 3px solid var(--color-pico-azul);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--color-pico-azul-oscuro) 25%, transparent);
+  cursor: grab;
+}
+.control:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-amarillo-obra);
+  outline-offset: 2px;
+}
+.control:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--color-amarillo-obra);
+  outline-offset: 2px;
+}

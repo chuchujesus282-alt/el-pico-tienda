@@ -1,13 +1,17 @@
 import type { OrdenProductos } from "@/types/catalogo";
 
-// Los filtros, la búsqueda, el orden y la página viven en la URL (?q=&sub=&marca=&orden=&pagina=)
+// Los filtros, la búsqueda, el orden y la página viven en la URL (?q=&sub=&marca=&pmin=&pmax=&orden=&pagina=)
 // para que se puedan compartir y el botón "atrás" funcione. `sub` es el CÓDIGO de la instancia de Saint (el nivel del
 // árbol de subcategorías: los nombres pueden cambiar en Saint, los códigos no). `subcategoria` (nombre) es de los
 // enlaces viejos: se sigue leyendo y se traduce a su primer nivel, pero ya no se escribe.
 
 export type EstadoCategoria = {
   q?: string;
-  marca?: string;
+  /** Marcas marcadas en el panel (?marca=Truper&marca=Bosch). */
+  marcas: string[];
+  /** Rango de precio en $ (?pmin=5&pmax=50). */
+  precioMin?: number;
+  precioMax?: number;
   /** Enlaces viejos (?subcategoria=Nombre): solo se lee. */
   subcategoria?: string;
   /** Nivel del árbol de Saint (código de instancia). */
@@ -35,9 +39,16 @@ export function leerEstado(parametros: ParametrosUrl): EstadoCategoria {
   const orden = primero(parametros.orden);
   const pagina = Number.parseInt(primero(parametros.pagina) ?? "", 10);
   const sub = Number.parseInt(primero(parametros.sub) ?? "", 10);
+  const marcas = [parametros.marca].flat().map((m) => m?.trim()).filter((m): m is string => !!m);
+  const precio = (valor: string | string[] | undefined) => {
+    const n = Number.parseFloat(primero(valor) ?? "");
+    return Number.isFinite(n) && n >= 0 ? n : undefined;
+  };
   return {
     q: primero(parametros.q)?.slice(0, 80),
-    marca: primero(parametros.marca),
+    marcas: [...new Set(marcas)].slice(0, 20),
+    precioMin: precio(parametros.pmin),
+    precioMax: precio(parametros.pmax),
     subcategoria: primero(parametros.subcategoria),
     sub: Number.isFinite(sub) && sub > 0 ? sub : undefined,
     orden: OPCIONES_ORDEN.some((o) => o.valor === orden) ? (orden as OrdenProductos) : "relevancia",
@@ -52,7 +63,9 @@ export function hrefCategoria(slug: string, estado: EstadoCategoria, cambios: Pa
   if (final.q) busqueda.set("q", final.q);
   if (final.sub) busqueda.set("sub", String(final.sub));
   else if (final.subcategoria) busqueda.set("subcategoria", final.subcategoria);
-  if (final.marca) busqueda.set("marca", final.marca);
+  for (const marca of final.marcas) busqueda.append("marca", marca);
+  if (final.precioMin !== undefined) busqueda.set("pmin", String(final.precioMin));
+  if (final.precioMax !== undefined) busqueda.set("pmax", String(final.precioMax));
   if (final.orden !== "relevancia") busqueda.set("orden", final.orden);
   if (final.pagina > 1) busqueda.set("pagina", String(final.pagina));
   const texto = busqueda.toString();

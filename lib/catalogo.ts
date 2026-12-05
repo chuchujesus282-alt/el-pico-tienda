@@ -13,6 +13,7 @@ import { diaDeHoy, elegirDestacados } from "@/lib/destacados";
 import { type CategoriaSaint, esCategoriaSaint, getCategoriaSaint, getTodosSaint, normalizar } from "@/lib/saint";
 import { esIdGrupo, type Grupo } from "@/lib/agrupaciones";
 import { codigoPorNombre, navegacion } from "@/lib/arbolSaint";
+import { calcularFacetas, enRango } from "@/lib/filtrosCategoria";
 
 // ÚNICA puerta de entrada a los datos de productos (ver docs/datos.md).
 // TODAS las categorías traen sus productos REALES de Saint (lib/saint.ts; mapa en lib/categoriasSaint.ts). Ya no hay
@@ -62,6 +63,21 @@ const ordenAlfabetico = new Intl.Collator("es", { sensitivity: "base", numeric: 
  * Filtra (subcategoría, marca, búsqueda), ordena y corta la página. Al navegador solo llega la página pedida.
  * `claves`: texto normalizado de cada producto para la búsqueda (mismo orden que `productos`).
  */
+/** Las cuatro pruebas de un producto (por posición): nivel, marca, precio y búsqueda. Las usan la grilla y el panel. */
+function pruebasDe(productos: Producto[], claves: string[], opciones: OpcionesCategoria, enNivel?: (i: number) => boolean) {
+  const { marca, marcas, subcategoria, q, precioMin, precioMax } = opciones;
+  const elegidas = new Set([...(marcas ?? []), ...(marca ? [marca] : [])]);
+  // Cada palabra buscada tiene que aparecer (en el nombre, el código o la marca), en cualquier orden.
+  const palabras = q ? normalizar(q).split(/\s+/).filter(Boolean) : [];
+  const rango = { min: precioMin, max: precioMax };
+  return {
+    enNivel: (i: number) => (enNivel ? enNivel(i) : !subcategoria || productos[i].subcategoria === subcategoria),
+    conMarca: (i: number) => elegidas.size === 0 || elegidas.has(productos[i].marca ?? ""),
+    conPrecio: (i: number) => enRango(productos[i].precio, rango),
+    conTexto: (i: number) => palabras.every((palabra) => claves[i].includes(palabra)),
+  };
+}
+
 function filtrarYPaginar(
   productos: Producto[],
   claves: string[],
@@ -69,15 +85,11 @@ function filtrarYPaginar(
   /** Si viene: solo los productos (por posición) que están en el nivel elegido del árbol o debajo. */
   enNivel?: (i: number) => boolean,
 ): Pick<ResultadoCategoria, "productos" | "total" | "pagina" | "porPagina"> {
-  const { pagina = 1, porPagina = POR_PAGINA_DEFECTO, marca, subcategoria, orden = "relevancia", q } = opciones;
-  // Cada palabra buscada tiene que aparecer (en el nombre, el código o la marca), en cualquier orden.
-  const palabras = q ? normalizar(q).split(/\s+/).filter(Boolean) : [];
+  const { pagina = 1, porPagina = POR_PAGINA_DEFECTO, orden = "relevancia" } = opciones;
+  const prueba = pruebasDe(productos, claves, opciones, enNivel);
 
   const filtrados = productos.filter(
-    (p, i) =>
-      (!marca || p.marca === marca) &&
-      (enNivel ? enNivel(i) : !subcategoria || p.subcategoria === subcategoria) &&
-      palabras.every((palabra) => claves[i].includes(palabra)),
+    (_, i) => prueba.enNivel(i) && prueba.conMarca(i) && prueba.conPrecio(i) && prueba.conTexto(i),
   );
 
   if (orden === "precio-asc") filtrados.sort((a, b) => a.precio - b.precio);
@@ -104,13 +116,19 @@ export async function getProductosPorCategoria(
   // código que no está en esta categoría (o que quedó sin productos) es "Todas".
   const pedido = opciones.sub ?? (opciones.subcategoria ? codigoPorNombre(saint.arbol, opciones.subcategoria) : undefined);
   const sub = pedido !== undefined && saint.arbol.nodos.has(pedido) ? pedido : undefined;
+  const enNivel = (i: number) => sub === undefined || saint.ancestrosListado[i].has(sub);
   return {
     // La lista agrupada: cada grupo de medidas (lib/agrupaciones.ts) es una sola tarjeta. En un nivel, lo de esa
     // instancia y lo de todas las de abajo.
-    ...filtrarYPaginar(saint.listado, saint.clavesListado, opciones, (i) => sub === undefined || saint.ancestrosListado[i].has(sub)),
-    marcas: [], // por ahora sin filtro de marca en las categorías de Saint
+    ...filtrarYPaginar(saint.listado, saint.clavesListado, opciones, enNivel),
+    marcas: [], // la lista con cantidades va en facetas.marcas (panel "Filtros")
     subcategorias: saint.subcategorias.map((s) => s.nombre),
     navegacion: navegacion(saint.arbol, sub),
+    facetas: calcularFacetas({
+      productos: saint.listado,
+      ancestros: saint.ancestrosListado,
+      ...pruebasDe(saint.listado, saint.clavesListado, opciones, enNivel),
+    }),
   };
 }
 

@@ -12,7 +12,11 @@ type Props = {
 
 const sinSuscripcion = () => () => {};
 
-/** Botón "Filtrar" que abre un panel lateral con los filtros (solo móvil y tablet). */
+/**
+ * Botón "Filtros" que abre el panel desde abajo (solo teléfono y tableta). El panel es el mismo de la barra lateral
+ * (FiltrosCategoria): sus filtros llevan data-sigue-abierto y el panel queda abierto mientras se eligen; "Ver N
+ * productos" (un enlace sin esa marca), la ✕, el fondo o Escape lo cierran.
+ */
 export default function PanelFiltrosMovil({ activos, children }: Props) {
   const [abierto, setAbierto] = useState(false);
   const botonCerrar = useRef<HTMLButtonElement>(null);
@@ -44,12 +48,12 @@ export default function PanelFiltrosMovil({ activos, children }: Props) {
         type="button"
         onClick={() => setAbierto(true)}
         aria-haspopup="dialog"
-        className="group inline-flex h-10 items-center gap-2 rounded-boton border-2 border-logo-marino bg-pico-blanco px-4 text-sm font-semibold text-logo-marino transition duration-200 hover:bg-logo-marino hover:text-pico-blanco motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-logo-marino"
+        className="group inline-flex h-10 items-center gap-2 rounded-[10px] bg-pico-blanco px-4 text-sm font-semibold text-pico-azul shadow-[0_1px_2px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_8%,transparent)] transition duration-200 hover:bg-campo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul"
       >
         <SlidersHorizontal className="size-4 transition-transform duration-300 motion-safe:group-hover:rotate-90" aria-hidden />
-        Filtrar
+        Filtros
         {activos > 0 && (
-          <span className="inline-flex size-5 items-center justify-center rounded-chip bg-logo-rojo text-xs text-pico-blanco motion-safe:animate-latido">
+          <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-pico-rojo px-1 text-[10.5px] text-pico-blanco">
             {activos}
           </span>
         )}
@@ -64,41 +68,29 @@ export default function PanelFiltrosMovil({ activos, children }: Props) {
               onClick={() => setAbierto(false)}
               aria-hidden
             />
+            {/* Sube desde abajo, hasta el 88 % del alto; por dentro se desplaza y "Ver N productos" queda pegado abajo. */}
             <aside
               role="dialog"
               aria-modal="true"
-              aria-labelledby="titulo-filtros"
-              className={`absolute top-0 left-0 flex h-full w-full max-w-xs flex-col bg-pico-blanco shadow-tarjeta-hover transition-transform duration-300 ease-out ${
-                abierto ? "translate-x-0" : "-translate-x-full"
+              aria-label="Filtros"
+              className={`absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col overflow-hidden rounded-t-[22px] bg-pico-blanco shadow-tarjeta-hover transition-transform duration-300 ease-out ${
+                abierto ? "translate-y-0" : "translate-y-full"
               }`}
             >
-              <div className="flex items-center justify-between bg-logo-marino px-4 py-4">
-                <h2 id="titulo-filtros" className="flex items-center gap-2 font-titulo text-xl font-bold text-pico-blanco">
-                  <SlidersHorizontal className="size-5" aria-hidden />
-                  Filtrar
-                </h2>
-                <button
-                  ref={botonCerrar}
-                  type="button"
-                  onClick={() => setAbierto(false)}
-                  className="rounded-boton p-2 text-pico-blanco/80 transition-colors hover:bg-pico-blanco/15 hover:text-pico-blanco"
-                  aria-label="Cerrar filtros"
-                >
-                  <X className="size-5" />
-                </button>
+              <div className="relative flex h-6 shrink-0 justify-center pt-2" aria-hidden>
+                <span className="h-1 w-10 rounded-full bg-campo-borde" />
               </div>
-              <div className="flex-1 overflow-y-auto px-4 py-5" onClick={alHacerClic}>
+              <button
+                ref={botonCerrar}
+                type="button"
+                onClick={() => setAbierto(false)}
+                className="absolute top-1 right-2 z-10 rounded-full p-1.5 text-gris-azulado transition-colors hover:bg-campo hover:text-pico-azul"
+                aria-label="Cerrar filtros"
+              >
+                <X className="size-5" />
+              </button>
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-[var(--seguro-inferior)]" onClick={alHacerClic}>
                 {children}
-              </div>
-              {/* Para cerrar después de bajar por el árbol sin elegir el último nivel: la grilla ya muestra ese nivel. */}
-              <div className="border-t border-gris-borde p-4">
-                <button
-                  type="button"
-                  onClick={() => setAbierto(false)}
-                  className="h-11 w-full rounded-boton bg-logo-marino text-sm font-semibold text-pico-blanco transition-colors hover:bg-logo-rojo"
-                >
-                  Ver productos
-                </button>
               </div>
             </aside>
           </div>,
