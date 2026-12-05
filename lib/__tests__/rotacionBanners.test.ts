@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   ANILLO,
+  carruselDelDia,
   elegirIndice,
   getBannerLayout,
   INICIAL,
@@ -107,5 +108,27 @@ describe("elegirIndice", () => {
     expect(elegirIndice({ fecha, activa: false, forzado: "3" })).toBe(3);
     expect(elegirIndice({ fecha, activa: true, forzado: "7" })).toBe(2);
     expect(elegirIndice({ fecha, activa: false, forzado: ["1"] })).toBe(0);
+  });
+});
+
+describe("carruselDelDia", () => {
+  const conFoto = new Set(["construccion", "herramientas", "pinturas", "cerrajeria", "griferia", "seguridad-industrial"]);
+  it("solo las categorías con diapositiva propia, cada una una vez", () => {
+    for (let i = 0; i < 5; i++) {
+      const carrusel = carruselDelDia(repartoDelIndice(i), (s) => conFoto.has(s));
+      expect(new Set(carrusel)).toEqual(conFoto);
+      expect(carrusel).toHaveLength(conFoto.size);
+    }
+  });
+  it("sigue el orden del anillo del día (rota)", () => {
+    expect(carruselDelDia(repartoDelIndice(0), (s) => conFoto.has(s)).slice(0, 4)).toEqual([
+      "construccion",
+      "herramientas",
+      "pinturas",
+      "cerrajeria",
+    ]);
+    // A lo largo del ciclo no abre siempre la misma.
+    const primeras = new Set([0, 1, 2, 3, 4].map((i) => carruselDelDia(repartoDelIndice(i), (s) => conFoto.has(s))[0]));
+    expect(primeras.size).toBeGreaterThan(1);
   });
 });

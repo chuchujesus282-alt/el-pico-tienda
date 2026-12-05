@@ -92,6 +92,15 @@ export function permiteForzarDia(): boolean {
   return process.env.VERCEL_ENV !== "production";
 }
 
+/**
+ * Diapositivas del carrusel central del día: SOLO las categorías con diapositiva propia (con su foto o escena), en el
+ * orden del anillo de ese día (las del carrusel primero; después las demás, que también rotan). Una categoría sin foto
+ * no sale hasta que tenga la suya (pedido de persona B, 2026-12-05: antes salían solo con texto sobre azul).
+ */
+export function carruselDelDia(reparto: RepartoBanners, tieneDiapositiva: (slug: string) => boolean): string[] {
+  return ANILLO.map((posicion) => reparto[posicion]).filter(tieneDiapositiva);
+}
+
 /** El reparto separado por formato, en el orden de cada uno. */
 export function porFormato(reparto: RepartoBanners) {
   return {

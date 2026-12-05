@@ -10,7 +10,8 @@ import { marcasInicio, seccionesCategoria } from "@/components/inicio/contenidoI
 import Contenedor from "@/components/ui/Contenedor";
 import Revelar from "@/components/ui/Revelar";
 import { getCategorias, getProductosDestacados } from "@/lib/catalogo";
-import { elegirIndice, permiteForzarDia, porFormato, repartoDelIndice, rotacionActiva } from "@/lib/rotacionBanners";
+import { carruselDelDia, elegirIndice, permiteForzarDia, repartoDelIndice, rotacionActiva } from "@/lib/rotacionBanners";
+import { tipoDeVariante } from "@/components/inicio/bannersPorCategoria";
 import type { Producto } from "@/types/catalogo";
 
 // Página principal — responsable: persona A. Ver la distribución en docs/guia-de-estilo.md.
@@ -38,7 +39,9 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
   // Rotación de banners (lib/rotacionBanners.ts), calculada aquí en el servidor: el navegador recibe ya el reparto
   // del día, sin parpadeos. ?bannerDay=0..4 fuerza un día, solo fuera de producción.
   const forzado = permiteForzarDia() ? (await searchParams).bannerDay : undefined;
-  const banners = porFormato(repartoDelIndice(elegirIndice({ fecha: new Date(), activa: rotacionActiva(), forzado })));
+  const reparto = repartoDelIndice(elegirIndice({ fecha: new Date(), activa: rotacionActiva(), forzado }));
+  // Carrusel: solo las categorías con su foto o escena (bannersPorCategoria), en el orden del día.
+  const carrusel = carruselDelDia(reparto, (slug) => tipoDeVariante(slug, "central") === "propia");
 
   // Productos reales de Saint: los códigos de datos/destacados.json y, si faltan, la mezcla automática del día
   // (lib/destacados.ts). Mientras no haya "Más vendidos", esto reemplaza a los productos de ejemplo de antes.
@@ -92,7 +95,7 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
 
         <div className="motion-safe:animate-aparecer">
           {/* La barra "¿Qué vas a hacer hoy?" (BarraTareas) se quitó del inicio (pedido de persona B, 2026-12-04). */}
-          <BloqueBanners categorias={banners.central} />
+          <BloqueBanners categorias={carrusel} />
         </div>
 
         {todos.length === 0 ? (
