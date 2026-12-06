@@ -108,7 +108,7 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
     <div className="inicio-compacto">
       <Contenedor className="space-y-[18px] pt-2.5 md:space-y-14 md:pt-6">
         {/* Portada tipo cartel ("Patio de obra", 2026-12-06): "TODO PARA TU OBRA", cifras y, a la derecha, el carrusel de
-            siempre más compacto (marco con radio de 20px) con un producto destacado. El h1 de la página está en ella. */}
+            siempre en una tarjeta de radio 20px, sin marco blanco (se integra al fondo arena), con un producto destacado. El h1 de la página está en ella. */}
         <div className="motion-safe:animate-aparecer">
           <PortadaInicio
             totalProductos={indice.productos.length}
@@ -118,7 +118,7 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
             carrusel={
               <BloqueBanners
                 categorias={carrusel}
-                className="marco-foto h-[190px] rounded-[20px]! md:h-[380px] md:border-8! lg:h-[460px]"
+                className="h-[210px] overflow-hidden rounded-[20px] shadow-marco md:h-[400px] lg:h-[500px] xl:h-[560px]"
               />
             }
           />

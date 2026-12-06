@@ -27,7 +27,8 @@ const miles = new Intl.NumberFormat("es-VE");
  * - Izquierda: "CENTRO FERRETERO EL PICO · CARACAS" (IBM Plex Mono rojo), "TODO PARA / TU OBRA" en el rótulo 900
  *   (azul y rojo; ~110px en la computadora, ~56px en el teléfono), una línea de texto, "Ver categorías" (azul oscuro) y
  *   un botón blanco que por ahora lleva a /calculadoras, y tres cifras en el rótulo: productos, calculadoras, km.
- * - Derecha: el carrusel de banners de siempre, más compacto, con un producto destacado en una tarjetita blanca.
+ * - Derecha (la columna más ancha): el carrusel de banners de siempre en una tarjeta de radio 20px sin marco blanco, alto
+ *   como el cartel (500px; 560px desde 1280px), con un producto destacado en una tarjetita blanca.
  * En el teléfono, una columna: el cartel arriba y el carrusel debajo.
  */
 export default function PortadaInicio({ totalProductos, calculadoras, km, carrusel, destacado }: Props) {
@@ -38,7 +39,7 @@ export default function PortadaInicio({ totalProductos, calculadoras, km, carrus
   ].filter((c) => c.valor && c.valor !== "0");
 
   return (
-    <section aria-labelledby="titulo-portada" className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:gap-10">
+    <section aria-labelledby="titulo-portada" className="grid items-center gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10 xl:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] xl:gap-14">
       <div className="min-w-0 pt-2 lg:pt-0">
         <p className={`${plexMono.className} text-[11px] leading-none tracking-[0.2em] text-pico-rojo uppercase md:text-[13px]`}>
           Centro Ferretero El Pico · Caracas
