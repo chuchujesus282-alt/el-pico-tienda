@@ -15,7 +15,8 @@ import RegistrarEvento from "@/components/eventos/RegistrarEvento";
 import Contenedor from "@/components/ui/Contenedor";
 import EncabezadoPagina from "@/components/ui/EncabezadoPagina";
 import { getCategorias, getGrupo, getProducto } from "@/lib/catalogo";
-import { descripcionProducto, tituloProducto } from "@/lib/formato";
+import { IMAGEN_COMPARTIR } from "@/lib/compartir";
+import { descripcionProducto, formatearPrecio, tituloProducto } from "@/lib/formato";
 import { getOpiniones } from "@/lib/opiniones";
 import { direccionCorta } from "@/lib/tienda";
 import type { Categoria, Producto } from "@/types/catalogo";
@@ -41,7 +42,30 @@ export async function generateMetadata({ params }: PageProps<"/producto/[id]">):
   const { id } = await params;
   try {
     const producto = await getProducto(id);
-    return { title: producto ? tituloProducto(producto) : "Producto" };
+    if (!producto) return { title: "Producto" };
+    // Vista previa al compartir (WhatsApp): "Nombre | El Pico", el precio en $ y la marca, la foto del producto (o la
+    // imagen general de El Pico si no tiene) y og:type product (Next no lo trae entre sus tipos: va en `other`).
+    const nombre = tituloProducto(producto);
+    const precio = `${producto.variantes ? "Desde " : ""}${formatearPrecio(producto.precio)}`;
+    const descripcion = [precio, producto.marca ? `Marca ${producto.marca}` : null, "Centro Ferretero El Pico, Caracas. Pídelo por WhatsApp."]
+      .filter(Boolean)
+      .join(" · ");
+    return {
+      title: nombre,
+      description: descripcion,
+      openGraph: {
+        title: `${nombre} | El Pico`,
+        description: descripcion,
+        siteName: "Centro Ferretero El Pico",
+        locale: "es_VE",
+        images: [producto.imagen ? { url: producto.imagen, alt: nombre } : IMAGEN_COMPARTIR],
+      },
+      other: {
+        "og:type": "product",
+        "product:price:amount": producto.precio.toFixed(2),
+        "product:price:currency": "USD",
+      },
+    };
   } catch {
     return { title: "Producto" };
   }

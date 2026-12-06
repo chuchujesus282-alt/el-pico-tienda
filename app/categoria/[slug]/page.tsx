@@ -17,6 +17,7 @@ import AficheCategoria from "@/components/categoria/afiche/AficheCategoria";
 import type { ProductoCirculo } from "@/components/categoria/afiche/CarruselCirculo";
 import { aficheDe, elegirParaCarrusel } from "@/lib/afiches-categoria";
 import { getCategorias, getListadoCategoria, getProductosPorCategoria, getResumenCategoria } from "@/lib/catalogo";
+import { IMAGEN_COMPARTIR } from "@/lib/compartir";
 import { tituloProducto } from "@/lib/formato";
 import { ErrorSaint } from "@/lib/saint";
 import type { ResultadoCategoria } from "@/types/catalogo";
@@ -86,7 +87,28 @@ export async function generateMetadata({ params }: PageProps<"/categoria/[slug]"
   const { slug } = await params;
   try {
     const categoria = await buscarCategoria(slug);
-    return { title: categoria?.nombre ?? "Categoría" };
+    if (!categoria) return { title: "Categoría" };
+    // Vista previa al compartir: título y descripción propios con la cantidad de productos (el mismo total del afiche).
+    let total = 0;
+    try {
+      total = (await getResumenCategoria(slug)).total;
+    } catch {
+      // Sin catálogo: la descripción va sin la cantidad.
+    }
+    const cantidad = total > 0 ? `${total.toLocaleString("es-VE")} productos de ${categoria.nombre}` : categoria.nombre;
+    const descripcion = `${cantidad} en Centro Ferretero El Pico, Caracas. Precios en $ y Bs; pídelos por WhatsApp.`;
+    return {
+      title: categoria.nombre,
+      description: descripcion,
+      openGraph: {
+        title: `${categoria.nombre} | El Pico`,
+        description: descripcion,
+        siteName: "Centro Ferretero El Pico",
+        locale: "es_VE",
+        type: "website",
+        images: [IMAGEN_COMPARTIR],
+      },
+    };
   } catch {
     return { title: "Categoría" };
   }

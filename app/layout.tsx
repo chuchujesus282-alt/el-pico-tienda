@@ -12,6 +12,7 @@ import OcultarEnRutas from "@/components/layout/OcultarEnRutas";
 import { RUTAS_PANTALLA_COMPLETA } from "@/components/layout/pantallaCompleta";
 import { chakra } from "@/components/producto-detalle/fuentes";
 import "./globals.css";
+import { IMAGEN_COMPARTIR } from "@/lib/compartir";
 
 export const metadata: Metadata = {
   title: {
@@ -19,6 +20,15 @@ export const metadata: Metadata = {
     template: "%s | El Pico",
   },
   description: "Tienda en línea de Centro Ferretero El Pico, Caracas. Herramientas, grifería, electricidad, pinturas y más.",
+  // Vista previa al compartir (WhatsApp, redes): la imagen general de El Pico (1200×630, logo sobre azul pico) para
+  // todas las páginas. Producto y categoría ponen la suya en su generateMetadata (allí hay que repetir `images`, porque
+  // un openGraph propio reemplaza a este entero). La dirección absoluta la arma Next con la del sitio en Vercel.
+  openGraph: {
+    siteName: "Centro Ferretero El Pico",
+    locale: "es_VE",
+    type: "website",
+    images: [IMAGEN_COMPARTIR],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
