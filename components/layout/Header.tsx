@@ -31,8 +31,10 @@ export default function Header() {
           Dentro de la cajita el logo es más chico (24px en el teléfono, 44px desde 768px) para que el alto no cambie. */}
       <header className="sticky top-0 z-40 bg-pico-azul sombra-flota transition-[background-color] duration-300 md:border-b md:border-pico-blanco/10 [html[data-desplazado]_&]:bg-pico-azul/90 [html[data-desplazado]_&]:backdrop-blur-md">
         <MarcaDesplazamiento />
-        <Contenedor className="flex items-center gap-2.5 py-1.5 md:gap-x-6 md:py-4 lg:gap-x-8">
-          <span className="shrink-0 origin-left rounded-[12px] bg-pico-blanco p-1.5 transition-transform duration-300 ease-(--curva-suave) [&>a>span:first-child]:size-6 md:[&>a>span:first-child]:size-11 md:[html[data-desplazado]_&]:scale-[0.88]">
+        {/* Compacta (html[data-compacto], al pasar de 120px; MarcaDesplazamiento): desde 768px menos relleno (73px en vez
+            de 89px) y el logo más chico, en 0,25 s. Con "reducir movimiento", sin transición. */}
+        <Contenedor className="flex items-center gap-2.5 py-1.5 motion-safe:transition-[padding] motion-safe:duration-[250ms] md:gap-x-6 md:py-4 lg:gap-x-8 md:[html[data-compacto]_&]:py-2">
+          <span className="shrink-0 origin-left rounded-[12px] bg-pico-blanco p-1.5 motion-safe:transition-transform motion-safe:duration-[250ms] ease-(--curva-suave) [&>a>span:first-child]:size-6 md:[&>a>span:first-child]:size-11 md:[html[data-desplazado]_&]:scale-[0.88] md:[html[data-compacto]_&]:scale-[0.8]">
             <Logo tamano="compacto" placa={false} nombreMovil />
           </span>
 

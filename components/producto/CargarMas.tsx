@@ -53,6 +53,8 @@ export default function CargarMas({ mostrados, total, url, sinCategoria = false 
   return (
     <div className="md:hidden">
       {extra.length > 0 && <GrillaProductos productos={extra} sinCategoria={sinCategoria} className="mt-3" />}
+      {/* Mientras llegan los siguientes: 4 tarjetas esqueleto en su lugar (no un hueco). */}
+      {cargando && <GrillaProductos productos={[]} cargando cantidadEsqueletos={4} className="mt-3" />}
       <div className="mt-6 flex flex-col items-center gap-3">
         <p className="text-xs text-gris-texto" aria-live="polite">
           Mostrando {miles.format(Math.min(vistos, total))} de {miles.format(total)}

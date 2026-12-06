@@ -9,6 +9,7 @@ import { registrarSenal } from "@/lib/recomendaciones/almacenPerfil";
 import { registrarEvento } from "@/lib/eventos/cliente";
 import { totalCarrito } from "@/lib/whatsapp";
 import { guardarItems, obtenerItems, obtenerItemsServidor, suscribir } from "./almacenCarrito";
+import AvisoAgregado from "./AvisoAgregado";
 import PanelCarrito from "./PanelCarrito";
 
 type ContextoCarrito = {
@@ -35,6 +36,8 @@ export function useCarrito() {
 export default function ProveedorCarrito({ children }: { children: ReactNode }) {
   const items = useSyncExternalStore(suscribir, obtenerItems, obtenerItemsServidor);
   const [abierto, setAbierto] = useState(false);
+  // Último producto agregado: el aviso "Agregado al carrito" (AvisoAgregado). `clave` reinicia sus 4 segundos.
+  const [aviso, setAviso] = useState<{ producto: Producto; clave: number } | null>(null);
   const router = useRouter();
 
   const agregar = useCallback((producto: Producto, cantidad = 1) => {
@@ -45,7 +48,8 @@ export default function ProveedorCarrito({ children }: { children: ReactNode }) 
         ? actuales.map((i) => (i.producto.id === producto.id ? { ...i, cantidad: i.cantidad + cantidad } : i))
         : [...actuales, { producto, cantidad }],
     );
-    // No abre el panel: el cliente sigue comprando; "¡Agregado!" y el contador que late le confirman.
+    // No abre el panel: el cliente sigue comprando; el aviso "Agregado al carrito" y el contador que late le confirman.
+    setAviso({ producto, clave: Date.now() });
     registrarSenal({ tipo: "carrito", id: producto.id }); // perfil de "Te puede interesar"
     registrarEvento({ tipo: "carrito", producto: producto.id }); // análisis (lib/eventos/), en segundo plano
   }, []);
@@ -69,6 +73,7 @@ export default function ProveedorCarrito({ children }: { children: ReactNode }) 
     else setAbierto(true);
   }, [router]);
   const cerrar = useCallback(() => setAbierto(false), []);
+  const cerrarAviso = useCallback(() => setAviso(null), []);
 
   const valor = useMemo<ContextoCarrito>(
     () => ({
@@ -90,6 +95,7 @@ export default function ProveedorCarrito({ children }: { children: ReactNode }) 
     <Contexto.Provider value={valor}>
       {children}
       <PanelCarrito />
+      {aviso && !abierto && <AvisoAgregado producto={aviso.producto} clave={aviso.clave} alCerrar={cerrarAviso} verCarrito={abrir} />}
     </Contexto.Provider>
   );
 }

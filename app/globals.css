@@ -310,6 +310,11 @@
      `top-[calc(var(--alto-header)+…)]`. Si el header cambia de alto, cambia esto. */
   --alto-header: 89px;
 }
+/* Header compacto (html[data-compacto], al pasar de 120px): py-2 (8 + 8) + 56 + 1 = 73px. Lo que se pega bajo el
+   header sube con él. */
+:root[data-compacto] {
+  --alto-header: 73px;
+}
 
 @media (width < 48rem) {
   :root {
