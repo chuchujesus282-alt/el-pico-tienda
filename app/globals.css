@@ -9,8 +9,12 @@
   --color-pico-rojo: #c4161c;
   --color-pico-rojo-oscuro: #9e1117;
   --color-pico-blanco: #ffffff;
-  --color-gris-fondo: #d7dfe8; /* más oscuro que el blanco de las tarjetas: así resaltan y la página no se ve vacía */
-  --color-gris-borde: #e1e6ec;
+  /* "Patio de obra" (2026-12-06): arena (fondo de página, recuadro de las fotos) y concreto (bordes, rellenos y bloques).
+     Los grises azulados de fondos secundarios y bordes pasaron a estos dos tonos cálidos. */
+  --color-arena: #f3eee6;
+  --color-concreto: #e9e1d4;
+  --color-gris-fondo: var(--color-concreto); /* rellenos: campos, esqueletos, chips (antes #d7dfe8) */
+  --color-gris-borde: var(--color-concreto); /* bordes de tarjetas, divisores, inputs (antes #e1e6ec) */
   --color-gris-texto: #586272;
   --color-texto: #14202e;
 
@@ -30,11 +34,11 @@
 
   /* ── Rediseño (2026-12-02) ── Fondo de página: más claro que gris-fondo, que se queda para rellenos (campos,
      esqueletos, chips). Ver "Base del rediseño" en docs/guia-de-estilo.md. */
-  --color-fondo-pagina: #eef2f6;
+  --color-fondo-pagina: var(--color-arena); /* antes #eef2f6 */
   /* Borde interno fino del recuadro de la foto de ProductCard (gris un poco más claro que gris-borde). */
-  --color-borde-foto: #e8edf3;
+  --color-borde-foto: var(--color-concreto); /* antes #e8edf3 */
   /* "Marcas en repisa" del inicio (MarcasRepisa): fondo de la franja (de pico-azul-claro a este) y la repisa. */
-  --color-repisa-fondo: #dfe7f0;
+  --color-repisa-fondo: var(--color-concreto); /* antes #dfe7f0 */
   --color-repisa-claro: #c3cfdc;
   --color-repisa-oscuro: #a9b8c8;
   /* Tintes por categoría: fondo claro / fondo un poco más oscuro / texto. Cuál le toca a cada categoría lo dice
@@ -60,8 +64,8 @@
   --color-gris-azulado: #6a85a3;
   /* Cabecera (desde 768px) e íconos duotono (components/icons/IconosPico.tsx): fondo del buscador y de los cuadritos
      de los accesos, su borde, el amarillo claro del hover y de "Entregar en", y el rosado del corazón. */
-  --color-campo: #f2f6fa;
-  --color-campo-borde: #dbe5ef;
+  --color-campo: var(--color-arena); /* antes #f2f6fa */
+  --color-campo-borde: var(--color-concreto); /* antes #dbe5ef */
   --color-amarillo-claro: #fff6dc;
   --color-corazon-claro: #fbd6d8;
   /* Logo de "Divisas" en finalizar pedido (billete verde; components/finalizar-pedido/LogosPedido.tsx). */
@@ -71,7 +75,7 @@
   --color-cat-tornilleria: #7d8b99;
   --color-cat-pinturas: #5b3d9a;
   --color-cat-jardin: #2f7d5b;
-  --color-menu-fondo: #f8fafc;
+  --color-menu-fondo: var(--color-arena); /* antes #f8fafc */
   /* Cabecera azul (2026-12-06): la etiqueta pequeña de "Entregar en" y el texto de la barra de categorías. */
   --color-header-etiqueta: #8fb0d1;
   --color-header-texto: #c9d7e6;
@@ -291,6 +295,9 @@
 @theme inline {
   --font-sans: var(--font-chakra), system-ui, sans-serif;
   --font-titulo: var(--font-chakra), system-ui, sans-serif;
+  /* "Rótulo" (Big Shoulders Display 800/900, components/producto-detalle/fuentes.ts): títulos de sección en mayúsculas
+     y todos los precios en $. Clase `font-rotulo`. */
+  --font-rotulo: var(--font-big-shoulders), var(--font-chakra), system-ui, sans-serif;
 }
 
 /* Margen lateral fluido de todo el sitio: 16px en móvil, crece con la pantalla y se detiene en 48px.
@@ -530,8 +537,9 @@ p {
     margin-bottom: 2px;
   }
   .inicio-compacto .titulo-texto {
-    font-size: 17px;
-    line-height: 1.2;
+    /* Rótulo condensado en mayúsculas: 22px ocupan lo que antes 17px de Chakra. */
+    font-size: 22px;
+    line-height: 0.9;
   }
   .inicio-compacto .titulo-barra {
     height: 1.125rem;

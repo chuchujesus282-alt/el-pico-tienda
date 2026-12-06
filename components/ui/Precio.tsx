@@ -22,12 +22,15 @@ const tonos = {
   hereda: "",
 };
 
-/** Todo precio del sitio se muestra con este componente. */
+/**
+ * Todo precio del sitio se muestra con este componente. Desde el 2026-12-06 ("Patio de obra") en el rótulo:
+ * Big Shoulders 800 (`font-rotulo`). Los precios en Bs siguen en IBM Plex Mono (PrecioBs, BloquePrecio…).
+ */
 export default function Precio({ valor, tamano = "normal", tono = "marca", centavos, className = "" }: Props) {
   const texto = formatearPrecio(valor);
   const coma = centavos ? texto.lastIndexOf(",") : -1;
   return (
-    <span className={`font-bold whitespace-nowrap ${tonos[tono]} ${tamanos[tamano]} ${className}`}>
+    <span className={`font-rotulo font-extrabold tracking-[0.01em] whitespace-nowrap ${tonos[tono]} ${tamanos[tamano]} ${className}`}>
       {coma === -1 ? (
         texto
       ) : (
