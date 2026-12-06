@@ -51,7 +51,8 @@ export default function BotonCarrito() {
           <Precio valor={total} className="mt-[3px] block text-[15px]! leading-none text-pico-blanco! tabular-nums" />
         </span>
       </button>
-      <BotonSubir visible={!enVista} />
+      {/* La flecha para subir decide sola cuándo salir (según cuánto se bajó). */}
+      <BotonSubir />
       <BotonCarritoFlotante visible={!enVista} />
     </>
   );
