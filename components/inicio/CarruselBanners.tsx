@@ -145,7 +145,8 @@ export default function CarruselBanners({ diapositivas, etiquetas, nombres = eti
           <div
             className={`${plexMono.className} pointer-events-none absolute inset-x-0 bottom-0 z-20 flex h-12 items-end gap-2 bg-gradient-to-t from-pico-azul-oscuro/95 to-transparent px-4 md:h-16 md:gap-3 md:px-6`}
           >
-            <div className="relative h-full flex-1">
+            {/* @container: el ancho de la regla decide si caben los nombres (ver las estaciones, abajo). */}
+            <div className="@container relative h-full flex-1">
               {/* Regla: línea base con las marcas. */}
               <span className="absolute inset-x-0 bottom-[22px] h-[14px] border-b border-pico-blanco/40" style={MARCAS_CINTA} aria-hidden />
 
@@ -165,7 +166,9 @@ export default function CarruselBanners({ diapositivas, etiquetas, nombres = eti
                 aria-hidden
               />
 
-              {/* Estaciones: "01 PINTURAS" (en el teléfono, solo el número). */}
+              {/* Estaciones (2026-12-06): los nombres solo si caben (regla de 70rem o más: el carrusel a todo el ancho);
+                  si no, solo los números ("01", "02"…) y el nombre COMPLETO únicamente en la activa, sobre una pastilla
+                  oscura que tapa el número de al lado en vez de montarse. En el teléfono, solo los números. */}
               {diapositivas.map((_, i) => {
                 const activa = i === indice;
                 return (
@@ -175,13 +178,15 @@ export default function CarruselBanners({ diapositivas, etiquetas, nombres = eti
                     onClick={() => ir(i)}
                     aria-label={`Ir al banner ${i + 1}`}
                     aria-current={activa ? "true" : undefined}
-                    className={`pointer-events-auto absolute bottom-0 flex h-[22px] items-center truncate text-[11px] leading-none tracking-[.12em] uppercase transition-colors ${
-                      activa ? "text-pico-blanco" : "text-pico-blanco/60 hover:text-pico-blanco"
+                    className={`pointer-events-auto absolute bottom-0 flex h-[22px] items-center text-[11px] leading-none tracking-[.12em] whitespace-nowrap uppercase transition-colors ${
+                      activa
+                        ? "z-10 rounded-[6px] text-pico-blanco md:-ml-1.5 md:bg-pico-azul-oscuro md:px-1.5"
+                        : "truncate text-pico-blanco/60 hover:text-pico-blanco"
                     } ${claseFoco}`}
-                    style={{ left: `${posicion(i)}%`, maxWidth: `${96 / total}%` }}
+                    style={{ left: `${posicion(i)}%`, maxWidth: activa ? undefined : `${96 / total}%` }}
                   >
                     <span className={activa ? "text-amarillo-obra" : ""}>{String(i + 1).padStart(2, "0")}</span>
-                    <span className="hidden truncate md:inline">&nbsp;{nombres[i] ?? ""}</span>
+                    <span className={activa ? "hidden md:inline" : "hidden truncate @[70rem]:inline"}>&nbsp;{nombres[i] ?? ""}</span>
                   </button>
                 );
               })}

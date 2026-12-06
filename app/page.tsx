@@ -65,8 +65,6 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
       total: (await seguro(getResumenCategoria(c.slug), { total: 0, subcategorias: [] })).total,
     })),
   );
-  // Destacado de la portada: el primer recomendado (o "te puede interesar") que tenga foto.
-  const destacado = [...recomendados, ...interesar].find((p) => p.imagen);
 
   const todos = [...interesar, ...recomendados, ...productosPorSeccion.flat()];
   const marcas = marcasInicio;
@@ -106,19 +104,18 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
   // Desde 768px, nada de esto cambia.
   return (
     <div className="inicio-compacto">
-      <Contenedor className="space-y-[18px] pt-2.5 md:space-y-14 md:pt-6">
+      <Contenedor className="space-y-[18px] pt-2.5 md:space-y-12 md:pt-6">
         {/* Portada tipo cartel ("Patio de obra", 2026-12-06): "TODO PARA TU OBRA", cifras y, a la derecha, el carrusel de
-            siempre en una tarjeta de radio 20px, sin marco blanco (se integra al fondo arena), con un producto destacado. El h1 de la página está en ella. */}
+            siempre en una tarjeta de radio 20px, sin marco blanco (se integra al fondo arena). Entre secciones, 48px. El h1 de la página está en ella. */}
         <div className="motion-safe:animate-aparecer">
           <PortadaInicio
             totalProductos={indice.productos.length}
             calculadoras={CALCULADORAS.length}
             km={partesDireccion().km}
-            destacado={destacado}
             carrusel={
               <BloqueBanners
                 categorias={carrusel}
-                className="h-[210px] overflow-hidden rounded-[20px] shadow-marco md:h-[400px] lg:h-[500px] xl:h-[560px]"
+                className="h-[200px] overflow-hidden rounded-[20px] shadow-marco md:h-[400px] lg:h-[470px]"
               />
             }
           />

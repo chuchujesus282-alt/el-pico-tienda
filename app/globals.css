@@ -76,6 +76,8 @@
   --color-cat-pinturas: #5b3d9a;
   --color-cat-jardin: #2f7d5b;
   --color-menu-fondo: var(--color-arena); /* antes #f8fafc */
+  /* Bloque de Tornillería en los "Pasillos" del inicio (PasillosInicio): gris acero oscuro con texto blanco. */
+  --color-pasillo-tornilleria: #5b6b7b;
   /* Cabecera azul (2026-12-06): la etiqueta pequeña de "Entregar en" y el texto de la barra de categorías. */
   --color-header-etiqueta: #8fb0d1;
   --color-header-texto: #c9d7e6;
