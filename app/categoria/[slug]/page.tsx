@@ -21,6 +21,9 @@ import { tituloProducto } from "@/lib/formato";
 import { ErrorSaint } from "@/lib/saint";
 import type { ResultadoCategoria } from "@/types/catalogo";
 
+/** Teléfono: tarjetas que se ven de entrada (el resto de la página y las siguientes llegan con "Cargar más"). */
+const POR_TANDA_MOVIL = 24;
+
 // Página de categoría — responsable: persona B. Ver la sección "Página de categoría" en docs/guia-de-estilo.md.
 // Si el catálogo falla, el error llega a error.tsx; mientras carga se muestra loading.tsx.
 // Datos (persona A): las categorías de lib/categoriasSaint.ts (hoy Herramientas) traen los productos reales de Saint
@@ -190,18 +193,13 @@ export default async function PaginaCategoria({ params, searchParams }: PageProp
           <div className="min-w-0 lg:col-start-2 lg:row-start-2">
             {resultado.productos.length > 0 ? (
               <div key={claveVista} className="motion-safe:animate-aparecer">
-                {/* Sin la etiqueta de categoría en las tarjetas: aquí todas son de la misma. */}
-                <GrillaProductos productos={resultado.productos} titulo={`Productos de ${categoria.nombre}`} sinCategoria />
-                {/* Computadora: la paginación con números. Teléfono: "Cargar más" (los siguientes 24 debajo). */}
-                <div className="mt-8 max-md:hidden">
-                  <Paginacion slug={slug} estado={estado} totalPaginas={totalPaginas} />
-                </div>
-                <CargarMas
-                  key={claveVista}
-                  mostrados={(resultado.pagina - 1) * resultado.porPagina + resultado.productos.length}
-                  total={resultado.total}
-                  url={`/api/listado?tipo=categoria&slug=${encodeURIComponent(slug)}&${hrefCategoria(slug, estado).split("?")[1] ?? ""}`}
+                {/* Sin la etiqueta de categoría en las tarjetas: aquí todas son de la misma. 60 por página: filas
+                    completas con 2, 3, 4 o 5 columnas (POR_PAGINA_CATEGORIA). En el teléfono se ven 24 y "Cargar más". */}
+                <GrillaProductos
+                  productos={resultado.productos}
+                  titulo={`Productos de ${categoria.nombre}`}
                   sinCategoria
+                  limiteMovil={POR_TANDA_MOVIL}
                 />
               </div>
             ) : (
@@ -210,6 +208,24 @@ export default async function PaginaCategoria({ params, searchParams }: PageProp
               />
             )}
           </div>
+
+          {/* La paginación va en su propia fila, DEBAJO de la fila de la caja de filtros: así la caja termina a la
+              altura de las últimas tarjetas y no más abajo (pedido de persona B, 2026-12-06). */}
+          {resultado.productos.length > 0 && (
+            <div className="min-w-0 lg:col-start-2 lg:row-start-3">
+              {/* Computadora: la paginación con números. Teléfono: "Cargar más" (los siguientes 24 debajo). */}
+              <div className="mt-8 max-md:hidden">
+                <Paginacion slug={slug} estado={estado} totalPaginas={totalPaginas} />
+              </div>
+              <CargarMas
+                key={claveVista}
+                mostrados={(resultado.pagina - 1) * resultado.porPagina + Math.min(POR_TANDA_MOVIL, resultado.productos.length)}
+                total={resultado.total}
+                url={`/api/listado?tipo=categoria&slug=${encodeURIComponent(slug)}&${hrefCategoria(slug, estado).split("?")[1] ?? ""}`}
+                sinCategoria
+              />
+            </div>
+          )}
         </div>
       </Contenedor>
     </div>

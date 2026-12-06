@@ -72,10 +72,17 @@ export function hrefCategoria(slug: string, estado: EstadoCategoria, cambios: Pa
   return `/categoria/${encodeURIComponent(slug)}${texto ? `?${texto}` : ""}`;
 }
 
+/**
+ * Productos por página de la categoría: 60, que se reparte en filas completas con 2, 3, 4 y 5 columnas (la grilla
+ * cambia de columnas con el ancho). Con 24, en 5 columnas la última fila quedaba con 4 (pedido de persona B: 2026-12-06).
+ */
+export const POR_PAGINA_CATEGORIA = 60;
+
 /** Lo que se le pide al catálogo (getProductosPorCategoria) para este estado: la página y "Cargar más" piden lo mismo. */
 export function opcionesDeEstado(estado: EstadoCategoria): OpcionesCategoria {
   return {
     pagina: estado.pagina,
+    porPagina: POR_PAGINA_CATEGORIA,
     marcas: estado.marcas,
     precioMin: estado.precioMin,
     precioMax: estado.precioMax,
