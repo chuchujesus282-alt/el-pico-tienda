@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import EstadoHorario from "@/components/horario/EstadoHorario";
-import { LogoWhatsApp } from "@/components/finalizar-pedido/LogosPedido";
+import { LOGOS_PAGO, LogoWhatsApp } from "@/components/finalizar-pedido/LogosPedido";
+import type { MetodoPago } from "@/components/finalizar-pedido/pedido";
 import IconoUbicacion from "@/components/icons/pico/IconoUbicacion";
 import Boton from "@/components/ui/Boton";
 import Contenedor from "@/components/ui/Contenedor";
@@ -12,18 +13,28 @@ import { MENSAJE_CONSULTA, enlaceWhatsApp } from "@/lib/whatsapp";
 import type { Categoria } from "@/types/catalogo";
 import Logo, { Montanas } from "./Logo";
 
-// Páginas informativas: las que aún no existen llevan "#" y NO se muestran (un enlace muerto confunde);
-// al construir la página, cambia el "#" por su ruta y aparece sola.
-const conocenos = [
-  { texto: "Quiénes somos", href: "#" },
+// Columnas de enlaces (2026-12-06): "La tienda" y "Ayuda".
+const tienda = [
   { texto: "Ubícanos", href: "/ubicanos" },
   { texto: "Horario", href: "/horario" },
-];
-const ayuda = [
-  { texto: "Calculadoras de proyectos", href: "/calculadoras" },
   { texto: "Cómo comprar", href: "/como-comprar" },
   { texto: "Contacto", href: "/contacto" },
+];
+const ayuda = [
+  { texto: "Calculadoras", href: "/calculadoras" },
+  { texto: "Mi cuenta", href: "/mi-cuenta" },
+  { texto: "Favoritos", href: "/favoritos" },
   { texto: "Privacidad", href: "/privacidad" },
+];
+
+/** Formas de pago del pie: los mismos logos de finalizar pedido (LogosPedido.tsx). */
+const FORMAS_DE_PAGO: { metodo: MetodoPago; nombre: string }[] = [
+  { metodo: "divisas", nombre: "Divisas" },
+  { metodo: "pago-movil", nombre: "Pago móvil" },
+  { metodo: "transferencia", nombre: "Transferencia" },
+  { metodo: "zelle", nombre: "Zelle" },
+  { metodo: "usdt", nombre: "USDT" },
+  { metodo: "cashea", nombre: "Cashea" },
 ];
 
 function TituloColumna({ children }: { children: string }) {
@@ -78,7 +89,8 @@ export default async function Footer() {
         <span className="absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-pico-blanco/60 to-transparent motion-safe:animate-destello" />
       </div>
 
-      <Contenedor className="grid grid-cols-2 gap-x-6 gap-y-8 py-8 md:gap-y-10 md:py-12 lg:grid-cols-[1.3fr_2fr_1fr_1fr] lg:gap-12 lg:py-16">
+      {/* 4 columnas parejas desde 1024px (2026-12-06): la tienda · categorías · "La tienda" · "Ayuda". */}
+      <Contenedor className="grid grid-cols-2 gap-x-6 gap-y-8 py-8 md:gap-y-10 md:py-12 lg:grid-cols-4 lg:gap-10 lg:py-16">
         <Revelar className="col-span-2 space-y-5 md:col-span-1 md:space-y-6">
           <div className="flex items-center gap-4">
             <Logo tamano="grande" />
@@ -104,10 +116,6 @@ export default async function Footer() {
             </Boton>
             {/* Si la tienda está abierta o cerrada en este momento (con la hora del navegador). */}
             <EstadoHorario />
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.18em] text-pico-blanco/60 uppercase">
-              <IconoUbicacion className="size-4 text-pico-blanco/70" />
-              Caracas · Venezuela
-            </span>
           </div>
         </Revelar>
 
@@ -127,10 +135,10 @@ export default async function Footer() {
         )}
 
         <Revelar retraso={200}>
-          <nav aria-label="Conócenos">
-            <TituloColumna>Conócenos</TituloColumna>
+          <nav aria-label="La tienda">
+            <TituloColumna>La tienda</TituloColumna>
             <ul className="grid gap-3">
-              {conocenos.filter(({ href }) => href !== "#").map(({ texto, href }) => (
+              {tienda.map(({ texto, href }) => (
                 <li key={texto}>
                   <Enlace href={href}>{texto}</Enlace>
                 </li>
@@ -153,10 +161,35 @@ export default async function Footer() {
         </Revelar>
       </Contenedor>
 
+      {/* Formas de pago: los logos de finalizar pedido en cuadritos de 32px. */}
+      <Contenedor className="pb-6 md:pb-8">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-pico-blanco/10 pt-6">
+          <h2 className="text-xs font-bold tracking-[0.2em] text-pico-blanco/70 uppercase">Formas de pago</h2>
+          <ul className="flex flex-wrap gap-2" aria-label="Formas de pago">
+            {FORMAS_DE_PAGO.map(({ metodo, nombre }) => (
+              <li
+                key={metodo}
+                title={nombre}
+                className="grid size-8 place-items-center rounded-[9px] bg-pico-blanco/6 [&_img]:size-6! [&_svg]:size-6!"
+              >
+                {LOGOS_PAGO[metodo]}
+                <span className="sr-only">{nombre}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Contenedor>
+
+      {/* Línea final: copyright y RIF a la izquierda, la ciudad a la derecha. */}
       <div className="border-t border-pico-blanco/10 bg-pico-azul-oscuro/40">
-        {/* Centrado: el botón para subir ahora es la flecha flotante (BotonSubir). */}
-        <Contenedor className="py-4 text-center text-[11px] text-pico-blanco/60 md:py-5 md:text-xs">
-          <span>© {new Date().getFullYear()} Centro Ferretero El Pico · RIF {TIENDA.rif} · Todos los derechos reservados.</span>
+        <Contenedor className="flex flex-col items-center gap-2 py-4 text-[11px] text-pico-blanco/60 sm:flex-row sm:justify-between md:py-5 md:text-xs">
+          <span className="text-center sm:text-left">
+            © {new Date().getFullYear()} Centro Ferretero El Pico · RIF {TIENDA.rif} · Todos los derechos reservados.
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1.5 font-semibold tracking-[0.18em] uppercase">
+            <IconoUbicacion className="size-4 text-pico-blanco/70" />
+            Caracas · Venezuela
+          </span>
         </Contenedor>
       </div>
     </footer>
