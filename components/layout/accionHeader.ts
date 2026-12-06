@@ -6,13 +6,13 @@
 // amarillo claro con un borde amarillo. El Carrito es el botón rojo de BotonCarrito y no usa estas clases.
 
 export function claseAccionHeader(): string {
-  return "group relative flex flex-col items-center gap-[3px] rounded-[12px] px-1 text-[12px] leading-none font-semibold text-pico-azul cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul lg:text-[12.5px]";
+  return "group relative flex flex-col items-center gap-[3px] rounded-[12px] px-1 text-[12px] leading-none font-semibold text-pico-blanco cursor-pointer [--icono-linea:var(--color-pico-blanco)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-blanco lg:text-[12.5px]";
 }
 
 // 38px hasta 1024px y 40px desde ahí (cuadrito + nombre = 55.5px: cabe en el logo de 56px, el header no crece).
 export function claseCuadritoHeader(activo = false): string {
-  return `grid size-[38px] place-items-center rounded-[12px] transition duration-200 group-hover:bg-amarillo-claro motion-safe:group-hover:-translate-y-0.5 lg:size-10 lg:[&>svg]:size-[26px] ${
-    activo ? "bg-amarillo-claro ring-1 ring-amarillo-obra" : "bg-campo"
+  return `grid size-[38px] place-items-center rounded-[12px] transition duration-200 group-hover:bg-pico-blanco/18 motion-safe:group-hover:-translate-y-0.5 lg:size-10 lg:[&>svg]:size-[26px] ${
+    activo ? "bg-amarillo-obra/18 ring-1 ring-amarillo-obra" : "bg-pico-blanco/10"
   }`;
 }
 

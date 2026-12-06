@@ -99,17 +99,17 @@ export default function SelectorDireccion({
         aria-label={nombre ? `Entregar en ${nombre}. Cambiar dirección` : "Elegir dirección de entrega"}
         // Rediseño del 2026-12-04: blanco con borde fino, el camión (IconosPico) en un cuadrito amarillo claro y, desde
         // 1280px, "ENTREGAR EN" en mono y la dirección con una flechita roja. Sin el punto rojo de antes.
-        className={`group/dir flex h-[46px] shrink-0 cursor-pointer items-center gap-2.5 rounded-[14px] border-[1.5px] border-campo-borde bg-pico-blanco p-1.5 transition duration-200 hover:border-pico-azul/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul xl:pr-3.5 ${className}`}
+        className={`group/dir flex h-[46px] shrink-0 cursor-pointer items-center gap-2.5 rounded-[14px] border-[1.5px] border-pico-blanco/18 bg-pico-blanco/6 p-1.5 [--icono-linea:var(--color-pico-blanco)] transition duration-200 hover:border-pico-blanco/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-blanco xl:pr-3.5 ${className}`}
       >
-        <span className="grid size-[34px] shrink-0 place-items-center rounded-[10px] bg-amarillo-claro">
+        <span className="grid size-[34px] shrink-0 place-items-center rounded-[10px] bg-amarillo-obra/18">
           <IconoEntrega className="size-[22px]" />
         </span>
         <span className="hidden min-w-0 flex-col items-start leading-none xl:flex" aria-hidden>
-          <span className={`${plexMono.className} text-[9.5px] leading-none tracking-[0.14em] text-gris-azulado`}>ENTREGAR EN</span>
-          <span key={nombre ?? "-"} className="mt-[3px] flex items-center gap-1.5 text-sm font-semibold text-pico-azul">
+          <span className={`${plexMono.className} text-[9.5px] leading-none tracking-[0.14em] text-header-etiqueta`}>ENTREGAR EN</span>
+          <span key={nombre ?? "-"} className="mt-[3px] flex items-center gap-1.5 text-sm font-semibold text-pico-blanco">
             <span className="max-w-40 truncate">{nombre ?? "Elige dirección"}</span>
             <ChevronDown
-              className={`size-3.5 shrink-0 text-pico-rojo transition-transform duration-300 ${abierto ? "rotate-180" : ""}`}
+              className={`size-3.5 shrink-0 text-pico-blanco transition-transform duration-300 ${abierto ? "rotate-180" : ""}`}
               strokeWidth={3}
               aria-hidden
             />

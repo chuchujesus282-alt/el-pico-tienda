@@ -12,7 +12,7 @@ import MarcaDesplazamiento from "./MarcaDesplazamiento";
 
 /**
  * Arriba, la barra de estado (abierto/cerrado, dirección, tasa BCV, WhatsApp), que se va con la página. Debajo, el
- * header blanco con sombra-flota, fijo arriba al bajar:
+ * header (azul pico desde el 2026-12-06; antes blanco) con sombra-flota, fijo arriba al bajar:
  * - Desde 768px: logo, buscador (fondo `campo`, borde fino), "Entregar en" (camión en cuadrito amarillo claro), y a la
  *   derecha Calculadoras, Favoritos y Mi cuenta (ícono en un cuadrito de 38px con el nombre debajo) y el Carrito
  *   (botón rojo con "CARRITO" y el total). Íconos duotono de components/icons/IconosPico.tsx (rediseño del
@@ -27,10 +27,12 @@ export default function Header() {
       <BarraEstado />
       {/* Al bajar la página (html[data-desplazado]) se vuelve translúcido con desenfoque y, desde 768px, el logo se
           achica un poco (solo transform: el alto no cambia). */}
-      <header className="sticky top-0 z-40 bg-pico-blanco sombra-flota transition-[background-color] duration-300 md:border-b md:border-pico-azul/10 [html[data-desplazado]_&]:bg-pico-blanco/90 [html[data-desplazado]_&]:backdrop-blur-md">
+      {/* Azul pico (2026-12-06; antes blanco). El logo va en una cajita blanca: las montañas siguen rojas sobre blanco.
+          Dentro de la cajita el logo es más chico (24px en el teléfono, 44px desde 768px) para que el alto no cambie. */}
+      <header className="sticky top-0 z-40 bg-pico-azul sombra-flota transition-[background-color] duration-300 md:border-b md:border-pico-blanco/10 [html[data-desplazado]_&]:bg-pico-azul/90 [html[data-desplazado]_&]:backdrop-blur-md">
         <MarcaDesplazamiento />
         <Contenedor className="flex items-center gap-2.5 py-1.5 md:gap-x-6 md:py-4 lg:gap-x-8">
-          <span className="shrink-0 origin-left transition-transform duration-300 ease-(--curva-suave) md:[html[data-desplazado]_&]:scale-[0.88]">
+          <span className="shrink-0 origin-left rounded-[12px] bg-pico-blanco p-1.5 transition-transform duration-300 ease-(--curva-suave) [&>a>span:first-child]:size-6 md:[&>a>span:first-child]:size-11 md:[html[data-desplazado]_&]:scale-[0.88]">
             <Logo tamano="compacto" placa={false} nombreMovil />
           </span>
 

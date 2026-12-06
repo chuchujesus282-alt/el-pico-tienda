@@ -144,17 +144,19 @@ export default function EnlacesCategorias({ categorias }: { categorias: Categori
                 aria-current={activa ? "page" : undefined}
                 aria-expanded={desplegada}
                 onPointerEnter={(e) => alEntrar(e, categoria.slug)}
-                className={`flex items-center gap-2 rounded-xl py-[7px] pr-[11px] pl-[7px] text-sm leading-6 font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-pico-azul ${
+                // Barra azul oscuro (2026-12-06): íconos de un solo estilo (cuadrito blanco translúcido, dibujo blanco,
+                // con --cat-fondo/--cat-linea); la actual en amarillo. El menú desplegable conserva los colores.
+                className={`flex items-center gap-2 rounded-xl py-[7px] pr-[11px] pl-[7px] text-sm leading-6 font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-pico-blanco ${
                   activa
-                    ? "bg-pico-azul text-pico-blanco"
-                    : desplegada
-                      ? "bg-campo text-pico-azul shadow-[inset_0_-3px_0_var(--color-pico-rojo)]"
-                      : "text-pico-azul hover:bg-campo"
+                    ? "bg-amarillo-obra/12 text-amarillo-obra [--cat-fondo:var(--color-amarillo-obra)] [--cat-linea:var(--color-pico-azul-oscuro)]"
+                    : `text-header-texto [--cat-fondo:color-mix(in_srgb,var(--color-pico-blanco)_10%,transparent)] [--cat-linea:var(--color-pico-blanco)] ${
+                        desplegada ? "bg-pico-blanco/6 shadow-[inset_0_-3px_0_var(--color-amarillo-obra)]" : "hover:bg-pico-blanco/6"
+                      }`
                 }`}
               >
                 <IconoCategoria slug={categoria.slug} />
                 {categoria.nombre}
-                {desplegada && <ChevronDown className="size-3 text-gris-azulado" strokeWidth={3} aria-hidden />}
+                {desplegada && <ChevronDown className="size-3 text-header-etiqueta" strokeWidth={3} aria-hidden />}
               </Link>
             </li>
           );

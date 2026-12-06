@@ -11,7 +11,8 @@ const AZUL_CLARO = "var(--color-pico-azul-claro)";
 const ROSADO = "var(--color-corazon-claro)";
 
 /** Atributos de la línea azul de todos los íconos. */
-const LINEA = { stroke: AZUL, strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+// El color de la línea se puede cambiar con la variable CSS --icono-linea (la cabecera azul la pone en blanco).
+const LINEA = { stroke: "var(--icono-linea, var(--color-pico-azul))", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
 function Svg({ className = "", children }: Props & { children: React.ReactNode }) {
   return (

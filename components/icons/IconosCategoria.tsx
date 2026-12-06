@@ -130,11 +130,12 @@ export default function IconoCategoria({ slug, className = "size-6" }: { slug: s
   const { fondo, linea, dibujo } = DISENOS[slug] ?? GENERICO;
   return (
     <svg viewBox="0 0 24 24" className={`shrink-0 ${className}`} aria-hidden focusable="false">
-      <rect width="24" height="24" rx="7" fill={fondo} />
+      {/* --cat-fondo y --cat-linea (CSS) cambian los colores: la barra de categorías los pone de un solo estilo. */}
+      <rect width="24" height="24" rx="7" fill={`var(--cat-fondo, ${fondo})`} />
       <g
         transform="translate(2.5 2.5) scale(.79)"
         fill="none"
-        stroke={linea}
+        stroke={`var(--cat-linea, ${linea})`}
         strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"

@@ -37,21 +37,14 @@ export default async function NavCategorias() {
   return (
     <OcultarEnRutas prefijos={SIN_BARRA}>
       {/* Solo desde 768px: en el teléfono las categorías están en la barra inferior (BarraInferiorMovil). */}
-      {/* Blanca con sombra suave y una línea de 3px con los colores de la marca (rojo, amarillo, azul) abajo
-          (rediseño del 2026-12-05; antes, azul pico con un borde rojo). z-30: su menú desplegable va sobre la página. */}
+      {/* Azul oscuro con una línea amarilla de 3px abajo (2026-12-06; antes blanca con la línea de tres colores).
+          z-30: su menú desplegable va sobre la página. */}
       <nav
         aria-label="Categorías"
-        className="relative z-30 hidden border-t border-gris-borde bg-pico-blanco shadow-[0_10px_24px_-18px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_45%,transparent)] md:block"
+        className="relative z-30 hidden border-t border-pico-blanco/10 bg-pico-azul-oscuro shadow-[0_10px_24px_-18px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_45%,transparent)] md:block"
       >
         <EnlacesCategorias categorias={categorias} />
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px]"
-          style={{
-            background:
-              "linear-gradient(90deg, var(--color-pico-rojo) 0 33%, var(--color-amarillo-obra) 33% 66%, var(--color-pico-azul) 66%)",
-          }}
-        />
+        <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-amarillo-obra" />
       </nav>
     </OcultarEnRutas>
   );
