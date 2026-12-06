@@ -68,13 +68,13 @@ const EN_BOLIVARES: MetodoPago[] = ["pago-movil", "transferencia"];
 
 const sinSuscripcion = () => () => {};
 
-/** Los 3 pasos en una cápsula (en la franja azul): hecho en verde con ✓, el actual en amarillo, pendiente en gris. */
+/** Los 3 pasos en una cápsula blanca con borde (en la franja clara del encabezado): hecho en verde con ✓, el actual en amarillo, pendiente en gris. */
 function Pasos({ estados }: { estados: [boolean, boolean, boolean] }) {
   const nombres = ["Recibir", "Pagar", "Enviar"];
   const actual = estados.findIndex((e) => !e);
   return (
     <ol
-      className="flex items-center gap-2.5 rounded-[14px] border border-pico-blanco/12 bg-pico-blanco/7 px-3.5 py-2.5 whitespace-nowrap print:hidden"
+      className="flex items-center gap-2.5 rounded-[14px] border border-campo-borde bg-pico-blanco px-3.5 py-2.5 whitespace-nowrap print:hidden"
       aria-label="Avance del pedido"
     >
       {nombres.map((nombre, i) => {
@@ -82,15 +82,15 @@ function Pasos({ estados }: { estados: [boolean, boolean, boolean] }) {
         const esActual = i === actual;
         return (
           <li key={nombre} className="flex items-center gap-2.5">
-            {i > 0 && <span className={`h-0.5 w-6 rounded-full sm:w-8 ${estados[i - 1] ? "bg-estado-abierto-claro" : "bg-pico-blanco/20"}`} aria-hidden />}
-            <span className={`flex items-center gap-2 text-[13.5px] font-semibold ${hecho || esActual ? "text-pico-blanco" : "text-pico-blanco/55"}`}>
+            {i > 0 && <span className={`h-0.5 w-6 rounded-full sm:w-8 ${estados[i - 1] ? "bg-estado-abierto-claro" : "bg-campo-borde"}`} aria-hidden />}
+            <span className={`flex items-center gap-2 text-[13.5px] font-semibold ${hecho || esActual ? "text-pico-azul" : "text-gris-azulado"}`}>
               <i
                 className={`${plexMono.className} grid size-[26px] place-items-center rounded-full border-[1.5px] text-xs not-italic ${
                   hecho
                     ? "border-estado-abierto-claro bg-estado-abierto-claro text-pico-blanco"
                     : esActual
                       ? "border-amarillo-obra bg-amarillo-obra text-pico-azul-oscuro"
-                      : "border-pico-blanco/30"
+                      : "border-campo-borde text-gris-azulado"
                 }`}
               >
                 {hecho ? <CheckDibujado className="size-3" grosor={3.4} /> : i + 1}

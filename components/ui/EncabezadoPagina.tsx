@@ -5,7 +5,6 @@ import type { ReactNode } from "react";
 import Plano from "@/components/icons/pico/Plano";
 import type { ComponenteIcono } from "@/types/icono";
 import Contenedor from "./Contenedor";
-import { CUADRICULA_AZUL } from "./fondos";
 
 export type Miga = { texto: string; href?: string };
 
@@ -58,13 +57,16 @@ type Props = {
   derecha?: ReactNode;
 };
 
-/** Ruta de navegación ("Inicio › Herramientas › …") en claro (sobre la tarjeta azul) u oscuro (sobre el fondo gris). */
-function Ruta({ ruta, claro }: { ruta: Miga[]; claro: boolean }) {
+/**
+ * Ruta de navegación ("Inicio › Herramientas › …") en claro (sobre la tarjeta azul) u oscuro (sobre el fondo gris).
+ * `enFranja`: sobre la franja clara de las páginas internas, en gris azulado.
+ */
+function Ruta({ ruta, claro, enFranja = false }: { ruta: Miga[]; claro: boolean; enFranja?: boolean }) {
   const enlace = `area-tactil rounded-sm transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 ${
     claro ? "hover:text-pico-blanco focus-visible:outline-pico-blanco" : "hover:text-pico-azul focus-visible:outline-pico-azul"
   }`;
   return (
-    <nav aria-label="Ruta de navegación" className={`text-xs md:text-[13px] print:hidden ${claro ? "text-pico-blanco/70" : "text-gris-texto"}`}>
+    <nav aria-label="Ruta de navegación" className={`text-xs md:text-[13px] print:hidden ${claro ? "text-pico-blanco/70" : enFranja ? "text-gris-azulado" : "text-gris-texto"}`}>
       <ol className="flex flex-wrap items-center gap-1">
         <li>
           <Link href="/" className={`inline-flex items-center gap-1 ${enlace}`}>
@@ -91,15 +93,20 @@ function Ruta({ ruta, claro }: { ruta: Miga[]; claro: boolean }) {
 
 /**
  * Encabezado liviano (sin banner): el de todas las páginas que no son categorías de productos.
- * Rediseño: con título, es una FRANJA AZUL a todo el ancho con la cuadrícula de plano (la misma de la cabecera de
- * /calculadoras y la franja de calculadoras del inicio): ruta en claro, acento amarillo, título blanco y descripción.
+ * Con título, es una FRANJA CLARA a todo el ancho (2026-12-06; antes azul, pero la cabecera ya es azul):
+ * `pico-azul-claro` con la cuadrícula de 28px en azul pico al 6 %, ruta en `gris-azulado`, rayita amarilla, título
+ * `pico-azul` y descripción en `encabezado-descripcion`.
  * Sin título (página de producto y opiniones), solo la ruta sobre el fondo de la página, como antes.
  */
+/** Fondo de la franja clara: azul pico claro con una cuadrícula de 28px en azul pico al 6 %. */
+const CUADRICULA_CLARA =
+  "bg-pico-azul-claro bg-[linear-gradient(to_right,color-mix(in_srgb,var(--color-pico-azul)_6%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_srgb,var(--color-pico-azul)_6%,transparent)_1px,transparent_1px)] bg-[size:28px_28px]";
+
 function EncabezadoLiviano(props: Pick<Props, "titulo" | "descripcion" | "ruta" | "children" | "lupa" | "sobreOscuro" | "derecha">) {
   if (!props.titulo) return <EncabezadoClaro {...props} />;
   return (
-    <section className={`${CUADRICULA_AZUL} print:bg-none`}>
-      <EncabezadoClaro {...props} sobreOscuro enFranja />
+    <section className={`${CUADRICULA_CLARA} print:bg-none`}>
+      <EncabezadoClaro {...props} enFranja />
     </section>
   );
 }
@@ -132,7 +139,7 @@ function EncabezadoClaro({
           </Link>
         )}
         <div className={lupa ? "max-md:pr-12" : ""}>
-          {ruta && <Ruta ruta={ruta} claro={sobreOscuro} />}
+          {ruta && <Ruta ruta={ruta} claro={sobreOscuro} enFranja={enFranja} />}
           {titulo && (
             <div className={`${ruta ? "mt-3 md:mt-4" : ""} ${derecha ? "flex flex-wrap items-end justify-between gap-x-8 gap-y-4" : ""}`}>
             <div className={derecha ? "min-w-0" : "contents"}>
@@ -150,7 +157,7 @@ function EncabezadoClaro({
                 {titulo}
               </h1>
               {descripcion && (
-                <p className={`mt-2 max-w-[60ch] text-[15px] leading-relaxed md:text-base ${sobreOscuro ? "text-pico-blanco/75" : "text-gris-texto"}`}>
+                <p className={`mt-2 max-w-[60ch] text-[15px] leading-relaxed md:text-base ${sobreOscuro ? "text-pico-blanco/75" : enFranja ? "text-encabezado-descripcion" : "text-gris-texto"}`}>
                   {descripcion}
                 </p>
               )}

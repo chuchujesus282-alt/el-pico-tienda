@@ -36,6 +36,7 @@ Rebranding (logo nuevo): rojo del logo y azul marino de "CENTRO FERRETERO". Apli
 | `menu-fondo` | #f8fafc | Parte derecha (marcas) del menú desplegable de la barra de categorías |
 | `header-etiqueta` | #8fb0d1 | "ENTREGAR EN" sobre la cabecera azul |
 | `header-texto` | #c9d7e6 | Nombres de la barra de categorías (azul oscuro) |
+| `encabezado-descripcion` | #4b6a8c | Descripción de la franja clara de título de las páginas internas (`EncabezadoPagina`) |
 | `logo-divisas` | #1f8a4c | Verde del billete del logo de Divisas en finalizar pedido (`LogosPedido.tsx`); no usarlo en otra cosa |
 
 Íconos del header: duotono, en `components/icons/IconosPico.tsx` (línea `pico-azul` de 1.8 redondeada + un relleno de color).
