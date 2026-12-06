@@ -1,6 +1,6 @@
 /*
  * Botón grande de WhatsApp del panel de /contacto. Colores: tokens de globals.css (sin hex).
- * Un brillo diagonal lo recorre cada 3 s; con mouse, sube 2px con sombra verde suave. Con "reducir movimiento": sin
+ * Un brillo diagonal lo recorre cada 3 s; con mouse, sube 2px con sombra roja suave. Con "reducir movimiento": sin
  * brillo y sin subir.
  */
 .whatsapp {
@@ -13,8 +13,9 @@
   min-height: 52px;
   padding: 0 1.5rem;
   border-radius: 14px;
-  background: var(--color-whatsapp);
-  color: var(--color-whatsapp-texto);
+  /* Rojo pico con el logo blanco, como todos los botones de WhatsApp (2026-12-06; antes verde WhatsApp). */
+  background: var(--color-pico-rojo);
+  color: var(--color-pico-blanco);
   font-size: 16px;
   font-weight: 700;
   transition:
@@ -56,7 +57,7 @@
 @media (hover: hover) {
   .whatsapp:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 24px -10px color-mix(in srgb, var(--color-whatsapp) 70%, transparent);
+    box-shadow: 0 12px 24px -10px color-mix(in srgb, var(--color-pico-rojo) 70%, transparent);
   }
 }
 

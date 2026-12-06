@@ -92,13 +92,35 @@ export async function prepararCatalogoPorPartes(productos: Producto[]): Promise<
 
 export const ventas = (p: Producto) => p.ventas ?? 0;
 
-/** Los más vendidos (opcionalmente de una categoría), sin los IDs excluidos. */
+/**
+ * Sin repetir un mismo producto en distintas medidas: de cada grupo (`Producto.grupo`, lib/agrupaciones.ts) queda solo
+ * el primero de la lista. Los productos sueltos quedan todos, en su orden.
+ */
+export function unoPorGrupo(productos: Producto[]): Producto[] {
+  const vistos = new Set<string>();
+  return productos.filter((p) => {
+    if (!p.grupo) return true;
+    if (vistos.has(p.grupo)) return false;
+    vistos.add(p.grupo);
+    return true;
+  });
+}
+
+/** Los más vendidos (opcionalmente de una categoría), sin los IDs excluidos y una sola medida de cada grupo. */
 export function masVendidos(
   productos: Producto[],
   limite = 10,
   { categoria, excluir }: { categoria?: string; excluir?: Set<string> } = {},
 ): Producto[] {
+  const entra = (p: Producto) => (!categoria || p.categoriaSlug === categoria) && !excluir?.has(p.id);
+  // De cada grupo de medidas, la que más se vende (a igualdad, la primera).
+  const mejorDeGrupo = new Map<string, Producto>();
+  for (const p of productos) {
+    if (!p.grupo || !entra(p)) continue;
+    const actual = mejorDeGrupo.get(p.grupo);
+    if (!actual || ventas(p) > ventas(actual)) mejorDeGrupo.set(p.grupo, p);
+  }
   const mejores = new Mejores<Producto>(limite, (a, b) => ventas(b) - ventas(a));
-  for (const p of productos) if ((!categoria || p.categoriaSlug === categoria) && !excluir?.has(p.id)) mejores.ofrecer(p);
+  for (const p of productos) if (entra(p) && (!p.grupo || mejorDeGrupo.get(p.grupo) === p)) mejores.ofrecer(p);
   return mejores.resultado();
 }

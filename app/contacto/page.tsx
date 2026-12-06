@@ -11,6 +11,7 @@ import { CONTACTO, enlaceLlamada } from "@/lib/tienda";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
 import IconoTelefono from "@/components/icons/pico/IconoTelefono";
 import IconoMensaje from "@/components/icons/pico/IconoMensaje";
+import { LogoWhatsApp } from "@/components/finalizar-pedido/LogosPedido";
 import IconoCorreo from "@/components/icons/pico/IconoCorreo";
 
 // Contacto — responsable: persona A (rama `contacto`). Correo y teléfonos se cambian en lib/tienda.ts (CONTACTO).
@@ -80,7 +81,7 @@ export default function PaginaContacto() {
               detalle="La forma más rápida. Te respondemos en horario de tienda."
             >
               <Boton href={WHATSAPP} target="_blank" rel="noopener noreferrer">
-                <IconoMensaje className="size-5" />
+                <LogoWhatsApp className="size-5" blanco />
                 Escríbenos
               </Boton>
             </Fila>

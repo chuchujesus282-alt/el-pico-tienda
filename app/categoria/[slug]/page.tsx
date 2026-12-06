@@ -163,9 +163,9 @@ export default async function PaginaCategoria({ params, searchParams }: PageProp
               que la caja, la caja no tenía espacio para pegarse y subía con la página hasta meterse bajo el header; así
               queda en el mismo lugar que en una subcategoría larga (pedido de persona A). */}
           <aside aria-label="Filtros" className="hidden lg:col-start-1 lg:row-start-2 lg:block lg:min-h-[calc(100dvh-var(--alto-header))]">
-            {/* Pegada debajo del header fijo (no detrás: antes era top-6 y el header le tapaba el comienzo). Nunca más
-                alta que la pantalla libre: en una pantalla baja se desplaza por dentro en vez de cortarse abajo. */}
-            <div className="lista-filtros sticky top-[calc(var(--alto-header)+1.5rem)] max-h-[calc(100dvh-var(--alto-header)-3rem)] overflow-y-auto overscroll-contain rounded-[20px] bg-pico-blanco sombra-flota motion-safe:animate-aparecer [animation-delay:60ms]">
+            {/* Pegada debajo del header fijo (no detrás: antes era top-6 y el header le tapaba el comienzo). Muestra todo
+                su contenido, sin cortarlo ni desplazarse por dentro (2026-12-06). */}
+            <div className="sticky top-[calc(var(--alto-header)+1.5rem)] overflow-hidden rounded-[20px] bg-pico-blanco sombra-flota motion-safe:animate-aparecer [animation-delay:60ms]">
               {filtros}
             </div>
           </aside>

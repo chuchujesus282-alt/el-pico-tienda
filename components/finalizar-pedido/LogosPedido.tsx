@@ -94,12 +94,15 @@ export const LOGOS_PAGO: Record<MetodoPago, ReactNode> = {
   cashea: imagen("/pagos/cashea.png", ""),
 };
 
-/** El logo de WhatsApp: el globo verde con el teléfono blanco. */
-export function LogoWhatsApp({ className = "size-[22px]" }: { className?: string }) {
+/**
+ * El logo de WhatsApp: el globo verde con el teléfono blanco. `blanco`: el globo blanco con el teléfono rojo, para los
+ * botones de WhatsApp, que desde el 2026-12-06 son todos rojo pico (con el texto blanco).
+ */
+export function LogoWhatsApp({ className = "size-[22px]", blanco = false }: { className?: string; blanco?: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden focusable="false">
-      <path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z" fill="var(--color-whatsapp)" />
-      <path d="M9 8.8c.2 2.9 3.3 6 6.2 6.2l1.2-1.6-1.9-1-.9.8a4.6 4.6 0 0 1-2.8-2.8l.8-.9-1-1.9z" fill={BLANCO} />
+    <svg viewBox="0 0 24 24" className={`shrink-0 ${className}`} aria-hidden focusable="false">
+      <path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z" fill={blanco ? BLANCO : "var(--color-whatsapp)"} />
+      <path d="M9 8.8c.2 2.9 3.3 6 6.2 6.2l1.2-1.6-1.9-1-.9.8a4.6 4.6 0 0 1-2.8-2.8l.8-.9-1-1.9z" fill={blanco ? ROJO : BLANCO} />
     </svg>
   );
 }

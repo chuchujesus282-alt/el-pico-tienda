@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { LogoWhatsApp } from "@/components/finalizar-pedido/LogosPedido";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
 import { plexMono } from "@/components/tarjetas-categoria/fuentes";
@@ -60,8 +61,9 @@ export default function AficheCategoria({ slug, nombre, total, hrefMasVendido, p
         href={enlaceWhatsApp(MENSAJE_CONSULTA)}
         target="_blank"
         rel="noopener noreferrer"
-        className={`${estilos.boton} ${afiche.oscuro ? estilos.botonOscuro : estilos.botonClaro}`}
+        className={`${estilos.boton} ${estilos.botonWhatsApp}`}
       >
+        <LogoWhatsApp className="size-4" blanco />
         {/* En el teléfono solo "WhatsApp": el botón va al lado del círculo y no cabe la frase entera. */}
         <span className={estilos.soloAncho}>Pregunta por</span>
         WhatsApp

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SearchX } from "lucide-react";
-import IconoMensaje from "@/components/icons/pico/IconoMensaje";
+import { LogoWhatsApp } from "@/components/finalizar-pedido/LogosPedido";
 import GrillaProductos from "@/components/producto/GrillaProductos";
 import TituloSeccion from "@/components/ui/TituloSeccion";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
@@ -64,9 +64,9 @@ export default function SinResultados({ consulta, sugerencia, categoria, product
           href={enlaceWhatsApp(mensaje)}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-2 inline-flex h-11 items-center gap-2 rounded-[12px] bg-whatsapp px-5 text-sm font-bold text-whatsapp-texto transition-transform motion-safe:hover:-translate-y-0.5"
+          className="mt-2 inline-flex h-11 items-center gap-2 rounded-[12px] bg-pico-rojo px-5 text-sm font-bold text-pico-blanco transition duration-200 hover:bg-pico-rojo-oscuro motion-safe:hover:-translate-y-0.5"
         >
-          <IconoMensaje className="size-5" />
+          <LogoWhatsApp className="size-5" blanco />
           Pregúntanos por WhatsApp
         </a>
       </div>

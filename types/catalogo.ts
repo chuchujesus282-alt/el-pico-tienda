@@ -20,6 +20,7 @@ export type Producto = {
   descripcion?: string | null;
   ventas?: number; // unidades vendidas en los últimos 90 días; ordena los "más vendidos" (opcional)
   variantes?: number; // solo la tarjeta de un GRUPO (lib/agrupaciones.ts): cuántas medidas agrupa; precio = el más bajo
+  grupo?: string; // solo cada MEDIDA de un grupo (lib/agrupaciones.ts): el id de su grupo (para no repetir medidas)
 };
 
 export type Categoria = {

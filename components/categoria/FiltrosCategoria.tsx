@@ -27,6 +27,10 @@ type Props = {
 
 const miles = new Intl.NumberFormat("es-VE");
 
+/** La "marca" genérica de Saint (productos sin marca propia). */
+const esGenerica = (marca: string) =>
+  marca.trim().toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g, "") === "GENERICO";
+
 /** Una sección del panel: título pequeño en IBM Plex Mono y una flechita para plegarla (details/summary). */
 function Seccion({ titulo, nota, children }: { titulo: string; nota?: string; children: ReactNode }) {
   return (
@@ -183,12 +187,14 @@ export default function FiltrosCategoria({ slug, estado, nombreCategoria, navega
   ]
     .map((m) => ({
       ...m,
+      // "GENERICO" de Saint: se muestra como "Otras marcas" y va al final (la URL sigue con el nombre de Saint).
+      etiqueta: esGenerica(m.nombre) ? "Otras marcas" : undefined,
       activa: marcadas.has(m.nombre),
       href: hrefCategoria(slug, estado, {
         marcas: marcadas.has(m.nombre) ? estado.marcas.filter((x) => x !== m.nombre) : [...estado.marcas, m.nombre],
       }),
     }))
-    .sort((a, b) => Number(b.activa) - Number(a.activa));
+    .sort((a, b) => Number(b.activa) - Number(a.activa) || Number(esGenerica(a.nombre)) - Number(esGenerica(b.nombre)));
 
   return (
     <div className="flex min-h-full flex-col">
@@ -238,9 +244,9 @@ export default function FiltrosCategoria({ slug, estado, nombreCategoria, navega
         </Seccion>
       )}
 
-      {/* En el teléfono cierra el panel (es un enlace: PanelFiltrosMovil cierra con cualquier enlace sin
-          data-sigue-abierto); en el escritorio lleva al comienzo de la grilla. */}
-      <div className="sticky bottom-0 mt-auto bg-campo px-5 pt-3.5 pb-[18px]">
+      {/* Solo en el panel del teléfono: lo cierra (es un enlace: PanelFiltrosMovil cierra con cualquier enlace sin
+          data-sigue-abierto). En la computadora no va (2026-12-06). */}
+      <div className="sticky bottom-0 mt-auto bg-campo px-5 pt-3.5 pb-[18px] lg:hidden">
         <a
           href="#listado"
           className="block rounded-[12px] bg-pico-rojo p-3 text-center text-sm font-bold text-pico-blanco shadow-[0_10px_20px_-12px_color-mix(in_srgb,var(--color-pico-rojo)_80%,transparent)] transition-colors hover:bg-pico-rojo-oscuro"

@@ -3,7 +3,7 @@ import type { IndiceBusqueda } from "./busqueda";
 import { sugerir } from "./busqueda";
 import { esConsumible } from "./diccionarios";
 import { pesoSenal } from "./perfil";
-import { masVendidos, prepararCatalogo, ventas } from "./productos";
+import { masVendidos, prepararCatalogo, unoPorGrupo, ventas } from "./productos";
 import { complementariosDe, similaresDe } from "./relacionados";
 import type { Senal } from "./tipos";
 
@@ -75,15 +75,18 @@ export function tePuedeInteresar({ productos, senales, enCarrito = [], indice, l
   }
 
   // 3. Ordenados por puntaje (a igualdad, el más vendido) y completados con los más vendidos.
-  const elegidos = [...puntajes]
-    .map(([id, puntaje]) => ({ p: porId.get(id)!.producto, puntaje }))
-    .sort((a, b) => b.puntaje - a.puntaje || ventas(b.p) - ventas(a.p))
-    .slice(0, limite)
-    .map((x) => x.p);
+  // Una sola medida de cada grupo (unoPorGrupo): la de mayor puntaje.
+  const elegidos = unoPorGrupo(
+    [...puntajes]
+      .map(([id, puntaje]) => ({ p: porId.get(id)!.producto, puntaje }))
+      .sort((a, b) => b.puntaje - a.puntaje || ventas(b.p) - ventas(a.p))
+      .map((x) => x.p),
+  ).slice(0, limite);
 
   if (elegidos.length < limite) {
     const ya = new Set([...excluir, ...elegidos.map((p) => p.id)]);
-    elegidos.push(...masVendidos(productos, limite - elegidos.length, { excluir: ya }));
+    // Completa con los más vendidos, sin repetir un grupo que ya salió.
+    return unoPorGrupo([...elegidos, ...masVendidos(productos, limite, { excluir: ya })]).slice(0, limite);
   }
   return elegidos;
 }

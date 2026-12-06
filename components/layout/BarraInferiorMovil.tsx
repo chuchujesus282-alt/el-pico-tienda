@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { House, LayoutGrid } from "lucide-react";
 import IconoCarrito from "@/components/icons/pico/IconoCarrito";
-import IconoMensaje from "@/components/icons/pico/IconoMensaje";
+import { LogoWhatsApp } from "@/components/finalizar-pedido/LogosPedido";
 import FotoCuenta, { usePrimerNombre } from "@/components/cuenta/FotoCuenta";
 import type { ComponenteIcono } from "@/types/icono";
 import { useCarrito } from "@/components/carrito/ProveedorCarrito";
@@ -125,8 +125,8 @@ export default function BarraInferiorMovil() {
               aria-label="Escríbenos por WhatsApp (se abre en una pestaña nueva)"
               className="group flex flex-col items-center gap-1 focus-visible:outline-none"
             >
-              <span className="-mt-[22px] flex size-12 items-center justify-center rounded-[14px] border-[3px] border-pico-blanco bg-whatsapp text-whatsapp-texto shadow-[0_10px_20px_-8px_color-mix(in_srgb,var(--color-whatsapp)_85%,transparent)] transition-transform duration-200 [--icono-acento:currentColor] group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-pico-azul motion-safe:group-active:scale-90">
-                <IconoMensaje className="size-6" />
+              <span className="-mt-[22px] flex size-12 items-center justify-center rounded-[14px] border-[3px] border-pico-blanco bg-pico-rojo text-pico-blanco shadow-[0_10px_20px_-8px_color-mix(in_srgb,var(--color-pico-rojo)_85%,transparent)] transition-transform duration-200 group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-pico-azul motion-safe:group-active:scale-90">
+                <LogoWhatsApp className="size-7" blanco />
               </span>
               <span className="text-[10.5px] leading-none font-medium text-gris-texto">WhatsApp</span>
             </a>

@@ -1,4 +1,4 @@
-import IconoMensaje from "@/components/icons/pico/IconoMensaje";
+import { LogoWhatsApp } from "@/components/finalizar-pedido/LogosPedido";
 import { plexMono } from "@/components/tarjetas-categoria/fuentes";
 import PanelPlano, { EtiquetaPanel } from "@/components/ui/PanelPlano";
 import ChipEstadoTienda from "./ChipEstadoTienda";
@@ -24,7 +24,7 @@ export default function PanelContacto({ whatsapp }: { whatsapp: string }) {
       </p>
 
       <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={`${styles.whatsapp} mt-6 w-full sm:w-auto`}>
-        <IconoMensaje className="relative size-5" />
+        <LogoWhatsApp className="relative size-6" blanco />
         <span className="relative">Escríbenos por WhatsApp</span>
       </a>
 

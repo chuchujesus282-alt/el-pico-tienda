@@ -5,11 +5,11 @@ import OcultarEnRutas from "./OcultarEnRutas";
 
 /**
  * Barra blanca con las categorías (y su menú desplegable al pasar el mouse), bajo el header blanco (desde 768px; en el teléfono no se muestra).
- * Solo va en las páginas de compra (inicio, categorías, buscar, favoritos): en las páginas
- * informativas, de cuenta y en finalizar pedido no se muestra. Para cambiarlo, edita SIN_BARRA.
+ * Solo va en las páginas de compra (inicio, categorías, buscar, favoritos, producto, finalizar pedido): en las
+ * páginas informativas y de cuenta no se muestra. Para cambiarlo, edita SIN_BARRA.
  */
+// Desde el 2026-12-06 la barra también sale en la ficha de producto y en finalizar pedido.
 const SIN_BARRA = [
-  "/producto/",
   "/ubicanos",
   "/horario",
   "/calculadoras",
@@ -22,7 +22,6 @@ const SIN_BARRA = [
   "/nueva-contrasena",
   "/verificar-correo",
   "/mi-cuenta",
-  "/finalizar-pedido",
   "/mis-direcciones",
 ];
 

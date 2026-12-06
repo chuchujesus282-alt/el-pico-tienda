@@ -40,7 +40,9 @@ export default function BotonCarrito() {
             // key: cada vez que cambia la cantidad, la burbuja vuelve a montarse y "late". Amarilla con número azul.
             <span
               key={cantidadTotal}
-              className={`${plexMono.className} absolute -top-2.5 -right-3 flex h-[18px] min-w-[18px] items-center justify-center rounded-chip bg-amarillo-obra px-1 text-[10px] font-semibold text-pico-azul-oscuro tabular-nums motion-safe:animate-latido md:-top-1.5 md:-right-1.5`}
+              // Fuera del ícono, en su esquina de arriba a la derecha, con un borde del color del botón: no tapa el
+              // carrito (2026-12-06).
+              className={`${plexMono.className} absolute -top-3 -right-3.5 flex h-[19px] min-w-[19px] items-center justify-center rounded-chip border-2 border-pico-rojo bg-amarillo-obra px-1 text-[10px] leading-none font-semibold text-pico-azul-oscuro tabular-nums motion-safe:animate-latido md:-top-2.5 md:-right-2.5`}
             >
               <span className="numero-rodante">{cantidadTotal > 99 ? "99+" : cantidadTotal}</span>
             </span>

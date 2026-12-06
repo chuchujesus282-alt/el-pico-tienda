@@ -1,3 +1,4 @@
+import { unoPorGrupo } from "@/lib/recomendaciones/productos";
 import type { Producto } from "@/types/catalogo";
 
 // Productos destacados del inicio ("Nuestros recomendados", "Te puede interesar" de un cliente nuevo y los carruseles
@@ -68,10 +69,13 @@ export function mezclaDelDia(productos: Producto[], limite: number, dia: string,
 export function elegirDestacados(productos: Producto[], { codigos = [], categoria, limite = 10, dia, semilla }: Opciones): Producto[] {
   const candidatos = categoria ? productos.filter((p) => p.categoriaSlug === categoria) : productos;
   const porId = new Map(candidatos.map((p) => [p.id, p]));
-  const aMano = [...new Set(codigos)].map((id) => porId.get(id)).filter((p): p is Producto => Boolean(p)).slice(0, limite);
+  // Una sola medida de cada grupo (lib/agrupaciones.ts), también entre los elegidos a mano y la mezcla.
+  const aMano = unoPorGrupo([...new Set(codigos)].map((id) => porId.get(id)).filter((p): p is Producto => Boolean(p))).slice(0, limite);
   if (aMano.length >= limite) return aMano;
   const ya = new Set(aMano.map((p) => p.id));
-  return [...aMano, ...mezclaDelDia(candidatos, limite - aMano.length, dia, semilla ?? categoria ?? "", ya)];
+  const gruposYa = new Set(aMano.map((p) => p.grupo).filter(Boolean));
+  const resto = gruposYa.size ? candidatos.filter((p) => !p.grupo || !gruposYa.has(p.grupo)) : candidatos;
+  return [...aMano, ...mezclaDelDia(resto, limite - aMano.length, dia, semilla ?? categoria ?? "", ya)];
 }
 
 /** "2026-10-28" en Caracas (la mezcla cambia a medianoche de la tienda, no de quien visita). */

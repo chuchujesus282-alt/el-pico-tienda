@@ -283,7 +283,7 @@ export default function FormularioPedido({ itemsDirectos, volver }: Props) {
         className={`flex h-[54px] w-full items-center justify-center gap-2.5 rounded-[14px] bg-pico-rojo text-[15.5px] font-bold text-pico-blanco shadow-[0_14px_24px_-14px_color-mix(in_srgb,var(--color-pico-rojo)_90%,transparent)] transition duration-200 hover:bg-pico-rojo-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul motion-safe:animate-pop motion-safe:hover:-translate-y-0.5 ${clase}`}
       >
         <span className="grid size-6 place-items-center rounded-full bg-pico-blanco">
-          <LogoWhatsApp className="size-[22px]" />
+          <LogoWhatsApp className="size-[22px]" blanco />
         </span>
         Enviar pedido por WhatsApp
       </a>

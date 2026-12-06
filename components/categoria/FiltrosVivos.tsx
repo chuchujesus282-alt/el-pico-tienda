@@ -44,7 +44,7 @@ function BotonMas({ abierto, onClick, etiqueta }: { abierto: boolean; onClick: (
 const miles = new Intl.NumberFormat("es-VE");
 const enDolares = (n: number) => `$ ${new Intl.NumberFormat("es-VE", { maximumFractionDigits: 2 }).format(n)}`;
 
-export type OpcionMarca = { nombre: string; cantidad: number; href: string; activa: boolean };
+export type OpcionMarca = { nombre: string; cantidad: number; href: string; activa: boolean; /** Lo que se muestra si no es el nombre ("Otras marcas"). */ etiqueta?: string };
 
 /** Marca: buscador, casillas con su cantidad (marcada en rojo), 5 a la vista y "Ver todas las marcas". */
 export function FiltroMarcas({ marcas }: { marcas: OpcionMarca[] }) {
@@ -57,7 +57,7 @@ export function FiltroMarcas({ marcas }: { marcas: OpcionMarca[] }) {
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "");
   const filtradas = buscado
-    ? marcas.filter((m) => m.nombre.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(buscado))
+    ? marcas.filter((m) => (m.etiqueta ?? m.nombre).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(buscado))
     : marcas;
   const visibles = buscado || todas ? filtradas : filtradas.slice(0, VISIBLES);
 
@@ -95,7 +95,7 @@ export function FiltroMarcas({ marcas }: { marcas: OpcionMarca[] }) {
               >
                 {m.activa && <Check className="size-3 text-pico-blanco" strokeWidth={3.5} />}
               </span>
-              <span className="min-w-0 flex-1 truncate">{m.nombre}</span>
+              <span className="min-w-0 flex-1 truncate">{m.etiqueta ?? m.nombre}</span>
               <span className={`${plexMono.className} text-[11px] text-gris-azulado`}>{miles.format(m.cantidad)}</span>
             </Link>
           </li>
@@ -245,7 +245,8 @@ function CasillaPrecio({ etiqueta, valor, alCambiar }: { etiqueta: string; valor
   const [texto, setTexto] = useState<string | null>(null);
   const confirmar = () => {
     if (texto === null) return;
-    const n = Number.parseFloat(texto.replace(",", "."));
+    // "6.445" o "6.445,50": el punto separa los miles y la coma los decimales (como se muestra).
+    const n = Number.parseFloat(texto.replace(/\./g, "").replace(",", "."));
     setTexto(null);
     if (Number.isFinite(n) && n >= 0 && n !== valor) alCambiar(n);
   };
@@ -260,7 +261,7 @@ function CasillaPrecio({ etiqueta, valor, alCambiar }: { etiqueta: string; valor
         <input
           id={id}
           inputMode="decimal"
-          value={texto ?? String(valor).replace(".", ",")}
+          value={texto ?? new Intl.NumberFormat("es-VE", { maximumFractionDigits: 2 }).format(valor)}
           onChange={(e) => setTexto(e.target.value)}
           onBlur={confirmar}
           onKeyDown={(e) => e.key === "Enter" && (e.currentTarget.blur(), e.preventDefault())}

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import EstadoHorario from "@/components/horario/EstadoHorario";
-import IconoMensaje from "@/components/icons/pico/IconoMensaje";
+import { LogoWhatsApp } from "@/components/finalizar-pedido/LogosPedido";
 import IconoUbicacion from "@/components/icons/pico/IconoUbicacion";
 import Boton from "@/components/ui/Boton";
 import Contenedor from "@/components/ui/Contenedor";
@@ -98,9 +98,8 @@ export default async function Footer() {
               href={enlaceWhatsApp(MENSAJE_CONSULTA)}
               target="_blank"
               rel="noopener noreferrer"
-              className="grupo-icono [--icono-acento:var(--color-pico-blanco)]"
             >
-              <IconoMensaje className="size-6" />
+              <LogoWhatsApp className="size-6" blanco />
               Escríbenos por WhatsApp
             </Boton>
             {/* Si la tienda está abierta o cerrada en este momento (con la hora del navegador). */}

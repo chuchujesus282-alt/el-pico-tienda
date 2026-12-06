@@ -9,6 +9,7 @@ import type { Dato } from "@/lib/calculadoras/tipos";
 import type { TasaBCV } from "@/types/tasa";
 import { CANTIDAD_MAXIMA, totales, type LineaResumen } from "./proyecto";
 import IconoMensaje from "@/components/icons/pico/IconoMensaje";
+import { LogoWhatsApp } from "@/components/finalizar-pedido/LogosPedido";
 
 const formatoBs = new Intl.NumberFormat("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const claseFoco = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul";
@@ -165,15 +166,15 @@ export default function ResumenProyecto({ lineas, datos, tasa, sinCalculo, recie
           {recienAgregado ? "¡Agregado al carrito!" : "Agregar todo al carrito"}
         </button>
         {/* "Enviar la lista por WhatsApp": el mismo enlace que antes decía "Compartir" (la lista con las medidas y los
-            materiales, textoParaCompartir de proyecto.ts), ahora como botón verde claro a todo el ancho. */}
+            materiales, textoParaCompartir de proyecto.ts), como botón rojo a todo el ancho con el logo blanco (2026-12-06). */}
         {enlaceCompartir ? (
           <a
             href={enlaceCompartir}
             target="_blank"
             rel="noopener noreferrer"
-            className={`group flex h-11 w-full items-center justify-center gap-2 rounded-boton bg-tinte-verde text-sm font-semibold text-whatsapp-texto transition-colors duration-200 hover:bg-whatsapp print:hidden ${claseFoco}`}
+            className={`group flex h-11 w-full items-center justify-center gap-2 rounded-boton bg-pico-rojo text-sm font-semibold text-pico-blanco transition-colors duration-200 hover:bg-pico-rojo-oscuro print:hidden ${claseFoco}`}
           >
-            <IconoMensaje className="size-5 motion-safe:group-hover:animate-sacudir" />
+            <LogoWhatsApp className="size-5 motion-safe:group-hover:animate-sacudir" blanco />
             Enviar la lista por WhatsApp
             <span className="sr-only"> (se abre en una pestaña nueva)</span>
           </a>

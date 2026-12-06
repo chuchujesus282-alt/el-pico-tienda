@@ -1,7 +1,7 @@
 import { PackageSearch } from "lucide-react";
 import Boton from "@/components/ui/Boton";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
-import IconoMensaje from "@/components/icons/pico/IconoMensaje";
+import { LogoWhatsApp } from "@/components/finalizar-pedido/LogosPedido";
 
 /**
  * Se muestra cuando no llegó ningún producto (catálogo caído o vacío): la venta sigue por WhatsApp.
@@ -27,7 +27,7 @@ export default function AvisoCatalogo() {
         rel="noopener noreferrer"
         className="mt-2"
       >
-        <IconoMensaje className="size-6" />
+        <LogoWhatsApp className="size-6" blanco />
         Pedir por WhatsApp
       </Boton>
     </section>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { House, SearchX } from "lucide-react";
 import Contenedor from "@/components/ui/Contenedor";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
-import IconoMensaje from "@/components/icons/pico/IconoMensaje";
+import { LogoWhatsApp } from "@/components/finalizar-pedido/LogosPedido";
 
 // Página no encontrada de toda la tienda (enlace roto o dirección mal escrita). El producto
 // inexistente tiene la suya en app/producto/[id]/not-found.tsx.
@@ -34,9 +34,9 @@ export default function NoEncontrada() {
             href={enlaceWhatsApp("¡Hola, El Pico! Llegué a una página que no existe en la tienda web y necesito ayuda.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 items-center gap-2 rounded-boton border-2 border-pico-azul px-5 text-sm font-semibold text-pico-azul transition duration-200 hover:bg-pico-azul-claro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul"
+            className="inline-flex h-11 items-center gap-2 rounded-boton bg-pico-rojo px-5 text-sm font-semibold text-pico-blanco transition duration-200 hover:bg-pico-rojo-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-rojo"
           >
-            <IconoMensaje className="size-5" />
+            <LogoWhatsApp className="size-5" blanco />
             Escríbenos
             <span className="sr-only"> (se abre WhatsApp en una pestaña nueva)</span>
           </a>

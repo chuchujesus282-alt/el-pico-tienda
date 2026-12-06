@@ -669,7 +669,7 @@ export function agrupar(lista: Producto[]): {
             : def.seccionEnTitulo && seccion
               ? `${c.etiqueta} ${seccion.toLowerCase()}`
               : c.etiqueta;
-        const producto: Producto = { ...p, titulo: `${def.titulo} ${detalle}`, imagen: def.imagen ?? p.imagen };
+        const producto: Producto = { ...p, titulo: `${def.titulo} ${detalle}`, imagen: def.imagen ?? p.imagen, grupo: id };
         reemplazos.set(p.id, producto);
         grupoDe.set(p.id, id);
         return { id: p.id, etiqueta: c.etiqueta, seccion, producto };

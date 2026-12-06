@@ -86,7 +86,9 @@ export default function SelectorDireccion({
           <span className="-ml-1.5 grid size-5 place-items-center rounded-chip bg-amarillo-claro">
             <IconoEntrega className="size-4" />
           </span>
-          <span className="max-w-36 truncate">Entregar en {nombre ?? "…"}</span>
+          {/* Sin cortar el texto (2026-12-06): con un nombre corto, "Entregar en Casa"; si no cabe o no hay dirección,
+              solo "Entregar" (el nombre completo lo dice el aria-label). */}
+          <span>{nombre && nombre.length <= 12 ? `Entregar en ${nombre}` : "Entregar"}</span>
           <ChevronDown className={`size-3.5 shrink-0 transition-transform duration-300 ${abierto ? "rotate-180" : ""}`} aria-hidden />
         </button>
       ) : (

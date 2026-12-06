@@ -102,7 +102,10 @@ export default function ProductCard({ producto, prioritario = false, mini = fals
 
         {producto.variantes ? (
           // Grupo de medidas (lib/agrupaciones.ts): "Desde" el más barato y se elige la medida en su página.
-          <div className={`mt-auto flex items-end justify-between gap-1.5 ${mini ? "pt-1" : "gap-2 pt-2 sm:pt-3"}`}>
+          // En el teléfono el botón va DEBAJO del precio, a todo el ancho (2026-12-06: al lado chocaba con el precio).
+          <div
+            className={`mt-auto flex justify-between gap-1.5 max-sm:flex-col max-sm:items-stretch sm:items-end ${mini ? "pt-1" : "gap-2 pt-2 sm:pt-3"}`}
+          >
             <div className="flex min-w-0 flex-col">
               <span className="text-[10px] leading-none font-semibold text-gris-texto sm:text-[11px]">Desde</span>
               <Precio valor={producto.precio} className={claseMonto} />
@@ -113,12 +116,19 @@ export default function ProductCard({ producto, prioritario = false, mini = fals
               href={`/producto/${producto.id}`}
               tabIndex={-1}
               aria-hidden
-              className={`relative z-10 inline-flex shrink-0 items-center gap-0.5 bg-pico-rojo font-semibold text-pico-blanco shadow-[0_10px_20px_-10px_color-mix(in_srgb,var(--color-pico-rojo)_80%,transparent)] transition-colors duration-200 hover:bg-pico-rojo-oscuro ${
+              className={`relative z-10 inline-flex shrink-0 items-center gap-0.5 bg-pico-rojo font-semibold text-pico-blanco shadow-[0_10px_20px_-10px_color-mix(in_srgb,var(--color-pico-rojo)_80%,transparent)] transition-colors duration-200 hover:bg-pico-rojo-oscuro max-sm:w-full max-sm:justify-center ${
                 mini ? "h-7 rounded-[8px] px-1.5 text-[10px]" : "h-8 gap-1 rounded-[10px] px-2.5 text-xs sm:h-[46px] sm:rounded-[14px] sm:px-3 sm:text-sm"
               }`}
             >
-              <span className={mini ? "" : "sm:hidden"}>{producto.variantes}</span>
-              {!mini && <span className="hidden sm:inline">{producto.variantes} medidas</span>}
+              {/* A todo el ancho cabe "N medidas" también en el teléfono; la tarjeta mini desde 640px sigue con "N ›". */}
+              {mini ? (
+                <>
+                  <span className="sm:hidden">{producto.variantes} medidas</span>
+                  <span className="max-sm:hidden">{producto.variantes}</span>
+                </>
+              ) : (
+                <span>{producto.variantes} medidas</span>
+              )}
               <ChevronRight className={mini ? "size-3" : "size-4"} aria-hidden />
             </Link>
           </div>

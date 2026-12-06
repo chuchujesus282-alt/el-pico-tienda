@@ -8,6 +8,7 @@ import IconoEscudo from "@/components/icons/pico/IconoEscudo";
 import IconoLista from "@/components/icons/pico/IconoLista";
 import IconoLupa from "@/components/icons/pico/IconoLupa";
 import IconoMensaje from "@/components/icons/pico/IconoMensaje";
+import { LogoWhatsApp } from "@/components/finalizar-pedido/LogosPedido";
 import IconoSello from "@/components/icons/pico/IconoSello";
 import IconoUsuario from "@/components/icons/pico/IconoUsuario";
 import PlacaIcono from "@/components/icons/pico/PlacaIcono";
@@ -286,10 +287,8 @@ export default function PaginaComoComprar() {
               href={enlaceWhatsApp("¡Hola, El Pico! Tengo una duda sobre cómo comprar.")}
               target="_blank"
               rel="noopener noreferrer"
-              variante="secundario"
-              className="grupo-icono"
             >
-              <IconoMensaje className="size-5" />
+              <LogoWhatsApp className="size-5" blanco />
               Escríbenos por WhatsApp
             </Boton>
           </div>
