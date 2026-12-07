@@ -5,7 +5,7 @@ import { createHmac } from "node:crypto";
 // tope mucho más alto: un vecino que se equivoca de contraseña no bloquea a los demás de su operadora.
 // Esta parte es pura (se prueba en lib/__tests__/limiteIntentos.test.ts); la que guarda en Neon es lib/limiteIntentosDb.ts.
 
-export type AccionLimitada = "entrar" | "registro" | "enlace";
+export type AccionLimitada = "entrar" | "registro" | "enlace" | "lista-archivo";
 
 type Regla = { max: number; ventanaMinutos: number };
 
@@ -18,6 +18,8 @@ export const REGLAS: Record<AccionLimitada, { correoIp?: Regla; ip: Regla }> = {
   entrar: { correoIp: { max: 5, ventanaMinutos: 15 }, ip: { max: 60, ventanaMinutos: 15 } },
   registro: { ip: { max: 30, ventanaMinutos: 60 } },
   enlace: { correoIp: { max: 3, ventanaMinutos: 15 }, ip: { max: 40, ventanaMinutos: 15 } },
+  // "Sube tu lista" (/api/lista/archivo): cada foto o archivo se lee con Claude (cuesta), así que hay tope por IP.
+  "lista-archivo": { ip: { max: 30, ventanaMinutos: 60 } },
 };
 
 export type ClaveLimite = { clave: string; regla: Regla };

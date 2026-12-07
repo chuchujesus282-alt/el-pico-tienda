@@ -7,6 +7,7 @@ import { IMAGEN_COMPARTIR } from "@/lib/compartir";
 import { formatearPrecio } from "@/lib/formato";
 import { indice } from "@/lib/indiceServidor";
 import { leerExtras, leerPresupuesto } from "@/lib/lista";
+import { lecturaDisponible } from "@/lib/listaArchivo/leerConClaude";
 
 // "Pega tu lista" (/lista). Con ?p=CODIGO~CANT,… (y ?t=linea|linea) es un presupuesto compartido: se arma en el
 // servidor con los precios de HOY (sin base de datos: todo viaja en la dirección).
@@ -40,7 +41,7 @@ export async function generateMetadata({ searchParams }: PageProps<"/lista">): P
   if (conProducto.length === 0) {
     return {
       title: "Pega tu lista de materiales",
-      description: "Pega la lista que te pasó el maestro de obra y te la armamos con precios en $ y Bs.",
+      description: "Pega, escribe o súbele una foto a la lista que te pasó el maestro de obra y te la armamos con precios en $ y Bs.",
       openGraph: { images: [IMAGEN_COMPARTIR] },
     };
   }
@@ -58,7 +59,7 @@ export default async function PaginaLista({ searchParams }: PageProps<"/lista">)
   const inicial = await presupuesto(p, t);
   return (
     <Contenedor className="py-6 md:py-10">
-      <ListaMateriales inicial={inicial} />
+      <ListaMateriales inicial={inicial} leeFotos={lecturaDisponible()} />
     </Contenedor>
   );
 }

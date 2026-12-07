@@ -15,7 +15,7 @@ import { enlaceWhatsApp } from "@/lib/whatsapp";
 // El correo para pedir que se borren o corrijan los datos sale de CONTACTO.correo (lib/tienda.ts): mientras esté
 // vacío, solo se ofrece WhatsApp.
 
-const ACTUALIZACION = "28 de octubre de 2026";
+const ACTUALIZACION = "7 de diciembre de 2026";
 const PLAZO_RESPUESTA = "un máximo de 15 días hábiles";
 
 export const metadata: Metadata = {
@@ -263,6 +263,10 @@ export default function PaginaPrivacidad() {
                 </li>
                 <li>
                   <strong>Google</strong>, solo si eliges entrar con tu cuenta de Google.
+                </li>
+                <li>
+                  <strong>Anthropic</strong> (Claude), solo si subes una foto o un archivo con tu lista de materiales en
+                  «Pega tu lista»: lo lee para pasarla en limpio. Nosotros no guardamos ese archivo.
                 </li>
               </Lista>
               <p>

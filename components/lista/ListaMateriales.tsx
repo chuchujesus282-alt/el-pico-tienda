@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { ArrowRight, Check, ClipboardPaste, Loader2, Minus, PencilLine, Plus, Share2, ShoppingCart, X } from "lucide-react";
+import { ArrowRight, Camera, Check, ClipboardPaste, Loader2, Minus, PencilLine, Plus, Share2, ShoppingCart, X } from "lucide-react";
 import { useCarrito } from "@/components/carrito/ProveedorCarrito";
 import { formatearTasa, useTasaBCV } from "@/components/layout/TasaBCV";
 import ImagenProducto from "@/components/producto/ImagenProducto";
@@ -10,6 +10,7 @@ import Precio from "@/components/ui/Precio";
 import { registrarEvento } from "@/lib/eventos/cliente";
 import { formatearBs, tituloProducto } from "@/lib/formato";
 import { codificarPresupuesto, MAXIMO_LINEAS, separarLista } from "@/lib/lista";
+import { ACEPTA, IMAGENES, MAXIMO_BYTES, mensajeNoAceptado, tipoDeArchivo } from "@/lib/listaArchivo/reglas";
 import type { Producto } from "@/types/catalogo";
 import { guardarExtras } from "./almacenExtras";
 import type { LineaLista } from "./tipos";
@@ -35,6 +36,29 @@ function aLineas(respuesta: RespuestaApi): LineaLista[] {
 
 const elegidoDe = (l: LineaLista): Producto | null => (l.elegido === null ? null : (l.opciones[l.elegido] ?? null));
 
+/** Lado mayor de la foto que se sube: suficiente para leer letra a mano, y la foto del teléfono baja de ~5 MB a ~400 KB. */
+const LADO_FOTO = 2000;
+
+/**
+ * Foto del teléfono → JPEG de 2000px como mucho (también pasa a JPEG las HEIC del iPhone, que Safari sí abre). Si el
+ * navegador no la puede abrir, va tal cual cuando es un tipo que Claude entiende.
+ */
+async function prepararFoto(archivo: File): Promise<File> {
+  try {
+    const imagen = await createImageBitmap(archivo);
+    const escala = Math.min(1, LADO_FOTO / Math.max(imagen.width, imagen.height));
+    const lienzo = document.createElement("canvas");
+    lienzo.width = Math.round(imagen.width * escala);
+    lienzo.height = Math.round(imagen.height * escala);
+    lienzo.getContext("2d")!.drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
+    imagen.close();
+    const blob = await new Promise<Blob | null>((ok) => lienzo.toBlob(ok, "image/jpeg", 0.85));
+    if (blob) return new File([blob], "lista.jpg", { type: "image/jpeg" });
+  } catch {}
+  if ((IMAGENES as readonly string[]).includes(archivo.type) && archivo.size <= 4.5 * 1024 * 1024) return archivo;
+  throw new Error("foto");
+}
+
 /**
  * "Pega tu lista" (/lista, "Patio de obra", 2026-12-06). Izquierda (azul pico): la hoja de cuaderno donde el cliente
  * pega o escribe la lista y "Buscar mis materiales". Derecha: "TU LISTA, ARMADA", una fila por línea (lo que escribió →
@@ -42,7 +66,14 @@ const elegidoDe = (l: LineaLista): Producto | null => (l.elegido === null ? null
  * barra con el total en $ y Bs, "Compartir presupuesto" y "Agregar todo al carrito". `inicial`: la lista de un enlace
  * compartido (/lista?p=…), ya armada en el servidor con los precios de hoy.
  */
-export default function ListaMateriales({ inicial = [] }: { inicial?: LineaLista[] }) {
+export default function ListaMateriales({
+  inicial = [],
+  leeFotos = false,
+}: {
+  inicial?: LineaLista[];
+  /** Hay clave de Claude en el servidor: se aceptan fotos y PDF (sin ella, solo Excel, Word y texto). */
+  leeFotos?: boolean;
+}) {
   const { agregar, abrir } = useCarrito();
   const { tasa } = useTasaBCV();
   const [texto, setTexto] = useState("");
@@ -51,7 +82,10 @@ export default function ListaMateriales({ inicial = [] }: { inicial?: LineaLista
   const [error, setError] = useState<string | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
   const [cambiando, setCambiando] = useState<string | null>(null);
+  const [leyendo, setLeyendo] = useState(false);
+  const [ilegibles, setIlegibles] = useState<string[]>([]);
   const hoja = useRef<HTMLTextAreaElement>(null);
+  const selector = useRef<HTMLInputElement>(null);
   const resultados = useRef<HTMLDivElement>(null);
 
   const cantidadLineas = separarLista(texto).length;
@@ -64,13 +98,13 @@ export default function ListaMateriales({ inicial = [] }: { inicial?: LineaLista
   const porElegir = lineas.filter((l) => l.estado === "dudoso").length;
   const total = useMemo(() => elegidas.reduce((s, e) => s + e.producto.precio * e.cantidad, 0), [elegidas]);
 
-  const buscar = async () => {
-    if (!texto.trim() || buscando) return;
+  const buscar = async (lista: string = texto) => {
+    if (!lista.trim() || buscando) return;
     setBuscando(true);
     setError(null);
     setAviso(null);
     try {
-      const r = await fetch("/api/lista", { method: "POST", body: JSON.stringify({ texto }) });
+      const r = await fetch("/api/lista", { method: "POST", body: JSON.stringify({ texto: lista }) });
       if (!r.ok) throw new Error(String(r.status));
       const nuevas = aLineas((await r.json()) as RespuestaApi);
       setLineas(nuevas);
@@ -83,6 +117,43 @@ export default function ListaMateriales({ inicial = [] }: { inicial?: LineaLista
       setError("No pudimos revisar tu lista ahora. Intenta de nuevo en unos segundos.");
     } finally {
       setBuscando(false);
+    }
+  };
+
+  /** Foto, PDF, Excel, Word o texto → /api/lista/archivo la pasa en limpio → va a la hoja y se busca de una vez. */
+  const subir = async (archivo: File | undefined) => {
+    if (!archivo || leyendo) return;
+    setError(null);
+    setIlegibles([]);
+    const tipo = tipoDeArchivo(archivo.name, archivo.type) ?? (archivo.type.startsWith("image/") ? "imagen" : null);
+    if (!tipo) return setError(mensajeNoAceptado(archivo.name));
+    if ((tipo === "imagen" || tipo === "pdf") && !leeFotos) {
+      return setError("Por ahora no podemos leer fotos ni PDF. Sube un Excel o un Word, o escribe la lista.");
+    }
+    setLeyendo(true);
+    try {
+      let envio = archivo;
+      if (tipo === "imagen") {
+        try {
+          envio = await prepararFoto(archivo);
+        } catch {
+          throw new Error("No pudimos abrir esa foto. Prueba con una captura de pantalla o tómala de nuevo.");
+        }
+      }
+      if (envio.size > MAXIMO_BYTES) throw new Error("El archivo pesa demasiado (máximo 8 MB).");
+      const datos = new FormData();
+      datos.append("archivo", envio);
+      const r = await fetch("/api/lista/archivo", { method: "POST", body: datos });
+      const respuesta = (await r.json().catch(() => ({}))) as { texto?: string; ilegibles?: string[]; error?: string };
+      if (!r.ok || typeof respuesta.texto !== "string") throw new Error(respuesta.error ?? "No pudimos leer tu lista. Intenta de nuevo.");
+      setTexto(respuesta.texto);
+      setIlegibles(respuesta.ilegibles ?? []);
+      if (respuesta.texto.trim()) void buscar(respuesta.texto);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "No pudimos leer tu lista. Intenta de nuevo.");
+    } finally {
+      setLeyendo(false);
+      if (selector.current) selector.current.value = "";
     }
   };
 
@@ -144,8 +215,42 @@ export default function ListaMateriales({ inicial = [] }: { inicial?: LineaLista
           Pega tu <span className="block text-amarillo-obra">lista</span>
         </h1>
         <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-pico-blanco/80">
-          Como te la pasó el maestro de obra. Nosotros buscamos cada cosa.
+          Como te la pasó el maestro de obra o el arquitecto: escríbela, pégala o súbele una foto. Nosotros buscamos cada cosa.
         </p>
+
+        {/* Subir la lista: foto (en el teléfono abre la cámara o la galería), PDF, Excel, Word o texto. */}
+        <input
+          ref={selector}
+          type="file"
+          accept={leeFotos ? ACEPTA : ".xlsx,.docx,.csv,.txt"}
+          className="sr-only"
+          tabIndex={-1}
+          aria-hidden
+          onChange={(e) => subir(e.target.files?.[0])}
+        />
+        <button
+          type="button"
+          onClick={() => selector.current?.click()}
+          disabled={leyendo || buscando}
+          className="mt-6 flex w-full cursor-pointer items-center gap-3 rounded-[18px] border-2 border-dashed border-pico-blanco/35 bg-pico-blanco/6 px-4 py-3.5 text-left transition-colors hover:border-amarillo-obra hover:bg-pico-blanco/12 disabled:cursor-wait disabled:opacity-80"
+        >
+          <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-amarillo-obra text-pico-azul-oscuro">
+            {leyendo ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Camera className="size-5" aria-hidden />}
+          </span>
+          <span className="min-w-0">
+            <span className="block text-[15px] font-bold">
+              {leyendo ? "Leyendo tu lista…" : leeFotos ? "Subir foto o archivo" : "Subir Excel o Word"}
+            </span>
+            <span className="block text-xs text-pico-blanco/70">
+              {leyendo
+                ? "Esto tarda unos segundos"
+                : leeFotos
+                  ? "Foto de la hoja, PDF, Excel o Word. Aunque esté escrita a mano."
+                  : "Excel (.xlsx), Word (.docx) o .txt"}
+            </span>
+          </span>
+        </button>
+        <p className={`${plexMono.className} mt-4 text-center text-[11px] tracking-[0.16em] text-pico-blanco/55 uppercase`}>o escríbela aquí</p>
 
         <label htmlFor="hoja-lista" className="sr-only">
           Tu lista de materiales (una cosa por línea)
@@ -158,7 +263,7 @@ export default function ListaMateriales({ inicial = [] }: { inicial?: LineaLista
           placeholder={EJEMPLO}
           rows={8}
           spellCheck={false}
-          className={`${plexMono.className} hoja-cuaderno mt-6 block min-h-[17rem] w-full resize-y rounded-[18px] py-[17px] pr-4 pl-11 text-[15px] leading-[34px] text-texto shadow-[0_18px_40px_-20px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_80%,transparent)] placeholder:text-gris-texto/70 focus:outline-3 focus:outline-amarillo-obra`}
+          className={`${plexMono.className} hoja-cuaderno mt-2 block min-h-[17rem] w-full resize-y rounded-[18px] py-[17px] pr-4 pl-11 text-[15px] leading-[34px] text-texto shadow-[0_18px_40px_-20px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_80%,transparent)] placeholder:text-gris-texto/70 focus:outline-3 focus:outline-amarillo-obra`}
         />
         <p className={`${plexMono.className} mt-2 text-right text-[11px] ${cantidadLineas > MAXIMO_LINEAS ? "text-amarillo-obra" : "text-pico-blanco/55"}`}>
           {cantidadLineas} / {MAXIMO_LINEAS} líneas{cantidadLineas > MAXIMO_LINEAS ? " · solo buscamos las primeras 50" : ""}
@@ -184,7 +289,7 @@ export default function ListaMateriales({ inicial = [] }: { inicial?: LineaLista
         </div>
         <button
           type="button"
-          onClick={buscar}
+          onClick={() => buscar()}
           disabled={!texto.trim() || buscando}
           className="mt-3 inline-flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-[14px] bg-pico-rojo text-[17px] font-bold text-pico-blanco shadow-[0_14px_28px_-14px_color-mix(in_srgb,var(--color-pico-rojo)_90%,transparent)] transition-colors hover:bg-pico-rojo-oscuro disabled:cursor-not-allowed disabled:opacity-60"
         >
@@ -196,6 +301,19 @@ export default function ListaMateriales({ inicial = [] }: { inicial?: LineaLista
           <p role="alert" className="mt-3 rounded-[12px] bg-pico-blanco/10 px-3 py-2 text-sm text-pico-blanco">
             {error}
           </p>
+        )}
+        {ilegibles.length > 0 && (
+          <div role="status" className="mt-3 rounded-[12px] bg-amarillo-obra/15 px-3 py-2.5 text-sm text-pico-blanco ring-1 ring-amarillo-obra/40">
+            <p className="font-semibold text-amarillo-obra">
+              {ilegibles.length === 1 ? "Esta línea no la pudimos leer bien:" : `Estas ${ilegibles.length} líneas no las pudimos leer bien:`}
+            </p>
+            <ul className="mt-1 list-disc pl-5 text-pico-blanco/85">
+              {ilegibles.map((l, i) => (
+                <li key={i}>{l}</li>
+              ))}
+            </ul>
+            <p className="mt-1 text-pico-blanco/70">Si las necesitas, escríbelas en la hoja y toca «Buscar mis materiales».</p>
+          </div>
         )}
       </section>
 
