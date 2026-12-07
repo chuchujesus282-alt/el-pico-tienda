@@ -909,3 +909,13 @@ p {
     linear-gradient(to bottom right, var(--color-pico-azul), var(--color-pico-azul) 50%, var(--color-pico-azul-oscuro));
 }
 
+
+/* "Pega tu lista" (/lista): hoja de cuaderno con renglones y margen rojo (renglones de 34px, alineados con line-height). */
+@utility hoja-cuaderno {
+  background-color: var(--color-pico-blanco);
+  background-image:
+    linear-gradient(90deg, transparent 30px, color-mix(in srgb, var(--color-pico-rojo) 45%, transparent) 30px, color-mix(in srgb, var(--color-pico-rojo) 45%, transparent) 32px, transparent 32px),
+    repeating-linear-gradient(transparent 0 33px, var(--color-concreto) 33px 34px);
+  background-position: 0 0, 0 16px;
+  background-attachment: local;
+}

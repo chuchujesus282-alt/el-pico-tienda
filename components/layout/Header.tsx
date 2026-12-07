@@ -7,6 +7,7 @@ import BarraEstado from "./BarraEstado";
 import BotonCarrito from "./BotonCarrito";
 import ChipsMovil from "./ChipsMovil";
 import EnlaceCalculadoras from "./EnlaceCalculadoras";
+import EnlaceLista from "./EnlaceLista";
 import Logo from "./Logo";
 import MarcaDesplazamiento from "./MarcaDesplazamiento";
 
@@ -14,7 +15,7 @@ import MarcaDesplazamiento from "./MarcaDesplazamiento";
  * Arriba, la barra de estado (abierto/cerrado, dirección, tasa BCV, WhatsApp), que se va con la página. Debajo, el
  * header (azul pico desde el 2026-12-06; antes blanco) con sombra-flota, fijo arriba al bajar:
  * - Desde 768px: logo, buscador (fondo `campo`, borde fino), "Entregar en" (camión en cuadrito amarillo claro), y a la
- *   derecha Calculadoras, Favoritos y Mi cuenta (ícono en un cuadrito de 38px con el nombre debajo) y el Carrito
+ *   derecha Pega tu lista, Calculadoras, Favoritos y Mi cuenta (ícono en un cuadrito de 38px con el nombre debajo) y el Carrito
  *   (botón rojo con "CARRITO" y el total). Íconos duotono de components/icons/IconosPico.tsx (rediseño del
  *   2026-12-04). Mide lo mismo que antes (--alto-header: 89px).
  * - En el teléfono: UNA fila compacta (logo de 30px + "EL PICO", buscador de 36px y carrito de 38×36) y debajo una
@@ -53,6 +54,7 @@ export default function Header() {
             {/* Calculadoras, favoritos y Mi cuenta: en el teléfono viven en la barra inferior (BarraInferiorMovil). Separados
                 entre sí parejo (gap-2 → gap-5) y del carrito por el gap de afuera. */}
             <div className="hidden md:flex md:items-center md:gap-2 lg:gap-4 xl:gap-5">
+              <EnlaceLista />
               <EnlaceCalculadoras />
               <EnlaceFavoritos className="hidden md:flex" />
               <EnlaceCuenta className="hidden md:flex" />

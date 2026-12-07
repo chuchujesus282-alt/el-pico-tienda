@@ -47,6 +47,17 @@ export function IconoCinta({ className }: Props) {
   );
 }
 
+/** Pega tu lista: hoja de cuaderno blanca con renglones y un lápiz amarillo. */
+export function IconoLista({ className }: Props) {
+  return (
+    <Svg className={className}>
+      <rect x="4" y="3.5" width="12.5" height="17" rx="2.5" fill={BLANCO} {...LINEA} />
+      <path d="M7.2 8.5h6.3M7.2 12h6.3M7.2 15.5h3.5" fill="none" {...LINEA} />
+      <path d="M14.5 19.5l.6-3 5-5a1.4 1.4 0 0 1 2 2l-5 5z" fill={AMARILLO} {...LINEA} />
+    </Svg>
+  );
+}
+
 /** Favoritos: corazón con relleno rosado y un brillo blanco. */
 export function IconoFavorito({ className }: Props) {
   const corazon = "M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z";
