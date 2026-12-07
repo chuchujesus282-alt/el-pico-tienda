@@ -1,5 +1,9 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { plexMono } from "@/components/tarjetas-categoria/fuentes";
 import Contenedor from "@/components/ui/Contenedor";
 import TituloSeccion, { type EtiquetaSeccion } from "@/components/ui/TituloSeccion";
@@ -24,14 +28,13 @@ function anaquel(i: number): string {
 const CODIGO_BARRAS =
   "bg-[repeating-linear-gradient(90deg,var(--color-texto)_0_1px,transparent_1px_3px,var(--color-texto)_3px_5px,transparent_5px_6px,var(--color-texto)_6px_7px,transparent_7px_9px)]";
 
-/** Una etiqueta de la cinta. `copia`: la segunda vuelta de la cinta (oculta a lectores de pantalla y al teclado). */
-function Etiqueta({ marca, i, copia }: { marca: Marca; i: number; copia: boolean }) {
+/** Una etiqueta de anaquel. */
+function Etiqueta({ marca, i }: { marca: Marca; i: number }) {
   return (
-    <li aria-hidden={copia || undefined} className={`w-40 shrink-0 pr-3 sm:w-52 sm:pr-5 ${copia ? "motion-reduce:hidden" : ""}`}>
+    <li className="w-40 shrink-0 snap-start sm:w-52">
       {/* Lleva a los productos de la marca: la búsqueda de siempre (el índice busca también por marca). */}
       <Link
         href={`/buscar?q=${encodeURIComponent(marca.nombre)}`}
-        tabIndex={copia ? -1 : undefined}
         aria-label={`Ver productos ${marca.nombre}`}
         className="flex h-full flex-col overflow-hidden rounded-[14px] bg-pico-blanco sombra-flota transition-[transform,box-shadow] duration-300 ease-(--ease-flota) hover:shadow-flota-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul motion-safe:hover:-translate-y-[5px] motion-safe:hover:-rotate-[1.2deg]"
       >
@@ -52,44 +55,66 @@ function Etiqueta({ marca, i, copia }: { marca: Marca; i: number; copia: boolean
   );
 }
 
-/** La repisa en la que se "apoyan" las etiquetas de la cinta. */
-function Repisa() {
-  return (
-    <div
-      className="-mx-2 h-4 rounded-[4px] bg-gradient-to-b from-repisa-claro to-repisa-oscuro shadow-[0_12px_16px_-10px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_45%,transparent)] sm:-mx-4"
-      aria-hidden
-    />
-  );
-}
+const claseFlecha =
+  "flex size-9 cursor-pointer items-center justify-center rounded-chip border border-gris-borde bg-pico-blanco text-pico-azul shadow-tarjeta transition duration-200 hover:bg-pico-azul hover:text-pico-blanco disabled:cursor-default disabled:opacity-40 disabled:hover:bg-pico-blanco disabled:hover:text-pico-azul focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul";
 
 /**
- * "Marcas que encuentras aquí" del inicio, de borde a borde (app/page.tsx la pone entre Contenedores, después de la
- * franja de calculadoras): las marcas como etiquetas grandes de anaquel en una CINTA QUE AVANZA SOLA (marquesina) sobre
- * una repisa; se detiene al pasar el mouse (pedido de persona B: más viva que las filas quietas). Con "reducir
- * movimiento" queda quieta y se desliza con el dedo o la rueda. Cada etiqueta lleva a la búsqueda de esa marca.
+ * "Marcas que encuentras aquí" del inicio (2026-12-07): sobre el fondo de la página, como las demás secciones (sin la
+ * franja gris azulada ni la repisa), y en una fila QUIETA que empieza alineada con el contenedor (antes era una cinta
+ * que avanzaba sola y cortaba tarjetas a la izquierda). Si no caben todas, flechas a la derecha del título (y se
+ * desliza con el dedo o la rueda). Cada etiqueta lleva a la búsqueda de esa marca.
  */
 export default function MarcasRepisa({ titulo, etiqueta, marcas }: Props) {
+  const fila = useRef<HTMLUListElement>(null);
+  const [desborda, setDesborda] = useState(false);
+  const [lugar, setLugar] = useState<"inicio" | "medio" | "fin">("inicio");
+
+  useEffect(() => {
+    const el = fila.current;
+    if (!el) return;
+    const medir = () => {
+      setDesborda(el.scrollWidth > el.clientWidth + 2);
+      setLugar(el.scrollLeft <= 2 ? "inicio" : el.scrollLeft + el.clientWidth >= el.scrollWidth - 2 ? "fin" : "medio");
+    };
+    medir();
+    const observador = new ResizeObserver(medir);
+    observador.observe(el);
+    el.addEventListener("scroll", medir, { passive: true });
+    return () => {
+      observador.disconnect();
+      el.removeEventListener("scroll", medir);
+    };
+  }, []);
+
   if (marcas.length === 0) return null;
-  // La lista va dos veces seguidas: al llegar a la mitad, la cinta vuelve al inicio sin que se note el salto. Cada
-  // etiqueta lleva su espacio a la derecha (no gap): así las dos mitades miden igual y el bucle no salta.
-  const cinta = [...marcas, ...marcas];
+
+  const desplazar = (direccion: 1 | -1) => fila.current?.scrollBy({ left: direccion * fila.current.clientWidth * 0.8, behavior: "smooth" });
 
   return (
-    <section className="bg-gradient-to-b from-pico-azul-claro to-repisa-fondo py-10 md:py-14">
+    <section>
       <Contenedor>
-        <TituloSeccion titulo={titulo} etiqueta={etiqueta} />
-        {/* pt/pb: lugar para que la etiqueta suba y gire al pasar el mouse sin cortarse (la cinta recorta). */}
-        <div className="group/marcas -mx-[var(--margen-pagina)] overflow-hidden pt-3 pb-1 [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)] motion-reduce:overflow-x-auto">
-          <ul
-            className="flex w-max group-hover/marcas:[animation-play-state:paused] motion-safe:animate-marquesina"
-            style={{ animationDuration: `${Math.max(marcas.length * 4, 30)}s` }}
-          >
-            {cinta.map((marca, i) => (
-              <Etiqueta key={`${marca.nombre}-${i}`} marca={marca} i={i % marcas.length} copia={i >= marcas.length} />
-            ))}
-          </ul>
-        </div>
-        <Repisa />
+        <TituloSeccion
+          titulo={titulo}
+          etiqueta={etiqueta}
+          acciones={
+            desborda ? (
+              <>
+                <button type="button" onClick={() => desplazar(-1)} disabled={lugar === "inicio"} className={claseFlecha} aria-label="Marcas anteriores">
+                  <ChevronLeft className="size-4" />
+                </button>
+                <button type="button" onClick={() => desplazar(1)} disabled={lugar === "fin"} className={claseFlecha} aria-label="Más marcas">
+                  <ChevronRight className="size-4" />
+                </button>
+              </>
+            ) : undefined
+          }
+        />
+        {/* pt/pb: lugar para que la etiqueta suba y gire al pasar el mouse sin cortarse (la fila recorta). */}
+        <ul ref={fila} className="sin-scrollbar flex snap-x gap-3 overflow-x-auto pt-3 pb-4 sm:gap-5">
+          {marcas.map((marca, i) => (
+            <Etiqueta key={marca.nombre} marca={marca} i={i} />
+          ))}
+        </ul>
       </Contenedor>
     </section>
   );

@@ -37,6 +37,8 @@
   --color-fondo-pagina: var(--color-arena); /* antes #eef2f6 */
   /* Borde interno fino del recuadro de la foto de ProductCard (gris un poco más claro que gris-borde). */
   --color-borde-foto: var(--color-concreto); /* antes #e8edf3 */
+  /* Fondo de la foto de ProductCard (2026-12-07: sin borde, sobre este gris muy claro). */
+  --color-fondo-foto: #f6f8fb;
   /* "Marcas en repisa" del inicio (MarcasRepisa): fondo de la franja (de pico-azul-claro a este) y la repisa. */
   --color-repisa-fondo: var(--color-concreto); /* antes #dfe7f0 */
   --color-repisa-claro: #c3cfdc;

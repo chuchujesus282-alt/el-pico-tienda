@@ -22,6 +22,13 @@ const EJEMPLO = `10 sacos de cemento gris
 cinta para techo
 pega para cerámica`;
 
+/** Ejemplo atenuado de la lista armada (solo se ve con la lista vacía). Precios de muestra: no son del catálogo. */
+const EJEMPLO_ARMADO = [
+  { escrito: "10 sacos de cemento gris", producto: "Cemento gris saco 42,5 kg", precio: "10 × $ 13,77" },
+  { escrito: "3 cabillas de 1/2", producto: "Cabilla 1/2\" × 12 m", precio: "3 × $ 9,80" },
+  { escrito: "1 galón pintura blanca", producto: "Pintura caucho blanco galón", precio: "1 × $ 16,65" },
+];
+
 type RespuestaApi = {
   lineas: { original: string; cantidad: number; estado: "encontrado" | "dudoso" | "ninguno"; opciones: Producto[] }[];
 };
@@ -334,9 +341,25 @@ export default function ListaMateriales({
         </div>
 
         {lineas.length === 0 ? (
-          <div className="mt-6 rounded-[20px] border-2 border-dashed border-concreto px-5 py-10 text-center">
-            <p className="text-xl font-bold text-pico-azul">Tu lista aparece aquí</p>
-            <p className="mx-auto mt-2 max-w-md text-sm text-gris-texto">
+          // Vacía (2026-12-07): un ejemplo atenuado de cómo queda la lista armada (decorativo, no se puede tocar).
+          <div className="mt-6">
+            <p className={`${plexMono.className} text-[11px] tracking-[0.16em] text-gris-azulado uppercase`}>Así se verá tu lista</p>
+            <ul className="mt-3 space-y-2.5 opacity-60 select-none" aria-hidden>
+              {EJEMPLO_ARMADO.map((f) => (
+                <li key={f.escrito} className="flex items-center gap-3 rounded-[16px] bg-pico-blanco px-4 py-3 shadow-[0_1px_2px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_8%,transparent)]">
+                  <span className={`${plexMono.className} w-[38%] shrink-0 truncate text-[13px] text-gris-texto`}>{f.escrito}</span>
+                  <ArrowRight className="size-4 shrink-0 text-gris-azulado" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-semibold text-pico-azul">{f.producto}</span>
+                    <span className="block text-[13px] font-bold text-pico-rojo">{f.precio}</span>
+                  </span>
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-tinte-verde text-estado-abierto">
+                    <Check className="size-3.5" strokeWidth={3} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 max-w-md text-sm text-gris-texto">
               Pega la lista (una cosa por línea, con su cantidad si la sabes) y toca «Buscar mis materiales». Te mostramos
               cada producto con su precio para que lo agregues al carrito de una vez.
             </p>

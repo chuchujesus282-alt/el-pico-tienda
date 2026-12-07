@@ -80,9 +80,9 @@ export default function GaleriaZoom({ src, alt, categoria, subcategoria, encima 
   if (!src) {
     return (
       <div className="relative">
-        <div className={`${MARCO} p-[13%] pb-[15%]`}>
+        <div className={`${MARCO} p-[13%] pb-[15%] lg:h-[440px] lg:p-8 lg:pb-10`}>
           <Piso />
-          <ImagenProducto src={null} alt={alt} sizes="1px" categoria={categoria} subcategoria={subcategoria} className="relative" sinFondo />
+          <ImagenProducto src={null} alt={alt} sizes="1px" categoria={categoria} subcategoria={subcategoria} className="relative lg:mx-auto lg:h-full lg:w-auto" sinFondo />
         </div>
         {encima}
       </div>
@@ -97,15 +97,15 @@ export default function GaleriaZoom({ src, alt, categoria, subcategoria, encima 
           onClick={abrir}
           onPointerMove={(e) => e.pointerType === "mouse" && setLupa(origen(e))}
           onPointerLeave={() => setLupa(null)}
-          className={`${MARCO} cursor-zoom-in p-[11%] pb-[14%] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul`}
+          className={`${MARCO} cursor-zoom-in p-[11%] pb-[14%] lg:h-[440px] lg:p-8 lg:pb-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul`}
           aria-label={`Ampliar imagen: ${alt}`}
         >
           <Piso />
           <div
-            className="relative mix-blend-multiply transition-transform duration-200 ease-out"
+            className="relative mix-blend-multiply transition-transform duration-200 ease-out lg:h-full"
             style={lupa ? { transform: `scale(${ZOOM_LUPA})`, transformOrigin: lupa } : undefined}
           >
-            <ImagenProducto src={src} alt={alt} sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw" prioritario sinFondo />
+            <ImagenProducto src={src} alt={alt} sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw" prioritario sinFondo className="lg:mx-auto lg:h-full lg:w-auto" />
           </div>
         </button>
         {encima}

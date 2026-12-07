@@ -21,6 +21,8 @@ type Props = {
    * inicio): fila que se desliza con scroll-snap, tarjetas de 150px y como mucho 8 productos ("Ver todo" en el título).
    */
   movil?: "carrusel" | "fila3" | "grilla2" | "fila";
+  /** Sin la etiqueta de categoría en las tarjetas (ej. las secciones por departamento del inicio). */
+  sinCategoria?: boolean;
   className?: string;
 };
 
@@ -33,7 +35,7 @@ const claseFlecha =
   "hidden size-9 items-center justify-center rounded-chip border border-gris-borde bg-pico-blanco text-pico-azul shadow-tarjeta transition duration-200 hover:bg-pico-azul hover:text-pico-blanco motion-safe:hover:scale-110 motion-safe:active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul md:flex";
 
 /** Fila horizontal de ProductCard con título, "Ver todo" y flechas (en móvil se desliza con el dedo). */
-export default function CarruselProductos({ titulo, etiqueta, productos, href, movil = "carrusel", className = "" }: Props) {
+export default function CarruselProductos({ titulo, etiqueta, productos, href, movil = "carrusel", sinCategoria = false, className = "" }: Props) {
   const fila = useRef<HTMLUListElement>(null);
 
   const desplazar = (direccion: 1 | -1) => {
@@ -71,7 +73,7 @@ export default function CarruselProductos({ titulo, etiqueta, productos, href, m
         <ul className="sin-scrollbar -mx-[var(--margen-pagina)] flex snap-x snap-mandatory scroll-px-[var(--margen-pagina)] gap-2.5 overflow-x-auto overflow-y-hidden px-[var(--margen-pagina)] pt-1 pb-3 md:hidden">
           {productos.slice(0, EN_FILA_MOVIL).map((producto) => (
             <li key={producto.id} className="w-[150px] shrink-0 snap-start">
-              <ProductCard producto={producto} className="h-full" />
+              <ProductCard producto={producto} sinCategoria={sinCategoria} className="h-full" />
             </li>
           ))}
         </ul>
@@ -80,7 +82,7 @@ export default function CarruselProductos({ titulo, etiqueta, productos, href, m
         <ul className={`grid md:hidden ${movil === "fila3" ? "grid-cols-3 gap-2" : "grid-cols-2 gap-3"}`}>
           {productos.slice(0, movil === "fila3" ? 3 : EN_GRILLA_MOVIL).map((producto) => (
             <li key={producto.id}>
-              <ProductCard producto={producto} mini={movil === "fila3"} />
+              <ProductCard producto={producto} mini={movil === "fila3"} sinCategoria={sinCategoria} />
             </li>
           ))}
         </ul>
@@ -98,7 +100,7 @@ export default function CarruselProductos({ titulo, etiqueta, productos, href, m
             className="shrink-0 basis-[46%] snap-start md:basis-[calc((100%-2*1rem)/3)] lg:basis-[calc((100%-4*1rem)/5)] 2xl:basis-[calc((100%-5*1rem)/6)]"
           >
             <Revelar className="h-full" retraso={Math.min(i, 6) * 50}>
-              <ProductCard producto={producto} />
+              <ProductCard producto={producto} sinCategoria={sinCategoria} />
             </Revelar>
           </li>
         ))}

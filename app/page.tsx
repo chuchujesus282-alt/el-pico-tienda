@@ -5,7 +5,6 @@ import BloqueBanners from "@/components/inicio/BloqueBanners";
 import BotonPegaLista from "@/components/inicio/BotonPegaLista";
 import MarcasRepisa from "@/components/inicio/MarcasRepisa";
 import FranjaCalculadoras from "@/components/inicio/FranjaCalculadoras";
-import ProyectosInicio from "@/components/inicio/ProyectosInicio";
 import SeccionCategoria from "@/components/inicio/SeccionCategoria";
 import { marcasInicio, seccionesCategoria } from "@/components/inicio/contenidoInicio";
 import Contenedor from "@/components/ui/Contenedor";
@@ -61,8 +60,8 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
   let numero = 0;
   const etiqueta = (texto: string) => ({ numero: String(++numero).padStart(2, "0"), texto });
   const etiquetaInteresar = etiqueta("Para ti");
-  const etiquetaProyectos = etiqueta("Compra por proyecto");
-  const etiquetaCalculadoras = etiqueta("Calculadoras gratis");
+  // Proyectos y calculadoras: UNA sola sección desde el 2026-12-07 (FranjaCalculadoras).
+  const etiquetaCalculadoras = etiqueta("Proyectos y calculadoras");
   // Marcas antes que recomendados: en la página van justo después de la franja de calculadoras.
   const etiquetaMarcas = marcas.length > 0 ? etiqueta("Marcas") : undefined;
   const etiquetaRecomendados = recomendados.length > 0 ? etiqueta("Selección El Pico") : undefined;
@@ -87,7 +86,7 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
   // medio), 05 Nuestros recomendados, los departamentos (06, 07…). Las garantías (GarantiasInicio) y la barra de tareas se quitaron el 2026-12-04. Las etiquetas se numeran solas.
   // Teléfono (bajo 768px), "inicio compacto" (rediseño, paso 9): todo va dentro de .inicio-compacto (globals.css:
   // márgenes de 12px, títulos de 17px, etiquetas de 9.5px), con 18px entre secciones; "Te puede interesar" en una fila
-  // de 3 tarjetas mini, recomendados en grilla de 2 y departamentos en filas deslizables (2026-12-07), con el botón
+  // deslizable de tarjetas de 150px, como recomendados y departamentos (2026-12-07), con el botón
   // amarillo "Pega tu lista" bajo el carrusel.
   // Desde 768px, nada de esto cambia.
   return (
@@ -106,28 +105,21 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
         {todos.length === 0 ? (
           <AvisoCatalogo />
         ) : (
-          <>
-            <Revelar>
+          <Revelar>
               <TePuedeInteresar inicial={interesar} etiqueta={etiquetaInteresar} movil="fila3" />
             </Revelar>
-
-            {/* Proyectos: tres trabajos con la foto de sus materiales, cada uno lleva a su calculadora. */}
-            <Revelar>
-              <ProyectosInicio etiqueta={etiquetaProyectos} />
-            </Revelar>
-          </>
         )}
       </Contenedor>
 
       {todos.length > 0 && (
         <>
-          {/* Franja de calculadoras (mini cálculo de bloques + seis calculadoras con foto), de borde a borde. */}
+          {/* Proyectos y calculadoras (mini cálculo de bloques + proyectos y calculadoras con foto): el ÚNICO bloque azul, de borde a borde. */}
           <Revelar className="mt-[18px] md:mt-14">
             <FranjaCalculadoras etiqueta={etiquetaCalculadoras} />
           </Revelar>
 
-          {/* Marcas en repisa, también de borde a borde, pegada a la franja de calculadoras. */}
-          <Revelar>
+          {/* Marcas, sobre el fondo de la página (sin franja propia desde el 2026-12-07). */}
+          <Revelar className="mt-[18px] md:mt-14">
             <MarcasRepisa titulo="Marcas que encuentras aquí" etiqueta={etiquetaMarcas} marcas={marcas} />
           </Revelar>
 

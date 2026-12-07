@@ -1,35 +1,54 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { RUTA_CALCULADORAS } from "@/components/calculadoras/rutas";
+import { plexMono } from "@/components/tarjetas-categoria/fuentes";
 import Contenedor from "@/components/ui/Contenedor";
 import { CUADRICULA_AZUL } from "@/components/ui/fondos";
 import { EtiquetaPanel } from "@/components/ui/PanelPlano";
 import type { EtiquetaSeccion } from "@/components/ui/TituloSeccion";
 import { obtenerCalculadora } from "@/lib/calculadoras/registro";
+import { categorias } from "@/lib/categorias";
 import MiniCalculadoraBloques from "./MiniCalculadoraBloques";
+import { proyectosInicio } from "./contenidoInicio";
 
-/** Las seis calculadoras de la grilla de fotos (slugs de lib/calculadoras/registro.ts); foto, nombre y ruta salen de ahí. */
-const GRILLA = ["cabillas", "contrapiso", "ceramica", "drywall", "techo", "impermeabilizacion"];
+/** Calculadoras sueltas que acompañan a los proyectos (slugs de lib/calculadoras/registro.ts). */
+const CALCULADORAS = ["cabillas", "contrapiso", "ceramica"];
 
+type Tarjeta = { clave: string; href: string; imagen: string; titulo: string; detalle?: string; etiqueta?: string };
 
 /**
- * Franja de calculadoras del inicio, a todo el ancho de la pantalla (app/page.tsx la pone entre dos Contenedores).
- * Izquierda: "03 / CALCULADORAS GRATIS", "¿Cuánto material / te hace falta?" y la mini calculadora de bloques.
- * Derecha: seis calculadoras con su foto (public/calculadoras/) en una grilla de 3×2. En el teléfono, todo debajo y
- * compacto: sin el párrafo y las seis fotos en una fila que se desliza.
- * Reemplazó al banner animado de calculadoras (BannerCalculadorasInicio, borrado).
+ * "Proyectos" + "¿Cuánto material te hace falta?" del inicio, UNA sola sección (2026-12-07; antes eran dos y repetían
+ * las calculadoras). Es el único bloque azul del inicio, de borde a borde (app/page.tsx la pone entre dos Contenedores).
+ * Computadora: a la izquierda la etiqueta, el título y la mini calculadora de bloques; a la derecha una grilla de 3×2:
+ * arriba los tres proyectos (`proyectosInicio`: foto de su calculadora, título y materiales) y abajo tres calculadoras;
+ * debajo, "Ver todas las calculadoras". Teléfono: la mini calculadora arriba y las seis tarjetas en una fila que se
+ * desliza, de 150px, con el título entero (sin cortarse).
  */
 export default function FranjaCalculadoras({ etiqueta }: { etiqueta?: EtiquetaSeccion }) {
-  const calculadoras = GRILLA.flatMap((slug) => {
+  const proyectos: Tarjeta[] = proyectosInicio.flatMap((p, i) => {
+    const c = obtenerCalculadora(p.calculadora);
+    if (!c?.imagen) return [];
+    const categoria = categorias.find((x) => x.slug === p.categoria)?.nombre ?? p.categoria;
+    return [
+      {
+        clave: c.slug,
+        href: `${RUTA_CALCULADORAS}/${c.slug}`,
+        imagen: c.imagen,
+        titulo: p.titulo,
+        detalle: p.materiales.join(" · "),
+        etiqueta: `Proyecto ${String(i + 1).padStart(2, "0")} · ${categoria}`,
+      },
+    ];
+  });
+  const sueltas: Tarjeta[] = CALCULADORAS.flatMap((slug) => {
     const c = obtenerCalculadora(slug);
-    return c?.imagen ? [{ slug: c.slug, titulo: c.titulo, imagen: c.imagen }] : [];
+    return c?.imagen ? [{ clave: c.slug, href: `${RUTA_CALCULADORAS}/${c.slug}`, imagen: c.imagen, titulo: c.titulo }] : [];
   });
 
   return (
-    // Teléfono (bajo 640px): compacta (pedido de persona B: medía ~900px): sin el párrafo, la mini calculadora más
-    // chica y las seis calculadoras en una fila de fotos pequeñas que se desliza de lado.
     <section aria-labelledby="franja-calculadoras" className={`${CUADRICULA_AZUL} py-6 text-pico-blanco sm:py-10 md:py-14`}>
-      <Contenedor className="grid gap-5 sm:gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-12">
+      <Contenedor className="grid gap-5 sm:gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-12">
         <div>
           {etiqueta && <EtiquetaPanel numero={etiqueta.numero} texto={etiqueta.texto.toUpperCase()} />}
           <h2 id="franja-calculadoras" className="mt-3 text-[24px] leading-[1.08] font-bold sm:mt-4 sm:text-[38px] lg:text-[46px]">
@@ -37,31 +56,62 @@ export default function FranjaCalculadoras({ etiqueta }: { etiqueta?: EtiquetaSe
             <span className="block text-amarillo-obra">te hace falta?</span>
           </h2>
           <p className="mt-3 hidden max-w-md text-[15px] leading-relaxed text-pico-blanco/80 sm:block">
-            Pon el largo y el alto de tu pared y te decimos cuántos bloques, sacos de cemento y arena llevar. Gratis y sin
-            registrarte.
+            Elige tu proyecto o pon el largo y el alto de tu pared: te decimos cuántos bloques, sacos de cemento y arena
+            llevar. Gratis y sin registrarte.
           </p>
           <div className="mt-4 max-w-md sm:mt-6">
             <MiniCalculadoraBloques />
           </div>
         </div>
 
-        <ul className="-mx-[var(--margen-pagina)] flex snap-x gap-2.5 overflow-x-auto px-[var(--margen-pagina)] pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0">
-          {calculadoras.map((c) => (
-            <li key={c.slug} className="w-[132px] shrink-0 snap-start sm:w-auto">
-              <Link
-                href={`${RUTA_CALCULADORAS}/${c.slug}`}
-                className="group marco-foto-chico zoom-foto relative flex h-[88px] items-end sm:h-[170px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pico-blanco"
-              >
-                <Image src={c.imagen} alt="" fill sizes="(min-width: 1024px) 18vw, (min-width: 640px) 33vw, 50vw" className="object-cover" />
-                <span
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-pico-azul-oscuro/90 via-pico-azul-oscuro/30 to-transparent"
-                  aria-hidden
-                />
-                <span className="relative p-2 text-[12px] leading-tight font-bold sm:p-3 sm:text-sm">{c.titulo}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div>
+          <ul className="sin-scrollbar -mx-[var(--margen-pagina)] flex snap-x snap-mandatory scroll-px-[var(--margen-pagina)] gap-2.5 overflow-x-auto px-[var(--margen-pagina)] pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0">
+            {[...proyectos, ...sueltas].map((t) => (
+              <li key={t.clave} className="w-[150px] shrink-0 snap-start sm:w-auto">
+                <Link
+                  href={t.href}
+                  className={`group marco-foto-chico zoom-foto relative flex h-[110px] flex-col justify-end focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pico-blanco ${
+                    t.detalle ? "sm:h-[200px]" : "sm:h-[150px]"
+                  }`}
+                >
+                  <Image src={t.imagen} alt="" fill sizes="(min-width: 1024px) 18vw, (min-width: 640px) 33vw, 150px" className="object-cover" />
+                  <span
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-pico-azul-oscuro/95 via-pico-azul-oscuro/45 to-transparent"
+                    aria-hidden
+                  />
+                  {t.detalle && (
+                    // Escuadra amarilla de 16px arriba a la izquierda: marca los proyectos.
+                    <span className="pointer-events-none absolute top-2.5 left-2.5" aria-hidden>
+                      <span className="absolute top-0 left-0 h-0.5 w-4 bg-amarillo-obra" />
+                      <span className="absolute top-0 left-0 h-4 w-0.5 bg-amarillo-obra" />
+                    </span>
+                  )}
+                  <span className="relative p-2.5 sm:p-3.5">
+                    {t.etiqueta && (
+                      <span className={`${plexMono.className} hidden truncate text-[11px] tracking-[0.12em] text-amarillo-obra uppercase lg:block`}>
+                        {t.etiqueta}
+                      </span>
+                    )}
+                    {/* El título entero, en hasta 3 líneas: nada se corta. */}
+                    <span className={`block leading-tight font-bold ${t.detalle ? "text-[14px] sm:text-[19px]" : "text-[13px] sm:text-sm"}`}>
+                      {t.titulo}
+                    </span>
+                    {t.detalle && (
+                      <span className={`${plexMono.className} mt-1 hidden text-[11px] leading-snug text-pico-blanco/80 sm:block`}>{t.detalle}</span>
+                    )}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href={RUTA_CALCULADORAS}
+            className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-amarillo-obra hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-blanco"
+          >
+            Ver todas las calculadoras
+            <ArrowRight className="size-4" aria-hidden />
+          </Link>
+        </div>
       </Contenedor>
     </section>
   );

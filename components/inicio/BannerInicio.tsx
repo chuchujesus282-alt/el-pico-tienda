@@ -25,10 +25,10 @@ type Props = {
   className?: string;
 };
 
-// Degradado del carrusel (rediseño): de izquierda a derecha, azul pico oscuro al 90 % → al 65 % en el 34 % →
-// transparente en el 62 %, para que el texto se lea sobre cualquier foto.
+// Degradado del carrusel, el MISMO en todas las diapositivas (2026-12-07, como el de Grifería): de izquierda a derecha,
+// `pico-azul-oscuro` opaco → al 75 % en el 30 % → transparente en el 56 %, para que título, frase y botón siempre se lean.
 const DEGRADADO_HERO =
-  "bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-pico-azul-oscuro)_90%,transparent)_0%,color-mix(in_srgb,var(--color-pico-azul-oscuro)_65%,transparent)_34%,transparent_62%)]";
+  "bg-[linear-gradient(90deg,var(--color-pico-azul-oscuro)_0%,color-mix(in_srgb,var(--color-pico-azul-oscuro)_75%,transparent)_30%,transparent_56%)]";
 // Sombra fuerte del sello rojo y del botón blanco del carrusel.
 const SOMBRA_FUERTE = "shadow-[0_16px_30px_-12px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_85%,transparent)]";
 

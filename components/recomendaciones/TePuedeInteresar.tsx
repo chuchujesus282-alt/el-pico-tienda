@@ -17,7 +17,7 @@ type Props = {
   /** Etiqueta numerada sobre el título (opcional; ver TituloSeccion). */
   etiqueta?: EtiquetaSeccion;
   /** Cómo se ve en el teléfono (ver CarruselProductos); el inicio usa "fila3". */
-  movil?: "carrusel" | "fila3" | "grilla2";
+  movil?: "carrusel" | "fila3" | "grilla2" | "fila";
   className?: string;
 };
 

@@ -90,7 +90,7 @@ export default async function Footer() {
       </div>
 
       {/* 4 columnas parejas desde 1024px (2026-12-06): la tienda · categorías · "La tienda" · "Ayuda". */}
-      <Contenedor className="grid grid-cols-2 gap-x-6 gap-y-8 py-8 md:gap-y-10 md:py-12 lg:grid-cols-4 lg:gap-10 lg:py-16">
+      <Contenedor className="grid grid-cols-2 gap-x-6 gap-y-8 py-8 md:gap-y-10 md:py-12 lg:grid-cols-[1fr_1.35fr_1fr_1fr] lg:gap-10 lg:py-16">
         <Revelar className="col-span-2 space-y-5 md:col-span-1 md:space-y-6">
           <div className="flex items-center gap-4">
             <Logo tamano="grande" />
@@ -123,7 +123,8 @@ export default async function Footer() {
           <Revelar retraso={100} className="col-span-2 max-md:hidden md:col-span-1">
             <nav aria-label="Categorías">
               <TituloColumna>Categorías</TituloColumna>
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-3">
+              {/* Columna más ancha y nombres en una línea (2026-12-07): "Seguridad industrial" se partía. */}
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-3 whitespace-nowrap">
                 {categorias.map((c) => (
                   <li key={c.slug}>
                     <Enlace href={`/categoria/${c.slug}`}>{c.nombre}</Enlace>

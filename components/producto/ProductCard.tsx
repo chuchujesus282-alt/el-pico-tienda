@@ -47,10 +47,10 @@ export default function ProductCard({ producto, prioritario = false, mini = fals
 
   return (
     <article
-      className={`group zoom-foto relative flex h-full flex-col overflow-hidden bg-pico-blanco sombra-flota sombra-flota-hover ${mini ? "rounded-2xl" : "rounded-[22px]"} ${className}`}
+      className={`group zoom-foto relative flex h-full flex-col overflow-hidden bg-pico-blanco sombra-flota sombra-flota-hover ${mini ? "rounded-2xl" : "rounded-[20px]"} ${className}`}
     >
-      {/* Recuadro de la foto: 8px de margen, bordes de 16px, borde interno fino y una sombra interna suave abajo. */}
-      <div className={`relative overflow-hidden border border-borde-foto bg-pico-blanco ${mini ? "m-1.5 rounded-xl" : "m-2 rounded-2xl"}`}>
+      {/* Foto (2026-12-07): sobre `fondo-foto`, sin borde, radio 14px, con 8px de margen dentro de la tarjeta blanca. */}
+      <div className={`relative overflow-hidden bg-fondo-foto ${mini ? "m-1.5 rounded-xl" : "m-2 rounded-[14px]"}`}>
         <ImagenProducto
           src={producto.imagen}
           alt={titulo}
@@ -60,10 +60,6 @@ export default function ProductCard({ producto, prioritario = false, mini = fals
           // Teléfono: 128px → el navegador pide como mucho la de 384px (pantallas 3×), nunca más de 400 (2026-12-07).
           sizes={mini ? "(max-width: 767px) 128px, 33vw" : "(min-width: 1536px) 240px, (min-width: 1024px) 20vw, (min-width: 768px) 30vw, 128px"}
           className={`bg-none! ${mini ? "aspect-auto! h-[78px]" : "max-sm:aspect-auto max-sm:h-[108px]"}`}
-        />
-        <span
-          className="pointer-events-none absolute inset-0 shadow-[inset_0_-14px_18px_-16px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_30%,transparent)]"
-          aria-hidden
         />
         {categoria && (
           <span
@@ -75,8 +71,8 @@ export default function ProductCard({ producto, prioritario = false, mini = fals
         )}
       </div>
 
-      {/* Pie con el degradado azul claro (TINTE_AZUL, el mismo en todas las tarjetas). */}
-      <div className={`flex flex-1 flex-col ${mini ? "px-2 pt-1 pb-1.5" : "px-3 pt-2 pb-3 sm:px-4 sm:pt-3 sm:pb-4"} ${tinte.degradado}`}>
+      {/* Pie sobre el mismo blanco de la tarjeta (2026-12-07: sin la franja celeste de antes). */}
+      <div className={`flex flex-1 flex-col ${mini ? "px-2 pt-1 pb-1.5" : "px-3 pt-2 pb-3 sm:px-4 sm:pt-3 sm:pb-4"}`}>
         {!mini && (
           <p className={`${plexMono.className} h-4 truncate text-[10px] max-md:text-[11px] leading-4 tracking-[0.1em] uppercase sm:text-[10.5px] ${tinte.texto}`}>
             {producto.marca ?? ""}
@@ -90,7 +86,7 @@ export default function ProductCard({ producto, prioritario = false, mini = fals
         >
           <Link
             href={`/producto/${producto.id}`}
-            className="outline-none after:absolute after:inset-0 after:rounded-[22px] focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-pico-azul"
+            className="outline-none after:absolute after:inset-0 after:rounded-[20px] focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-pico-azul"
           >
             {titulo}
           </Link>

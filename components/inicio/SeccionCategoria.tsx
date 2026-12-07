@@ -32,7 +32,7 @@ export default function SeccionCategoria({ categoria, etiqueta, productos, image
         </Link>
       )}
       {/* En el teléfono, grilla de 2 columnas (inicio compacto). */}
-      <CarruselProductos titulo={categoria.nombre} etiqueta={etiqueta} productos={productos} href={href} movil="fila" />
+      <CarruselProductos titulo={categoria.nombre} etiqueta={etiqueta} productos={productos} href={href} movil="fila" sinCategoria />
     </div>
   );
 }
