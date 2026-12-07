@@ -9,8 +9,8 @@
   --color-pico-rojo: #c4161c;
   --color-pico-rojo-oscuro: #9e1117;
   --color-pico-blanco: #ffffff;
-  /* "Patio de obra" (2026-12-06): arena (fondo de página, recuadro de las fotos) y concreto (bordes, rellenos y bloques).
-     Los grises azulados de fondos secundarios y bordes pasaron a estos dos tonos cálidos. */
+  /* Colores de página cálidos (2026-12-06): arena (fondo de página, recuadro de las fotos) y concreto (bordes,
+     rellenos). Los grises azulados de fondos secundarios y bordes pasaron a estos dos tonos. */
   --color-arena: #f3eee6;
   --color-concreto: #e9e1d4;
   --color-gris-fondo: var(--color-concreto); /* rellenos: campos, esqueletos, chips (antes #d7dfe8) */
@@ -76,8 +76,6 @@
   --color-cat-pinturas: #5b3d9a;
   --color-cat-jardin: #2f7d5b;
   --color-menu-fondo: var(--color-arena); /* antes #f8fafc */
-  /* Bloque de Tornillería en los "Pasillos" del inicio (PasillosInicio): gris acero oscuro con texto blanco. */
-  --color-pasillo-tornilleria: #5b6b7b;
   /* Cabecera azul (2026-12-06): la etiqueta pequeña de "Entregar en" y el texto de la barra de categorías. */
   --color-header-etiqueta: #8fb0d1;
   --color-header-texto: #c9d7e6;
@@ -297,9 +295,6 @@
 @theme inline {
   --font-sans: var(--font-chakra), system-ui, sans-serif;
   --font-titulo: var(--font-chakra), system-ui, sans-serif;
-  /* "Rótulo" (Big Shoulders Display 800/900, components/producto-detalle/fuentes.ts): títulos de sección en mayúsculas
-     y todos los precios en $. Clase `font-rotulo`. */
-  --font-rotulo: var(--font-big-shoulders), var(--font-chakra), system-ui, sans-serif;
 }
 
 /* Margen lateral fluido de todo el sitio: 16px en móvil, crece con la pantalla y se detiene en 48px.
@@ -539,9 +534,8 @@ p {
     margin-bottom: 2px;
   }
   .inicio-compacto .titulo-texto {
-    /* Rótulo condensado en mayúsculas: 22px ocupan lo que antes 17px de Chakra. */
-    font-size: 22px;
-    line-height: 0.9;
+    font-size: 17px;
+    line-height: 1.2;
   }
   .inicio-compacto .titulo-barra {
     height: 1.125rem;

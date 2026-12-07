@@ -50,8 +50,7 @@ export default function BotonCarrito() {
         </span>
         <span className="hidden text-left lg:block" aria-hidden>
           <span className={`${plexMono.className} block text-[9.5px] leading-none tracking-[0.12em] opacity-80`}>CARRITO</span>
-          {/* La cabecera se queda como estaba: el total en Chakra, no en el rótulo de los precios. */}
-          <Precio valor={total} className="mt-[3px] block font-sans! text-[15px]! leading-none font-bold! tracking-normal! text-pico-blanco! tabular-nums" />
+          <Precio valor={total} className="mt-[3px] block text-[15px]! leading-none text-pico-blanco! tabular-nums" />
         </span>
       </button>
       {/* La flecha para subir decide sola cuándo salir (según cuánto se bajó). */}

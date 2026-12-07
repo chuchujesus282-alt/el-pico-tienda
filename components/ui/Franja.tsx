@@ -20,7 +20,7 @@ type Props = {
 // Rediseño: la franja "gris" pasa a un azul muy claro con degradado (el de las marcas en repisa del inicio) en vez del
 // gris oscuro de antes, y la blanca pierde los bordes; así las bandas se distinguen sobre el fondo de página.
 const fondos = {
-  gris: "bg-gradient-to-b from-arena to-concreto", // "Patio de obra" (antes de pico-azul-claro a repisa-fondo)
+  gris: "bg-gradient-to-b from-pico-azul-claro to-repisa-fondo",
   blanco: "bg-pico-blanco",
 };
 
@@ -35,7 +35,7 @@ export default function Franja({ tono = "gris", className = "", compacta = false
       {decorada && (
         <>
           <div
-            className={`pointer-events-none absolute inset-y-0 -z-10 w-2/3 from-concreto/70 to-transparent ${
+            className={`pointer-events-none absolute inset-y-0 -z-10 w-2/3 from-pico-azul-claro/70 to-transparent ${
               decorada === "derecha" ? "right-0 bg-gradient-to-l" : "left-0 bg-gradient-to-r"
             }`}
             aria-hidden

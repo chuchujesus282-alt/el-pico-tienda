@@ -10,7 +10,7 @@ import HeaderSoloInicioMovil from "@/components/layout/HeaderSoloInicioMovil";
 import NavCategorias from "@/components/layout/NavCategorias";
 import OcultarEnRutas from "@/components/layout/OcultarEnRutas";
 import { RUTAS_PANTALLA_COMPLETA } from "@/components/layout/pantallaCompleta";
-import { chakra, rotulo } from "@/components/producto-detalle/fuentes";
+import { chakra } from "@/components/producto-detalle/fuentes";
 import "./globals.css";
 import { IMAGEN_COMPARTIR } from "@/lib/compartir";
 
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-VE" className={`${chakra.variable} ${rotulo.variable}`}>
+    <html lang="es-VE" className={chakra.variable}>
       <body className="flex min-h-dvh flex-col">
         {/* Barra de carga al tocar un enlace (Suspense: lee la dirección sin volver dinámicas las páginas fijas). */}
         <Suspense fallback={null}>

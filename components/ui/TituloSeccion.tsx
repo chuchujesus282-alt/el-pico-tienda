@@ -48,9 +48,8 @@ export default function TituloSeccion({
       )}
       <div className="flex items-center justify-between gap-4">
         <div className="min-w-0">
-          {/* Rótulo "Patio de obra" (2026-12-06): Big Shoulders 900, mayúsculas, interlineado .9. */}
-          <Etiqueta className="flex items-center gap-2.5 font-rotulo text-[26px] leading-[0.9] font-black tracking-[0.01em] text-pico-azul uppercase md:text-[34px]">
-            <span className="titulo-barra h-6 w-1.5 shrink-0 -skew-x-12 rounded-sm bg-pico-rojo md:h-8" aria-hidden />
+          <Etiqueta className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-pico-azul md:text-2xl">
+            <span className="titulo-barra h-6 w-1.5 shrink-0 -skew-x-12 rounded-sm bg-pico-rojo md:h-7" aria-hidden />
             <span className="titulo-texto">{titulo}</span>
           </Etiqueta>
           {subtitulo && <p className="mt-1 pl-4 text-sm text-gris-texto">{subtitulo}</p>}

@@ -60,13 +60,9 @@
 
 .titulo {
   margin-top: 10px;
-  /* Rótulo "Patio de obra" (2026-12-06): Big Shoulders 900 en mayúsculas (antes Chakra 700). Es más angosta: el
-     tamaño que calcula --af-em siempre cabe. */
-  font-family: var(--font-rotulo);
-  font-weight: 900;
-  text-transform: uppercase;
+  font-weight: 700;
   line-height: 0.86;
-  letter-spacing: 0;
+  letter-spacing: -0.035em;
   white-space: nowrap;
   font-size: min(var(--af-titulo-movil), calc((100cqw - var(--reserva)) / var(--af-em)));
   animation: entrar 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;

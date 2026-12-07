@@ -21,7 +21,7 @@ type Props = {
 };
 
 /**
- * Foto de producto en un marco uniforme: cuadrado, fondo arena ("Patio de obra"; antes blanco a azul muy claro), la foto
+ * Foto de producto en un marco uniforme: cuadrado, fondo blanco que se funde a azul muy claro, la foto
  * entera (object-contain) con el mismo margen y un filete fino interior. Las fotos con fondo blanco o
  * recuadros se funden con el marco (mix-blend-multiply), así la grilla se ve pareja aunque las fotos no lo sean.
  * Mientras carga, la silueta de las montañas del logo con un brillo que pasa; luego la foto aparece suave.
@@ -30,7 +30,7 @@ export default function ImagenProducto({ src, alt, sizes, prioritario = false, c
   const [cargada, setCargada] = useState(false);
 
   return (
-    <div className={`relative aspect-square overflow-hidden ${sinFondo ? "" : "bg-arena"} ${className}`}>
+    <div className={`relative aspect-square overflow-hidden ${sinFondo ? "" : "bg-gradient-to-b from-pico-blanco to-pico-azul-claro/60"} ${className}`}>
       {src ? (
         <>
           {!cargada && <Esqueleto />}
@@ -52,7 +52,7 @@ export default function ImagenProducto({ src, alt, sizes, prioritario = false, c
       ) : (
         <SinFoto alt={alt} categoria={categoria} subcategoria={subcategoria} />
       )}
-      {!sinFondo && <span className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-concreto ring-inset" aria-hidden />}
+      {!sinFondo && <span className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-pico-azul/8 ring-inset" aria-hidden />}
     </div>
   );
 }

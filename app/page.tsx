@@ -2,10 +2,6 @@ import CarruselProductos from "@/components/producto/CarruselProductos";
 import TePuedeInteresar from "@/components/recomendaciones/TePuedeInteresar";
 import AvisoCatalogo from "@/components/inicio/AvisoCatalogo";
 import BloqueBanners from "@/components/inicio/BloqueBanners";
-import PasillosInicio from "@/components/inicio/PasillosInicio";
-import PortadaInicio from "@/components/inicio/PortadaInicio";
-import { CALCULADORAS } from "@/lib/calculadoras/registro";
-import { partesDireccion } from "@/lib/tienda";
 import MarcasRepisa from "@/components/inicio/MarcasRepisa";
 import FranjaCalculadoras from "@/components/inicio/FranjaCalculadoras";
 import ProyectosInicio from "@/components/inicio/ProyectosInicio";
@@ -13,7 +9,7 @@ import SeccionCategoria from "@/components/inicio/SeccionCategoria";
 import { marcasInicio, seccionesCategoria } from "@/components/inicio/contenidoInicio";
 import Contenedor from "@/components/ui/Contenedor";
 import Revelar from "@/components/ui/Revelar";
-import { getCategorias, getIndiceConEstado, getProductosDestacados, getResumenCategoria } from "@/lib/catalogo";
+import { getCategorias, getProductosDestacados } from "@/lib/catalogo";
 import { carruselDelDia, elegirIndice, permiteForzarDia, repartoDelIndice, rotacionActiva } from "@/lib/rotacionBanners";
 import { tipoDeVariante } from "@/components/inicio/bannersPorCategoria";
 import type { Producto } from "@/types/catalogo";
@@ -49,22 +45,12 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
 
   // Productos reales de Saint: los códigos de datos/destacados.json y, si faltan, la mezcla automática del día
   // (lib/destacados.ts). Mientras no haya "Más vendidos", esto reemplaza a los productos de ejemplo de antes.
-  const [categorias, interesar, recomendados, productosPorSeccion, indice] = await Promise.all([
+  const [categorias, interesar, recomendados, productosPorSeccion] = await Promise.all([
     seguro(getCategorias(), []),
     seguro(getProductosDestacados("te-puede-interesar"), sinProductos), // cliente nuevo; en el navegador se personaliza
     seguro(getProductosDestacados("recomendados"), sinProductos),
     Promise.all(seccionesCategoria.map((s) => seguro(getProductosDestacados(s.slug), sinProductos))),
-    // Total real de productos para las cifras de la portada (la misma lista que ya usan los destacados).
-    seguro(getIndiceConEstado(), { productos: sinProductos, completo: false }),
   ]);
-  // "Pasillos": cada categoría con su cantidad de productos (el mismo total de su afiche).
-  const pasillos = await Promise.all(
-    categorias.map(async (c) => ({
-      slug: c.slug,
-      nombre: c.nombre,
-      total: (await seguro(getResumenCategoria(c.slug), { total: 0, subcategorias: [] })).total,
-    })),
-  );
 
   const todos = [...interesar, ...recomendados, ...productosPorSeccion.flat()];
   const marcas = marcasInicio;
@@ -104,27 +90,13 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
   // Desde 768px, nada de esto cambia.
   return (
     <div className="inicio-compacto">
-      <Contenedor className="space-y-[18px] pt-2.5 md:space-y-12 md:pt-6">
-        {/* Portada tipo cartel ("Patio de obra", 2026-12-06): "TODO PARA TU OBRA", cifras y, a la derecha, el carrusel de
-            siempre en una tarjeta de radio 20px, sin marco blanco (se integra al fondo arena). Entre secciones, 48px. El h1 de la página está en ella. */}
-        <div className="motion-safe:animate-aparecer">
-          <PortadaInicio
-            totalProductos={indice.productos.length}
-            calculadoras={CALCULADORAS.length}
-            km={partesDireccion().km}
-            carrusel={
-              <BloqueBanners
-                categorias={carrusel}
-                className="h-[200px] overflow-hidden rounded-[20px] shadow-marco md:h-[400px] lg:h-[470px]"
-              />
-            }
-          />
-        </div>
+      <Contenedor className="space-y-[18px] pt-2.5 md:space-y-14 md:pt-6">
+        <h1 className="sr-only">Centro Ferretero El Pico</h1>
 
-        {/* Pasillos: las categorías como bloques de color (6 en la computadora; todas, deslizables, en el teléfono). */}
-        <Revelar>
-          <PasillosInicio pasillos={pasillos} />
-        </Revelar>
+        <div className="motion-safe:animate-aparecer">
+          {/* La barra "¿Qué vas a hacer hoy?" (BarraTareas) se quitó del inicio (pedido de persona B, 2026-12-04). */}
+          <BloqueBanners categorias={carrusel} />
+        </div>
 
         {todos.length === 0 ? (
           <AvisoCatalogo />

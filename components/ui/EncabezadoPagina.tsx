@@ -94,13 +94,13 @@ function Ruta({ ruta, claro, enFranja = false }: { ruta: Miga[]; claro: boolean;
 /**
  * Encabezado liviano (sin banner): el de todas las páginas que no son categorías de productos.
  * Con título, es una FRANJA CLARA a todo el ancho (2026-12-06; antes azul, pero la cabecera ya es azul):
- * `concreto` ("Patio de obra", antes `pico-azul-claro`) con la cuadrícula de 28px en azul pico al 6 %, ruta en `gris-azulado`, rayita amarilla, título
+ * `pico-azul-claro` con la cuadrícula de 28px en azul pico al 6 %, ruta en `gris-azulado`, rayita amarilla, título
  * `pico-azul` y descripción en `encabezado-descripcion`.
  * Sin título (página de producto y opiniones), solo la ruta sobre el fondo de la página, como antes.
  */
 /** Fondo de la franja clara: azul pico claro con una cuadrícula de 28px en azul pico al 6 %. */
 const CUADRICULA_CLARA =
-  "bg-concreto bg-[linear-gradient(to_right,color-mix(in_srgb,var(--color-pico-azul)_6%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_srgb,var(--color-pico-azul)_6%,transparent)_1px,transparent_1px)] bg-[size:28px_28px]";
+  "bg-pico-azul-claro bg-[linear-gradient(to_right,color-mix(in_srgb,var(--color-pico-azul)_6%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_srgb,var(--color-pico-azul)_6%,transparent)_1px,transparent_1px)] bg-[size:28px_28px]";
 
 function EncabezadoLiviano(props: Pick<Props, "titulo" | "descripcion" | "ruta" | "children" | "lupa" | "sobreOscuro" | "derecha">) {
   if (!props.titulo) return <EncabezadoClaro {...props} />;
@@ -150,7 +150,7 @@ function EncabezadoClaro({
                 aria-hidden
               />
               <h1
-                className={`max-w-4xl font-rotulo text-[2.5rem] leading-[0.9] font-black tracking-[0.01em] text-balance uppercase motion-safe:animate-aparecer md:text-[3.5rem] ${
+                className={`max-w-4xl text-[1.75rem] leading-tight font-bold tracking-tight text-balance motion-safe:animate-aparecer md:text-4xl ${
                   sobreOscuro ? "text-pico-blanco print:text-pico-azul" : "text-pico-azul"
                 }`}
               >
@@ -274,7 +274,7 @@ export default function EncabezadoPagina({
                 <span className="block h-1 w-10 -skew-x-12 rounded-sm bg-pico-rojo lg:w-14 print:hidden" aria-hidden />
                 {etiqueta && <span className="mt-3 block text-xs font-semibold tracking-[0.25em] text-pico-blanco/70 uppercase">{etiqueta}</span>}
                 <h1
-                  className={`max-w-4xl font-rotulo leading-[0.9] font-black tracking-[0.01em] text-balance uppercase ${compacto ? "text-[1.75rem] md:text-5xl" : "text-[2.25rem] md:text-6xl"} ${etiqueta ? "mt-1" : compacto ? "mt-2" : "mt-2.5 md:mt-3"}`}
+                  className={`max-w-4xl leading-tight font-bold text-balance ${compacto ? "text-[1.375rem] md:text-4xl" : "text-[1.625rem] md:text-5xl"} ${etiqueta ? "mt-1" : compacto ? "mt-2" : "mt-2.5 md:mt-3"}`}
                 >{titulo}</h1>
               </>
             )}

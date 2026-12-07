@@ -13,8 +13,8 @@ Rebranding (logo nuevo): rojo del logo y azul marino de "CENTRO FERRETERO". Apli
 | `pico-rojo` | #c4161c | Rojo del logo. Acción y acentos: "Agregar", precios, contador del carrito, filetes de títulos |
 | `pico-rojo-oscuro` | #9e1117 | Hover de elementos rojos |
 | `pico-blanco` | #ffffff | Fondo de tarjetas y del header |
-| `arena` | #f3eee6 | "Patio de obra" (2026-12-06): fondo de página y recuadro de las fotos de producto |
-| `concreto` | #e9e1d4 | "Patio de obra": bordes, rellenos, bloques y la franja de título de las páginas internas |
+| `arena` | #f3eee6 | Tono cálido de página (2026-12-06): fondo de página, `campo` y `menu-fondo` |
+| `concreto` | #e9e1d4 | Tono cálido (2026-12-06): bordes, rellenos, `borde-foto`, `campo-borde` y `repisa-fondo` |
 | `fondo-pagina` | = `arena` | Fondo de la página (antes #eef2f6) |
 | `gris-fondo` | = `concreto` | Rellenos: campos, esqueletos, chips (antes #d7dfe8) |
 | `gris-borde` | = `concreto` | Bordes de tarjetas, divisores, inputs (antes #e1e6ec) |
@@ -87,7 +87,6 @@ Ver `app/globals.css`: colores de arriba, radios (`tarjeta` 12px, `boton` 8px, `
 - Tarjetas: suben 4px, sombra, filete rojo arriba e imagen que se acerca un poco.
 
 ## Tipografía
-- **"Patio de obra" (2026-12-06):** títulos de sección (`TituloSeccion`), títulos de las franjas de página (`EncabezadoPagina`) y de los afiches de categoría en el **rótulo** (`font-rotulo`: Big Shoulders 900, mayúsculas, interlineado .9); todos los precios en $ (`Precio`) en el rótulo 800. Precios en Bs y etiquetas en IBM Plex Mono; textos, botones y menús en Chakra Petch. El precio de `ProductCard` va en `pico-azul` (solo el botón + es rojo).
 - Fuente de toda la tienda: Chakra Petch (esquinas cortadas, como el logo), cargada en `app/layout.tsx` (variable `--font-chakra`). Si no cargara, cae a la letra del sistema.
 - Título de sección: 20px móvil / 24px escritorio, peso 700, color `pico-azul`, con un filete rojo inclinado a la izquierda (`TituloSeccion`).
 - Nombre de producto: 14px, peso 500, máximo 2 líneas (`line-clamp-2`), en formato oración con `tituloProducto()`.

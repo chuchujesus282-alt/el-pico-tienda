@@ -3,6 +3,7 @@ import { ChevronRight } from "lucide-react";
 import BotonFavorito from "@/components/favoritos/BotonFavorito";
 import { plexMono } from "@/components/tarjetas-categoria/fuentes";
 import Precio from "@/components/ui/Precio";
+import { TINTE_AZUL } from "@/components/ui/tintes";
 import { categorias } from "@/lib/categorias";
 import { descripcionProducto, tituloProducto } from "@/lib/formato";
 import type { Producto } from "@/types/catalogo";
@@ -27,8 +28,8 @@ type Props = {
 /**
  * La única tarjeta de producto del sitio (rediseño del 2026-12-02). Tarjeta blanca que flota (sombra-flota y
  * sombra-flota-hover), la foto en su propio recuadro (la foto se acerca al pasar el mouse: zoom-foto) con el chip de
- * la categoría y el corazón encima, y abajo un pie blanco: marca, nombre (dos líneas), descripción de Saint, precio en
- * $ (rótulo, azul pico) y en Bs, y el botón cuadrado rojo de agregar. "Patio de obra" (2026-12-06): la foto sobre arena.
+ * la categoría y el corazón encima, y abajo un pie con el degradado azul claro (el mismo en todas): marca, nombre (dos
+ * líneas), descripción de Saint, precio en $ y en Bs, y el botón cuadrado de agregar.
  * Toda la tarjeta lleva al producto: el enlace es el nombre y su ::after la cubre entera; el corazón y el botón van
  * encima (z-10).
  * Teléfono (bajo 640px): versión compacta, con la foto de 108px de alto, textos de 12px y el botón de 32px.
@@ -38,17 +39,18 @@ type Props = {
 export default function ProductCard({ producto, prioritario = false, mini = false, sinCategoria = false, className = "" }: Props) {
   const titulo = tituloProducto(producto);
   const descripcion = mini ? null : descripcionProducto(producto);
+  // Todas las tarjetas con el mismo azul claro, sea cual sea la categoría (pedido de persona B: el amarillo, el rojo y
+  // el celeste por categoría se veían como un color difuminado).
+  const tinte = TINTE_AZUL;
   const categoria = mini || sinCategoria ? undefined : categorias.find((c) => c.slug === producto.categoriaSlug)?.nombre;
-  // Precio en azul pico y en el rótulo (Precio); solo el botón + queda rojo ("Patio de obra", 2026-12-06).
-  const claseMonto = `text-pico-azul tabular-nums ${mini ? "text-[15px]!" : "text-[19px]! sm:text-[28px]! sm:leading-none"}`;
+  const claseMonto = mini ? "text-[13px]! tabular-nums" : "text-base! tabular-nums sm:text-[22px]!";
 
   return (
     <article
       className={`group zoom-foto relative flex h-full flex-col overflow-hidden bg-pico-blanco sombra-flota sombra-flota-hover ${mini ? "rounded-2xl" : "rounded-[22px]"} ${className}`}
     >
-      {/* Recuadro de la foto sobre arena ("Patio de obra"): 8px de margen y bordes de 16px. La foto se funde con el
-          fondo (mix-blend-multiply en ImagenProducto), así el blanco de la foto toma el tono arena. */}
-      <div className={`relative overflow-hidden bg-arena ${mini ? "m-1.5 rounded-xl" : "m-2 rounded-2xl"}`}>
+      {/* Recuadro de la foto: 8px de margen, bordes de 16px, borde interno fino y una sombra interna suave abajo. */}
+      <div className={`relative overflow-hidden border border-borde-foto bg-pico-blanco ${mini ? "m-1.5 rounded-xl" : "m-2 rounded-2xl"}`}>
         <ImagenProducto
           src={producto.imagen}
           alt={titulo}
@@ -58,9 +60,13 @@ export default function ProductCard({ producto, prioritario = false, mini = fals
           sizes={mini ? "33vw" : "(min-width: 1536px) 240px, (min-width: 1024px) 20vw, (min-width: 768px) 30vw, 45vw"}
           className={`bg-none! ${mini ? "aspect-auto! h-[78px]" : "max-sm:aspect-auto max-sm:h-[108px]"}`}
         />
+        <span
+          className="pointer-events-none absolute inset-0 shadow-[inset_0_-14px_18px_-16px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_30%,transparent)]"
+          aria-hidden
+        />
         {categoria && (
           <span
-            className={`${plexMono.className} absolute top-2 left-2 flex max-w-[calc(100%-3.25rem)] items-center gap-1 rounded-chip bg-pico-blanco px-2 py-1 text-[9px] leading-none tracking-[0.08em] text-pico-azul uppercase sm:top-2.5 sm:left-2.5 sm:text-[10px]`}
+            className={`${plexMono.className} absolute top-2 left-2 flex max-w-[calc(100%-3.25rem)] items-center gap-1 rounded-chip px-2 py-1 text-[9px] leading-none tracking-[0.08em] uppercase sm:top-2.5 sm:left-2.5 sm:text-[10px] ${tinte.fondo} ${tinte.texto}`}
           >
             <span aria-hidden>●</span>
             <span className="truncate">{categoria}</span>
@@ -68,10 +74,10 @@ export default function ProductCard({ producto, prioritario = false, mini = fals
         )}
       </div>
 
-      {/* Pie blanco, como la tarjeta ("Patio de obra"; antes un degradado azul claro). */}
-      <div className={`flex flex-1 flex-col bg-pico-blanco ${mini ? "px-2 pt-1 pb-1.5" : "px-3 pt-2 pb-3 sm:px-4 sm:pt-3 sm:pb-4"}`}>
+      {/* Pie con el degradado azul claro (TINTE_AZUL, el mismo en todas las tarjetas). */}
+      <div className={`flex flex-1 flex-col ${mini ? "px-2 pt-1 pb-1.5" : "px-3 pt-2 pb-3 sm:px-4 sm:pt-3 sm:pb-4"} ${tinte.degradado}`}>
         {!mini && (
-          <p className={`${plexMono.className} h-4 truncate text-[10px] leading-4 tracking-[0.1em] text-gris-texto uppercase sm:text-[10.5px]`}>
+          <p className={`${plexMono.className} h-4 truncate text-[10px] leading-4 tracking-[0.1em] uppercase sm:text-[10.5px] ${tinte.texto}`}>
             {producto.marca ?? ""}
           </p>
         )}
@@ -102,7 +108,7 @@ export default function ProductCard({ producto, prioritario = false, mini = fals
           >
             <div className="flex min-w-0 flex-col">
               <span className="text-[10px] leading-none font-semibold text-gris-texto sm:text-[11px]">Desde</span>
-              <Precio valor={producto.precio} tono="hereda" className={claseMonto} />
+              <Precio valor={producto.precio} className={claseMonto} />
               {/* En la tarjeta mini no va el precio en Bs: no cabe junto al botón y alargaba la tarjeta. */}
               {!mini && <PrecioBs usd={producto.precio} />}
             </div>
@@ -129,7 +135,7 @@ export default function ProductCard({ producto, prioritario = false, mini = fals
         ) : (
           <div className={`mt-auto flex items-end justify-between gap-1.5 ${mini ? "pt-1" : "gap-2 pt-2 sm:pt-3"}`}>
             <div className="flex min-w-0 flex-col">
-              <Precio valor={producto.precio} tono="hereda" className={claseMonto} />
+              <Precio valor={producto.precio} className={claseMonto} />
               {/* En la tarjeta mini no va el precio en Bs: no cabe junto al botón y alargaba la tarjeta. */}
               {!mini && <PrecioBs usd={producto.precio} />}
             </div>
