@@ -35,8 +35,9 @@ export default function Header() {
         {/* Compacta (html[data-compacto], al pasar de 120px; MarcaDesplazamiento): desde 768px menos relleno (73px en vez
             de 89px) y el logo más chico, en 0,25 s. Con "reducir movimiento", sin transición. */}
         <Contenedor className="flex items-center gap-2.5 py-1.5 motion-safe:transition-[padding] motion-safe:duration-[250ms] md:gap-x-6 md:py-4 lg:gap-x-8 md:[html[data-compacto]_&]:py-2">
-          <span className="shrink-0 origin-left rounded-[12px] bg-pico-blanco p-1.5 motion-safe:transition-transform motion-safe:duration-[250ms] ease-(--curva-suave) [&>a>span:first-child]:size-6 md:[&>a>span:first-child]:size-11 md:[html[data-desplazado]_&]:scale-[0.88] md:[html[data-compacto]_&]:scale-[0.8]">
-            <Logo tamano="compacto" placa={false} nombreMovil />
+          {/* Teléfono (2026-12-07): solo la montaña, en una cajita blanca de 40px (antes con "EL PICO" al lado). */}
+          <span className="grid size-10 shrink-0 origin-left place-items-center rounded-[12px] bg-pico-blanco motion-safe:transition-transform motion-safe:duration-[250ms] ease-(--curva-suave) [&>a]:size-6 md:size-auto md:p-1.5 md:[&>a]:size-11 md:[html[data-desplazado]_&]:scale-[0.88] md:[html[data-compacto]_&]:scale-[0.8]">
+            <Logo tamano="compacto" placa={false} />
           </span>
 
           {/* Búsqueda inteligente con sugerencias en vivo (lib/recomendaciones/); Enter lleva a /buscar. Compacto en el
