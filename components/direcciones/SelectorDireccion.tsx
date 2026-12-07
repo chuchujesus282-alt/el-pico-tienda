@@ -26,8 +26,11 @@ export default function SelectorDireccion({
   variante = "pildora",
 }: {
   className?: string;
-  /** "chip": chip pequeño de la fila de chips del teléfono (ChipsMovil), con el texto "Entregar en …". Abre la misma lista. */
-  variante?: "pildora" | "chip";
+  /**
+   * "chip": chip pequeño con el texto "Entregar en …". "barra" (2026-12-07, ChipsMovil del teléfono): a todo el ancho,
+   * 44px, con el nombre completo de la dirección. Las dos abren la misma lista.
+   */
+  variante?: "pildora" | "chip" | "barra";
 }) {
   const { direcciones, elegida, elegir } = useDirecciones();
   const montado = useSyncExternalStore(sinSuscripcion, () => true, () => false);
@@ -73,7 +76,31 @@ export default function SelectorDireccion({
 
   return (
     <>
-      {variante === "chip" ? (
+      {variante === "barra" ? (
+        <button
+          ref={boton}
+          type="button"
+          onClick={() => (abierto ? setAbierto(false) : abrir())}
+          aria-haspopup="dialog"
+          aria-expanded={abierto}
+          aria-label={nombre ? `Entregar en ${nombre}. Cambiar dirección` : "Elegir dirección de entrega"}
+          className={`flex h-11 w-full cursor-pointer items-center gap-2.5 rounded-[12px] bg-pico-blanco px-2 text-left text-[14px] text-pico-azul sombra-flota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul ${className}`}
+        >
+          <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-amarillo-claro">
+            <IconoEntrega className="size-5" />
+          </span>
+          <span className="min-w-0 flex-1 truncate">
+            {nombre ? (
+              <>
+                Entregar en <b className="font-semibold">{nombre}</b>
+              </>
+            ) : (
+              <b className="font-semibold">Elige dónde te lo entregamos</b>
+            )}
+          </span>
+          <ChevronDown className={`size-4 shrink-0 transition-transform duration-300 ${abierto ? "rotate-180" : ""}`} aria-hidden />
+        </button>
+      ) : variante === "chip" ? (
         <button
           ref={boton}
           type="button"

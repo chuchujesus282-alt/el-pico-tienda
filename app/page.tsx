@@ -106,7 +106,7 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
           <AvisoCatalogo />
         ) : (
           <Revelar>
-              <TePuedeInteresar inicial={interesar} etiqueta={etiquetaInteresar} movil="fila3" />
+              <TePuedeInteresar inicial={interesar} etiqueta={etiquetaInteresar} movil="fila" />
             </Revelar>
         )}
       </Contenedor>
@@ -128,7 +128,7 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
               los componentes siguen, por si vuelven. */}
           <Contenedor className="space-y-[18px] pt-[18px] md:space-y-14 md:pt-14">
             <Revelar>
-              <CarruselProductos titulo="Nuestros recomendados" etiqueta={etiquetaRecomendados} productos={recomendados} movil="grilla2" />
+              <CarruselProductos titulo="Nuestros recomendados" etiqueta={etiquetaRecomendados} productos={recomendados} movil="fila" />
             </Revelar>
 
             {secciones}
