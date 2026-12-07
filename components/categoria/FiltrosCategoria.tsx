@@ -36,10 +36,10 @@ function Seccion({ titulo, nota, children }: { titulo: string; nota?: string; ch
   return (
     <details open className="group/seccion border-b border-gris-borde/70 px-5 pt-4 pb-[18px] last:border-b-0">
       <summary
-        className={`${plexMono.className} mb-2.5 flex cursor-pointer list-none items-center gap-1.5 text-[10.5px] font-medium tracking-[0.16em] text-gris-azulado uppercase marker:hidden [&::-webkit-details-marker]:hidden`}
+        className={`${plexMono.className} mb-2.5 flex cursor-pointer list-none items-center gap-1.5 text-[10.5px] max-md:text-[11px] font-medium tracking-[0.16em] text-gris-azulado uppercase marker:hidden [&::-webkit-details-marker]:hidden`}
       >
         {titulo}
-        {nota && <small className="text-[10.5px] tracking-[0.04em] normal-case opacity-70">{nota}</small>}
+        {nota && <small className="text-[10.5px] max-md:text-[11px] tracking-[0.04em] normal-case opacity-70">{nota}</small>}
         <ChevronDown className="ml-auto size-3.5 transition-transform duration-200 group-open/seccion:rotate-180" aria-hidden />
       </summary>
       {children}
@@ -203,7 +203,7 @@ export default function FiltrosCategoria({ slug, estado, nombreCategoria, navega
           Filtros
         </h2>
         {activos > 0 && (
-          <span className={`${plexMono.className} grid h-[18px] min-w-[18px] place-items-center rounded-full bg-pico-rojo px-1 text-[10.5px] font-semibold text-pico-blanco`}>
+          <span className={`${plexMono.className} grid h-[18px] min-w-[18px] place-items-center rounded-full bg-pico-rojo px-1 text-[10.5px] max-md:text-[11px] font-semibold text-pico-blanco`}>
             {activos}
           </span>
         )}

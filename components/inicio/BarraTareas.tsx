@@ -17,7 +17,7 @@ export default function BarraTareas({ className = "" }: { className?: string }) 
     <nav aria-label="¿Qué vas a hacer hoy?" className={className}>
       {/* Escritorio */}
       <div className="hidden items-center gap-3 rounded-[20px] bg-pico-blanco p-3 sombra-flota lg:flex">
-        <p className={`${plexMono.className} hidden w-28 shrink-0 pl-2 text-[10.5px] leading-snug tracking-[0.12em] text-gris-texto uppercase xl:block`}>
+        <p className={`${plexMono.className} hidden w-28 shrink-0 pl-2 text-[10.5px] max-md:text-[11px] leading-snug tracking-[0.12em] text-gris-texto uppercase xl:block`}>
           ¿Qué vas a hacer hoy?
         </p>
         <ul className="flex min-w-0 flex-1 gap-3">
@@ -54,7 +54,7 @@ export default function BarraTareas({ className = "" }: { className?: string }) 
                 <Link
                   href={`/categoria/${slug}`}
                   // 58px de alto en el teléfono (inicio compacto: así entra todo en la primera pantalla); cuadrados en tableta.
-                  className="flex h-[58px] flex-col items-center justify-center gap-1 rounded-[14px] bg-pico-blanco p-1 text-center text-[10.5px] leading-[1.15] font-semibold text-pico-azul sombra-flota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul sm:aspect-square sm:h-full sm:gap-1.5 sm:p-1.5 sm:text-xs"
+                  className="flex h-[58px] flex-col items-center justify-center gap-1 rounded-[14px] bg-pico-blanco p-1 text-center text-[10.5px] max-md:text-[11px] leading-[1.15] font-semibold text-pico-azul sombra-flota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul sm:aspect-square sm:h-full sm:gap-1.5 sm:p-1.5 sm:text-xs"
                 >
                   <span className={`flex size-7 shrink-0 items-center justify-center rounded-[9px] sm:size-8 sm:rounded-[10px] ${tinte.fondo} ${tinte.texto}`}>
                     <Icono className="size-4 sm:size-[18px]" aria-hidden />

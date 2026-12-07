@@ -253,7 +253,7 @@ function CasillaPrecio({ etiqueta, valor, alCambiar }: { etiqueta: string; valor
   return (
     <label
       htmlFor={id}
-      className={`${plexMono.className} flex-1 rounded-[10px] border-[1.5px] border-campo-borde px-2.5 py-1.5 text-[9.5px] tracking-[0.08em] text-gris-azulado uppercase focus-within:border-pico-azul`}
+      className={`${plexMono.className} flex-1 rounded-[10px] border-[1.5px] border-campo-borde px-2.5 py-1.5 text-[9.5px] max-md:text-[11px] tracking-[0.08em] text-gris-azulado uppercase focus-within:border-pico-azul`}
     >
       {etiqueta}
       <span className="mt-px flex items-baseline gap-1 font-sans text-sm font-semibold tracking-normal text-pico-azul normal-case">

@@ -48,12 +48,12 @@ export default function PanelFiltrosMovil({ activos, children }: Props) {
         type="button"
         onClick={() => setAbierto(true)}
         aria-haspopup="dialog"
-        className="group inline-flex h-10 items-center gap-2 rounded-[10px] bg-pico-blanco px-4 text-sm font-semibold text-pico-azul shadow-[0_1px_2px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_8%,transparent)] transition duration-200 hover:bg-campo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul"
+        className="group inline-flex h-10 items-center gap-2 rounded-[10px] bg-pico-blanco px-4 max-md:h-11 text-sm font-semibold text-pico-azul shadow-[0_1px_2px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_8%,transparent)] transition duration-200 hover:bg-campo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul"
       >
         <SlidersHorizontal className="size-4 transition-transform duration-300 motion-safe:group-hover:rotate-90" aria-hidden />
         Filtros
         {activos > 0 && (
-          <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-pico-rojo px-1 text-[10.5px] text-pico-blanco">
+          <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-pico-rojo px-1 text-[10.5px] max-md:text-[11px] text-pico-blanco">
             {activos}
           </span>
         )}

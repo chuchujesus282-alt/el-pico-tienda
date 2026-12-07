@@ -137,7 +137,7 @@ export function PildoraTasa({ tasa, cargando = false, className = "" }: PropsPil
         Bs
       </span>
       <span className="flex flex-col leading-none" aria-hidden>
-        <span className="mb-0.5 hidden text-[10px] font-semibold tracking-[0.14em] text-gris-texto uppercase lg:block">
+        <span className="mb-0.5 hidden text-[10px] max-md:text-[11px] font-semibold tracking-[0.14em] text-gris-texto uppercase lg:block">
           Tasa BCV
         </span>
         {cifra ? (

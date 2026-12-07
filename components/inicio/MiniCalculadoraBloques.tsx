@@ -65,7 +65,7 @@ export default function MiniCalculadoraBloques() {
       <dl className="mt-3 grid grid-cols-3 gap-2 sm:mt-4" aria-live="polite">
         {resultados.map((r) => (
           <div key={r.etiqueta} className="flex flex-col-reverse rounded-[12px] bg-fondo-pagina px-1.5 py-2 text-center sm:px-2 sm:py-2.5">
-            <dt className={`${plexMono.className} text-[10px] leading-tight text-gris-texto sm:text-[10.5px]`}>{r.etiqueta}</dt>
+            <dt className={`${plexMono.className} text-[10px] max-md:text-[11px] leading-tight text-gris-texto sm:text-[10.5px]`}>{r.etiqueta}</dt>
             <dd className={`text-xl leading-none font-bold tabular-nums sm:text-[28px] ${r.rojo ? "text-pico-rojo" : "text-pico-azul"}`}>
               {r.valor !== undefined ? numero(r.valor) : "—"}
             </dd>

@@ -21,7 +21,7 @@ function Contador({ valor }: { valor: number }) {
   return (
     <span
       key={valor}
-      className="absolute -top-1.5 left-[calc(50%+0.3rem)] flex min-w-[18px] items-center justify-center rounded-chip bg-pico-rojo px-1 text-[10px] leading-[18px] font-bold text-pico-blanco tabular-nums ring-2 ring-pico-blanco motion-safe:animate-latido"
+      className="absolute -top-1.5 left-[calc(50%+0.3rem)] flex min-w-[18px] items-center justify-center rounded-chip bg-pico-rojo px-1 text-[10px] max-md:text-[11px] leading-[18px] font-bold text-pico-blanco tabular-nums ring-2 ring-pico-blanco motion-safe:animate-latido"
     >
       <span className="numero-rodante">{valor > 99 ? "99+" : valor}</span>
     </span>
@@ -50,7 +50,7 @@ function Pestana({ icono: Icono, texto, activa, contador = 0, destinoCarrito = f
         <Icono className="size-6 transition-transform duration-300 motion-safe:group-active:scale-90" />
         <Contador valor={contador} />
       </span>
-      <span className={`text-[10.5px] leading-none transition-colors ${activa ? "font-bold text-pico-rojo" : "font-medium text-gris-texto"}`}>
+      <span className={`text-[10.5px] max-md:text-[11px] leading-none transition-colors ${activa ? "font-bold text-pico-rojo" : "font-medium text-gris-texto"}`}>
         {texto}
       </span>
     </>
@@ -124,7 +124,7 @@ export default function BarraInferiorMovil() {
               <span className="-mt-[22px] flex size-12 items-center justify-center rounded-[14px] border-[3px] border-pico-blanco bg-pico-rojo text-pico-blanco shadow-[0_10px_20px_-8px_color-mix(in_srgb,var(--color-pico-rojo)_85%,transparent)] transition-transform duration-200 group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-pico-azul motion-safe:group-active:scale-90">
                 <LogoWhatsApp className="size-7" blanco />
               </span>
-              <span className="text-[10.5px] leading-none font-medium text-gris-texto">WhatsApp</span>
+              <span className="text-[10.5px] max-md:text-[11px] leading-none font-medium text-gris-texto">WhatsApp</span>
             </a>
           </li>
           {enlace("lista", "/lista", { icono: NotebookPen, texto: "Mi lista" })}

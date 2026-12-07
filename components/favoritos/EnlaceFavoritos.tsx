@@ -27,7 +27,7 @@ export default function EnlaceFavoritos({ className = "" }: { className?: string
       {cantidad > 0 && (
         <span
           key={cantidad}
-          className={`${plexMono.className} absolute -top-1 right-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-chip border-2 border-pico-blanco bg-pico-rojo px-1 text-[10px] font-semibold text-pico-blanco tabular-nums motion-safe:animate-latido`}
+          className={`${plexMono.className} absolute -top-1 right-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-chip border-2 border-pico-blanco bg-pico-rojo px-1 text-[10px] max-md:text-[11px] font-semibold text-pico-blanco tabular-nums motion-safe:animate-latido`}
         >
           {cantidad > 99 ? "99+" : cantidad}
         </span>

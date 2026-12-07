@@ -46,7 +46,7 @@ export async function generateMetadata({ searchParams }: PageProps<"/buscar">): 
 function Titulo({ consulta, cantidad }: { consulta: string; cantidad?: number }) {
   return (
     <div className="min-w-0">
-      <p className={`${plexMono.className} text-[10.5px] tracking-[0.16em] text-gris-azulado uppercase`}>
+      <p className={`${plexMono.className} text-[10.5px] max-md:text-[11px] tracking-[0.16em] text-gris-azulado uppercase`}>
         Búsqueda
         {cantidad !== undefined && cantidad > 0 && (
           <span>
@@ -129,7 +129,7 @@ export default async function PaginaBuscar({ searchParams }: PageProps<"/buscar"
                     href={hrefBuscar(consulta, { cat: p.slug, orden })}
                     scroll={false}
                     aria-current={activa ? "true" : undefined}
-                    className={`inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-[13px] font-semibold whitespace-nowrap transition-colors ${
+                    className={`inline-flex h-9 items-center gap-2 rounded-full px-3.5 max-md:h-11 text-[13px] font-semibold whitespace-nowrap transition-colors ${
                       activa
                         ? "bg-pico-azul-oscuro text-pico-blanco"
                         : "bg-pico-blanco text-pico-azul shadow-[0_1px_2px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_8%,transparent)] hover:bg-campo"

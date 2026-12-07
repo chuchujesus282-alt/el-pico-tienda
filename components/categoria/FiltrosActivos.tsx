@@ -39,7 +39,7 @@ export default function FiltrosActivos({ slug, estado, nivel }: Props) {
           <Link
             href={chip.href}
             scroll={false}
-            className="group inline-flex items-center gap-1 rounded-full bg-pico-blanco py-1.5 pr-2 pl-3 text-[12.5px] font-semibold text-pico-azul shadow-[0_1px_2px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_8%,transparent)] transition-colors hover:text-pico-rojo"
+            className="group inline-flex items-center gap-1 rounded-full bg-pico-blanco py-1.5 max-md:min-h-11 pr-2 pl-3 text-[12.5px] font-semibold text-pico-azul shadow-[0_1px_2px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_8%,transparent)] transition-colors hover:text-pico-rojo"
             aria-label={`Quitar filtro ${chip.etiqueta}`}
           >
             {chip.etiqueta}

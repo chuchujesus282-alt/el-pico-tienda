@@ -28,7 +28,7 @@ export default function SelectorOrden({ actual, opciones }: Props) {
             router.push(opcion.href, { scroll: false });
           }}
           aria-label="Ordenar por"
-          className="h-10 cursor-pointer appearance-none rounded-[10px] bg-transparent pr-8 pl-1.5 font-bold text-pico-azul focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul max-sm:pl-0"
+          className="h-10 cursor-pointer appearance-none rounded-[10px] max-md:h-11 bg-transparent pr-8 pl-1.5 font-bold text-pico-azul focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul max-sm:pl-0"
         >
           {opciones.map((opcion) => (
             <option key={opcion.valor} value={opcion.valor}>

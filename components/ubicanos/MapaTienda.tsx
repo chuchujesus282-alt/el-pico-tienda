@@ -12,7 +12,7 @@ import SelectorMapas from "./SelectorMapas";
 const { via: VIA, km: KM, sector: SECTOR, estado: ESTADO } = partesDireccion();
 
 /** Pastilla oscura de texto técnico sobre el mapa (norte y etiqueta de ubicación). */
-const clasePastilla = `${plexMono.className} pointer-events-none absolute z-20 rounded-chip bg-pico-azul-oscuro/80 px-3 py-1.5 text-[10.5px] leading-[1.45] text-pico-blanco uppercase`;
+const clasePastilla = `${plexMono.className} pointer-events-none absolute z-20 rounded-chip bg-pico-azul-oscuro/80 px-3 py-1.5 text-[10.5px] max-md:text-[11px] leading-[1.45] text-pico-blanco uppercase`;
 
 // Mapa de OpenStreetMap (sin claves ni costos) centrado en la tienda. Nuestro pin va encima, en el centro.
 // Al tocar el mapa se abre el selector para ir con Google Maps, Waze o Apple Maps.

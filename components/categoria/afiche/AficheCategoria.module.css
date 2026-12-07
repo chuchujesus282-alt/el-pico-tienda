@@ -288,3 +288,10 @@
     transition: none;
   }
 }
+
+/* Teléfono (2026-12-07): ningún texto por debajo de 11px. */
+@media (width < 48rem) {
+  .linea {
+    font-size: 11px;
+  }
+}

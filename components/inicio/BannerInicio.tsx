@@ -154,7 +154,7 @@ export default function BannerInicio({ banner, sizes, tamano = "normal", priorit
           {grande && <span className={`pointer-events-none absolute inset-0 ${DEGRADADO_HERO} ${esquina ? "hidden md:block" : ""}`} aria-hidden />}
           {grande && etiqueta && (
             <p
-              className={`${plexMono.className} relative text-[10px] leading-none tracking-[0.16em] text-amarillo-obra uppercase md:text-[11px] ${
+              className={`${plexMono.className} relative text-[10px] max-md:text-[11px] leading-none tracking-[0.16em] text-amarillo-obra uppercase md:text-[11px] ${
                 esquina ? "hidden md:block" : ""
               }`}
             >

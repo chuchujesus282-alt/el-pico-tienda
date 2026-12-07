@@ -143,12 +143,12 @@ function DatosTienda() {
         <IconoReloj className="size-[18px] shrink-0" />
         <span>
           <b className="block text-[13.5px] text-pico-azul">{cambio ?? "Horario de la tienda"}</b>
-          <Link href="/horario" className="block text-xs text-gris-azulado hover:underline">
+          <Link href="/horario" className="area-tactil block text-xs text-gris-azulado hover:underline">
             Ver horario completo
           </Link>
         </span>
       </div>
-      <Link href="/ubicanos" className="text-[13px] font-semibold text-tinte-pinturas-texto hover:underline sm:ml-auto">
+      <Link href="/ubicanos" className="area-tactil text-[13px] font-semibold text-tinte-pinturas-texto hover:underline sm:ml-auto">
         Ver mapa →
       </Link>
     </div>
@@ -375,7 +375,7 @@ export default function FormularioPedido({ itemsDirectos, volver }: Props) {
             >
               {GRUPOS_PAGO.map((grupo, i) => (
                 <div key={grupo.titulo}>
-                  <p className={`${plexMono.className} mb-2 text-[10px] tracking-[0.16em] text-gris-azulado uppercase ${i > 0 ? "mt-4" : "mt-1"}`}>{grupo.titulo}</p>
+                  <p className={`${plexMono.className} mb-2 text-[10px] max-md:text-[11px] tracking-[0.16em] text-gris-azulado uppercase ${i > 0 ? "mt-4" : "mt-1"}`}>{grupo.titulo}</p>
                   <div className="grid gap-2.5 sm:auto-rows-fr sm:grid-cols-3">
                     {grupo.metodos.map((valor) => (
                       <Opcion
@@ -435,7 +435,7 @@ export default function FormularioPedido({ itemsDirectos, volver }: Props) {
                 <div className="mt-3.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 rounded-[14px] bg-amarillo-claro px-4 py-3 motion-safe:animate-aparecer">
                   <span className="text-[13px] font-semibold text-tinte-construccion-texto">Pagarías en bolívares</span>
                   <b className="text-lg text-pico-azul tabular-nums">{formatearBs(totalBs)}</b>
-                  <small className={`${plexMono.className} ml-auto text-[10.5px] text-tinte-construccion-texto`}>
+                  <small className={`${plexMono.className} ml-auto text-[10.5px] max-md:text-[11px] text-tinte-construccion-texto`}>
                     Tasa BCV {formatearTasa(tasa.tasa)} · referencial
                   </small>
                 </div>
@@ -451,7 +451,7 @@ export default function FormularioPedido({ itemsDirectos, volver }: Props) {
           >
             <div className="flex items-center justify-between border-b border-gris-borde/70 px-5 py-4">
               <div>
-                <small className={`${plexMono.className} block text-[10px] tracking-[0.16em] text-gris-azulado`}>TU PEDIDO</small>
+                <small className={`${plexMono.className} block text-[10px] max-md:text-[11px] tracking-[0.16em] text-gris-azulado`}>TU PEDIDO</small>
                 <h2 className="text-[17px] font-bold text-pico-azul">
                   {unidades} {unidades === 1 ? "artículo" : "artículos"}
                 </h2>
@@ -469,13 +469,13 @@ export default function FormularioPedido({ itemsDirectos, volver }: Props) {
                 <li key={producto.id} className="flex items-center gap-3 border-b border-gris-borde/50 py-[11px] last:border-b-0">
                   <span className="relative shrink-0">
                     <ImagenProducto src={producto.imagen} alt={producto.nombre} sizes="52px" className="size-[52px] rounded-[12px] bg-campo" />
-                    <span className={`${plexMono.className} absolute -top-1 left-10 grid h-5 min-w-5 place-items-center rounded-full border-2 border-pico-blanco bg-pico-azul px-1 text-[10.5px] font-semibold text-pico-blanco`}>
+                    <span className={`${plexMono.className} absolute -top-1 left-10 grid h-5 min-w-5 place-items-center rounded-full border-2 border-pico-blanco bg-pico-azul px-1 text-[10.5px] max-md:text-[11px] font-semibold text-pico-blanco`}>
                       {cantidad}
                     </span>
                   </span>
                   <div className="min-w-0 flex-1">
                     <b className="line-clamp-2 block text-[13.5px] leading-tight font-semibold text-pico-azul">{tituloProducto(producto)}</b>
-                    <small className={`${plexMono.className} line-clamp-1 text-[10.5px] text-gris-azulado`}>
+                    <small className={`${plexMono.className} line-clamp-1 text-[10.5px] max-md:text-[11px] text-gris-azulado`}>
                       {descripcionProducto(producto) ? `${descripcionProducto(producto)} · ` : ""}
                       {producto.id}
                     </small>

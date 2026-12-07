@@ -57,11 +57,11 @@ export default function ProyectosInicio({ etiqueta }: { etiqueta?: EtiquetaSecci
 
               <span className="relative flex items-center gap-2 px-3 md:block md:p-6">
                 <span className="min-w-0 flex-1">
-                  <span className={`${plexMono.className} hidden text-[10.5px] tracking-[0.14em] text-amarillo-obra uppercase md:block`}>
+                  <span className={`${plexMono.className} hidden text-[10.5px] max-md:text-[11px] tracking-[0.14em] text-amarillo-obra uppercase md:block`}>
                     Proyecto {String(i + 1).padStart(2, "0")} · {categorias.find((c) => c.slug === p.categoria)?.nombre ?? p.categoria}
                   </span>
                   <span className="block text-[14px] leading-tight font-bold md:mt-1.5 md:text-[30px]">{p.titulo}</span>
-                  <span className={`${plexMono.className} mt-0.5 block truncate text-[9.5px] text-pico-blanco/80 md:mt-1.5 md:text-[11.5px]`}>
+                  <span className={`${plexMono.className} mt-0.5 block truncate text-[9.5px] max-md:text-[11px] text-pico-blanco/80 md:mt-1.5 md:text-[11.5px]`}>
                     {p.materiales.join(" · ")}
                   </span>
                   <span className="mt-4 hidden h-10 w-fit items-center gap-1.5 rounded-boton bg-pico-blanco px-4 text-sm font-semibold text-pico-azul shadow-[0_12px_24px_-10px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_70%,transparent)] transition duration-200 motion-safe:group-hover:-translate-y-0.5 md:inline-flex">

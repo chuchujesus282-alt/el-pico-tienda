@@ -375,6 +375,14 @@ html {
     font-size: max(16px, 1em);
   }
 }
+/* Teléfono (2026-12-07): lo mismo en cualquier navegador bajo 768px (todos los campos, selectores y áreas de texto). */
+@media (width < 48rem) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+}
 
 /* Listas de filtros de la categoría (components/categoria/FiltrosCategoria.tsx): se desplazan por dentro con la rueda
    del mouse o el dedo, pero SIN barra a la vista y sin reservarle espacio (pedido de persona A: no es estética y
@@ -565,7 +573,7 @@ p {
     height: 1.125rem;
   }
   .inicio-compacto .titulo-etiqueta {
-    font-size: 9.5px;
+    font-size: 11px;
   }
 }
 

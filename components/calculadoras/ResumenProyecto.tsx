@@ -49,7 +49,7 @@ function Linea({ linea, alCambiar }: { linea: LineaResumen; alCambiar: (cantidad
               type="button"
               onClick={() => alCambiar(cantidad - 1)}
               disabled={cantidad <= 0}
-              className={`flex size-8 cursor-pointer items-center justify-center rounded-chip text-pico-azul transition-colors hover:bg-pico-azul-claro disabled:cursor-not-allowed disabled:opacity-30 print:hidden ${claseFoco}`}
+              className={`area-tactil flex size-8 cursor-pointer items-center justify-center rounded-chip text-pico-azul transition-colors hover:bg-pico-azul-claro disabled:cursor-not-allowed disabled:opacity-30 print:hidden ${claseFoco}`}
               aria-label={`Quitar una unidad de ${nombre}`}
             >
               <Minus className="size-3.5" />
@@ -61,7 +61,7 @@ function Linea({ linea, alCambiar }: { linea: LineaResumen; alCambiar: (cantidad
               type="button"
               onClick={() => alCambiar(cantidad + 1)}
               disabled={cantidad >= CANTIDAD_MAXIMA}
-              className={`flex size-8 cursor-pointer items-center justify-center rounded-chip text-pico-azul transition-colors hover:bg-pico-azul-claro disabled:cursor-not-allowed disabled:opacity-30 print:hidden ${claseFoco}`}
+              className={`area-tactil flex size-8 cursor-pointer items-center justify-center rounded-chip text-pico-azul transition-colors hover:bg-pico-azul-claro disabled:cursor-not-allowed disabled:opacity-30 print:hidden ${claseFoco}`}
               aria-label={`Agregar una unidad de ${nombre}`}
             >
               <Plus className="size-3.5" />

@@ -70,7 +70,7 @@ export function FichaTecnica({ codigo, datos, marca, tipo }: ConDatos & { marca:
       <dl className="grid grid-cols-2 border-t border-gris-borde/70 sm:grid-cols-3">
         {filas.map((f) => (
           <div key={f.etiqueta} className="border-b border-gris-borde/70 pt-3 pr-3 pb-2.5">
-            <dt className={`${plexMono.className} text-[10px] tracking-[0.12em] text-gris-azulado uppercase`}>{f.etiqueta}</dt>
+            <dt className={`${plexMono.className} text-[10px] max-md:text-[11px] tracking-[0.12em] text-gris-azulado uppercase`}>{f.etiqueta}</dt>
             <dd className="mt-0.5 text-[14.5px] font-semibold break-words text-pico-azul">{f.valor}</dd>
           </div>
         ))}
@@ -94,7 +94,8 @@ function Fila({ icono, titulo, texto, enlace }: { icono: ReactNode; titulo: stri
   );
 }
 
-const claseEnlace = "shrink-0 text-[12.5px] font-semibold whitespace-nowrap text-tinte-pinturas-texto hover:underline";
+// area-tactil: "Ver mapa", "Elegir" y "Escribir" se tocan con 44×44px aunque se vean chicos (2026-12-07).
+const claseEnlace = "area-tactil shrink-0 text-[12.5px] font-semibold whitespace-nowrap text-tinte-pinturas-texto hover:underline";
 
 /**
  * "Cómo lo recibo": retiro en la tienda (dirección y la próxima apertura o cierre, de lib/tienda.ts y lib/horario.ts,

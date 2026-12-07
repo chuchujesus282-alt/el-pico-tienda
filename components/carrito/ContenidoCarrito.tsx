@@ -96,13 +96,13 @@ export default function ContenidoCarrito({ modo, alCerrar, claveCascada }: Props
               {descripcionProducto(producto) && (
                 <p className="mt-0.5 line-clamp-1 text-[12.5px] leading-snug text-gris-texto">{descripcionProducto(producto)}</p>
               )}
-              <p className={`${plexMono.className} mt-0.5 text-[10.5px] text-gris-azulado`}>{producto.id}</p>
+              <p className={`${plexMono.className} mt-0.5 text-[10.5px] max-md:text-[11px] text-gris-azulado`}>{producto.id}</p>
               <div className="mt-auto flex items-center justify-between gap-2 pt-2">
                 <div className="flex items-center rounded-[10px] bg-campo">
                   <button
                     type="button"
                     onClick={() => cambiarCantidad(producto.id, cantidad - 1)}
-                    className={`grid size-[30px] cursor-pointer place-items-center rounded-[10px] text-gris-azulado transition-colors hover:text-pico-azul ${claseFoco}`}
+                    className={`area-tactil grid size-[30px] cursor-pointer place-items-center rounded-[10px] text-gris-azulado transition-colors hover:text-pico-azul ${claseFoco}`}
                     aria-label={`Quitar una unidad de ${producto.nombre}`}
                   >
                     <Minus className="size-3.5" />
@@ -113,7 +113,7 @@ export default function ContenidoCarrito({ modo, alCerrar, claveCascada }: Props
                   <button
                     type="button"
                     onClick={() => cambiarCantidad(producto.id, cantidad + 1)}
-                    className={`grid size-[30px] cursor-pointer place-items-center rounded-[10px] text-gris-azulado transition-colors hover:text-pico-azul ${claseFoco}`}
+                    className={`area-tactil grid size-[30px] cursor-pointer place-items-center rounded-[10px] text-gris-azulado transition-colors hover:text-pico-azul ${claseFoco}`}
                     aria-label={`Agregar una unidad de ${producto.nombre}`}
                   >
                     <Plus className="size-3.5" />
@@ -125,7 +125,7 @@ export default function ContenidoCarrito({ modo, alCerrar, claveCascada }: Props
             <button
               type="button"
               onClick={() => quitar(producto.id)}
-              className={`group/quitar absolute top-2.5 right-2.5 grid size-[30px] cursor-pointer place-items-center rounded-[9px] bg-pico-rojo/8 transition-colors hover:bg-pico-rojo/15 ${claseFoco}`}
+              className={`group/quitar absolute top-2.5 right-2.5 area-tactil grid size-[30px] cursor-pointer place-items-center rounded-[9px] bg-pico-rojo/8 transition-colors hover:bg-pico-rojo/15 ${claseFoco}`}
               aria-label={`Eliminar ${producto.nombre} del carrito`}
             >
               <IconoPapelera className="size-[18px] motion-safe:group-hover/quitar:animate-sacudir" />
@@ -186,7 +186,7 @@ export default function ContenidoCarrito({ modo, alCerrar, claveCascada }: Props
           </span>
         </div>
         {tasa && (
-          <p className={`${plexMono.className} mt-0.5 text-right text-[10.5px] text-gris-azulado`}>
+          <p className={`${plexMono.className} mt-0.5 text-right text-[10.5px] max-md:text-[11px] text-gris-azulado`}>
             {formatearBs(total * tasa.tasa)} · Tasa BCV {formatearTasa(tasa.tasa)}
           </p>
         )}

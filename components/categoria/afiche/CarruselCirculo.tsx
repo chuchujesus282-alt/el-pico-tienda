@@ -121,10 +121,10 @@ export default function CarruselCirculo({ productos, ilustracion }: Props) {
             {k === 0 && (
               <span className={estilos.pildora}>
                 <span className="flex items-baseline gap-1">
-                  {producto.desde && <span className="text-[10px] font-semibold text-pico-blanco/70">Desde</span>}
+                  {producto.desde && <span className="text-[10px] max-md:text-[11px] font-semibold text-pico-blanco/70">Desde</span>}
                   <Precio valor={producto.precio} className="text-[14px]! leading-4 font-semibold! text-pico-blanco! tabular-nums" />
                 </span>
-                <PrecioBs usd={producto.precio} className="text-[10px]! leading-3! text-pico-blanco/70!" />
+                <PrecioBs usd={producto.precio} className="text-[10px]! max-md:text-[11px]! leading-3! text-pico-blanco/70!" />
               </span>
             )}
           </span>

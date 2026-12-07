@@ -66,7 +66,7 @@ export default function ProductCard({ producto, prioritario = false, mini = fals
         />
         {categoria && (
           <span
-            className={`${plexMono.className} absolute top-2 left-2 flex max-w-[calc(100%-3.25rem)] items-center gap-1 rounded-chip px-2 py-1 text-[9px] leading-none tracking-[0.08em] uppercase sm:top-2.5 sm:left-2.5 sm:text-[10px] ${tinte.fondo} ${tinte.texto}`}
+            className={`${plexMono.className} absolute top-2 left-2 flex max-w-[calc(100%-3.25rem)] max-md:hidden items-center gap-1 rounded-chip px-2 py-1 text-[9px] max-md:text-[11px] leading-none tracking-[0.08em] uppercase sm:top-2.5 sm:left-2.5 sm:text-[10px] ${tinte.fondo} ${tinte.texto}`}
           >
             <span aria-hidden>●</span>
             <span className="truncate">{categoria}</span>
@@ -77,14 +77,14 @@ export default function ProductCard({ producto, prioritario = false, mini = fals
       {/* Pie con el degradado azul claro (TINTE_AZUL, el mismo en todas las tarjetas). */}
       <div className={`flex flex-1 flex-col ${mini ? "px-2 pt-1 pb-1.5" : "px-3 pt-2 pb-3 sm:px-4 sm:pt-3 sm:pb-4"} ${tinte.degradado}`}>
         {!mini && (
-          <p className={`${plexMono.className} h-4 truncate text-[10px] leading-4 tracking-[0.1em] uppercase sm:text-[10.5px] ${tinte.texto}`}>
+          <p className={`${plexMono.className} h-4 truncate text-[10px] max-md:text-[11px] leading-4 tracking-[0.1em] uppercase sm:text-[10.5px] ${tinte.texto}`}>
             {producto.marca ?? ""}
           </p>
         )}
         {/* El enlace es el nombre; su ::after cubre toda la tarjeta (foto incluida). */}
         <h3
           className={`line-clamp-2 font-semibold text-pico-azul-oscuro ${
-            mini ? "text-[10.5px] leading-[13px]" : "mt-0.5 text-[12px] leading-4 sm:text-[15px] sm:leading-5"
+            mini ? "text-[10.5px] max-md:text-[11px] leading-[13px]" : "mt-0.5 text-[12px] leading-4 sm:text-[15px] sm:leading-5"
           }`}
         >
           <Link
@@ -104,10 +104,10 @@ export default function ProductCard({ producto, prioritario = false, mini = fals
           // Grupo de medidas (lib/agrupaciones.ts): "Desde" el más barato y se elige la medida en su página.
           // En el teléfono el botón va DEBAJO del precio, a todo el ancho (2026-12-06: al lado chocaba con el precio).
           <div
-            className={`mt-auto flex justify-between gap-1.5 max-sm:flex-col max-sm:items-stretch sm:items-end ${mini ? "pt-1" : "gap-2 pt-2 sm:pt-3"}`}
+            className={`mt-auto flex justify-between gap-1.5 max-md:flex-col max-md:items-stretch md:items-end ${mini ? "pt-1" : "gap-2 pt-2 sm:pt-3"}`}
           >
             <div className="flex min-w-0 flex-col">
-              <span className="text-[10px] leading-none font-semibold text-gris-texto sm:text-[11px]">Desde</span>
+              <span className="text-[10px] max-md:text-[11px] leading-none font-semibold text-gris-texto sm:text-[11px]">Desde</span>
               <Precio valor={producto.precio} className={claseMonto} />
               {/* En la tarjeta mini no va el precio en Bs: no cabe junto al botón y alargaba la tarjeta. */}
               {!mini && <PrecioBs usd={producto.precio} />}
@@ -116,8 +116,8 @@ export default function ProductCard({ producto, prioritario = false, mini = fals
               href={`/producto/${producto.id}`}
               tabIndex={-1}
               aria-hidden
-              className={`relative z-10 inline-flex shrink-0 items-center gap-0.5 bg-pico-rojo font-semibold text-pico-blanco shadow-[0_10px_20px_-10px_color-mix(in_srgb,var(--color-pico-rojo)_80%,transparent)] transition-colors duration-200 hover:bg-pico-rojo-oscuro max-sm:w-full max-sm:justify-center ${
-                mini ? "h-7 rounded-[8px] px-1.5 text-[10px]" : "h-8 gap-1 rounded-[10px] px-2.5 text-xs sm:h-[46px] sm:rounded-[14px] sm:px-3 sm:text-sm"
+              className={`relative z-10 inline-flex shrink-0 items-center gap-0.5 bg-pico-rojo font-semibold text-pico-blanco shadow-[0_10px_20px_-10px_color-mix(in_srgb,var(--color-pico-rojo)_80%,transparent)] transition-colors duration-200 hover:bg-pico-rojo-oscuro max-md:w-full max-md:justify-center ${
+                mini ? "h-7 rounded-[8px] px-1.5 text-[10px] max-md:text-[11px]" : "h-8 gap-1 rounded-[10px] px-2.5 text-xs max-md:h-11 max-md:rounded-[12px] max-md:text-sm sm:h-[46px] sm:rounded-[14px] sm:px-3 sm:text-sm"
               }`}
             >
               {/* A todo el ancho cabe "N medidas" también en el teléfono; la tarjeta mini desde 640px sigue con "N ›". */}

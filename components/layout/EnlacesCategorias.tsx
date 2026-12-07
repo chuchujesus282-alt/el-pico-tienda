@@ -199,7 +199,7 @@ function MenuCategoria({
           <div className="flex items-center gap-3 border-b border-gris-borde/70 pb-3.5">
             <IconoCategoria slug={categoria.slug} className="size-10" />
             <div className="min-w-0">
-              <small className={`block ${plexMono.className} text-[10px] font-medium tracking-[.14em] text-gris-azulado uppercase`}>
+              <small className={`block ${plexMono.className} text-[10px] max-md:text-[11px] font-medium tracking-[.14em] text-gris-azulado uppercase`}>
                 Categoría{datos ? ` · ${cifra(datos.total)} productos` : ""}
               </small>
               <b className="block text-xl leading-tight font-bold text-pico-azul">{categoria.nombre}</b>
@@ -240,7 +240,7 @@ function MenuCategoria({
         <div className="border-l border-gris-borde/70 bg-menu-fondo px-[22px] py-5">
           {conMarcas && (
             <>
-              <small className={`${plexMono.className} text-[10px] font-medium tracking-[.14em] text-gris-azulado`}>MARCAS</small>
+              <small className={`${plexMono.className} text-[10px] max-md:text-[11px] font-medium tracking-[.14em] text-gris-azulado`}>MARCAS</small>
               <div className="mt-2.5 flex flex-wrap gap-1.5">
                 {datos.marcas.map((marca) => (
                   <Link

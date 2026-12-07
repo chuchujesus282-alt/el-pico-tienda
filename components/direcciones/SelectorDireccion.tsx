@@ -81,7 +81,7 @@ export default function SelectorDireccion({
           aria-haspopup="dialog"
           aria-expanded={abierto}
           aria-label={nombre ? `Entregar en ${nombre}. Cambiar dirección` : "Elegir dirección de entrega"}
-          className={`flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-chip bg-pico-azul px-3 text-[11.5px] font-semibold whitespace-nowrap text-pico-blanco focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul ${className}`}
+          className={`area-tactil flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-chip bg-pico-azul px-3 text-[11.5px] font-semibold whitespace-nowrap text-pico-blanco focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul ${className}`}
         >
           {/* Teléfono: el mismo chip de siempre; solo cambió el ícono (el camión de IconosPico, en su cuadrito). */}
           <span className="-ml-1.5 grid size-5 place-items-center rounded-chip bg-amarillo-claro">
@@ -109,7 +109,7 @@ export default function SelectorDireccion({
           <IconoEntregaLinea className="size-[22px]" />
         </span>
         <span className="hidden min-w-0 flex-col items-start leading-none xl:flex" aria-hidden>
-          <span className={`${plexMono.className} text-[9.5px] leading-none tracking-[0.14em] text-header-etiqueta`}>ENTREGAR EN</span>
+          <span className={`${plexMono.className} text-[9.5px] max-md:text-[11px] leading-none tracking-[0.14em] text-header-etiqueta`}>ENTREGAR EN</span>
           <span key={nombre ?? "-"} className="mt-[3px] flex items-center gap-1.5 text-sm font-semibold text-pico-blanco">
             <span className="max-w-40 truncate">{nombre ?? "Elige dirección"}</span>
             <ChevronDown

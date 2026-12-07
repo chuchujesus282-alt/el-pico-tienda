@@ -126,7 +126,7 @@ export default async function PaginaProducto({ params, searchParams }: PageProps
                         <span className="rounded-[9px] bg-pico-azul-oscuro px-[11px] py-1.5 text-[13px] font-bold text-pico-blanco">{producto.marca}</span>
                       )}
                       {categoria && (
-                        <span className={`${plexMono.className} rounded-[9px] bg-pico-azul-claro px-2.5 py-[7px] text-[10.5px] tracking-[0.1em] text-pico-azul uppercase`}>
+                        <span className={`${plexMono.className} rounded-[9px] bg-pico-azul-claro px-2.5 py-[7px] text-[10.5px] max-md:text-[11px] tracking-[0.1em] text-pico-azul uppercase`}>
                           ● {categoria.nombre}
                         </span>
                       )}

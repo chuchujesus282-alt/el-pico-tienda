@@ -45,7 +45,7 @@ export default function TarjetaCalculadora({ calculadora, grupo, prioritaria = f
           {calculadora.titulo}
         </span>
         {grupo && (
-          <span className="absolute top-2.5 left-2.5 rounded-chip bg-pico-blanco px-2.5 py-1 text-[10.5px] leading-none font-semibold text-pico-azul shadow-[0_4px_10px_-4px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_40%,transparent)]">
+          <span className="absolute top-2.5 left-2.5 rounded-chip bg-pico-blanco px-2.5 py-1 text-[10.5px] max-md:text-[11px] leading-none font-semibold text-pico-azul shadow-[0_4px_10px_-4px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_40%,transparent)]">
             {grupo}
           </span>
         )}

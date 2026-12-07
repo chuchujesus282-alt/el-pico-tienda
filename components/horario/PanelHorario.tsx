@@ -64,7 +64,7 @@ export default function PanelHorario() {
             </span>
           )}
         </div>
-        <div className={`${styles.horas} text-[10px] text-pico-blanco/60`}>
+        <div className={`${styles.horas} text-[10px] max-md:text-[11px] text-pico-blanco/60`}>
           {HORAS.map((h) => (
             <span key={h} className={styles.hora} style={{ left: `${enRegla(h)}%` }}>
               {h / 60}:00
@@ -84,10 +84,10 @@ export default function PanelHorario() {
             }`}
             aria-current={dia.hoy ? "date" : undefined}
           >
-            <span className={`${mono} text-[10.5px] leading-tight font-medium ${dia.hoy ? "text-amarillo-obra" : "text-pico-blanco"}`}>
+            <span className={`${mono} text-[10.5px] max-md:text-[11px] leading-tight font-medium ${dia.hoy ? "text-amarillo-obra" : "text-pico-blanco"}`}>
               {dia.corto}
             </span>
-            <span className={`${mono} text-[10px] leading-tight whitespace-nowrap text-pico-blanco/60`}>
+            <span className={`${mono} text-[10px] max-md:text-[11px] leading-tight whitespace-nowrap text-pico-blanco/60`}>
               {franjaCorta(dia.franja)}
               <span className="hidden sm:inline"> h</span>
             </span>

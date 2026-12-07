@@ -419,7 +419,7 @@ function Fila({
       type="button"
       onClick={alQuitar}
       aria-label={`Quitar «${linea.original}» de la lista`}
-      className="grid size-7 shrink-0 cursor-pointer place-items-center rounded-full text-gris-azulado transition-colors hover:bg-arena hover:text-pico-rojo"
+      className="area-tactil grid size-7 shrink-0 cursor-pointer place-items-center rounded-full text-gris-azulado transition-colors hover:bg-arena hover:text-pico-rojo"
     >
       <X className="size-4" aria-hidden />
     </button>
@@ -428,7 +428,7 @@ function Fila({
   return (
     <li className="grid items-center gap-2 md:grid-cols-[minmax(0,14rem)_1.5rem_minmax(0,1fr)] md:gap-3">
       <div className="min-w-0">
-        <p className={`${plexMono.className} text-[10px] tracking-[0.18em] text-gris-texto uppercase`}>Escribiste</p>
+        <p className={`${plexMono.className} text-[10px] max-md:text-[11px] tracking-[0.18em] text-gris-texto uppercase`}>Escribiste</p>
         <p className={`${plexMono.className} mt-0.5 text-[13.5px] leading-snug break-words text-pico-azul`}>“{linea.original}”</p>
       </div>
       <span className="hidden text-center text-gris-azulado md:block" aria-hidden>
@@ -448,7 +448,7 @@ function Fila({
             />
             <div className="min-w-0 flex-1">
               {producto.marca && (
-                <p className={`${plexMono.className} truncate text-[10px] tracking-[0.14em] text-gris-texto uppercase`}>{producto.marca}</p>
+                <p className={`${plexMono.className} truncate text-[10px] max-md:text-[11px] tracking-[0.14em] text-gris-texto uppercase`}>{producto.marca}</p>
               )}
               <p className="line-clamp-2 text-[14.5px] leading-snug font-semibold text-pico-azul">{tituloProducto(producto)}</p>
             </div>
@@ -460,7 +460,7 @@ function Fila({
                 type="button"
                 onClick={() => alCambiar({ cantidad: Math.max(1, linea.cantidad - 1) })}
                 aria-label="Quitar uno"
-                className="grid size-8 cursor-pointer place-items-center rounded-full text-pico-azul hover:bg-concreto"
+                className="area-tactil grid size-8 cursor-pointer place-items-center rounded-full text-pico-azul hover:bg-concreto"
               >
                 <Minus className="size-3.5" aria-hidden />
               </button>
@@ -469,7 +469,7 @@ function Fila({
                 type="button"
                 onClick={() => alCambiar({ cantidad: Math.min(9999, linea.cantidad + 1) })}
                 aria-label="Agregar uno"
-                className="grid size-8 cursor-pointer place-items-center rounded-full text-pico-azul hover:bg-concreto"
+                className="area-tactil grid size-8 cursor-pointer place-items-center rounded-full text-pico-azul hover:bg-concreto"
               >
                 <Plus className="size-3.5" aria-hidden />
               </button>

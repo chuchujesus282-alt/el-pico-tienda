@@ -44,7 +44,7 @@ function Etiqueta({ marca, i, copia }: { marca: Marca; i: number; copia: boolean
           )}
         </span>
         <span className="mt-auto flex items-center justify-between gap-2 border-t border-dashed border-gris-borde px-2.5 py-2 sm:px-3">
-          <span className={`${plexMono.className} truncate text-[9.5px] leading-none tracking-[0.08em] text-gris-texto uppercase`}>{anaquel(i)}</span>
+          <span className={`${plexMono.className} truncate text-[9.5px] max-md:text-[11px] leading-none tracking-[0.08em] text-gris-texto uppercase`}>{anaquel(i)}</span>
           <span className={`hidden h-3.5 w-10 shrink-0 opacity-70 sm:block ${CODIGO_BARRAS}`} aria-hidden />
         </span>
       </Link>

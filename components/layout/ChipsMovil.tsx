@@ -20,7 +20,7 @@ export default function ChipsMovil() {
           <Link
             key={c.slug}
             href={`/categoria/${c.slug}`}
-            className="flex h-7 shrink-0 items-center rounded-chip border border-gris-borde bg-pico-blanco px-3 text-[11.5px] font-semibold whitespace-nowrap text-pico-azul sombra-flota"
+            className="area-tactil flex h-7 shrink-0 items-center rounded-chip border border-gris-borde bg-pico-blanco px-3 text-[11.5px] font-semibold whitespace-nowrap text-pico-azul sombra-flota"
           >
             {c.nombre}
           </Link>

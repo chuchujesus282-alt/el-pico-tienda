@@ -42,14 +42,14 @@ export default function BotonCarrito() {
               key={cantidadTotal}
               // Fuera del ícono, en su esquina de arriba a la derecha, con un borde del color del botón: no tapa el
               // carrito (2026-12-06).
-              className={`${plexMono.className} absolute -top-3 -right-3.5 flex h-[19px] min-w-[19px] items-center justify-center rounded-chip border-2 border-pico-rojo bg-amarillo-obra px-1 text-[10px] leading-none font-semibold text-pico-azul-oscuro tabular-nums motion-safe:animate-latido md:-top-2.5 md:-right-2.5`}
+              className={`${plexMono.className} absolute -top-3 -right-3.5 flex h-[19px] min-w-[19px] items-center justify-center rounded-chip border-2 border-pico-rojo bg-amarillo-obra px-1 text-[10px] max-md:text-[11px] leading-none font-semibold text-pico-azul-oscuro tabular-nums motion-safe:animate-latido md:-top-2.5 md:-right-2.5`}
             >
               <span className="numero-rodante">{cantidadTotal > 99 ? "99+" : cantidadTotal}</span>
             </span>
           )}
         </span>
         <span className="hidden text-left lg:block" aria-hidden>
-          <span className={`${plexMono.className} block text-[9.5px] leading-none tracking-[0.12em] opacity-80`}>CARRITO</span>
+          <span className={`${plexMono.className} block text-[9.5px] max-md:text-[11px] leading-none tracking-[0.12em] opacity-80`}>CARRITO</span>
           <Precio valor={total} className="mt-[3px] block text-[15px]! leading-none text-pico-blanco! tabular-nums" />
         </span>
       </button>

@@ -33,7 +33,7 @@ export default function PaginaIniciarSesion() {
         <Link href="/" className="inline-flex items-center gap-3 self-start rounded-boton focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pico-blanco">
           <Montanas className="h-9 w-auto fill-pico-rojo" />
           <span className="leading-none">
-            <span className="block text-[10px] font-semibold tracking-[0.25em] text-pico-blanco/70 uppercase">Centro ferretero</span>
+            <span className="block text-[10px] max-md:text-[11px] font-semibold tracking-[0.25em] text-pico-blanco/70 uppercase">Centro ferretero</span>
             <span className="block text-2xl font-bold tracking-wide uppercase">El Pico</span>
           </span>
         </Link>
