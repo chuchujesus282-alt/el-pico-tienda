@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ChevronRight, House, Search } from "lucide-react";
 import type { ReactNode } from "react";
 import Plano from "@/components/icons/pico/Plano";
+import BarraSuperiorMovil from "@/components/layout/BarraSuperiorMovil";
 import type { ComponenteIcono } from "@/types/icono";
 import Contenedor from "./Contenedor";
 
@@ -66,7 +67,7 @@ function Ruta({ ruta, claro, enFranja = false }: { ruta: Miga[]; claro: boolean;
     claro ? "hover:text-pico-blanco focus-visible:outline-pico-blanco" : "hover:text-pico-azul focus-visible:outline-pico-azul"
   }`;
   return (
-    <nav aria-label="Ruta de navegación" className={`text-xs md:text-[13px] print:hidden ${claro ? "text-pico-blanco/70" : enFranja ? "text-gris-azulado" : "text-gris-texto"}`}>
+    <nav aria-label="Ruta de navegación" className={`text-xs max-md:hidden md:text-[13px] print:hidden ${claro ? "text-pico-blanco/70" : enFranja ? "text-gris-azulado" : "text-gris-texto"}`}>
       <ol className="flex flex-wrap items-center gap-1">
         <li>
           <Link href="/" className={`inline-flex items-center gap-1 ${enlace}`}>
@@ -122,7 +123,8 @@ function EncabezadoClaro({
   derecha,
 }: Pick<Props, "titulo" | "descripcion" | "ruta" | "children" | "lupa" | "sobreOscuro" | "derecha"> & { enFranja?: boolean }) {
   return (
-    <Contenedor className={enFranja ? "pt-5 pb-7 md:pt-8 md:pb-10" : "pt-5 md:pt-8"}>
+    // Sin título solo hay ruta, y en el teléfono la ruta no sale (la reemplaza la barra azul): nada que mostrar.
+    <Contenedor className={enFranja ? "pt-5 pb-7 md:pt-8 md:pb-10" : `pt-5 md:pt-8 ${titulo ? "" : "max-md:hidden"}`}>
       <header className="relative">
         {lupa && (
           // En el teléfono el header con el buscador solo sale en Inicio y /buscar: la lupa lleva a /buscar.
@@ -184,7 +186,6 @@ export default function EncabezadoPagina({
   icono: Icono,
   imagen,
   children,
-  lupa = true,
   compacto = false,
   fondo,
   tono = "marino",
@@ -195,16 +196,25 @@ export default function EncabezadoPagina({
   sobreOscuro = false,
   derecha,
 }: Props) {
+  // Teléfono (2026-12-07): la barra azul "‹ página anterior" con lupa y carrito reemplaza la ruta y la lupa (la prop
+  // `lupa` ya no dibuja nada; se conserva para no romper a quien la pasa).
+  const anterior = ruta && ruta.length > 1 ? ruta[ruta.length - 2] : null;
+  const barraMovil = ruta ? <BarraSuperiorMovil texto={anterior?.href ? anterior.texto : "Inicio"} href={anterior?.href ?? "/"} /> : null;
   if (!banner)
     return (
-      <EncabezadoLiviano titulo={titulo} descripcion={descripcion} ruta={ruta} lupa={lupa} sobreOscuro={sobreOscuro} derecha={derecha}>
-        {children}
-      </EncabezadoLiviano>
+      <>
+        {barraMovil}
+        <EncabezadoLiviano titulo={titulo} descripcion={descripcion} ruta={ruta} lupa={false} sobreOscuro={sobreOscuro} derecha={derecha}>
+          {children}
+        </EncabezadoLiviano>
+      </>
     );
   return (
     // Tarjeta redondeada sobre el fondo gris, con aire arriba: así no se pega a la barra azul de categorías.
     // En el teléfono todo más compacto (menos aire, título y lupa más chicos): el encabezado solo dice dónde estás y
     // no se come media pantalla (pedido de persona B, menos ruido). Desde 768px, igual que siempre.
+    <>
+    {barraMovil}
     <Contenedor className="pt-3 md:pt-6">
     <header className={`grupo-icono group/encabezado relative isolate overflow-hidden rounded-banner ${tono === "plano" ? "tira-plano" : "bg-gradient-to-br from-pico-azul via-pico-azul to-pico-azul-oscuro"} text-pico-blanco shadow-tarjeta-hover print:rounded-none print:bg-none print:text-texto print:shadow-none`}>
       {fondo && (
@@ -226,20 +236,8 @@ export default function EncabezadoPagina({
         </span>
       )}
 
-      {lupa && (
-        <Link
-          href="/buscar"
-          aria-label="Buscar productos"
-          className={`area-tactil absolute right-3 z-10 flex size-9 items-center justify-center rounded-chip bg-pico-blanco/10 text-pico-blanco ring-1 ring-pico-blanco/15 transition-colors hover:bg-pico-blanco/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-blanco md:hidden print:hidden ${
-            titulo ? "top-3" : "inset-y-0 my-auto"
-          }`}
-        >
-          <Search className="size-[18px]" aria-hidden />
-        </Link>
-      )}
-
       <div
-        className={`${!titulo ? "px-4 py-2.5 md:px-10 md:py-3 lg:px-12" : compacto ? "px-4 py-3.5 md:px-10 md:py-5 lg:px-12" : "px-4 py-4 md:px-10 md:py-9 lg:px-12"} ${lupa && !escena ? "max-md:pr-14" : ""} ${
+        className={`${!titulo ? "px-4 py-2.5 md:px-10 md:py-3 lg:px-12" : compacto ? "px-4 py-3.5 md:px-10 md:py-5 lg:px-12" : "px-4 py-4 md:px-10 md:py-9 lg:px-12"} ${
           escena
             ? // Encima de la escena (z-10) sin taparla: solo la ruta y el título reciben el mouse.
               "pointer-events-none relative z-10 flex min-h-[12rem] flex-col justify-center pr-[46%]! *:pointer-events-auto md:min-h-[15rem] md:pr-[51%]! xl:min-h-[17rem]"
@@ -287,5 +285,6 @@ export default function EncabezadoPagina({
       </div>
     </header>
     </Contenedor>
+    </>
   );
 }

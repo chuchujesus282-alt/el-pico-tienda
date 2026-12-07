@@ -8,6 +8,8 @@ import { ChevronDown, ChevronUp, CircleHelp, ShoppingCart, X } from "lucide-reac
 import { useCarrito } from "@/components/carrito/ProveedorCarrito";
 import { useTasaBCV } from "@/components/layout/TasaBCV";
 import PrecioAnimado from "@/components/ui/PrecioAnimado";
+import { LogoWhatsApp } from "@/components/finalizar-pedido/LogosPedido";
+import { MENSAJE_CONSULTA, enlaceWhatsApp } from "@/lib/whatsapp";
 import type { IdMaterial } from "@/lib/calculadoras/materiales";
 import { ajustarOpciones, medidasCompletas, obtenerCalculadora, opcionesDisponibles, opcionesIniciales } from "@/lib/calculadoras/registro";
 import type { Calculadora, Campo } from "@/lib/calculadoras/tipos";
@@ -273,7 +275,8 @@ function Proyecto({ calculadora, productos }: { calculadora: Calculadora; produc
       {/* Móvil: barra fija con el total; se abre como hoja con el resumen completo. En portal para que nada la encierre. */}
       {montado &&
         createPortal(
-          <div className="lg:hidden print:hidden">
+          // data-barra-compra (2026-12-07): en el teléfono no sale el menú de navegación; esta es la única barra de abajo.
+          <div data-barra-compra className="lg:hidden print:hidden">
             {hojaAbierta && (
               <div className="fixed inset-0 z-50">
                 <div className="absolute inset-0 bg-pico-azul-oscuro/55 backdrop-blur-[2px]" onClick={() => setHojaAbierta(false)} aria-hidden />
@@ -296,35 +299,50 @@ function Proyecto({ calculadora, productos }: { calculadora: Calculadora; produc
               </div>
             )}
             {!hojaAbierta && (
-              <div className="fixed inset-x-0 bottom-(--alto-barra-inferior) z-30 border-t border-gris-borde bg-pico-blanco px-4 pt-2.5 pb-[calc(0.625rem+var(--seguro-inferior))] shadow-tarjeta-hover">
-                <div className="flex items-center gap-3">
+              // Teléfono y tableta: UNA barra fija abajo (sin menú de navegación en el teléfono): la cantidad de artículos
+              // (abre el resumen para cambiarla), "Agregar · $ total" rojo y WhatsApp con la lista. Respeta la zona del gesto
+              // de inicio del iPhone.
+              <div className="fixed inset-x-0 bottom-(--alto-barra-inferior) z-30 border-t border-gris-borde bg-pico-blanco px-3 pt-2.5 pb-[calc(0.625rem+var(--seguro-inferior))] shadow-tarjeta-hover">
+                <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setHojaAbierta(true)}
-                    className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-boton py-1 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul"
+                    className="flex h-12 shrink-0 cursor-pointer items-center gap-1.5 rounded-[14px] bg-campo px-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul"
                     aria-expanded={false}
+                    aria-label={`Ver resumen: ${articulos} ${articulos === 1 ? "artículo" : "artículos"}`}
                   >
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-chip bg-pico-azul-claro text-pico-azul">
-                      <ChevronUp className="size-4" aria-hidden />
-                    </span>
-                    <span className="min-w-0 leading-tight">
-                      <span className="block text-xs font-semibold text-gris-texto">
-                        Ver resumen · {articulos} {articulos === 1 ? "artículo" : "artículos"}
-                      </span>
-                      <PrecioAnimado valor={totalUsd} />
+                    <ChevronUp className="size-4 text-pico-azul" aria-hidden />
+                    <span className="leading-tight">
+                      <span className="block text-[17px] font-bold text-pico-azul tabular-nums">{articulos}</span>
+                      <span className="block text-[11px] text-gris-texto">{articulos === 1 ? "artículo" : "artículos"}</span>
                     </span>
                   </button>
                   <button
                     type="button"
                     onClick={agregarTodo}
                     disabled={paraCarrito.length === 0}
-                    className={`flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-boton px-4 text-sm font-semibold text-pico-blanco transition duration-200 disabled:cursor-not-allowed disabled:bg-gris-borde disabled:text-gris-texto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul ${
+                    className={`flex h-12 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-[14px] px-3 text-[15px] font-bold text-pico-blanco transition duration-200 disabled:cursor-not-allowed disabled:bg-gris-borde disabled:text-gris-texto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul ${
                       recienAgregado ? "bg-pico-azul" : "bg-pico-rojo"
                     }`}
                   >
-                    <ShoppingCart className="size-4" aria-hidden />
-                    {recienAgregado ? "¡Agregado!" : "Agregar todo"}
+                    <ShoppingCart className="size-[18px] shrink-0" aria-hidden />
+                    {recienAgregado ? (
+                      "¡Agregado!"
+                    ) : (
+                      <span className="flex min-w-0 items-center gap-1 truncate">
+                        Agregar ·<PrecioAnimado valor={totalUsd} tono="hereda" className="text-[length:inherit]!" />
+                      </span>
+                    )}
                   </button>
+                  <a
+                    href={enlaceCompartir ?? enlaceWhatsApp(MENSAJE_CONSULTA)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Enviar la lista por WhatsApp (se abre en una pestaña nueva)"
+                    className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-tinte-verde focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul"
+                  >
+                    <LogoWhatsApp className="size-7" />
+                  </a>
                 </div>
               </div>
             )}

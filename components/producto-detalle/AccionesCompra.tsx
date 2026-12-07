@@ -7,7 +7,10 @@ import { ArrowRight, Check, Minus, Plus } from "lucide-react";
 import { useCarrito } from "@/components/carrito/ProveedorCarrito";
 import { volarAlCarrito } from "@/components/carrito/volarAlCarrito";
 import { IconoCarritoBlanco } from "@/components/icons/IconosPico";
+import { LogoWhatsApp } from "@/components/finalizar-pedido/LogosPedido";
 import Precio from "@/components/ui/Precio";
+import { tituloProducto } from "@/lib/formato";
+import { enlaceWhatsApp } from "@/lib/whatsapp";
 import type { Producto } from "@/types/catalogo";
 
 const sinSuscripcion = () => () => {};
@@ -76,8 +79,9 @@ export default function AccionesCompra({ producto }: { producto: Producto }) {
   );
 
   return (
-    <div className="mt-4">
-      <div className="flex gap-2.5">
+    // En el teléfono la compra va SOLO en la barra fija de abajo (el portal se dibuja en el <body>, no aquí).
+    <div className="mt-4 max-md:mt-0">
+      <div className="flex gap-2.5 max-md:hidden">
         <div className="flex shrink-0 items-center rounded-[14px] bg-pico-blanco shadow-[inset_0_0_0_1.5px_var(--color-campo-borde)]">
           <button
             type="button"
@@ -113,32 +117,58 @@ export default function AccionesCompra({ producto }: { producto: Producto }) {
 
       <Link
         href={`/finalizar-pedido?producto=${encodeURIComponent(producto.id)}&cantidad=${cantidad}`}
-        className={`group mt-2.5 flex h-[50px] items-center justify-center gap-1.5 rounded-[14px] bg-pico-azul text-[15px] font-semibold text-pico-blanco transition-colors hover:bg-pico-azul-oscuro ${focoVisible}`}
+        className={`group mt-2.5 flex h-[50px] max-md:hidden items-center justify-center gap-1.5 rounded-[14px] bg-pico-azul text-[15px] font-semibold text-pico-blanco transition-colors hover:bg-pico-azul-oscuro ${focoVisible}`}
       >
         Comprar ahora
         <ArrowRight className="size-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1" aria-hidden />
       </Link>
 
-      {/* Teléfono: barra fija con el precio y "Agregar", siempre visible (sobre la barra inferior) y un relleno al final
-          de la página para que no tape nada. Portal al <body>: la animación de entrada de la columna haría que "fixed"
-          quede encerrado en ella. */}
+      {/* Teléfono (2026-12-07): UNA sola barra fija abajo, sin el menú de navegación (data-barra-compra: globals.css lo
+          oculta y pone el relleno del <body>): cantidad, "Agregar · $ total" (sigue a la cantidad) y WhatsApp. Respeta
+          la zona del gesto de inicio del iPhone. Portal al <body>: la animación de entrada de la columna haría que
+          "fixed" quede encerrado en ella. */}
       {montado &&
         createPortal(
-          <>
-            {/* Relleno al final del <body> (después del pie): así la barra no tapa lo último de la página. */}
-            <div className="h-[76px] md:hidden" aria-hidden />
-          <div className="fixed inset-x-0 bottom-(--alto-barra-inferior) z-40 border-t border-gris-borde bg-pico-blanco/95 px-4 pt-2.5 pb-[calc(0.625rem+var(--seguro-inferior))] shadow-tarjeta-hover backdrop-blur md:hidden">
-            <div className="flex items-center justify-between gap-3">
-              <div className="min-w-0">
-                <p className="truncate text-[12.5px] text-gris-texto">
-                  {cantidad} {cantidad === 1 ? "unidad" : "unidades"}
-                </p>
-                <Precio valor={total} className="text-[22px]! leading-tight" />
+          <div
+            data-barra-compra
+            className="fixed inset-x-0 bottom-0 z-40 border-t border-gris-borde bg-pico-blanco/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-tarjeta-hover backdrop-blur md:hidden"
+          >
+            <div className="flex items-center gap-2">
+              <div className="flex shrink-0 items-center rounded-[14px] bg-campo">
+                <button
+                  type="button"
+                  onClick={() => cambiar(cantidad - 1)}
+                  disabled={cantidad <= 1}
+                  className={`grid h-12 w-11 place-items-center rounded-l-[14px] text-gris-azulado disabled:opacity-40 ${focoVisible}`}
+                  aria-label="Quitar una unidad"
+                >
+                  <Minus className="size-5" />
+                </button>
+                <span className="w-6 text-center text-[17px] font-bold text-pico-azul tabular-nums" aria-live="polite" aria-label={`Cantidad: ${cantidad}`}>
+                  {cantidad}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => cambiar(cantidad + 1)}
+                  disabled={cantidad >= CANTIDAD_MAXIMA}
+                  className={`grid h-12 w-11 place-items-center rounded-r-[14px] text-gris-azulado disabled:opacity-40 ${focoVisible}`}
+                  aria-label="Agregar una unidad"
+                >
+                  <Plus className="size-5" />
+                </button>
               </div>
-              {botonAgregar("h-12 shrink-0 px-6 text-base", false)}
+              {botonAgregar("h-12 min-w-0 flex-1 px-3 text-[15px]", true)}
+              <a
+                href={enlaceWhatsApp(`¡Hola, El Pico! Tengo una duda con este producto: ${tituloProducto(producto)} (Cód. ${producto.id}).`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Preguntar por WhatsApp (se abre en una pestaña nueva)"
+                className={`grid size-12 shrink-0 place-items-center rounded-[14px] bg-tinte-verde ${focoVisible}`}
+              >
+                <LogoWhatsApp className="size-7" />
+              </a>
             </div>
-          </div>
-          </>,
+          </div>,
           document.body,
         )}
     </div>

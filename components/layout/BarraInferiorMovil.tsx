@@ -3,10 +3,9 @@
 import type { MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { House, LayoutGrid } from "lucide-react";
+import { House, LayoutGrid, NotebookPen } from "lucide-react";
 import IconoCarrito from "@/components/icons/pico/IconoCarrito";
 import { LogoWhatsApp } from "@/components/finalizar-pedido/LogosPedido";
-import FotoCuenta, { usePrimerNombre } from "@/components/cuenta/FotoCuenta";
 import type { ComponenteIcono } from "@/types/icono";
 import { useCarrito } from "@/components/carrito/ProveedorCarrito";
 import { MENSAJE_CONSULTA, enlaceWhatsApp } from "@/lib/whatsapp";
@@ -65,18 +64,16 @@ const clasePestana =
  * Barra de navegación fija abajo, SOLO en el teléfono (debajo de 768px), en TODAS las páginas (rediseño, paso 9):
  * blanca, 62px, sombra hacia arriba y cinco lugares: Inicio `/`, Categorías `/categorias`, al centro WhatsApp (cuadro
  * verde de 48px que sobresale 22px, borde blanco y sombra verde; el mismo enlace del pie de página), Carrito `/carrito`
- * (con su contador) y Cuenta (`/iniciar-sesion`, o `/mi-cuenta` con la sesión abierta). La pestaña activa va en rojo
- * pico. Calcular y Favoritos ya no están aquí (decisión de persona B): las calculadoras siguen a un toque desde el
- * inicio y Favoritos, en Mi cuenta y en el corazón de cada producto.
- * Su alto vive en `--alto-barra-inferior` (globals.css) y el `div` de abajo lo reserva al final de la página, así el
- * pie no queda tapado; las barras fijas de producto y calculadoras se apoyan encima.
+ * Desde el 2026-12-07: Inicio, Categorías, WhatsApp (centro), Mi lista (`/lista`) y Carrito (con su contador). "Mi
+ * cuenta" pasó a la cabecera del teléfono. La pestaña activa va en rojo pico. No sale en la ficha de producto ni en las
+ * calculadoras: allí la única barra de abajo es la de compra.
+ * Su alto vive en `--alto-barra-inferior` (globals.css) y el relleno inferior del <body> lo reserva, así el pie no
+ * queda tapado.
  */
 export default function BarraInferiorMovil() {
   const ruta = usePathname();
   const { cantidadTotal } = useCarrito();
-  const nombre = usePrimerNombre();
 
-  const enCuenta = ruta.startsWith("/iniciar-sesion") || ruta.startsWith("/crear-cuenta") || ruta.startsWith("/mi-cuenta");
   const activa =
     ruta === "/"
       ? "inicio"
@@ -84,8 +81,8 @@ export default function BarraInferiorMovil() {
         ? "categorias"
         : ruta === "/carrito"
           ? "carrito"
-          : enCuenta
-            ? "cuenta"
+          : ruta === "/lista"
+            ? "lista"
             : null;
 
   /** Tocar la pestaña de la página en la que ya estás lleva al principio. */
@@ -105,10 +102,9 @@ export default function BarraInferiorMovil() {
   );
 
   return (
-    <div className="md:hidden print:hidden">
-      {/* Reserva el alto de la barra al final de la página, así el pie no queda tapado. */}
-      <div className="h-(--alto-barra-inferior)" aria-hidden />
-
+    // El alto lo reserva el relleno inferior del <body> (--relleno-inferior en globals.css): la barra MÁS lo que sobresale
+    // WhatsApp. `barra-inferior-movil`: globals.css la oculta en las páginas con barra de compra (producto, calculadoras).
+    <div className="barra-inferior-movil md:hidden print:hidden">
       <nav
         aria-label="Navegación principal"
         className="fixed inset-x-0 bottom-0 z-42 bg-pico-blanco pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_20px_-12px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_45%,transparent)]"
@@ -131,14 +127,13 @@ export default function BarraInferiorMovil() {
               <span className="text-[10.5px] leading-none font-medium text-gris-texto">WhatsApp</span>
             </a>
           </li>
+          {enlace("lista", "/lista", { icono: NotebookPen, texto: "Mi lista" })}
           {enlace(
             "carrito",
             "/carrito",
             { icono: IconoCarrito, texto: "Carrito", contador: cantidadTotal, destinoCarrito: true },
             `Carrito (${cantidadTotal} ${cantidadTotal === 1 ? "producto" : "productos"})`,
           )}
-          {/* Con la sesión abierta: la foto del cliente y "Mi cuenta". */}
-          {enlace("cuenta", nombre ? "/mi-cuenta" : "/iniciar-sesion", { icono: FotoCuenta, texto: nombre ? "Mi cuenta" : "Cuenta" })}
         </ul>
       </nav>
     </div>

@@ -1,5 +1,5 @@
 import BuscadorConSugerencias from "@/components/busqueda/BuscadorConSugerencias";
-import EnlaceCuenta from "@/components/cuenta/EnlaceCuenta";
+import EnlaceCuenta, { EnlaceCuentaMovil } from "@/components/cuenta/EnlaceCuenta";
 import SelectorDireccion from "@/components/direcciones/SelectorDireccion";
 import EnlaceFavoritos from "@/components/favoritos/EnlaceFavoritos";
 import Contenedor from "@/components/ui/Contenedor";
@@ -59,6 +59,8 @@ export default function Header() {
               <EnlaceFavoritos className="hidden md:flex" />
               <EnlaceCuenta className="hidden md:flex" />
             </div>
+            {/* Teléfono: Mi cuenta junto al carrito (salió de la barra inferior el 2026-12-07). */}
+            <EnlaceCuentaMovil />
             <BotonCarrito />
           </div>
         </Contenedor>

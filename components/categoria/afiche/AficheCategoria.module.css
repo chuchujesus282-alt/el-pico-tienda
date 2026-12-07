@@ -145,6 +145,12 @@
   background: color-mix(in srgb, var(--color-pico-blanco) 18%, transparent);
   color: var(--af-texto);
 }
+/* Teléfono (2026-12-07): la lupa está en la barra azul de arriba (BarraSuperiorMovil). */
+@media (width < 48rem) {
+  .lupa {
+    display: none;
+  }
+}
 
 /* Círculo: bajo 1024px, a la derecha, centrado en vertical (sobre la franja de abajo). */
 .circulo {

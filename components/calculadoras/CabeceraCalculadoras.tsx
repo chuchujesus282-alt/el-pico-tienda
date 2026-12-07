@@ -35,14 +35,14 @@ export default function CabeceraCalculadoras() {
     <section className={`${CUADRICULA_AZUL} pt-8 pb-16 text-pico-blanco md:pt-12 md:pb-20`}>
       <Contenedor className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
         <div>
-          <nav aria-label="Ruta" className={`${plexMono.className} text-[11px] tracking-[0.16em] text-pico-blanco/60 uppercase`}>
+          <nav aria-label="Ruta" className={`${plexMono.className} max-md:hidden text-[11px] tracking-[0.16em] text-pico-blanco/60 uppercase`}>
             <Link href="/" className="hover:text-pico-blanco">
               Inicio
             </Link>
             <span aria-hidden> / </span>
             <span className="text-pico-blanco">Calculadoras</span>
           </nav>
-          <h1 className="mt-4 text-[34px] leading-[1.04] font-bold sm:text-[44px] lg:text-[58px]">
+          <h1 className="mt-0 text-[34px] md:mt-4 leading-[1.04] font-bold sm:text-[44px] lg:text-[58px]">
             Calcula tu proyecto
             <span className="block text-amarillo-obra">antes de comprar.</span>
           </h1>

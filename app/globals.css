@@ -325,6 +325,30 @@
     /* 62px (rediseño; antes 64px) más la zona del gesto de inicio del iPhone. */
     --alto-barra-inferior: calc(62px + env(safe-area-inset-bottom));
     --seguro-inferior: 0px;
+    /* Relleno al final del <body> (2026-12-07): el alto de la barra MÁS los 22px que sobresale el botón de WhatsApp,
+       así la barra ni el botón tapan nunca el final de la página. */
+    --relleno-inferior: calc(var(--alto-barra-inferior) + 22px);
+  }
+  body {
+    padding-bottom: var(--relleno-inferior);
+  }
+  /* Ficha de producto y calculadoras: una sola barra de compra fija abajo (marcada con data-barra-compra), sin la
+     barra de navegación; el relleno pasa a ser el de la barra de compra. */
+  :root:has([data-barra-compra]) {
+    --alto-barra-inferior: 0px;
+    --seguro-inferior: env(safe-area-inset-bottom);
+    --relleno-inferior: calc(76px + env(safe-area-inset-bottom));
+  }
+  :root:has([data-barra-compra]) .barra-inferior-movil {
+    display: none;
+  }
+  /* Páginas de pantalla completa (sin barra de navegación ni de compra): sin relleno. */
+  body:not(:has(.barra-inferior-movil, [data-barra-compra])) {
+    padding-bottom: 0;
+  }
+  /* Barra superior azul (BarraSuperiorMovil): si la página dibujó la suya, la del layout no sale. */
+  body:has([data-barra-superior="propia"]) [data-barra-superior="defecto"] {
+    display: none;
   }
 }
 

@@ -4,6 +4,7 @@ import BarraNavegacion from "@/components/layout/BarraNavegacion";
 import ProveedorCarrito from "@/components/carrito/ProveedorCarrito";
 import SincronizarCuenta from "@/components/cuenta/SincronizarCuenta";
 import BarraInferior from "@/components/layout/BarraInferior";
+import { BarraSuperiorPorRuta } from "@/components/layout/BarraSuperiorMovil";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import HeaderSoloInicioMovil from "@/components/layout/HeaderSoloInicioMovil";
@@ -47,6 +48,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Header />
             </HeaderSoloInicioMovil>
           </OcultarEnRutas>
+          {/* Teléfono, páginas internas: barra azul "‹ página anterior", lupa y carrito (si la página no trae la suya). */}
+          <BarraSuperiorPorRuta />
           <NavCategorias />
           <main className="flex-1">{children}</main>
           {/* Páginas de pantalla completa (iniciar sesión): sin header, footer ni barra inferior. */}

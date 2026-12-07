@@ -12,6 +12,7 @@ import { hrefCategoria, leerEstado, OPCIONES_ORDEN, opcionesDeEstado } from "@/c
 import CargarMas from "@/components/producto/CargarMas";
 import GrillaProductos from "@/components/producto/GrillaProductos";
 import Contenedor from "@/components/ui/Contenedor";
+import BarraSuperiorMovil from "@/components/layout/BarraSuperiorMovil";
 import IrAlListado from "@/components/categoria/IrAlListado";
 import AficheCategoria from "@/components/categoria/afiche/AficheCategoria";
 import type { ProductoCirculo } from "@/components/categoria/afiche/CarruselCirculo";
@@ -57,6 +58,9 @@ async function datosAfiche(slug: string) {
 
 function Afiche({ slug, nombre, total, productos }: { slug: string; nombre: string; total: number | null; productos: ProductoCirculo[] }) {
   return (
+    <>
+      {/* Teléfono: barra azul con el nombre y la cantidad; la flecha vuelve a Categorías. */}
+      <BarraSuperiorMovil texto={total ? `${nombre} · ${total.toLocaleString("es-VE")}` : nombre} href="/categorias" />
     <Contenedor className="pt-4 md:pt-6">
       <AficheCategoria
         slug={slug}
@@ -66,6 +70,7 @@ function Afiche({ slug, nombre, total, productos }: { slug: string; nombre: stri
         productos={productos}
       />
     </Contenedor>
+    </>
   );
 }
 
