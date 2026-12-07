@@ -80,7 +80,7 @@ export default function GaleriaZoom({ src, alt, categoria, subcategoria, encima 
   if (!src) {
     return (
       <div className="relative">
-        <div className={`${MARCO} p-[13%] pb-[15%] lg:px-[22%] lg:pt-[8%] lg:pb-[11%]`}>
+        <div className={`${MARCO} p-[13%] pb-[15%]`}>
           <Piso />
           <ImagenProducto src={null} alt={alt} sizes="1px" categoria={categoria} subcategoria={subcategoria} className="relative" sinFondo />
         </div>
@@ -97,7 +97,7 @@ export default function GaleriaZoom({ src, alt, categoria, subcategoria, encima 
           onClick={abrir}
           onPointerMove={(e) => e.pointerType === "mouse" && setLupa(origen(e))}
           onPointerLeave={() => setLupa(null)}
-          className={`${MARCO} cursor-zoom-in p-[11%] pb-[14%] lg:px-[20%] lg:pt-[7%] lg:pb-[10%] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul`}
+          className={`${MARCO} cursor-zoom-in p-[11%] pb-[14%] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul`}
           aria-label={`Ampliar imagen: ${alt}`}
         >
           <Piso />
