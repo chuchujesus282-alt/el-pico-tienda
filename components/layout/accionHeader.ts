@@ -1,18 +1,22 @@
-// Estilo de los accesos de la derecha del header (Calculadoras, Favoritos, Mi cuenta): UN solo lugar para que los
-// tres se vean igual. Si agregas otro acceso al header, usa claseAccionHeader() y claseCuadritoHeader().
-// Rediseño del 2026-12-04: el ícono (components/icons/IconosPico.tsx) va arriba dentro de un cuadrito de 38px
-// (`campo`, radio 12px) y el nombre debajo en 12px (desde 1024px; antes, solo para lectores de pantalla). Al pasar el
-// mouse, el cuadrito se pone amarillo claro y sube 2px. En su página (Calculadoras y Favoritos) el cuadrito queda
-// amarillo claro con un borde amarillo. El Carrito es el botón rojo de BotonCarrito y no usa estas clases.
+// Estilo de los accesos de la derecha del header (Pega tu lista, Calculadoras, Favoritos, Mi cuenta): UN solo lugar
+// para que se vean igual. Si agregas otro acceso al header, usa claseAccionHeader() y claseCuadritoHeader().
+// 2026-12-07: ícono de línea de 22px (components/icons/IconosCabecera.tsx) en un cuadrito de 40px, radio 12px, fondo
+// blanco al 8 % y borde interior blanco al 12 %; al pasar el mouse (y en su página), fondo `amarillo-obra` al 16 % y
+// borde `amarillo-obra` al 50 %, en .2s. El nombre va debajo en blanco, 12.5px, peso 600 (desde 1024px; antes, solo
+// para lectores de pantalla). El Carrito es el botón rojo de BotonCarrito y no usa estas clases.
 
 export function claseAccionHeader(): string {
-  return "group relative flex flex-col items-center gap-[3px] rounded-[12px] px-1 text-[12px] leading-none font-semibold text-pico-blanco cursor-pointer [--icono-linea:var(--color-pico-blanco)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-blanco lg:text-[12.5px]";
+  return "group relative flex flex-col items-center gap-[3px] rounded-[12px] px-1 text-[12.5px] leading-none font-semibold text-pico-blanco cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-blanco";
 }
 
-// 38px hasta 1024px y 40px desde ahí (cuadrito + nombre = 55.5px: cabe en el logo de 56px, el header no crece).
+/** Cuadrito + nombre = 55.5px: cabe en el alto del logo (56px), el header no crece. */
+export const CUADRITO_HEADER_BASE = "grid size-10 place-items-center rounded-[12px] ring-1 ring-inset transition-colors duration-200 [&>svg]:size-[22px]";
+const CUADRITO_REPOSO = "bg-pico-blanco/8 ring-pico-blanco/12";
+const CUADRITO_AMARILLO = "bg-amarillo-obra/16 ring-amarillo-obra/50";
+
 export function claseCuadritoHeader(activo = false): string {
-  return `grid size-[38px] place-items-center rounded-[12px] transition duration-200 group-hover:bg-pico-blanco/18 motion-safe:group-hover:-translate-y-0.5 lg:size-10 lg:[&>svg]:size-[26px] ${
-    activo ? "bg-amarillo-obra/18 ring-1 ring-amarillo-obra" : "bg-pico-blanco/10"
+  return `${CUADRITO_HEADER_BASE} ${
+    activo ? CUADRITO_AMARILLO : `${CUADRITO_REPOSO} group-hover:bg-amarillo-obra/16 group-hover:ring-amarillo-obra/50`
   }`;
 }
 

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { IconoFavorito } from "@/components/icons/IconosPico";
+import { IconoFavoritoLinea } from "@/components/icons/IconosCabecera";
 import { claseAccionHeader, claseCuadritoHeader, estaEn } from "@/components/layout/accionHeader";
 import { plexMono } from "@/components/tarjetas-categoria/fuentes";
 import { useFavoritos } from "./almacenFavoritos";
@@ -22,7 +22,7 @@ export default function EnlaceFavoritos({ className = "" }: { className?: string
       className={`${claseAccionHeader()} ${className}`}
     >
       <span className={claseCuadritoHeader(activo)}>
-        <IconoFavorito className="size-6" />
+        <IconoFavoritoLinea />
       </span>
       {cantidad > 0 && (
         <span

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { IconoCarritoBlanco } from "@/components/icons/IconosPico";
+import { IconoCarritoLinea } from "@/components/icons/IconosCabecera";
 import { plexMono } from "@/components/tarjetas-categoria/fuentes";
 import Precio from "@/components/ui/Precio";
 import BotonCarritoFlotante from "@/components/carrito/BotonCarritoFlotante";
@@ -35,7 +35,7 @@ export default function BotonCarrito() {
         aria-label={`Abrir carrito (${cantidadTotal} ${cantidadTotal === 1 ? "producto" : "productos"})`}
       >
         <span className="relative grid place-items-center md:size-[34px] md:rounded-[10px] md:bg-pico-blanco/15" data-destino-carrito>
-          <IconoCarritoBlanco className="size-5 md:size-[22px]" />
+          <IconoCarritoLinea className="size-5 md:size-[22px]" />
           {cantidadTotal > 0 && (
             // key: cada vez que cambia la cantidad, la burbuja vuelve a montarse y "late". Amarilla con número azul.
             <span

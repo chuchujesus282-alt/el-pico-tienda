@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { Check, ChevronDown, MapPinPlus, X } from "lucide-react";
 import IconoUbicacion from "@/components/icons/pico/IconoUbicacion";
+import { IconoEntregaLinea } from "@/components/icons/IconosCabecera";
 import { IconoEntrega } from "@/components/icons/IconosPico";
 import { plexMono } from "@/components/tarjetas-categoria/fuentes";
 import Boton from "@/components/ui/Boton";
@@ -103,8 +104,9 @@ export default function SelectorDireccion({
         // 1280px, "ENTREGAR EN" en mono y la dirección con una flechita roja. Sin el punto rojo de antes.
         className={`group/dir flex h-[46px] shrink-0 cursor-pointer items-center gap-2.5 rounded-[14px] border-[1.5px] border-pico-blanco/18 bg-pico-blanco/6 p-1.5 [--icono-linea:var(--color-pico-blanco)] transition duration-200 hover:border-pico-blanco/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-blanco xl:pr-3.5 ${className}`}
       >
-        <span className="grid size-[34px] shrink-0 place-items-center rounded-[10px] bg-amarillo-obra/18">
-          <IconoEntrega className="size-[22px]" />
+        {/* Ícono de línea de la cabecera (2026-12-07), en el mismo cuadrito que los accesos de la derecha. */}
+        <span className="grid size-[34px] shrink-0 place-items-center rounded-[10px] bg-pico-blanco/8 ring-1 ring-pico-blanco/12 ring-inset transition-colors duration-200 group-hover/dir:bg-amarillo-obra/16 group-hover/dir:ring-amarillo-obra/50">
+          <IconoEntregaLinea className="size-[22px]" />
         </span>
         <span className="hidden min-w-0 flex-col items-start leading-none xl:flex" aria-hidden>
           <span className={`${plexMono.className} text-[9.5px] leading-none tracking-[0.14em] text-header-etiqueta`}>ENTREGAR EN</span>

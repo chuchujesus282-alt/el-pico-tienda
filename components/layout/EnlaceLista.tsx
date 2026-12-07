@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { IconoLista } from "@/components/icons/IconosPico";
+import { IconoListaLinea } from "@/components/icons/IconosCabecera";
 import { claseAccionHeader, claseCuadritoHeader, estaEn } from "./accionHeader";
 
 /** "Pega tu lista" del header (hoja con lápiz), al lado de Calculadoras: queda marcado mientras estás en /lista. */
@@ -11,7 +11,7 @@ export default function EnlaceLista() {
   return (
     <Link href="/lista" aria-current={activo ? "page" : undefined} className={claseAccionHeader()}>
       <span className={claseCuadritoHeader(activo)}>
-        <IconoLista className="size-6" />
+        <IconoListaLinea />
       </span>
       <span className="sr-only lg:not-sr-only">Pega tu lista</span>
     </Link>

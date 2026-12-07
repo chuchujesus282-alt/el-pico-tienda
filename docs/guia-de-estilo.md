@@ -41,7 +41,7 @@ Rebranding (logo nuevo): rojo del logo y azul marino de "CENTRO FERRETERO". Apli
 | `encabezado-descripcion` | #4b6a8c | Descripción de la franja clara de título de las páginas internas (`EncabezadoPagina`) |
 | `logo-divisas` | #1f8a4c | Verde del billete del logo de Divisas en finalizar pedido (`LogosPedido.tsx`); no usarlo en otra cosa |
 
-Íconos del header: duotono, en `components/icons/IconosPico.tsx` (línea `pico-azul` de 1.8 redondeada + un relleno de color).
+Íconos de la cabecera azul (desde el 2026-12-07): de línea, en `components/icons/IconosCabecera.tsx` (trazo blanco de 1.8 redondeado, sin rellenos, un solo detalle `amarillo-obra`; el carrito todo blanco), en cuadritos de 40px (`claseCuadritoHeader` de `accionHeader.ts`). En las páginas claras siguen los duotono de `components/icons/IconosPico.tsx` (línea `pico-azul` de 1.8 + un relleno de color).
 
 Sombras del afiche de categoría: `--shadow-afiche` (el bloque) y `--shadow-circulo` (el círculo blanco y sus cápsulas). Colores de cada afiche: `lib/afiches-categoria.ts`, siempre como `var(--color-…)`.
 

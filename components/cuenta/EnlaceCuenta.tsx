@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { IconoCasco } from "@/components/icons/IconosPico";
+import { IconoCascoLinea } from "@/components/icons/IconosCabecera";
 import { claseAccionHeader, claseCuadritoHeader } from "@/components/layout/accionHeader";
-import FotoCuenta, { usePrimerNombre } from "./FotoCuenta";
+import { usePrimerNombre } from "./FotoCuenta";
 
 /**
- * "Mi cuenta" del header (desde 768px; en el teléfono está en la barra inferior), en su cuadrito: sin sesión, el
- * cliente con casco (IconosPico) y lleva a `/iniciar-sesion`; con la sesión abierta, la foto y "Hola, María", y lleva
- * a `/mi-cuenta`.
+ * "Mi cuenta" del header (desde 768px; en el teléfono está en la barra inferior), en su cuadrito: sin sesión, la
+ * persona con casco (IconosCabecera) y lleva a `/iniciar-sesion`; con la sesión abierta, un círculo `amarillo-obra`
+ * con la inicial en `pico-azul-oscuro` y "Hola, María", y lleva a `/mi-cuenta`.
  */
 export default function EnlaceCuenta({ className = "" }: { className?: string }) {
   const nombre = usePrimerNombre();
@@ -19,7 +19,13 @@ export default function EnlaceCuenta({ className = "" }: { className?: string })
       className={`${claseAccionHeader()} ${className}`}
     >
       <span className={claseCuadritoHeader()}>
-        {nombre ? <FotoCuenta className="size-7" /> : <IconoCasco className="size-6" />}
+        {nombre ? (
+          <span aria-hidden className="grid size-[26px] place-items-center rounded-full bg-amarillo-obra text-[13px] leading-none font-bold text-pico-azul-oscuro">
+            {nombre.charAt(0).toUpperCase()}
+          </span>
+        ) : (
+          <IconoCascoLinea />
+        )}
       </span>
       <span className="sr-only lg:not-sr-only">{nombre ? `Hola, ${nombre}` : "Mi cuenta"}</span>
     </Link>
