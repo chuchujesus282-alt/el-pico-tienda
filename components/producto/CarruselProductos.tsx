@@ -17,14 +17,16 @@ type Props = {
   /**
    * Cómo se ve en el teléfono (bajo 768px; desde 768px siempre es el carrusel). "carrusel" (por defecto): la fila que
    * se desliza. "fila3": solo los 3 primeros, en una fila de 3 tarjetas mini (inicio, "Te puede interesar").
-   * "grilla2": grilla de 2 columnas con los 6 primeros (inicio: recomendados y departamentos).
+   * "grilla2": grilla de 2 columnas con los 6 primeros (inicio: recomendados). "fila" (2026-12-07, departamentos del
    */
-  movil?: "carrusel" | "fila3" | "grilla2";
+  movil?: "carrusel" | "fila3" | "grilla2" | "fila";
   className?: string;
 };
 
 /** Productos que se ven en el teléfono en "grilla2" (3 filas de 2). */
 const EN_GRILLA_MOVIL = 6;
+/** Productos de la fila deslizable del teléfono ("fila"). */
+const EN_FILA_MOVIL = 8;
 
 const claseFlecha =
   "hidden size-9 items-center justify-center rounded-chip border border-gris-borde bg-pico-blanco text-pico-azul shadow-tarjeta transition duration-200 hover:bg-pico-azul hover:text-pico-blanco motion-safe:hover:scale-110 motion-safe:active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul md:flex";
@@ -63,7 +65,17 @@ export default function CarruselProductos({ titulo, etiqueta, productos, href, m
           overflow-y-hidden: sin él la fila también se desplaza en vertical y en el iPhone el dedo la arrastraba
           arriba y abajo; así solo va de lado y el gesto vertical mueve la página. */}
       {/* Teléfono, inicio compacto: fila de 3 mini o grilla de 2 (el carrusel de abajo es solo desde 768px). */}
-      {movil !== "carrusel" && (
+      {movil === "fila" && (
+        // Teléfono: fila deslizable de tarjetas de 150px que se detiene en cada una (scroll-snap). pb-3: lugar para la sombra.
+        <ul className="sin-scrollbar -mx-[var(--margen-pagina)] flex snap-x snap-mandatory scroll-px-[var(--margen-pagina)] gap-2.5 overflow-x-auto overflow-y-hidden px-[var(--margen-pagina)] pt-1 pb-3 md:hidden">
+          {productos.slice(0, EN_FILA_MOVIL).map((producto) => (
+            <li key={producto.id} className="w-[150px] shrink-0 snap-start">
+              <ProductCard producto={producto} className="h-full" />
+            </li>
+          ))}
+        </ul>
+      )}
+      {(movil === "fila3" || movil === "grilla2") && (
         <ul className={`grid md:hidden ${movil === "fila3" ? "grid-cols-3 gap-2" : "grid-cols-2 gap-3"}`}>
           {productos.slice(0, movil === "fila3" ? 3 : EN_GRILLA_MOVIL).map((producto) => (
             <li key={producto.id}>

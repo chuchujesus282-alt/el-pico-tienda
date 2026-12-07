@@ -2,6 +2,7 @@ import CarruselProductos from "@/components/producto/CarruselProductos";
 import TePuedeInteresar from "@/components/recomendaciones/TePuedeInteresar";
 import AvisoCatalogo from "@/components/inicio/AvisoCatalogo";
 import BloqueBanners from "@/components/inicio/BloqueBanners";
+import BotonPegaLista from "@/components/inicio/BotonPegaLista";
 import MarcasRepisa from "@/components/inicio/MarcasRepisa";
 import FranjaCalculadoras from "@/components/inicio/FranjaCalculadoras";
 import ProyectosInicio from "@/components/inicio/ProyectosInicio";
@@ -86,7 +87,8 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
   // medio), 05 Nuestros recomendados, los departamentos (06, 07…). Las garantías (GarantiasInicio) y la barra de tareas se quitaron el 2026-12-04. Las etiquetas se numeran solas.
   // Teléfono (bajo 768px), "inicio compacto" (rediseño, paso 9): todo va dentro de .inicio-compacto (globals.css:
   // márgenes de 12px, títulos de 17px, etiquetas de 9.5px), con 18px entre secciones; "Te puede interesar" en una fila
-  // de 3 tarjetas mini y recomendados/departamentos en grilla de 2. Así, en 390×844 se ve sin bajar hasta Proyectos.
+  // de 3 tarjetas mini, recomendados en grilla de 2 y departamentos en filas deslizables (2026-12-07), con el botón
+  // amarillo "Pega tu lista" bajo el carrusel.
   // Desde 768px, nada de esto cambia.
   return (
     <div className="inicio-compacto">
@@ -97,6 +99,9 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
           {/* La barra "¿Qué vas a hacer hoy?" (BarraTareas) se quitó del inicio (pedido de persona B, 2026-12-04). */}
           <BloqueBanners categorias={carrusel} />
         </div>
+
+        {/* Teléfono: "Pega tu lista y armamos tu pedido" (→ /lista), arriba de las secciones. */}
+        <BotonPegaLista />
 
         {todos.length === 0 ? (
           <AvisoCatalogo />
