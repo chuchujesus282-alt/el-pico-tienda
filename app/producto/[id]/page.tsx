@@ -110,10 +110,11 @@ export default async function PaginaProducto({ params, searchParams }: PageProps
       />
       <Contenedor className="py-6 md:py-8">
         <ProveedorMedida inicial={codigo}>
-          {/* Escritorio: la foto y la ficha técnica a la izquierda; la compra a la derecha, fija al bajar. Teléfono: foto
-              arriba, la compra debajo y la ficha al final. */}
-          <article className="grid items-start gap-6 lg:grid-cols-[1.08fr_1fr] lg:gap-x-10">
-            <div className="relative motion-safe:animate-aparecer lg:col-start-1 lg:row-start-1">
+          {/* Escritorio (2026-12-07): a la izquierda SOLO la foto (más baja que antes), fija al bajar; a la derecha el
+              título, el precio, la compra, la ficha técnica y "Cómo lo recibo". Antes la ficha iba bajo la foto y
+              quedaba muy abajo. Teléfono: foto, compra, "Cómo lo recibo" y la ficha al final (como antes). */}
+          <article className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-10">
+            <div className="relative motion-safe:animate-aparecer lg:sticky lg:top-[calc(var(--alto-header)+1.25rem)]">
               <GaleriaZoom
                 src={producto.imagen}
                 alt={titulo}
@@ -137,7 +138,7 @@ export default async function PaginaProducto({ params, searchParams }: PageProps
               />
             </div>
 
-            <div className="flex flex-col motion-safe:animate-aparecer motion-safe:[animation-delay:60ms] lg:sticky lg:top-[calc(var(--alto-header)+1.25rem)] lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <div className="flex flex-col motion-safe:animate-aparecer motion-safe:[animation-delay:60ms]">
               <h1 className="text-[26px] leading-[1.08] font-bold tracking-[-0.01em] text-pico-azul md:text-[34px]">{titulo}</h1>
               {detalle && <p className="mt-2 text-lg leading-snug text-gris-texto">{detalle}</p>}
               <div className="mt-3 flex flex-col gap-2">
@@ -155,17 +156,19 @@ export default async function PaginaProducto({ params, searchParams }: PageProps
                 </>
               )}
 
-              <ComoLoRecibo codigo={codigo} datos={datos} direccion={direccionCorta()} />
-              <p className="mt-3 text-center text-[12.5px] text-gris-azulado">
-                No cobramos en la web ·{" "}
-                <Link href="/como-comprar" className="border-b border-campo-borde font-semibold text-pico-azul hover:border-pico-azul">
-                  ¿Cómo se compra?
-                </Link>
-              </p>
-            </div>
-
-            <div className="lg:col-start-1 lg:row-start-2">
-              <FichaTecnica codigo={codigo} datos={datos} marca={producto.marca} tipo={producto.subcategoria} />
+              {/* Desde 1024px la ficha va justo después de la compra (order); en el teléfono, al final. */}
+              <div className="lg:order-2">
+                <ComoLoRecibo codigo={codigo} datos={datos} direccion={direccionCorta()} />
+                <p className="mt-3 text-center text-[12.5px] text-gris-azulado">
+                  No cobramos en la web ·{" "}
+                  <Link href="/como-comprar" className="border-b border-campo-borde font-semibold text-pico-azul hover:border-pico-azul">
+                    ¿Cómo se compra?
+                  </Link>
+                </p>
+              </div>
+              <div className="lg:order-1">
+                <FichaTecnica codigo={codigo} datos={datos} marca={producto.marca} tipo={producto.subcategoria} />
+              </div>
             </div>
           </article>
         </ProveedorMedida>
