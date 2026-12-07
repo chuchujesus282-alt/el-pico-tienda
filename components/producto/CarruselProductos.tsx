@@ -18,6 +18,7 @@ type Props = {
    * Cómo se ve en el teléfono (bajo 768px; desde 768px siempre es el carrusel). "carrusel" (por defecto): la fila que
    * se desliza. "fila3": solo los 3 primeros, en una fila de 3 tarjetas mini (inicio, "Te puede interesar").
    * "grilla2": grilla de 2 columnas con los 6 primeros (inicio: recomendados). "fila" (2026-12-07, departamentos del
+   * inicio): fila que se desliza con scroll-snap, tarjetas de 150px y como mucho 8 productos ("Ver todo" en el título).
    */
   movil?: "carrusel" | "fila3" | "grilla2" | "fila";
   className?: string;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { ArrowUp, Hand, Minus, Plus } from "lucide-react";
+import { ArrowUp, Hand, Info, Minus, Plus } from "lucide-react";
 import { Montanas } from "@/components/layout/Logo";
 import { plexMono } from "@/components/tarjetas-categoria/fuentes";
 import { TIENDA, partesDireccion } from "@/lib/tienda";
@@ -45,6 +45,7 @@ const claseZoom =
 export default function MapaTienda({ className = "" }: { className?: string }) {
   const [nivel, setNivel] = useState(NIVEL_INICIAL);
   const [abierto, setAbierto] = useState(false);
+  const [creditos, setCreditos] = useState(false);
   const cerrar = useCallback(() => setAbierto(false), []);
 
   return (
@@ -56,7 +57,9 @@ export default function MapaTienda({ className = "" }: { className?: string }) {
         src={urlMapa(NIVELES[nivel].ancho)}
         title={`Mapa: ${TIENDA.nombre}, ${TIENDA.direccion.join(", ")}`}
         loading="lazy"
-        className={`pointer-events-none absolute inset-0 h-full w-full border-0 ${styles.mapa}`}
+        // Teléfono: 7rem más alto que la caja, repartidos arriba y abajo (el centro del mapa sigue bajo nuestro pin): la
+        // atribución del mapa, que en pantallas angostas ocupa dos líneas, queda fuera (va en la "i", abajo).
+        className={`pointer-events-none absolute inset-x-0 top-0 h-full w-full border-0 max-md:-top-14 max-md:h-[calc(100%+7rem)] ${styles.mapa}`}
       />
 
       {/* Todo el mapa es un botón: abre el selector de apps. */}
@@ -93,7 +96,8 @@ export default function MapaTienda({ className = "" }: { className?: string }) {
       <span className={`${styles.escuadra} ${styles.escuadraArriba}`} aria-hidden />
       <span className={`${styles.escuadra} ${styles.escuadraAbajo}`} aria-hidden />
       {/* Arriba a la izquierda, dentro de la escuadra (el zoom está a la derecha). */}
-      <span className={`${clasePastilla} top-6 left-6 max-w-[calc(100%-6.5rem)]`} aria-hidden>
+      {/* En el teléfono no sale: tapaba el mapa, y la dirección ya está escrita debajo. */}
+      <span className={`${clasePastilla} top-6 left-6 max-w-[calc(100%-6.5rem)] max-md:hidden`} aria-hidden>
         <span className="block">
           <span className="text-amarillo-obra">{KM}</span> · {VIA}
         </span>
@@ -128,6 +132,29 @@ export default function MapaTienda({ className = "" }: { className?: string }) {
         >
           <Minus className="size-4" />
         </button>
+      </div>
+
+      {/* Teléfono: los créditos del mapa (OpenStreetMap) en una "i" pequeña, frente al norte. */}
+      <div className="absolute right-3.5 bottom-16 z-20 flex flex-row-reverse items-center gap-1.5 md:hidden">
+        <button
+          type="button"
+          onClick={() => setCreditos((c) => !c)}
+          aria-expanded={creditos}
+          aria-label="Créditos del mapa"
+          className="area-tactil grid size-7 cursor-pointer place-items-center rounded-full bg-pico-azul-oscuro/80 text-pico-blanco focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul"
+        >
+          <Info className="size-4" aria-hidden />
+        </button>
+        {creditos && (
+          <a
+            href="https://www.openstreetmap.org/copyright"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-chip bg-pico-blanco/95 px-2.5 py-1 text-[11px] text-pico-azul shadow-tarjeta underline-offset-2 hover:underline"
+          >
+            © Colaboradores de OpenStreetMap
+          </a>
+        )}
       </div>
 
       <SelectorMapas abierto={abierto} cerrar={cerrar} />

@@ -346,8 +346,14 @@
   body:not(:has(.barra-inferior-movil, [data-barra-compra])) {
     padding-bottom: 0;
   }
-  /* Barra superior azul (BarraSuperiorMovil): si la página dibujó la suya, la del layout no sale. */
-  body:has([data-barra-superior="propia"]) [data-barra-superior="defecto"] {
+  /* Velocidad (2026-12-07): en el teléfono el contenido de la página no entra con el fundido "aparecer" (arranca
+     transparente y atrasaba el primer pintado grande, el LCP). Se pinta en cuanto llega. */
+  main [class*="animate-aparecer"] {
+    animation: none;
+  }
+  /* Barra superior azul (BarraSuperiorMovil): si la página dibujó la suya, la del layout no se ve (pero su espacio
+     de 56px se queda: así la página no salta cuando llega la propia). */
+  body:has([data-barra-superior="propia"]) [data-barra-superior="defecto"] [data-barra-fija] {
     display: none;
   }
 }

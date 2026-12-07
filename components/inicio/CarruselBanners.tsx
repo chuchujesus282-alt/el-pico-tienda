@@ -35,6 +35,11 @@ const MARCAS_CINTA = {
   backgroundRepeat: "no-repeat",
 };
 
+/** El conjunto de diapositivas dibujadas, con estas también (el mismo objeto si ya estaban: no vuelve a dibujar). */
+function sumar(montadas: ReadonlySet<number>, ...cuales: number[]): ReadonlySet<number> {
+  return cuales.every((c) => montadas.has(c)) ? montadas : new Set([...montadas, ...cuales]);
+}
+
 /**
  * Carrusel del banner principal. Pasa solo, salvo que el usuario lo pause, lo navegue a mano
  * o prefiera movimiento reducido; también se detiene mientras el mouse o el foco están encima.
@@ -61,10 +66,35 @@ export default function CarruselBanners({ diapositivas, etiquetas, nombres = eti
   // Corre solo si nadie lo detuvo y el mouse o el foco no están encima.
   const corriendo = !encima && !detenido && total > 1;
 
-  // Diapositiva nueva: el reloj vuelve a cero.
+  // Diapositivas que ya se dibujaron (2026-12-07): al abrir, SOLO la primera. Estaban todas apiladas en el mismo lugar,
+  // así que `loading="lazy"` no frenaba nada y el teléfono bajaba las fotos de las 6 (~1 MB) antes de mostrar la página.
+  // Ahora la siguiente se prepara cuando la página terminó de cargar y cada vez que se avanza; una vez dibujada, se
+  // queda. Se ve igual: la que entra ya está lista.
+  const [montadas, setMontadas] = useState<ReadonlySet<number>>(() => new Set([0]));
+
+  // Diapositiva nueva: el reloj vuelve a cero y se prepara la que sigue (en un cuadro aparte, no en el cuerpo del efecto).
   useEffect(() => {
     transcurrido.current = 0;
-  }, [indice]);
+    if (indice === 0) return; // la segunda la prepara el efecto de abajo, al terminar de cargar la página
+    const cuadro = requestAnimationFrame(() => setMontadas((m) => sumar(m, indice, (indice + 1) % total)));
+    return () => cancelAnimationFrame(cuadro);
+  }, [indice, total]);
+
+  useEffect(() => {
+    if (total < 2) return;
+    const preparar = () => window.setTimeout(() => setMontadas((m) => sumar(m, 1)), 1200);
+    if (document.readyState === "complete") {
+      const t = preparar();
+      return () => clearTimeout(t);
+    }
+    let t = 0;
+    const alCargar = () => (t = preparar());
+    window.addEventListener("load", alCargar, { once: true });
+    return () => {
+      window.removeEventListener("load", alCargar);
+      clearTimeout(t);
+    };
+  }, [total]);
 
   // EL reloj del carrusel: cuenta el tiempo de la diapositiva, llena la barra con ese mismo valor y, al llegar a
   // INTERVALO_MS, pasa a la siguiente. Al pausar se detiene y guarda lo que llevaba. Con movimiento reducido no corre
@@ -126,7 +156,7 @@ export default function CarruselBanners({ diapositivas, etiquetas, nombres = eti
             }`}
             inert={i !== indice}
           >
-            {diapositiva}
+            {montadas.has(i) || i === indice ? diapositiva : null}
           </div>
         ))}
       </div>

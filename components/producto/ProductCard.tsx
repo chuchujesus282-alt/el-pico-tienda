@@ -57,7 +57,8 @@ export default function ProductCard({ producto, prioritario = false, mini = fals
           categoria={producto.categoriaSlug}
           subcategoria={producto.subcategoria}
           prioritario={prioritario}
-          sizes={mini ? "33vw" : "(min-width: 1536px) 240px, (min-width: 1024px) 20vw, (min-width: 768px) 30vw, 45vw"}
+          // Teléfono: 128px → el navegador pide como mucho la de 384px (pantallas 3×), nunca más de 400 (2026-12-07).
+          sizes={mini ? "(max-width: 767px) 128px, 33vw" : "(min-width: 1536px) 240px, (min-width: 1024px) 20vw, (min-width: 768px) 30vw, 128px"}
           className={`bg-none! ${mini ? "aspect-auto! h-[78px]" : "max-sm:aspect-auto max-sm:h-[108px]"}`}
         />
         <span

@@ -12,8 +12,10 @@ import { RUTAS_CON_HEADER_MOVIL, RUTAS_PANTALLA_COMPLETA } from "./pantallaCompl
 // Desde 768px no existe. Dos formas de usarla:
 // - Propia: la página la dibuja con su texto (`<BarraSuperiorMovil texto href />`: producto, categoría y toda página con
 //   EncabezadoPagina + `ruta`).
-// - Por defecto: la monta el layout (`<BarraSuperiorPorRuta />`) con el texto según la dirección. Se oculta sola si la
-//   página dibujó la suya (CSS en globals.css: `body:has([data-barra-superior="propia"])`).
+// - Por defecto: la monta el layout (`<BarraSuperiorPorRuta />`) con el texto según la dirección, y reserva los 56px.
+//   Si la página dibujó la suya, la del layout no se ve (CSS en globals.css: `body:has([data-barra-superior="propia"])`)
+//   pero su espacio se queda. Por eso una barra propia solo va en páginas donde el layout pone la suya (no en `/`,
+//   `/buscar` ni en las de pantalla completa).
 
 const claseBoton =
   "relative grid size-11 shrink-0 place-items-center rounded-[12px] bg-pico-blanco/8 text-pico-blanco ring-1 ring-pico-blanco/12 ring-inset transition-colors duration-200 active:bg-amarillo-obra/16 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-blanco";
@@ -44,9 +46,10 @@ type Props = {
 export default function BarraSuperiorMovil({ texto, href, tipo = "propia" }: Props) {
   return (
     <div data-barra-superior={tipo} className="md:hidden print:hidden">
-      {/* Reserva su alto: la barra es fija y no debe tapar el comienzo de la página. */}
-      <div className="h-14" aria-hidden />
-      <div className="fixed inset-x-0 top-0 z-40 flex h-14 items-center gap-2 bg-pico-azul pr-2 pl-1 shadow-[0_8px_20px_-14px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_80%,transparent)]">
+      {/* El alto lo reserva SIEMPRE la del layout (la "defecto"), aunque se vea la propia encima: si la propia reservara
+          el suyo, la página saltaría 56px al llegar (mientras carga solo está la del layout). */}
+      {tipo === "defecto" && <div className="h-14" aria-hidden />}
+      <div data-barra-fija className="fixed inset-x-0 top-0 z-40 flex h-14 items-center gap-2 bg-pico-azul pr-2 pl-1 shadow-[0_8px_20px_-14px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_80%,transparent)]">
         <Link
           href={href}
           className="flex h-11 min-w-0 flex-1 items-center gap-1 rounded-[12px] pr-2 text-[17px] font-semibold text-pico-blanco focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-blanco"
