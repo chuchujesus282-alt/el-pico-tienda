@@ -57,7 +57,7 @@ export function FichaTecnica({ codigo, datos, marca, tipo }: ConDatos & { marca:
     { etiqueta: "Código El Pico", valor: id },
   ].filter((f) => f.valor);
   return (
-    <section aria-labelledby="titulo-ficha" className="mt-5 rounded-[22px] border border-gris-borde/70 bg-pico-blanco px-5 py-5 md:px-[22px]">
+    <section aria-labelledby="titulo-ficha" className="mt-5 rounded-[20px] bg-pico-blanco px-5 py-5 sombra-flota md:px-[22px] lg:flex-1">
       <h2 id="titulo-ficha" className="mb-3.5 flex items-center gap-2.5 text-base font-bold text-pico-azul">
         <span className="grid size-5 place-items-center" aria-hidden>
           <svg viewBox="0 0 24 24" className="size-5">

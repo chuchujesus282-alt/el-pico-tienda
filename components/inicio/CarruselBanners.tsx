@@ -205,7 +205,7 @@ export default function CarruselBanners({ diapositivas, etiquetas, nombres = eti
                     onClick={() => ir(i)}
                     aria-label={`Ir al banner ${i + 1}`}
                     aria-current={activa ? "true" : undefined}
-                    className={`pointer-events-auto absolute bottom-0 flex h-[22px] items-center truncate text-[11px] leading-none tracking-[.12em] uppercase transition-colors ${
+                    className={`pointer-events-auto absolute bottom-0 flex h-[22px] items-center truncate text-[11px] leading-none tracking-[.12em] uppercase max-[1439px]:tracking-[.06em] transition-colors ${
                       activa ? "text-pico-blanco" : "text-pico-blanco/60 hover:text-pico-blanco"
                     } ${claseFoco}`}
                     style={{ left: `${posicion(i)}%`, maxWidth: `${96 / total}%` }}

@@ -22,7 +22,7 @@ type Props = {
 export default function Opcion({ tipo, nombre, valor, marcada, alCambiar, icono, titulo, detalle, className = "" }: Props) {
   return (
     <label
-      className={`group relative flex h-full min-h-[70px] cursor-pointer items-center gap-3 rounded-2xl border-[1.5px] bg-pico-blanco px-3.5 py-3 transition duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-pico-azul/60 motion-safe:hover:-translate-y-px ${
+      className={`group relative flex h-full min-h-[70px] cursor-pointer items-center gap-3 rounded-[20px] border-[1.5px] bg-pico-blanco px-3.5 py-3 transition duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-pico-azul/60 motion-safe:hover:-translate-y-px ${
         marcada
           ? "border-pico-azul shadow-[0_0_0_3px_var(--color-pico-azul-claro),0_12px_22px_-16px_color-mix(in_srgb,var(--color-pico-azul)_60%,transparent)]"
           : "border-gris-borde hover:border-campo-borde"

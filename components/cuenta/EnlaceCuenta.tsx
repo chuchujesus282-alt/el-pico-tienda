@@ -96,7 +96,7 @@ export function EnlaceCuentaMovil() {
               role="menu"
               aria-label="Mi cuenta"
               style={{ top: arriba }}
-              className="absolute inset-x-3 rounded-[22px] bg-pico-blanco px-5 pt-4 pb-1.5 shadow-[0_24px_48px_-20px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_70%,transparent)] motion-safe:animate-aparecer"
+              className="absolute inset-x-3 rounded-[20px] bg-pico-blanco px-5 pt-4 pb-1.5 shadow-[0_24px_48px_-20px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_70%,transparent)] motion-safe:animate-aparecer"
             >
               <p className="pb-1 text-xl font-semibold text-texto">Hola, {nombre}</p>
               <Link role="menuitem" href="/mi-cuenta/pedidos" className={claseFila} onClick={() => setAbierto(false)}>

@@ -50,7 +50,7 @@ export default function GarantiasInicio() {
     <section aria-label="Por qué comprar en El Pico">
       <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {GARANTIAS.map(({ titulo, texto, Icono, tinte }) => (
-          <li key={titulo} className="flex flex-col gap-3 rounded-[18px] bg-pico-blanco p-4 sombra-flota sm:flex-row sm:items-start sm:p-5">
+          <li key={titulo} className="flex flex-col gap-3 rounded-[20px] bg-pico-blanco p-4 sombra-flota sm:flex-row sm:items-start sm:p-5">
             <span className={`flex size-11 shrink-0 items-center justify-center rounded-[12px] ${tinte}`}>
               <Icono className="size-[22px]" aria-hidden />
             </span>

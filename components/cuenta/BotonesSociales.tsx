@@ -108,7 +108,7 @@ export default function BotonesSociales({ disabled, cascada, volverA }: Props) {
           // Mientras se revisa si ya hay sesión, quieto: así no se entra dos veces.
           disabled={disabled || ocupado || isPending}
           // Con el texto a la vista (2026-12-06; antes era solo el logo en un círculo).
-          className="flex h-12 min-w-64 cursor-pointer items-center justify-center gap-3 rounded-[14px] border-2 border-gris-borde bg-pico-blanco px-6 text-[15px] font-semibold text-pico-azul transition duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-pico-azul hover:shadow-tarjeta-hover motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex h-12 min-w-64 cursor-pointer items-center justify-center gap-3 rounded-[12px] border-2 border-gris-borde bg-pico-blanco px-6 text-[15px] font-semibold text-pico-azul transition duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-pico-azul hover:shadow-tarjeta-hover motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Image src="/google.svg" alt="" width={22} height={22} />
           Continuar con Google

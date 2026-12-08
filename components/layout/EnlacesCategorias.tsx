@@ -125,7 +125,9 @@ export default function EnlacesCategorias({ categorias }: { categorias: Categori
 
   return (
     <div ref={marco} className="relative" onPointerLeave={alSalir} onPointerEnter={alVolver}>
-      {/* Margen de la página menos el relleno del ítem: el contenido alinea con el logo y el Contenedor. */}
+      {/* Margen de la página menos el relleno del ítem (8px a los dos lados): el primer ícono alinea con el logo y el
+          último texto con el carrito. Desde 1280px van repartidas con el mismo espacio (justify-between); bajo 1440px,
+          un poco más compactas para que quepan las 10 (antes, a 1280px, la última se salía). */}
       <ul
         ref={lista}
         style={{ maskImage: mascara, WebkitMaskImage: mascara }}
@@ -146,7 +148,7 @@ export default function EnlacesCategorias({ categorias }: { categorias: Categori
                 onPointerEnter={(e) => alEntrar(e, categoria.slug)}
                 // Barra azul oscuro (2026-12-06): íconos de un solo estilo (cuadrito blanco translúcido, dibujo blanco,
                 // con --cat-fondo/--cat-linea); la actual en rojo. El menú desplegable conserva los colores.
-                className={`flex items-center gap-2 rounded-xl py-[7px] pr-[11px] pl-[7px] text-sm leading-6 font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-pico-blanco ${
+                className={`flex items-center gap-2 rounded-xl px-2 py-[7px] text-sm leading-6 font-semibold max-[1439px]:gap-1.5 max-[1439px]:px-[7px] max-[1439px]:text-[13px] whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-pico-blanco ${
                   activa
                     ? "bg-rojo-claro/12 text-rojo-claro [--cat-fondo:var(--color-pico-rojo)] [--cat-linea:var(--color-pico-blanco)]"
                     : `text-header-texto [--cat-fondo:color-mix(in_srgb,var(--color-pico-blanco)_10%,transparent)] [--cat-linea:var(--color-pico-blanco)] ${
@@ -154,7 +156,7 @@ export default function EnlacesCategorias({ categorias }: { categorias: Categori
                       }`
                 }`}
               >
-                <IconoCategoria slug={categoria.slug} />
+                <IconoCategoria slug={categoria.slug} className="size-6 max-[1439px]:size-5" />
                 {categoria.nombre}
                 {desplegada && <ChevronDown className="size-3 text-header-etiqueta" strokeWidth={3} aria-hidden />}
               </Link>
@@ -255,7 +257,7 @@ function MenuCategoria({
               </div>
             </>
           )}
-          <div className={`rounded-2xl bg-pico-azul p-4 text-pico-blanco ${conMarcas ? "mt-[18px]" : ""}`}>
+          <div className={`rounded-[20px] bg-pico-azul p-4 text-pico-blanco ${conMarcas ? "mt-[18px]" : ""}`}>
             <b className="block text-[15px] font-bold">¿No sabes cuál elegir?</b>
             <span className="mt-0.5 block text-[12.5px] text-pico-blanco/75">Escríbenos y te ayudamos a elegir.</span>
             <a

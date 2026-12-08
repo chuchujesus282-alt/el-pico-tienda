@@ -32,7 +32,7 @@ export default function BotonCarrito() {
         // cantidad y el total en $, en la fila compacta del header (abrir() lleva a /carrito,
         // como la pestaña de la barra inferior). Desde 768px (rediseño del 2026-12-04): el carrito en un cuadrito blanco
         // translúcido con la burbuja amarilla de la cantidad y, desde 1024px, "CARRITO" y el total real en $.
-        className="group flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[12px] bg-pico-rojo px-3 max-md:min-w-11 md:gap-2.5 text-pico-blanco shadow-[0_10px_20px_-10px_color-mix(in_srgb,var(--color-pico-rojo)_80%,transparent)] transition-colors duration-200 hover:bg-pico-rojo-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul md:h-[50px] md:w-auto md:rounded-[14px] md:py-2 md:pr-2 md:pl-2 lg:pr-3.5 lg:pl-2.5"
+        className="group flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[12px] bg-pico-rojo px-3 max-md:min-w-11 md:gap-2.5 text-pico-blanco shadow-[0_10px_20px_-10px_color-mix(in_srgb,var(--color-pico-rojo)_80%,transparent)] transition-colors duration-200 hover:bg-pico-rojo-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul md:h-[50px] md:w-auto md:rounded-[12px] md:py-2 md:pr-2 md:pl-2 lg:pr-3.5 lg:pl-2.5"
         aria-label={`Abrir carrito (${cantidadTotal} ${cantidadTotal === 1 ? "producto" : "productos"})`}
       >
         <span className="relative grid place-items-center md:size-[34px] md:rounded-[10px] md:bg-pico-blanco/15" data-destino-carrito>

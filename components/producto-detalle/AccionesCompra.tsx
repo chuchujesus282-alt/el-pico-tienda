@@ -52,7 +52,7 @@ export default function AccionesCompra({ producto }: { producto: Producto }) {
       type="button"
       onClick={alAgregar}
       aria-live="polite"
-      className={`inline-flex items-center justify-center gap-2.5 rounded-[14px] font-bold text-pico-blanco transition duration-200 motion-safe:active:scale-[0.98] ${focoVisible} ${clase} ${
+      className={`inline-flex items-center justify-center gap-2.5 rounded-[12px] font-bold text-pico-blanco transition duration-200 motion-safe:active:scale-[0.98] ${focoVisible} ${clase} ${
         agregado
           ? "bg-pico-azul motion-safe:animate-latido"
           : "bg-pico-rojo shadow-[0_14px_24px_-14px_color-mix(in_srgb,var(--color-pico-rojo)_90%,transparent)] hover:bg-pico-rojo-oscuro motion-safe:hover:-translate-y-0.5"
@@ -82,12 +82,12 @@ export default function AccionesCompra({ producto }: { producto: Producto }) {
     // En el teléfono la compra va SOLO en la barra fija de abajo (el portal se dibuja en el <body>, no aquí).
     <div className="mt-4 max-md:mt-0">
       <div className="flex gap-2.5 max-md:hidden">
-        <div className="flex shrink-0 items-center rounded-[14px] bg-pico-blanco shadow-[inset_0_0_0_1.5px_var(--color-campo-borde)]">
+        <div className="flex shrink-0 items-center rounded-[12px] bg-pico-blanco shadow-[inset_0_0_0_1.5px_var(--color-campo-borde)]">
           <button
             type="button"
             onClick={() => cambiar(cantidad - 1)}
             disabled={cantidad <= 1}
-            className={`grid h-14 w-11 place-items-center rounded-l-[14px] text-gris-azulado transition-colors hover:text-pico-azul disabled:cursor-not-allowed disabled:opacity-40 ${focoVisible}`}
+            className={`grid h-12 w-11 place-items-center rounded-l-[12px] text-gris-azulado transition-colors hover:text-pico-azul disabled:cursor-not-allowed disabled:opacity-40 ${focoVisible}`}
             aria-label="Quitar una unidad"
           >
             <Minus className="size-5" />
@@ -100,24 +100,24 @@ export default function AccionesCompra({ producto }: { producto: Producto }) {
             value={cantidad}
             onChange={(e) => cambiar(Number(e.target.value))}
             aria-label="Cantidad"
-            className="h-14 w-9 [appearance:textfield] bg-transparent text-center text-[17px] font-bold text-pico-azul tabular-nums focus-visible:outline-2 focus-visible:outline-pico-azul [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+            className="h-12 w-9 [appearance:textfield] bg-transparent text-center text-[17px] font-bold text-pico-azul tabular-nums focus-visible:outline-2 focus-visible:outline-pico-azul [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
           />
           <button
             type="button"
             onClick={() => cambiar(cantidad + 1)}
             disabled={cantidad >= CANTIDAD_MAXIMA}
-            className={`grid h-14 w-11 place-items-center rounded-r-[14px] text-gris-azulado transition-colors hover:text-pico-azul disabled:cursor-not-allowed disabled:opacity-40 ${focoVisible}`}
+            className={`grid h-12 w-11 place-items-center rounded-r-[12px] text-gris-azulado transition-colors hover:text-pico-azul disabled:cursor-not-allowed disabled:opacity-40 ${focoVisible}`}
             aria-label="Agregar una unidad"
           >
             <Plus className="size-5" />
           </button>
         </div>
-        {botonAgregar("h-14 min-w-0 flex-1 px-4 text-[16.5px]", true)}
+        {botonAgregar("h-12 min-w-0 flex-1 px-4 text-[16.5px]", true)}
       </div>
 
       <Link
         href={`/finalizar-pedido?producto=${encodeURIComponent(producto.id)}&cantidad=${cantidad}`}
-        className={`group mt-2.5 flex h-[50px] max-md:hidden items-center justify-center gap-1.5 rounded-[14px] bg-pico-azul text-[15px] font-semibold text-pico-blanco transition-colors hover:bg-pico-azul-oscuro ${focoVisible}`}
+        className={`group mt-2.5 flex h-[50px] max-md:hidden items-center justify-center gap-1.5 rounded-[12px] bg-pico-azul text-[15px] font-semibold text-pico-blanco transition-colors hover:bg-pico-azul-oscuro ${focoVisible}`}
       >
         Comprar ahora
         <ArrowRight className="size-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1" aria-hidden />
@@ -134,12 +134,12 @@ export default function AccionesCompra({ producto }: { producto: Producto }) {
             className="fixed inset-x-0 bottom-0 z-40 border-t border-gris-borde bg-pico-blanco/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-tarjeta-hover backdrop-blur md:hidden"
           >
             <div className="flex items-center gap-2">
-              <div className="flex shrink-0 items-center rounded-[14px] bg-campo">
+              <div className="flex shrink-0 items-center rounded-[12px] bg-campo">
                 <button
                   type="button"
                   onClick={() => cambiar(cantidad - 1)}
                   disabled={cantidad <= 1}
-                  className={`grid h-12 w-11 place-items-center rounded-l-[14px] text-gris-azulado disabled:opacity-40 ${focoVisible}`}
+                  className={`grid h-12 w-11 place-items-center rounded-l-[12px] text-gris-azulado disabled:opacity-40 ${focoVisible}`}
                   aria-label="Quitar una unidad"
                 >
                   <Minus className="size-5" />
@@ -151,7 +151,7 @@ export default function AccionesCompra({ producto }: { producto: Producto }) {
                   type="button"
                   onClick={() => cambiar(cantidad + 1)}
                   disabled={cantidad >= CANTIDAD_MAXIMA}
-                  className={`grid h-12 w-11 place-items-center rounded-r-[14px] text-gris-azulado disabled:opacity-40 ${focoVisible}`}
+                  className={`grid h-12 w-11 place-items-center rounded-r-[12px] text-gris-azulado disabled:opacity-40 ${focoVisible}`}
                   aria-label="Agregar una unidad"
                 >
                   <Plus className="size-5" />
@@ -163,7 +163,7 @@ export default function AccionesCompra({ producto }: { producto: Producto }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Preguntar por WhatsApp (se abre en una pestaña nueva)"
-                className={`grid size-12 shrink-0 place-items-center rounded-[14px] bg-tinte-verde ${focoVisible}`}
+                className={`grid size-12 shrink-0 place-items-center rounded-[12px] bg-tinte-verde ${focoVisible}`}
               >
                 <LogoWhatsApp className="size-7" />
               </a>

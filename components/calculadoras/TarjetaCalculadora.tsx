@@ -23,7 +23,7 @@ export default function TarjetaCalculadora({ calculadora, grupo, prioritaria = f
   return (
     <Link
       href={`/calculadoras/${calculadora.slug}`}
-      className={`group relative flex h-full flex-col overflow-hidden rounded-[18px] bg-pico-blanco sombra-flota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul ${styles.tarjeta}`}
+      className={`group relative flex h-full flex-col overflow-hidden rounded-[20px] bg-pico-blanco sombra-flota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul ${styles.tarjeta}`}
     >
       {/* Foto de los materiales de ese trabajo (public/calculadoras/); sin foto, fondo azul con el plano del ícono. */}
       <div className="relative h-[150px] overflow-hidden bg-gradient-to-br from-pico-azul to-pico-azul-oscuro">
@@ -54,7 +54,7 @@ export default function TarjetaCalculadora({ calculadora, grupo, prioritaria = f
 
       <div className="flex flex-1 flex-col p-3.5 sm:p-5">
         <h3 className="text-[15px] leading-tight font-bold text-pico-azul sm:text-[16.5px]">{calculadora.titulo}</h3>
-        <p className="mt-1.5 line-clamp-3 flex-1 text-[13px] leading-snug text-gris-texto sm:text-sm">{calculadora.descripcion}</p>
+        <p className="mt-1.5 flex-1 text-[13px] leading-snug text-gris-texto sm:text-sm">{calculadora.descripcion}</p>
         <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-pico-rojo">
           Calcular
           <ArrowRight className="size-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1" aria-hidden />

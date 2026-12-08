@@ -125,7 +125,7 @@ export default function BuscadorConSugerencias({ className = "", compacto = fals
         className={`group flex items-center transition-shadow duration-200 focus-within:ring-4 focus-within:ring-pico-blanco/25 ${
           compacto
             ? "h-9 rounded-chip bg-pico-blanco pr-1 pl-3 shadow-[0_8px_20px_-14px_color-mix(in_srgb,var(--color-pico-azul)_75%,transparent)]"
-            : "h-[46px] gap-2.5 rounded-[14px] bg-pico-blanco pr-1.5 pl-3.5"
+            : "h-[46px] gap-2.5 rounded-[12px] bg-pico-blanco pr-1.5 pl-3.5"
         }`}
       >
         <IconoLupa className={`shrink-0 ${compacto ? "mr-2 size-4" : "size-5"}`} />

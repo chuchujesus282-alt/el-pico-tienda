@@ -82,14 +82,14 @@ export default function ContenidoCarrito({ modo, alCerrar, claveCascada }: Props
           // la papelera en un cuadrito rojo suave arriba a la derecha.
           <li
             key={producto.id}
-            className="group/item relative flex gap-3 rounded-[18px] bg-pico-blanco p-3 shadow-[0_1px_2px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_5%,transparent)] transition duration-300 hover:shadow-flota-hover motion-safe:animate-aparecer"
+            className="group/item relative flex gap-3 rounded-[20px] bg-pico-blanco p-3 shadow-[0_1px_2px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_5%,transparent)] transition duration-300 hover:shadow-flota-hover motion-safe:animate-aparecer"
             style={{ animationDelay: `${150 + Math.min(i, 8) * 60}ms` }}
           >
             <ImagenProducto
               src={producto.imagen}
               alt={producto.nombre}
               sizes="74px"
-              className="size-[74px] shrink-0 rounded-[14px] bg-campo transition-transform duration-300 motion-safe:group-hover/item:scale-105"
+              className="size-[74px] shrink-0 rounded-[12px] bg-campo transition-transform duration-300 motion-safe:group-hover/item:scale-105"
             />
             <div className="flex min-w-0 flex-1 flex-col">
               <p className="line-clamp-2 pr-[26px] text-sm leading-tight font-semibold text-pico-azul">{tituloProducto(producto)}</p>
@@ -194,7 +194,7 @@ export default function ContenidoCarrito({ modo, alCerrar, claveCascada }: Props
         <Link
           href="/finalizar-pedido"
           onClick={alCerrar}
-          className={`mt-3.5 flex h-[52px] items-center justify-center gap-2 rounded-[14px] bg-pico-rojo text-base font-bold text-pico-blanco shadow-[0_14px_24px_-14px_color-mix(in_srgb,var(--color-pico-rojo)_90%,transparent)] transition duration-200 hover:bg-pico-rojo-oscuro motion-safe:hover:-translate-y-0.5 ${claseFoco}`}
+          className={`mt-3.5 flex h-[52px] items-center justify-center gap-2 rounded-[12px] bg-pico-rojo text-base font-bold text-pico-blanco shadow-[0_14px_24px_-14px_color-mix(in_srgb,var(--color-pico-rojo)_90%,transparent)] transition duration-200 hover:bg-pico-rojo-oscuro motion-safe:hover:-translate-y-0.5 ${claseFoco}`}
         >
           Finalizar compra →
         </Link>

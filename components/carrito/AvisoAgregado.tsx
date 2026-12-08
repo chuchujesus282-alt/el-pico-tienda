@@ -42,7 +42,7 @@ export default function AvisoAgregado({
       key={clave}
       role="status"
       aria-live="polite"
-      className="fixed inset-x-3 bottom-[calc(var(--relleno-inferior,0px)+0.5rem)] z-45 flex items-center gap-3 rounded-[16px] bg-pico-blanco p-2.5 pr-3 shadow-[0_18px_40px_-16px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_55%,transparent)] ring-1 ring-pico-azul/10 motion-safe:animate-aparecer md:inset-x-auto md:right-6 md:bottom-6 md:w-[22rem]"
+      className="fixed inset-x-3 bottom-[calc(var(--relleno-inferior,0px)+0.5rem)] z-45 flex items-center gap-3 rounded-[20px] bg-pico-blanco p-2.5 pr-3 shadow-[0_18px_40px_-16px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_55%,transparent)] ring-1 ring-pico-azul/10 motion-safe:animate-aparecer md:inset-x-auto md:right-6 md:bottom-6 md:w-[22rem]"
     >
       <span className="relative shrink-0">
         <ImagenProducto

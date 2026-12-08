@@ -25,7 +25,7 @@ export default function ListadoCalculadoras() {
       <div
         role="group"
         aria-label="Filtrar calculadoras por tipo de trabajo"
-        className="sin-scrollbar relative z-10 -mt-7 flex gap-1.5 overflow-x-auto rounded-[18px] bg-pico-blanco p-1.5 sombra-flota"
+        className="sin-scrollbar relative z-10 -mt-7 flex gap-1.5 overflow-x-auto rounded-[20px] bg-pico-blanco p-1.5 sombra-flota"
       >
         {pestanas.map((p) => {
           const activa = filtro === p.titulo;
@@ -50,7 +50,7 @@ export default function ListadoCalculadoras() {
         })}
       </div>
 
-      <ul className="mt-6 grid grid-cols-2 gap-3 md:mt-8 md:gap-5 lg:grid-cols-3" aria-live="polite">
+      <ul className="mt-6 grid grid-cols-2 gap-3 md:mt-8 md:gap-4 lg:grid-cols-3" aria-live="polite">
         {tarjetas.map(({ calculadora, grupo }, i) => (
           <li key={calculadora.slug}>
             <TarjetaCalculadora calculadora={calculadora} grupo={grupo} prioritaria={i < 2} />

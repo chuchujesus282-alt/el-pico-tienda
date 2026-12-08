@@ -50,7 +50,7 @@ export default function MiniCalculadoraBloques() {
     "mt-1 h-10 w-full rounded-boton sm:h-11 border border-gris-borde bg-pico-blanco px-3 text-base font-semibold text-texto tabular-nums outline-none focus:border-pico-azul focus:ring-4 focus:ring-pico-azul/15";
 
   return (
-    <div className="rounded-[18px] bg-pico-blanco p-3 text-texto sombra-flota sm:rounded-[20px] sm:p-5">
+    <div className="rounded-[20px] bg-pico-blanco p-3 text-texto sombra-flota sm:rounded-[20px] sm:p-5">
       <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
         <label htmlFor={`${id}-largo`} className="text-sm font-semibold text-pico-azul">
           Largo (m)

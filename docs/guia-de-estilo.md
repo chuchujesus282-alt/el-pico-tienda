@@ -81,7 +81,16 @@ Rediseño visual en pasos (persona B). Base creada en `app/globals.css`; las sec
 Clases de Tailwind: `bg-tinte-pinturas`, `bg-tinte-pinturas-fuerte`, `text-tinte-pinturas-texto`, etc.
 
 ## Tokens en Tailwind (app/globals.css, Tailwind v4)
-Ver `app/globals.css`: colores de arriba, radios (`tarjeta` 12px, `boton` 8px, `banner` 16px, `chip`), sombras (`tarjeta`, `tarjeta-hover`, `boton-hover`) y animaciones.
+Ver `app/globals.css`: colores de arriba, radios (`tarjeta` 20px, `boton` 12px, `banner` 16px, `chip`), sombras (`tarjeta` = `flota`, `tarjeta-hover` = `flota-hover`, `boton-hover`) y animaciones.
+
+## Simetría (2026-12-08)
+- **Un solo contenedor:** cabecera, barra de categorías, contenido y pie usan el mismo ancho (`max-w-pagina`) y margen (`px-pagina`). El logo, el primer ícono de la barra de categorías, los títulos y las tarjetas caen en la misma línea a la izquierda; el carrito, el último ítem de categorías y el borde de las tarjetas, a la derecha.
+- **Barra de categorías:** desde 1280px, repartidas con el mismo espacio (`justify-between`), relleno de 8px a los dos lados de cada ítem; bajo 1440px, compactas (13px, ícono de 20px) para que quepan las 10.
+- **Separaciones:** 16px entre tarjetas; 56px entre secciones (36px en el teléfono).
+- **Radios:** tarjetas 20px (`rounded-[20px]` o `rounded-tarjeta`), botones 12px (`rounded-[12px]` o `rounded-boton`). Sombra de tarjeta: `sombra-flota` (o `shadow-tarjeta`, que es la misma).
+- **Botones e inputs de una misma fila:** misma altura, 44–48px (`h-11`/`h-12`). Flechas de carrusel: 44px.
+- **Bloques de dos columnas** (calculadoras del inicio, ficha de producto, finalizar pedido, cada calculadora, Pega tu lista): las dos columnas empiezan y terminan a la misma altura. Si una columna es fija al bajar (resumen, panel), la TARJETA se estira (`items-stretch`) y su CONTENIDO va en un `div` interior con `sticky`.
+- **Encabezados de sección:** siempre `TituloSeccion`; "Ver todo" y las flechas a la derecha, centrados con el título.
 
 ## Animaciones (siempre con `motion-safe:`)
 - `animate-aparecer`: entrada (sube y se aclara). `animate-latido`: pequeño pulso (confirmaciones, contador del carrito). `animate-flotar`: vaivén lento de íconos decorativos de banners. `animate-sacudir`: sacudida de íconos al pasar el mouse (carrito, WhatsApp). `animate-destello`: brillo que recorre el filete rojo del footer. `animate-deriva`: vaivén muy lento (montañas de fondo del footer).

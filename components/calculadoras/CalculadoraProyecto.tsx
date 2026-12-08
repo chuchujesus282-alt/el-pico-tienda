@@ -161,11 +161,14 @@ function Proyecto({ calculadora, productos }: { calculadora: Calculadora; produc
           las medidas, el dibujo del muro (calculadoras de paredes) y el resumen (lista con cantidad y subtotal, total en
           $ y Bs, "Agregar todo al carrito" y "Enviar la lista por WhatsApp"). A la izquierda, las opciones, los extras,
           cómo medir y cómo calculamos. En el teléfono el resumen sigue en la barra de abajo y su hoja. */}
-      <div className="grid grid-cols-1 gap-6 pb-24 lg:grid-cols-[minmax(0,1fr)_430px] lg:items-start lg:pb-0 xl:gap-8">
+      <div className="grid grid-cols-1 gap-6 pb-24 lg:grid-cols-[minmax(0,1fr)_430px] lg:items-stretch lg:pb-0 xl:gap-8">
         <aside
           aria-label={`Calculadora: ${calculadora.titulo}`}
-          className={`${plexMono.variable} flex min-w-0 flex-col overflow-hidden rounded-[22px] bg-pico-blanco sombra-flota motion-safe:animate-aparecer lg:sticky lg:top-[calc(var(--alto-header)+1.5rem)] lg:order-last lg:max-h-[calc(100dvh-var(--alto-header)-3rem)] lg:overflow-y-auto print:static print:max-h-none print:overflow-visible`}
+          className={`${plexMono.variable} min-w-0 rounded-[20px] bg-pico-blanco sombra-flota motion-safe:animate-aparecer lg:order-last`}
         >
+          {/* Simetría (2026-12-08): la tarjeta se estira hasta el final de la columna de la izquierda (las dos terminan a
+              la misma altura) y su contenido sigue fijo al bajar. */}
+          <div className="flex flex-col overflow-hidden rounded-[20px] lg:sticky lg:top-[calc(var(--alto-header)+1.5rem)] lg:max-h-[calc(100dvh-var(--alto-header)-3rem)] lg:overflow-y-auto print:static print:max-h-none print:overflow-visible">
           {/* Foto de 120px con degradado y el nombre de la calculadora. */}
           <div className="relative h-[120px] shrink-0 bg-gradient-to-br from-pico-azul to-pico-azul-oscuro print:hidden">
             {calculadora.imagen && <Image src={calculadora.imagen} alt="" fill sizes="430px" className="object-cover" priority />}
@@ -199,13 +202,14 @@ function Proyecto({ calculadora, productos }: { calculadora: Calculadora; produc
                 largo={medidas.largo ?? 0}
                 alto={medidas.alto ?? 0}
                 tipo={opciones.tipo === "concreto" ? "concreto" : "arcilla"}
-                className="block w-full overflow-hidden rounded-[14px] print:hidden"
+                className="block w-full overflow-hidden rounded-[12px] print:hidden"
               />
             )}
           </div>
 
           {/* El resumen va en el panel desde 1024px; en el teléfono, en la barra de abajo y su hoja. */}
           <div className="hidden flex-col border-t border-gris-borde lg:flex print:flex">{resumen}</div>
+        </div>
         </aside>
 
         <div className="flex min-w-0 flex-col gap-5">
@@ -307,7 +311,7 @@ function Proyecto({ calculadora, productos }: { calculadora: Calculadora; produc
                   <button
                     type="button"
                     onClick={() => setHojaAbierta(true)}
-                    className="flex h-12 shrink-0 cursor-pointer items-center gap-1.5 rounded-[14px] bg-campo px-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul"
+                    className="flex h-12 shrink-0 cursor-pointer items-center gap-1.5 rounded-[12px] bg-campo px-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul"
                     aria-expanded={false}
                     aria-label={`Ver resumen: ${articulos} ${articulos === 1 ? "artículo" : "artículos"}`}
                   >
@@ -321,7 +325,7 @@ function Proyecto({ calculadora, productos }: { calculadora: Calculadora; produc
                     type="button"
                     onClick={agregarTodo}
                     disabled={paraCarrito.length === 0}
-                    className={`flex h-12 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-[14px] px-3 text-[15px] font-bold text-pico-blanco transition duration-200 disabled:cursor-not-allowed disabled:bg-gris-borde disabled:text-gris-texto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul ${
+                    className={`flex h-12 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-[12px] px-3 text-[15px] font-bold text-pico-blanco transition duration-200 disabled:cursor-not-allowed disabled:bg-gris-borde disabled:text-gris-texto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul ${
                       recienAgregado ? "bg-pico-azul" : "bg-pico-rojo"
                     }`}
                   >
@@ -339,7 +343,7 @@ function Proyecto({ calculadora, productos }: { calculadora: Calculadora; produc
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Enviar la lista por WhatsApp (se abre en una pestaña nueva)"
-                    className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-tinte-verde focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul"
+                    className="grid size-12 shrink-0 place-items-center rounded-[12px] bg-tinte-verde focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul"
                   >
                     <LogoWhatsApp className="size-7" />
                   </a>

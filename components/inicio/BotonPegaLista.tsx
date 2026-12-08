@@ -9,7 +9,7 @@ export default function BotonPegaLista() {
   return (
     <Link
       href="/lista"
-      className="flex min-h-[52px] items-center gap-2.5 rounded-[16px] bg-pico-rojo px-4 text-[15px] text-pico-blanco shadow-[0_12px_24px_-14px_color-mix(in_srgb,var(--color-pico-rojo-oscuro)_90%,transparent)] transition-colors active:bg-pico-rojo-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul md:hidden"
+      className="flex min-h-[52px] items-center gap-2.5 rounded-[12px] bg-pico-rojo px-4 text-[15px] text-pico-blanco shadow-[0_12px_24px_-14px_color-mix(in_srgb,var(--color-pico-rojo-oscuro)_90%,transparent)] transition-colors active:bg-pico-rojo-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul md:hidden"
     >
       <PencilLine className="size-[18px] shrink-0" aria-hidden />
       <span className="min-w-0 flex-1">

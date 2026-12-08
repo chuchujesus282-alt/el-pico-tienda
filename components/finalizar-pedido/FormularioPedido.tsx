@@ -72,7 +72,7 @@ function Pasos({ estados }: { estados: [boolean, boolean, boolean] }) {
   const actual = estados.findIndex((e) => !e);
   return (
     <ol
-      className="flex items-center gap-2.5 rounded-[14px] border border-campo-borde bg-pico-blanco px-3.5 py-2.5 whitespace-nowrap print:hidden"
+      className="flex items-center gap-2.5 rounded-[12px] border border-campo-borde bg-pico-blanco px-3.5 py-2.5 whitespace-nowrap print:hidden"
       aria-label="Avance del pedido"
     >
       {nombres.map((nombre, i) => {
@@ -107,7 +107,7 @@ function Pasos({ estados }: { estados: [boolean, boolean, boolean] }) {
 function Seccion({ numero, titulo, extra, children }: { numero: number; titulo: string; extra?: ReactNode; children: ReactNode }) {
   return (
     <fieldset
-      className="rounded-[22px] bg-pico-blanco px-4 pt-5 pb-5 sombra-flota motion-safe:animate-aparecer md:px-6 md:pb-6"
+      className="rounded-[20px] bg-pico-blanco px-4 pt-5 pb-5 sombra-flota motion-safe:animate-aparecer md:px-6 md:pb-6"
       style={{ animationDelay: `${numero * 80}ms` }}
     >
       <legend className="sr-only">{titulo}</legend>
@@ -129,7 +129,7 @@ function DatosTienda() {
   const jornada = ahora ? jornadaHoy(ahora) : null;
   const cambio = jornada ? jornada.cambio.charAt(0).toUpperCase() + jornada.cambio.slice(1) : null;
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-x-7 gap-y-3 rounded-[14px] border border-dashed border-campo-borde bg-campo px-4 py-3.5 motion-safe:animate-aparecer">
+    <div className="mt-3 flex flex-wrap items-center gap-x-7 gap-y-3 rounded-[12px] border border-dashed border-campo-borde bg-campo px-4 py-3.5 motion-safe:animate-aparecer">
       <div className="flex items-center gap-2.5">
         <IconoPin className="size-[18px] shrink-0" />
         <span>
@@ -215,7 +215,7 @@ export default function FormularioPedido({ itemsDirectos, volver }: Props) {
       <>
         {encabezado}
         <Contenedor className="py-6 md:py-10">
-          <div className="h-96 animate-pulse rounded-[22px] bg-gris-borde" aria-hidden />
+          <div className="h-96 animate-pulse rounded-[20px] bg-gris-borde" aria-hidden />
         </Contenedor>
       </>
     );
@@ -228,7 +228,7 @@ export default function FormularioPedido({ itemsDirectos, volver }: Props) {
         <Contenedor className="py-6 md:py-10">
           {/* Si se vació porque sus productos ya no están a la venta, el aviso lo dice (usePedidoEnCuenta). */}
           {aviso}
-          <div className="flex flex-col items-center gap-3 rounded-[22px] bg-pico-blanco sombra-flota px-6 py-14 text-center motion-safe:animate-aparecer">
+          <div className="flex flex-col items-center gap-3 rounded-[20px] bg-pico-blanco sombra-flota px-6 py-14 text-center motion-safe:animate-aparecer">
             <span className="flex size-20 items-center justify-center rounded-full bg-pico-azul-claro">
               <ShoppingCart className="size-10 text-pico-azul" strokeWidth={1.5} aria-hidden />
             </span>
@@ -278,7 +278,7 @@ export default function FormularioPedido({ itemsDirectos, volver }: Props) {
           registrarSenales(items.map((i) => ({ tipo: "whatsapp", id: i.producto.id })));
           alEnviar(e, datosPedido, urlWhatsApp);
         }}
-        className={`flex h-[54px] w-full items-center justify-center gap-2.5 rounded-[14px] bg-pico-rojo text-[15.5px] font-bold text-pico-blanco shadow-[0_14px_24px_-14px_color-mix(in_srgb,var(--color-pico-rojo)_90%,transparent)] transition duration-200 hover:bg-pico-rojo-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul motion-safe:animate-pop motion-safe:hover:-translate-y-0.5 ${clase}`}
+        className={`flex h-[54px] w-full items-center justify-center gap-2.5 rounded-[12px] bg-pico-rojo text-[15.5px] font-bold text-pico-blanco shadow-[0_14px_24px_-14px_color-mix(in_srgb,var(--color-pico-rojo)_90%,transparent)] transition duration-200 hover:bg-pico-rojo-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul motion-safe:animate-pop motion-safe:hover:-translate-y-0.5 ${clase}`}
       >
         <span className="grid size-6 place-items-center rounded-full bg-pico-blanco">
           <LogoWhatsApp className="size-[22px]" blanco />
@@ -290,7 +290,7 @@ export default function FormularioPedido({ itemsDirectos, volver }: Props) {
       <button
         type="button"
         disabled
-        className={`flex h-[54px] w-full cursor-not-allowed items-center justify-center gap-2 rounded-[14px] border-2 border-dashed border-pico-azul/25 bg-pico-azul-claro px-3 text-[15px] font-semibold text-pico-azul/80 ${clase}`}
+        className={`flex h-[54px] w-full cursor-not-allowed items-center justify-center gap-2 rounded-[12px] border-2 border-dashed border-pico-azul/25 bg-pico-azul-claro px-3 text-[15px] font-semibold text-pico-azul/80 ${clase}`}
       >
         <span key={faltantes[0]} className="motion-safe:animate-aparecer">
           {faltantes[0] ? faltantes[0].charAt(0).toUpperCase() + faltantes[0].slice(1) : "Enviar pedido por WhatsApp"}
@@ -303,12 +303,14 @@ export default function FormularioPedido({ itemsDirectos, volver }: Props) {
       {encabezado}
       {ventana}
       <Contenedor className="pt-5 pb-10">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
+        {/* Simetría (2026-12-08): "Volver" va encima de las dos columnas, así el formulario y el resumen empiezan a la
+            misma altura; el resumen se estira hasta el final del formulario (su contenido sigue fijo al bajar). */}
+        <Link href={volver.href} className="group mb-4 inline-flex w-fit items-center gap-1.5 text-[13px] font-semibold text-gris-azulado hover:text-pico-azul">
+          <ArrowLeft className="size-3.5 transition-transform motion-safe:group-hover:-translate-x-1" aria-hidden />
+          {volver.texto}
+        </Link>
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-stretch">
           <div className="flex min-w-0 flex-col gap-4">
-            <Link href={volver.href} className="group inline-flex w-fit items-center gap-1.5 text-[13px] font-semibold text-gris-azulado hover:text-pico-azul">
-              <ArrowLeft className="size-3.5 transition-transform motion-safe:group-hover:-translate-x-1" aria-hidden />
-              {volver.texto}
-            </Link>
 
             <Seccion numero={1} titulo="¿Cómo lo recibes?">
               <div className="grid gap-2.5 sm:auto-rows-fr sm:grid-cols-3">
@@ -330,7 +332,7 @@ export default function FormularioPedido({ itemsDirectos, volver }: Props) {
               {retiro === "pickup" && <DatosTienda />}
 
               {necesitaDireccion && (
-                <div className="mt-3 rounded-[14px] bg-campo p-3 motion-safe:animate-aparecer md:p-4">
+                <div className="mt-3 rounded-[12px] bg-campo p-3 motion-safe:animate-aparecer md:p-4">
                   <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-pico-azul">
                     <MapPin className="size-4" aria-hidden />
                     {direcciones.length > 0 ? "¿A cuál de tus direcciones?" : "¿A dónde te lo llevamos?"}
@@ -351,7 +353,7 @@ export default function FormularioPedido({ itemsDirectos, volver }: Props) {
                     {/* Otra dirección: lleva al mapa y, al guardarla, vuelve a este pedido. */}
                     <Link
                       href={enlaceAgregar}
-                      className="group flex min-h-[70px] items-center justify-center gap-2.5 rounded-2xl border-2 border-dashed border-pico-azul/25 bg-pico-blanco px-3 py-3 text-sm font-semibold text-pico-azul transition-colors hover:border-pico-rojo hover:text-pico-rojo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul"
+                      className="group flex min-h-[70px] items-center justify-center gap-2.5 rounded-[20px] border-2 border-dashed border-pico-azul/25 bg-pico-blanco px-3 py-3 text-sm font-semibold text-pico-azul transition-colors hover:border-pico-rojo hover:text-pico-rojo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul"
                     >
                       <MapPinPlus className="size-5 transition-transform duration-300 motion-safe:group-hover:scale-110" aria-hidden />
                       {direcciones.length > 0 ? "Agregar otra dirección" : "Agregar una dirección"}
@@ -402,7 +404,7 @@ export default function FormularioPedido({ itemsDirectos, volver }: Props) {
               </div>
 
               {pago === "combinado" && (
-                <div className="mt-3 rounded-[14px] bg-campo p-3 motion-safe:animate-aparecer md:p-4">
+                <div className="mt-3 rounded-[12px] bg-campo p-3 motion-safe:animate-aparecer md:p-4">
                   <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-pico-azul">
                     <Layers className="size-4" aria-hidden />
                     ¿Cuáles vas a combinar?
@@ -427,7 +429,7 @@ export default function FormularioPedido({ itemsDirectos, volver }: Props) {
 
               {/* Método en bolívares: el monto en Bs a la tasa BCV de hoy (referencial). */}
               {enBolivares && totalBs !== null && tasa && (
-                <div className="mt-3.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 rounded-[14px] bg-rojo-suave px-4 py-3 motion-safe:animate-aparecer">
+                <div className="mt-3.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 rounded-[12px] bg-rojo-suave px-4 py-3 motion-safe:animate-aparecer">
                   <span className="text-[13px] font-semibold text-tinte-construccion-texto">Pagarías en bolívares</span>
                   <b className="text-lg text-pico-azul tabular-nums">{formatearBs(totalBs)}</b>
                   <small className={`${plexMono.className} ml-auto text-[10.5px] max-md:text-[11px] text-tinte-construccion-texto`}>
@@ -441,9 +443,11 @@ export default function FormularioPedido({ itemsDirectos, volver }: Props) {
           {/* Resumen: fijo al bajar desde 1024px; en el teléfono, debajo de las secciones. */}
           <aside
             aria-label="Resumen del pedido"
-            className="overflow-hidden rounded-[22px] bg-pico-blanco shadow-[0_1px_2px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_6%,transparent),0_20px_40px_-26px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_45%,transparent)] motion-safe:animate-aparecer lg:sticky lg:top-[calc(var(--alto-header)+1.25rem)] lg:mt-8"
+            className="rounded-[20px] bg-[color-mix(in_srgb,var(--color-campo)_60%,var(--color-pico-blanco))] sombra-flota motion-safe:animate-aparecer max-lg:overflow-hidden"
             style={{ animationDelay: "240ms" }}
           >
+            {/* El fondo de la tarjeta es el mismo del pie del resumen: lo que se estira abajo se ve continuo. */}
+            <div className="overflow-hidden rounded-[20px] bg-pico-blanco lg:sticky lg:top-[calc(var(--alto-header)+1.25rem)]">
             <div className="flex items-center justify-between border-b border-gris-borde/70 px-5 py-4">
               <div>
                 <small className={`${plexMono.className} block text-[10px] max-md:text-[11px] tracking-[0.16em] text-gris-azulado`}>TU PEDIDO</small>
@@ -520,6 +524,7 @@ export default function FormularioPedido({ itemsDirectos, volver }: Props) {
                   Te confirmamos disponibilidad y forma de pago por WhatsApp antes de cobrar.
                 </p>
               </div>
+            </div>
             </div>
           </aside>
         </div>

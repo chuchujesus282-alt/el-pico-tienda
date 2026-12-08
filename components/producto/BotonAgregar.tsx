@@ -34,7 +34,7 @@ export default function BotonAgregar({ producto, mini = false }: { producto: Pro
       }}
       aria-label={agregado ? `${producto.nombre} agregado al carrito` : `Agregar ${producto.nombre} al carrito`}
       className={`group/agregar area-tactil relative z-10 flex shrink-0 cursor-pointer items-center justify-center text-pico-blanco transition duration-250 ease-(--curva-suave) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul motion-safe:active:scale-[0.94] ${
-        mini ? "size-7 rounded-[8px]" : "size-8 rounded-[10px] sm:size-[46px] sm:rounded-[14px]"
+        mini ? "size-7 rounded-[8px]" : "size-8 rounded-[10px] sm:size-[46px] sm:rounded-[12px]"
       } ${
         agregado
           ? "bg-pico-azul shadow-[0_10px_20px_-10px_color-mix(in_srgb,var(--color-pico-azul)_80%,transparent)]"

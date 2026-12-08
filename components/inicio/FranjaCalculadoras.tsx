@@ -50,10 +50,21 @@ export default function FranjaCalculadoras({ etiqueta }: { etiqueta?: EtiquetaSe
 
   return (
     <section aria-labelledby="franja-calculadoras" className={`${CUADRICULA_AZUL} py-6 text-pico-blanco sm:py-10 md:py-14`}>
-      <Contenedor className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-12">
-        <div className="min-w-0">
-          {etiqueta && <EtiquetaPanel numero={etiqueta.numero} texto={etiqueta.texto.toUpperCase()} />}
-          <h2 id="franja-calculadoras" className="mt-3 text-[24px] leading-[1.08] font-bold sm:mt-4 sm:text-[38px] lg:text-[46px]">
+      {/* Computadora (2026-12-08, simetría): la etiqueta arriba a todo el ancho; debajo, en la MISMA fila de la grilla,
+          el título con la mini calculadora (izquierda) y las seis tarjetas (derecha): el título empieza a la altura de la
+          primera fila de tarjetas y la mini calculadora termina a la altura del final de la segunda (las tarjetas se
+          estiran 4:3 al alto de la columna izquierda). "Ver todas las calculadoras" va en su propia fila, debajo. Los dos
+          envoltorios son `lg:contents`: en el teléfono todo sigue en el orden y la forma de antes. */}
+      <Contenedor className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-x-12 lg:gap-y-0">
+        <div className="min-w-0 lg:contents">
+          {etiqueta && (
+            <div className="lg:col-span-2 lg:mb-5">
+              <EtiquetaPanel numero={etiqueta.numero} texto={etiqueta.texto.toUpperCase()} />
+            </div>
+          )}
+          <div className="min-w-0 lg:col-start-1 lg:row-start-2 lg:flex lg:flex-col lg:justify-between lg:gap-6">
+          <div>
+          <h2 id="franja-calculadoras" className="mt-3 text-[24px] leading-[1.08] font-bold sm:mt-4 sm:text-[38px] lg:mt-0 lg:text-[46px]">
             ¿Cuánto material
             <span className="block text-rojo-claro">te hace falta?</span>
           </h2>
@@ -61,20 +72,22 @@ export default function FranjaCalculadoras({ etiqueta }: { etiqueta?: EtiquetaSe
             Elige tu proyecto o pon el largo y el alto de tu pared: te decimos cuántos bloques, sacos de cemento y arena
             llevar. Gratis y sin registrarte.
           </p>
-          <div className="mt-4 max-w-md sm:mt-6">
+          </div>
+          <div className="mt-4 max-w-md sm:mt-6 lg:mt-0">
             <MiniCalculadoraBloques />
+          </div>
           </div>
         </div>
 
-        <div className="min-w-0">
-          <ul className="sin-scrollbar -mx-[var(--margen-pagina)] flex snap-x snap-mandatory scroll-px-[var(--margen-pagina)] gap-2.5 overflow-x-auto px-[var(--margen-pagina)] pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0">
+        <div className="min-w-0 lg:contents">
+          <ul className="sin-scrollbar -mx-[var(--margen-pagina)] flex snap-x snap-mandatory scroll-px-[var(--margen-pagina)] gap-2.5 overflow-x-auto px-[var(--margen-pagina)] pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:col-start-2 lg:row-start-2 lg:h-full lg:grid-rows-[4fr_3fr]">
             {[...proyectos, ...sueltas].map((t) => (
-              <li key={t.clave} className="w-[150px] shrink-0 snap-start sm:w-auto">
+              <li key={t.clave} className="w-[150px] shrink-0 snap-start sm:w-auto lg:min-h-0">
                 <Link
                   href={t.href}
                   className={`group marco-foto-chico zoom-foto relative flex h-[110px] flex-col justify-end focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pico-blanco ${
                     t.detalle ? "sm:h-[200px]" : "sm:h-[150px]"
-                  }`}
+                  } lg:h-full lg:min-h-[150px]`}
                 >
                   <Image src={t.imagen} alt="" fill sizes="(min-width: 1024px) 18vw, (min-width: 640px) 33vw, 150px" className="object-cover" />
                   <span
@@ -90,7 +103,7 @@ export default function FranjaCalculadoras({ etiqueta }: { etiqueta?: EtiquetaSe
                   )}
                   <span className="relative p-2.5 sm:p-3.5">
                     {t.etiqueta && (
-                      <span className={`${plexMono.className} hidden truncate text-[11px] tracking-[0.12em] text-rojo-claro uppercase lg:block`}>
+                      <span className={`${plexMono.className} hidden text-[11px] leading-snug tracking-[0.12em] text-rojo-claro uppercase lg:block`}>
                         {t.etiqueta}
                       </span>
                     )}
@@ -108,7 +121,7 @@ export default function FranjaCalculadoras({ etiqueta }: { etiqueta?: EtiquetaSe
           </ul>
           <Link
             href={RUTA_CALCULADORAS}
-            className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-rojo-claro hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-blanco"
+            className="mt-4 inline-flex min-h-11 items-center gap-1.5 justify-self-start text-sm font-semibold text-rojo-claro lg:col-start-2 lg:row-start-3 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-blanco"
           >
             Ver todas las calculadoras
             <ArrowRight className="size-4" aria-hidden />

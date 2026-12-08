@@ -129,7 +129,7 @@ export default function SelectorDireccion({
         aria-label={nombre ? `Entregar en ${nombre}. Cambiar dirección` : "Elegir dirección de entrega"}
         // Rediseño del 2026-12-04: blanco con borde fino, el camión (IconosPico) en un cuadrito rojo suave y, desde
         // 1280px, "ENTREGAR EN" en mono y la dirección con una flechita roja. Sin el punto rojo de antes.
-        className={`group/dir flex h-[46px] shrink-0 cursor-pointer items-center gap-2.5 rounded-[14px] border-[1.5px] border-pico-blanco/18 bg-pico-blanco/6 p-1.5 [--icono-linea:var(--color-pico-blanco)] transition duration-200 hover:border-pico-blanco/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-blanco xl:pr-3.5 ${className}`}
+        className={`group/dir flex h-[46px] shrink-0 cursor-pointer items-center gap-2.5 rounded-[12px] border-[1.5px] border-pico-blanco/18 bg-pico-blanco/6 p-1.5 [--icono-linea:var(--color-pico-blanco)] transition duration-200 hover:border-pico-blanco/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-blanco xl:pr-3.5 ${className}`}
       >
         {/* Ícono de línea de la cabecera (2026-12-07), en el mismo cuadrito que los accesos de la derecha. */}
         <span className="grid size-[34px] shrink-0 place-items-center rounded-[10px] bg-pico-blanco/8 ring-1 ring-pico-blanco/12 ring-inset transition-colors duration-200 group-hover/dir:bg-rojo-claro/16 group-hover/dir:ring-rojo-claro/50">

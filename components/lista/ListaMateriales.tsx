@@ -212,7 +212,7 @@ export default function ListaMateriales({
   };
 
   return (
-    <div className="grid overflow-hidden rounded-[28px] bg-arena sombra-flota lg:grid-cols-[minmax(0,27rem)_minmax(0,1fr)]">
+    <div className="grid overflow-hidden rounded-[20px] bg-arena sombra-flota lg:grid-cols-[minmax(0,27rem)_minmax(0,1fr)]">
       {/* ── Izquierda: la hoja ── */}
       <section aria-labelledby="titulo-lista" className="bg-pico-azul px-5 py-7 text-pico-blanco md:px-9 md:py-10">
         <p className={`${plexMono.className} text-[11px] leading-none tracking-[0.2em] text-rojo-claro uppercase md:text-xs`}>
@@ -239,7 +239,7 @@ export default function ListaMateriales({
           type="button"
           onClick={() => selector.current?.click()}
           disabled={leyendo || buscando}
-          className="mt-6 flex w-full cursor-pointer items-center gap-3 rounded-[18px] border-2 border-dashed border-pico-blanco/35 bg-pico-blanco/6 px-4 py-3.5 text-left transition-colors hover:border-rojo-claro hover:bg-pico-blanco/12 disabled:cursor-wait disabled:opacity-80"
+          className="mt-6 flex w-full cursor-pointer items-center gap-3 rounded-[20px] border-2 border-dashed border-pico-blanco/35 bg-pico-blanco/6 px-4 py-3.5 text-left transition-colors hover:border-rojo-claro hover:bg-pico-blanco/12 disabled:cursor-wait disabled:opacity-80"
         >
           <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-pico-rojo text-pico-blanco">
             {leyendo ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Camera className="size-5" aria-hidden />}
@@ -270,7 +270,7 @@ export default function ListaMateriales({
           placeholder={EJEMPLO}
           rows={8}
           spellCheck={false}
-          className={`${plexMono.className} hoja-cuaderno mt-2 block min-h-[17rem] w-full resize-y rounded-[18px] py-[17px] pr-4 pl-11 text-[15px] leading-[34px] text-texto shadow-[0_18px_40px_-20px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_80%,transparent)] placeholder:text-gris-texto/70 focus:outline-3 focus:outline-rojo-claro`}
+          className={`${plexMono.className} hoja-cuaderno mt-2 block min-h-[17rem] w-full resize-y rounded-[20px] py-[17px] pr-4 pl-11 text-[15px] leading-[34px] text-texto shadow-[0_18px_40px_-20px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_80%,transparent)] placeholder:text-gris-texto/70 focus:outline-3 focus:outline-rojo-claro`}
         />
         <p className={`${plexMono.className} mt-2 text-right text-[11px] ${cantidadLineas > MAXIMO_LINEAS ? "text-rojo-claro" : "text-pico-blanco/55"}`}>
           {cantidadLineas} / {MAXIMO_LINEAS} líneas{cantidadLineas > MAXIMO_LINEAS ? " · solo buscamos las primeras 50" : ""}
@@ -280,7 +280,7 @@ export default function ListaMateriales({
           <button
             type="button"
             onClick={() => hoja.current?.focus()}
-            className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-[14px] bg-pico-rojo text-sm font-bold whitespace-nowrap text-pico-blanco transition-colors hover:bg-pico-rojo-oscuro"
+            className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-[12px] bg-pico-rojo text-sm font-bold whitespace-nowrap text-pico-blanco transition-colors hover:bg-pico-rojo-oscuro"
           >
             <PencilLine className="size-4" aria-hidden />
             Escribir
@@ -288,7 +288,7 @@ export default function ListaMateriales({
           <button
             type="button"
             onClick={pegar}
-            className="@container inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-[14px] bg-pico-blanco/10 text-sm font-bold whitespace-nowrap text-pico-blanco ring-1 ring-pico-blanco/20 transition-colors hover:bg-pico-blanco/20"
+            className="@container inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-[12px] bg-pico-blanco/10 text-sm font-bold whitespace-nowrap text-pico-blanco ring-1 ring-pico-blanco/20 transition-colors hover:bg-pico-blanco/20"
           >
             {/* Siempre en una línea: "de WhatsApp" sale solo si el botón tiene ancho para todo el texto (consulta de
                 contenedor sobre el propio botón); si no, ícono + "Pegar". */}
@@ -302,7 +302,7 @@ export default function ListaMateriales({
           type="button"
           onClick={() => buscar()}
           disabled={!texto.trim() || buscando}
-          className="mt-3 inline-flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-[14px] bg-pico-rojo text-[17px] font-bold text-pico-blanco shadow-[0_14px_28px_-14px_color-mix(in_srgb,var(--color-pico-rojo)_90%,transparent)] transition-colors hover:bg-pico-rojo-oscuro disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-3 inline-flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-[12px] bg-pico-rojo text-[17px] font-bold text-pico-blanco shadow-[0_14px_28px_-14px_color-mix(in_srgb,var(--color-pico-rojo)_90%,transparent)] transition-colors hover:bg-pico-rojo-oscuro disabled:cursor-not-allowed disabled:opacity-60"
         >
           {buscando ? <Loader2 className="size-5 animate-spin" aria-hidden /> : null}
           {buscando ? "Buscando tus materiales…" : "Buscar mis materiales"}
@@ -350,7 +350,7 @@ export default function ListaMateriales({
             <p className={`${plexMono.className} text-[11px] tracking-[0.16em] text-gris-azulado uppercase`}>Así se verá tu lista</p>
             <ul className="mt-3 space-y-2.5 opacity-60 select-none" aria-hidden>
               {EJEMPLO_ARMADO.map((f) => (
-                <li key={f.escrito} className="flex items-center gap-3 rounded-[16px] bg-pico-blanco px-4 py-3 shadow-[0_1px_2px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_8%,transparent)]">
+                <li key={f.escrito} className="flex items-center gap-3 rounded-[20px] bg-pico-blanco px-4 py-3 shadow-[0_1px_2px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_8%,transparent)]">
                   <span className={`${plexMono.className} w-[38%] shrink-0 break-words md:truncate text-[13px] text-gris-texto`}>{f.escrito}</span>
                   <ArrowRight className="size-4 shrink-0 text-gris-azulado" />
                   <span className="min-w-0 flex-1">
@@ -385,7 +385,7 @@ export default function ListaMateriales({
 
         {/* Barra del total */}
         {lineas.length > 0 && (
-          <div className="mt-6 flex flex-col gap-5 rounded-[22px] bg-pico-azul-oscuro p-5 text-pico-blanco md:flex-row md:items-center md:justify-between md:p-7">
+          <div className="mt-6 flex flex-col gap-5 rounded-[20px] bg-pico-azul-oscuro p-5 text-pico-blanco md:flex-row md:items-center md:justify-between md:p-7">
             <div>
               <p className={`${plexMono.className} text-[11px] tracking-[0.18em] text-header-texto uppercase`}>Total referencial</p>
               <Precio valor={total} tono="hereda" className="mt-1 block text-[34px]! leading-none text-pico-blanco md:text-[42px]!" />
@@ -398,7 +398,7 @@ export default function ListaMateriales({
                 type="button"
                 onClick={compartir}
                 disabled={elegidas.length === 0}
-                className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-[14px] bg-pico-blanco/10 px-5 text-[15px] font-bold text-pico-blanco ring-1 ring-pico-blanco/15 transition-colors hover:bg-pico-blanco/20 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-[12px] bg-pico-blanco/10 px-5 text-[15px] font-bold text-pico-blanco ring-1 ring-pico-blanco/15 transition-colors hover:bg-pico-blanco/20 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Share2 className="size-4" aria-hidden />
                 Compartir presupuesto
@@ -407,7 +407,7 @@ export default function ListaMateriales({
                 type="button"
                 onClick={agregarTodo}
                 disabled={elegidas.length === 0}
-                className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-[14px] bg-pico-rojo px-5 text-[15px] font-bold text-pico-blanco transition-colors hover:bg-pico-rojo-oscuro disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-[12px] bg-pico-rojo px-5 text-[15px] font-bold text-pico-blanco transition-colors hover:bg-pico-rojo-oscuro disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <ShoppingCart className="size-4" aria-hidden />
                 Agregar todo al carrito
@@ -416,7 +416,7 @@ export default function ListaMateriales({
           </div>
         )}
         {aviso && (
-          <p role="status" className="mt-3 rounded-[14px] bg-tinte-verde px-4 py-3 text-sm font-medium break-words text-estado-abierto">
+          <p role="status" className="mt-3 rounded-[12px] bg-tinte-verde px-4 py-3 text-sm font-medium break-words text-estado-abierto">
             {aviso}
           </p>
         )}
@@ -463,7 +463,7 @@ function Fila({
       </span>
 
       {producto ? (
-        <div className="rounded-[18px] bg-pico-blanco p-3 sombra-flota">
+        <div className="rounded-[20px] bg-pico-blanco p-3 sombra-flota">
           <div className="flex items-center gap-3">
             <ImagenProducto
               src={producto.imagen}
@@ -531,7 +531,7 @@ function Fila({
           )}
         </div>
       ) : linea.estado === "dudoso" ? (
-        <div className="rounded-[18px] border-[1.5px] border-dashed border-pico-rojo bg-rojo-suave p-3">
+        <div className="rounded-[20px] border-[1.5px] border-dashed border-pico-rojo bg-rojo-suave p-3">
           <div className="flex items-start justify-between gap-2">
             <p className="text-sm font-semibold text-pico-azul">¿Cuál de estos es?</p>
             {quitar}
@@ -543,7 +543,7 @@ function Fila({
           />
         </div>
       ) : (
-        <div className="flex items-center gap-3 rounded-[18px] border-[1.5px] border-dashed border-concreto bg-pico-blanco/50 p-3">
+        <div className="flex items-center gap-3 rounded-[20px] border-[1.5px] border-dashed border-concreto bg-pico-blanco/50 p-3">
           <p className="min-w-0 flex-1 text-sm text-gris-texto">
             {linea.estado === "pregunta" ? (
               <>

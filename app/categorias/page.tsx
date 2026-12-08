@@ -50,7 +50,7 @@ export default async function PaginaCategorias() {
                 <li key={categoria.slug}>
                   <Link
                     href={`/categoria/${categoria.slug}`}
-                    className="flex h-full min-h-[68px] items-center gap-2.5 rounded-[16px] bg-pico-azul px-2.5 py-2.5 text-pico-blanco sombra-flota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul motion-safe:active:scale-[0.97]"
+                    className="flex h-full min-h-[68px] items-center gap-2.5 rounded-[20px] bg-pico-azul px-2.5 py-2.5 text-pico-blanco sombra-flota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul motion-safe:active:scale-[0.97]"
                   >
                     <IconoCategoria
                       slug={categoria.slug}
@@ -71,7 +71,7 @@ export default async function PaginaCategorias() {
 
             {/* Desde 768px, como antes: los cuadritos de color de la barra de categorías (IconosCategoria) en una
                 tarjeta blanca, 5 columnas (56px). */}
-            <ul className="hidden grid-cols-5 gap-x-2.5 gap-y-6 rounded-[28px] bg-pico-blanco p-8 sombra-flota md:grid">
+            <ul className="hidden grid-cols-5 gap-x-2.5 gap-y-6 rounded-[20px] bg-pico-blanco p-8 sombra-flota md:grid">
               {categorias.map((categoria, i) => (
                 <li key={categoria.slug} className="motion-safe:animate-aparecer" style={{ animationDelay: `${i * 30}ms` }}>
                   <Link

@@ -164,7 +164,8 @@ export default async function PaginaProducto({ params, searchParams }: PageProps
               </p>
             </div>
 
-            <div className="lg:col-start-1 lg:row-start-2">
+            {/* Simetría (2026-12-08): la ficha se estira hasta donde termina la columna de compra. */}
+            <div className="lg:col-start-1 lg:row-start-2 lg:flex lg:flex-col lg:self-stretch">
               <FichaTecnica codigo={codigo} datos={datos} marca={producto.marca} tipo={producto.subcategoria} />
             </div>
           </article>

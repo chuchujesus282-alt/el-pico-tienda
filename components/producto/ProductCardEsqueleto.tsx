@@ -6,7 +6,7 @@ import { Montanas } from "@/components/layout/Logo";
  */
 export default function ProductCardEsqueleto() {
   return (
-    <div className="relative flex h-full flex-col overflow-hidden rounded-[22px] bg-pico-blanco sombra-flota" aria-hidden>
+    <div className="relative flex h-full flex-col overflow-hidden rounded-[20px] bg-pico-blanco sombra-flota" aria-hidden>
       <div className="m-2 flex aspect-square items-center justify-center rounded-2xl border border-borde-foto max-sm:aspect-auto max-sm:h-[108px]">
         <Montanas className="h-1/4 w-auto fill-pico-azul/10" />
       </div>
@@ -16,7 +16,7 @@ export default function ProductCardEsqueleto() {
         <div className="mt-1.5 h-3.5 w-2/3 rounded-chip bg-gris-fondo" />
         <div className="mt-auto flex items-end justify-between pt-3">
           <div className="h-5 w-16 rounded-chip bg-gris-fondo" />
-          <div className="size-8 rounded-[10px] bg-gris-fondo sm:size-[46px] sm:rounded-[14px]" />
+          <div className="size-8 rounded-[10px] bg-gris-fondo sm:size-[46px] sm:rounded-[12px]" />
         </div>
       </div>
       <span className="absolute inset-y-0 -left-full w-full bg-gradient-to-r from-transparent via-pico-blanco/70 to-transparent motion-safe:animate-brillo" />

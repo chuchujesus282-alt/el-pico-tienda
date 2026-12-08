@@ -105,8 +105,9 @@
   --color-grama-oscuro: #16351a;
   --color-agua: #d9f0ff;
 
-  --radius-tarjeta: 12px;
-  --radius-boton: 8px;
+  /* Simetría (2026-12-08): tarjetas 20px y botones 12px en toda la tienda (antes 12px y 8px). */
+  --radius-tarjeta: 20px;
+  --radius-boton: 12px;
   --radius-banner: 16px;
   --radius-chip: 9999px;
 
@@ -115,8 +116,9 @@
 
   /* Sombras en dos capas (contacto + ambiente), teñidas del azul marino: sobre el fondo gris azulado
      las tarjetas blancas se ven apoyadas, no pegadas. */
-  --shadow-tarjeta: 0 1px 2px rgb(12 45 78 / 0.06), 0 6px 16px -6px rgb(12 45 78 / 0.14);
-  --shadow-tarjeta-hover: 0 2px 4px rgb(12 45 78 / 0.06), 0 18px 36px -12px rgb(12 45 78 / 0.3);
+  /* Simetría (2026-12-08): la misma sombra en todas las tarjetas: shadow-tarjeta = sombra-flota. */
+  --shadow-tarjeta: var(--shadow-flota);
+  --shadow-tarjeta-hover: var(--shadow-flota-hover);
   --shadow-boton-hover: 0 10px 20px -6px rgb(12 45 78 / 0.35);
   /* Header: brillo blanco en el borde de arriba y una sombra suave abajo que lo separa de la página. */
   /* Placa de los íconos propios: hundida apenas (sombra interior tenue). */

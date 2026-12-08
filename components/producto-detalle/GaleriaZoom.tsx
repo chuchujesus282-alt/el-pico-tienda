@@ -19,7 +19,7 @@ type Props = {
 // Tarjeta blanca grande (radio 26px) con un degradado muy suave hacia gris claro abajo, la foto centrada con
 // "multiply" (el fondo blanco de la foto se funde) y una sombra ovalada de piso debajo del producto.
 const MARCO =
-  "relative block w-full overflow-hidden rounded-[26px] bg-gradient-to-b from-pico-blanco from-55% to-campo shadow-[0_1px_2px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_6%,transparent),0_20px_40px_-26px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_40%,transparent)]";
+  "relative block w-full overflow-hidden rounded-[20px] bg-gradient-to-b from-pico-blanco from-55% to-campo shadow-[0_1px_2px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_6%,transparent),0_20px_40px_-26px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_40%,transparent)]";
 
 function Piso() {
   return (

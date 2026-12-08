@@ -36,7 +36,7 @@ function Etiqueta({ marca, i }: { marca: Marca; i: number }) {
       <Link
         href={`/buscar?q=${encodeURIComponent(marca.nombre)}`}
         aria-label={`Ver productos ${marca.nombre}`}
-        className="flex h-full flex-col overflow-hidden rounded-[14px] bg-pico-blanco sombra-flota transition-[transform,box-shadow] duration-300 ease-(--ease-flota) hover:shadow-flota-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul motion-safe:hover:-translate-y-[5px] motion-safe:hover:-rotate-[1.2deg]"
+        className="flex h-full flex-col overflow-hidden rounded-[12px] bg-pico-blanco sombra-flota transition-[transform,box-shadow] duration-300 ease-(--ease-flota) hover:shadow-flota-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul motion-safe:hover:-translate-y-[5px] motion-safe:hover:-rotate-[1.2deg]"
       >
         <span className={`h-[5px] shrink-0 ${FRANJAS[i % FRANJAS.length]}`} aria-hidden />
         <span className="relative mx-3 my-3 h-12 sm:mx-4 sm:my-4 sm:h-14">
@@ -56,7 +56,7 @@ function Etiqueta({ marca, i }: { marca: Marca; i: number }) {
 }
 
 const claseFlecha =
-  "flex size-9 cursor-pointer items-center justify-center rounded-chip border border-gris-borde bg-pico-blanco text-pico-azul shadow-tarjeta transition duration-200 hover:bg-pico-azul hover:text-pico-blanco disabled:cursor-default disabled:opacity-40 disabled:hover:bg-pico-blanco disabled:hover:text-pico-azul focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul";
+  "flex size-11 cursor-pointer items-center justify-center rounded-chip border border-gris-borde bg-pico-blanco text-pico-azul shadow-tarjeta transition duration-200 hover:bg-pico-azul hover:text-pico-blanco disabled:cursor-default disabled:opacity-40 disabled:hover:bg-pico-blanco disabled:hover:text-pico-azul focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul";
 
 /**
  * "Marcas que encuentras aquí" del inicio (2026-12-07): sobre el fondo de la página, como las demás secciones (sin la
@@ -110,7 +110,7 @@ export default function MarcasRepisa({ titulo, etiqueta, marcas }: Props) {
           }
         />
         {/* pt/pb: lugar para que la etiqueta suba y gire al pasar el mouse sin cortarse (la fila recorta). */}
-        <ul ref={fila} className="sin-scrollbar flex snap-x gap-3 overflow-x-auto pt-3 pb-4 sm:gap-5">
+        <ul ref={fila} className="sin-scrollbar flex snap-x gap-3 overflow-x-auto pt-1 pb-4 sm:gap-4 md:pt-2">
           {marcas.map((marca, i) => (
             <Etiqueta key={marca.nombre} marca={marca} i={i} />
           ))}

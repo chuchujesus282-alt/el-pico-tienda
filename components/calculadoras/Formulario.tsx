@@ -170,7 +170,7 @@ export function ExtrasRecomendados({ herramientas, productos, elegidas, alAltern
             >
               <input type="checkbox" checked={elegida} onChange={() => alAlternar(id)} className="sr-only" />
               <ImagenProducto src={producto.imagen} alt="" sizes="(min-width: 640px) 180px, 45vw" className="rounded-boton" />
-              <span className="mt-2 line-clamp-2 min-h-10 text-sm leading-tight font-medium text-texto">{tituloProducto(producto)}</span>
+              <span className="mt-2 min-h-10 text-sm leading-tight font-medium text-texto">{tituloProducto(producto)}</span>
               <span className="mt-1.5 flex items-center justify-between gap-2">
                 <Precio valor={producto.precio} tamano="pequeno" />
                 <span

@@ -47,10 +47,10 @@ export default function ProductCard({ producto, prioritario = false, mini = fals
 
   return (
     <article
-      className={`group zoom-foto relative flex h-full flex-col overflow-hidden bg-pico-blanco sombra-flota sombra-flota-hover ${mini ? "rounded-2xl" : "rounded-[20px]"} ${className}`}
+      className={`group zoom-foto relative flex h-full flex-col overflow-hidden bg-pico-blanco sombra-flota sombra-flota-hover ${mini ? "rounded-[20px]" : "rounded-[20px]"} ${className}`}
     >
       {/* Foto (2026-12-07): sobre `fondo-foto`, sin borde, radio 14px, con 8px de margen dentro de la tarjeta blanca. */}
-      <div className={`relative overflow-hidden bg-fondo-foto ${mini ? "m-1.5 rounded-xl" : "m-2 rounded-[14px]"}`}>
+      <div className={`relative overflow-hidden bg-fondo-foto ${mini ? "m-1.5 rounded-xl" : "m-2 rounded-[12px]"}`}>
         <ImagenProducto
           src={producto.imagen}
           alt={titulo}
@@ -114,7 +114,7 @@ export default function ProductCard({ producto, prioritario = false, mini = fals
               tabIndex={-1}
               aria-hidden
               className={`relative z-10 inline-flex shrink-0 items-center gap-0.5 bg-pico-rojo font-semibold text-pico-blanco shadow-[0_10px_20px_-10px_color-mix(in_srgb,var(--color-pico-rojo)_80%,transparent)] transition-colors duration-200 hover:bg-pico-rojo-oscuro max-md:w-full max-md:justify-center ${
-                mini ? "h-7 rounded-[8px] px-1.5 text-[10px] max-md:text-[11px]" : "h-8 gap-1 rounded-[10px] px-2.5 text-xs max-md:h-11 max-md:rounded-[12px] max-md:text-sm sm:h-[46px] sm:rounded-[14px] sm:px-3 sm:text-sm"
+                mini ? "h-7 rounded-[8px] px-1.5 text-[10px] max-md:text-[11px]" : "h-8 gap-1 rounded-[10px] px-2.5 text-xs max-md:h-11 max-md:rounded-[12px] max-md:text-sm sm:h-[46px] sm:rounded-[12px] sm:px-3 sm:text-sm"
               }`}
             >
               {/* A todo el ancho cabe "N medidas" también en el teléfono; la tarjeta mini desde 640px sigue con "N ›". */}
