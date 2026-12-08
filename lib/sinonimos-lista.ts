@@ -11,8 +11,10 @@ export type SinonimoLista = { de: string[]; a: string };
 export const SINONIMOS_LISTA: SinonimoLista[] = [
   // Frases primero: "cinta para techo" antes que "cinta".
   { de: ["cinta para techo", "cinta de techo", "cinta asfaltica"], a: "cinta butilo" },
-  { de: ["pega para ceramica", "pego para ceramica", "pega de ceramica"], a: "pegamento ceramica" },
-  { de: ["pega", "pego"], a: "pegamento" },
+  // La pega de cerámica en el catálogo es "PEGO" ("Saco pego gris", "Pego blanco Montelupo"); "pegamento" es la cola.
+  { de: ["pega para ceramica", "pego para ceramica", "pega de ceramica", "pego de ceramica", "pegamento para ceramica"], a: "pego" },
+  // Ojo: "pego" NO va aquí (lo convertiría en "pegamento" y dejaría de encontrar el pego).
+  { de: ["pega"], a: "pegamento" },
   { de: ["cabilla"], a: "cabilla estriada" },
   { de: ["pintura"], a: "caucho" },
   { de: ["tubo"], a: "tuberia" },

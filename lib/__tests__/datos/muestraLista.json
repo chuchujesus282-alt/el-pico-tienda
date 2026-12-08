@@ -1,0 +1,488 @@
+[
+  {
+    "id": "3M0112",
+    "nombre": "CINTA DOBLE FAX 3/4 POR METRO",
+    "marca": "GENERICO",
+    "precio": 2.69,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Grupo químico"
+  },
+  {
+    "id": "3M0260",
+    "nombre": "3M METRO DE CINTA REFLECTIVA BLANCA-ROJA",
+    "marca": "3M",
+    "precio": 7.35,
+    "imagen": null,
+    "categoriaSlug": "seguridad-industrial",
+    "subcategoria": "Señalización y protección de áreas"
+  },
+  {
+    "id": "CERAM007",
+    "nombre": "CERAMICA 8817 FORTE AZUL 30X30",
+    "marca": "GENERICO",
+    "precio": 28.5,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "CERAM013",
+    "nombre": "CERAMICA 3741 FORTE BLANCO 30 X 30",
+    "marca": "GENERICO",
+    "precio": 20.83,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "CERAM019",
+    "nombre": "CERAMICA FORTE BEIGE 30X30 CAJA 1,62MTS",
+    "marca": "GENERICO",
+    "precio": 28.5,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "CERAM040",
+    "nombre": "CERAMICA FORTE GRAY D 30X30 (8815)",
+    "marca": "GENERICO",
+    "precio": 28.5,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "CINDU008",
+    "nombre": "CINDU CINTA BUTILO IMPERMEABLE 5MTS 10CM",
+    "marca": "CINDU",
+    "precio": 13.81,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "COLLET094",
+    "nombre": "COLLET PINTURA BROCAL GRIS CEMENTO TOBO",
+    "marca": "COLLET",
+    "precio": 64.79,
+    "imagen": null,
+    "categoriaSlug": "pinturas",
+    "subcategoria": "Industriales"
+  },
+  {
+    "id": "CONST0017",
+    "nombre": "PEGO BLANCO MONTELUPO /CANCANI 14 kg",
+    "marca": "GENERICO",
+    "precio": 10.22,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "CONST0021",
+    "nombre": "KERAFLEX MAXI SACO DE PEGO GRIS 25KG",
+    "marca": "GENERICO",
+    "precio": 64.84,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "CONST0025",
+    "nombre": "CABILLA ESTRIADA 19MM X 6MTS (3/4 )",
+    "marca": "GENERICO",
+    "precio": 37.79,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "CONST0086",
+    "nombre": "SACO PEGO MONTELUPO GRIS - CANCANI",
+    "marca": "GENERICO",
+    "precio": 5.73,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "CONST0100",
+    "nombre": "GOLD PEGO BLANCO CERAMIPEG-GOLD",
+    "marca": "GENERICO",
+    "precio": 10.61,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "CONST0109",
+    "nombre": "SACO PEGO GRIS ECONOMICO 13KG",
+    "marca": "GENERICO",
+    "precio": 3.63,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "CONST0113",
+    "nombre": "BATEA GRANDE CON PATA CEMENTO GRIS",
+    "marca": "GENERICO",
+    "precio": 140.86,
+    "imagen": null,
+    "categoriaSlug": "griferia",
+    "subcategoria": "Sanitarios y lavaderos"
+  },
+  {
+    "id": "CONST0119",
+    "nombre": "BATEA PEQUENA SIN PATA CEMENTO GRIS",
+    "marca": "GENERICO",
+    "precio": 74.57,
+    "imagen": null,
+    "categoriaSlug": "griferia",
+    "subcategoria": "Sanitarios y lavaderos"
+  },
+  {
+    "id": "CONST0133",
+    "nombre": "GOLD PEGO GRIS CERAMIPEG-GOLD",
+    "marca": "GENERICO",
+    "precio": 6.44,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "CONST0135",
+    "nombre": "SACO PEGO INSTAL-CERAMIP-SUPER PEGA GRIS",
+    "marca": "GENERICO",
+    "precio": 6.09,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "CONST0136",
+    "nombre": "PEGO BLANCO ECONO SUPER PEGA/MASTER -PEG",
+    "marca": "GENERICO",
+    "precio": 7.08,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "CONST0148",
+    "nombre": "BATEA PEQUENA CON PATA (CEMENTO BLANCO)",
+    "marca": "GENERICO",
+    "precio": 285.03,
+    "imagen": null,
+    "categoriaSlug": "griferia",
+    "subcategoria": "Sanitarios y lavaderos"
+  },
+  {
+    "id": "CONST0423",
+    "nombre": "CABILLA ESTRIADAD 5/8 (16MM)X 6MTS",
+    "marca": "GENERICO",
+    "precio": 24.13,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "CONST0424",
+    "nombre": "CABILLA ESTRIADA 3/8 X 12 MTS",
+    "marca": "GENERICO",
+    "precio": 17.93,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "CONST0426",
+    "nombre": "ALAMBRON ESTRIADO 10 MM (CABILLA)6MTS",
+    "marca": "GENERICO",
+    "precio": 8.96,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "CONST0427",
+    "nombre": "CABILLA ESTRIADA 7/8 X 6 MTS",
+    "marca": "GENERICO",
+    "precio": 40.06,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "CONST0429",
+    "nombre": "CABILLA ESTRIADA 1/2\" X 12 MTS",
+    "marca": "GENERICO",
+    "precio": 25.61,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "CONST0485",
+    "nombre": "SACO CEMENTO BLANCO 20KG IMPORTADO",
+    "marca": "GENERICO",
+    "precio": 21.85,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "CONST0546",
+    "nombre": "SUPERPEGA PEGO GRIS FLEXIBLE SACO 15KG",
+    "marca": "SUPERPEGA",
+    "precio": 11.75,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "GN00799",
+    "nombre": "CEMENTO GRIS POR KILO",
+    "marca": "GENERICO",
+    "precio": 0.83,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "GN06798",
+    "nombre": "EXXEL/GDESEO CINTA IMPERM BUTILO 4\"X5MTS",
+    "marca": "EXXEL",
+    "precio": 7.46,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "GN08014",
+    "nombre": "KERACOLOR GRIS CEMENTO 113 POTE 2KG #93",
+    "marca": "KERACOLOR",
+    "precio": 13.66,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "GN09940",
+    "nombre": "PEGO GRIS POR KILO",
+    "marca": "GENERICO",
+    "precio": 0.5,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "GN09976",
+    "nombre": "CEMENTO BLANCO POR KILO",
+    "marca": "GENERICO",
+    "precio": 1.72,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "GN09978",
+    "nombre": "PEGO BLANCO POR KILO",
+    "marca": "GENERICO",
+    "precio": 0.99,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "GN17071",
+    "nombre": "GDESEO CINTA IMPERMEABLE BUTILO 2\"X5MTS",
+    "marca": "GDESEO",
+    "precio": 4.14,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "GN17072",
+    "nombre": "EXXEL CINTA IMPERMEABLE BUTILO 3\"X10MTS",
+    "marca": "EXXEL",
+    "precio": 13.53,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "GN17078",
+    "nombre": "EXXEL CINTA IMPERMEABLE BUTILO 4\"X10MTS",
+    "marca": "EXXEL",
+    "precio": 17.4,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "GN18450",
+    "nombre": "METRO RODAPIE NEGRO/MARRON/GRIS DE 3\"",
+    "marca": "GENERICO",
+    "precio": 6.83,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "IPA0078",
+    "nombre": "CEMENTO PLASTICO GALON // LA UNIDAD",
+    "marca": "IPA",
+    "precio": 31.3,
+    "imagen": null,
+    "categoriaSlug": "pinturas",
+    "subcategoria": "Arquitectónicos"
+  },
+  {
+    "id": "MNQ0034",
+    "nombre": "PEGA AMARILLA 1/16 GAL.",
+    "marca": "MENEQUIM",
+    "precio": 6.71,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Grupo químico"
+  },
+  {
+    "id": "MNQ0035",
+    "nombre": "PEGA AMARILLA 1/4 GAL.",
+    "marca": "MENEQUIM",
+    "precio": 16.18,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Grupo químico"
+  },
+  {
+    "id": "MNQ0036",
+    "nombre": "PEGA AMARILLA 1/8 GAL.",
+    "marca": "MENEQUIM",
+    "precio": 9.1,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Grupo químico"
+  },
+  {
+    "id": "MNQ0037",
+    "nombre": "PEGA AMARILLA CUÑETE",
+    "marca": "MENEQUIM",
+    "precio": 233.59,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Grupo químico"
+  },
+  {
+    "id": "MNQ0038",
+    "nombre": "PEGA AMARILLA GALON",
+    "marca": "MENEQUIM",
+    "precio": 55.18,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Grupo químico"
+  },
+  {
+    "id": "MNQ0040",
+    "nombre": "PEGA AMARILLA 1/32 GAL.",
+    "marca": "MENEQUIM",
+    "precio": 3.95,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Grupo químico"
+  },
+  {
+    "id": "MNQ0041",
+    "nombre": "COLA BLANCA 1/4 GAL.",
+    "marca": "MENEQUIM",
+    "precio": 12.08,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Grupo químico"
+  },
+  {
+    "id": "MNQ0042",
+    "nombre": "COLA BLANCA CUNETE",
+    "marca": "MENEQUIM",
+    "precio": 186.43,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Grupo químico"
+  },
+  {
+    "id": "MNQ0047",
+    "nombre": "COLA BLANCA GALON",
+    "marca": "MENEQUIM",
+    "precio": 41.61,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Grupo químico"
+  },
+  {
+    "id": "MNT1010",
+    "nombre": "ABC CAUCHO BLANCO GALON",
+    "marca": "MONTANA",
+    "precio": 16.65,
+    "imagen": null,
+    "categoriaSlug": "pinturas",
+    "subcategoria": "Arquitectónicos"
+  },
+  {
+    "id": "MNT1013",
+    "nombre": "ABC CAUCHO BLANCO TOBO 4 GAL",
+    "marca": "MONTANA",
+    "precio": 63.25,
+    "imagen": null,
+    "categoriaSlug": "pinturas",
+    "subcategoria": "Arquitectónicos"
+  },
+  {
+    "id": "SUPERA018",
+    "nombre": "SUPER \"A\" PROVINILICA CAUCHO BLANCO TOBO",
+    "marca": "SUPER \"A\"",
+    "precio": 104.48,
+    "imagen": null,
+    "categoriaSlug": "pinturas",
+    "subcategoria": "Arquitectónicos"
+  },
+  {
+    "id": "TMB0015",
+    "nombre": "METRO TUBO FLEXIBLE METAL FORRADO 1/2\"",
+    "marca": "GENERICO",
+    "precio": 12.43,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "TMB0016",
+    "nombre": "METRO TUBO FLEXIBLE METAL FORRADO 3/4\"",
+    "marca": "GENERICO",
+    "precio": 19.89,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "TMB0020",
+    "nombre": "METRO TUBO FLEXIBLE METAL FORRADO 1-1/2\"",
+    "marca": "GENERICO",
+    "precio": 29.83,
+    "imagen": null,
+    "categoriaSlug": "construccion",
+    "subcategoria": "Materiales de construcción"
+  },
+  {
+    "id": "TRAD0127",
+    "nombre": "COINPICA TIPO C BLANCO TOBO (4 GAL)",
+    "marca": "COINPICA",
+    "precio": 27.51,
+    "imagen": null,
+    "categoriaSlug": "pinturas",
+    "subcategoria": "Arquitectónicos"
+  }
+]

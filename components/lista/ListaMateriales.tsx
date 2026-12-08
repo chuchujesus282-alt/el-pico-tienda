@@ -280,7 +280,7 @@ export default function ListaMateriales({
           <button
             type="button"
             onClick={() => hoja.current?.focus()}
-            className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-[14px] bg-amarillo-obra text-sm font-bold text-pico-azul-oscuro transition-colors hover:bg-amarillo-obra-oscuro"
+            className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-[14px] bg-amarillo-obra text-sm font-bold whitespace-nowrap text-pico-azul-oscuro transition-colors hover:bg-amarillo-obra-oscuro"
           >
             <PencilLine className="size-4" aria-hidden />
             Escribir
@@ -288,10 +288,14 @@ export default function ListaMateriales({
           <button
             type="button"
             onClick={pegar}
-            className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-[14px] bg-pico-blanco/10 text-sm font-bold text-pico-blanco ring-1 ring-pico-blanco/20 transition-colors hover:bg-pico-blanco/20"
+            className="@container inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-[14px] bg-pico-blanco/10 text-sm font-bold whitespace-nowrap text-pico-blanco ring-1 ring-pico-blanco/20 transition-colors hover:bg-pico-blanco/20"
           >
-            <ClipboardPaste className="size-4" aria-hidden />
-            <span>Pegar<span className="max-[380px]:hidden"> de WhatsApp</span></span>
+            {/* Siempre en una línea: "de WhatsApp" sale solo si el botón tiene ancho para todo el texto (consulta de
+                contenedor sobre el propio botón); si no, ícono + "Pegar". */}
+            <ClipboardPaste className="size-4 shrink-0" aria-hidden />
+            <span>
+              Pegar<span className="hidden @[10.5rem]:inline"> de WhatsApp</span>
+            </span>
           </button>
         </div>
         <button
@@ -347,10 +351,10 @@ export default function ListaMateriales({
             <ul className="mt-3 space-y-2.5 opacity-60 select-none" aria-hidden>
               {EJEMPLO_ARMADO.map((f) => (
                 <li key={f.escrito} className="flex items-center gap-3 rounded-[16px] bg-pico-blanco px-4 py-3 shadow-[0_1px_2px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_8%,transparent)]">
-                  <span className={`${plexMono.className} w-[38%] shrink-0 truncate text-[13px] text-gris-texto`}>{f.escrito}</span>
+                  <span className={`${plexMono.className} w-[38%] shrink-0 break-words md:truncate text-[13px] text-gris-texto`}>{f.escrito}</span>
                   <ArrowRight className="size-4 shrink-0 text-gris-azulado" />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold text-pico-azul">{f.producto}</span>
+                    <span className="block break-words md:truncate text-sm font-semibold text-pico-azul">{f.producto}</span>
                     <span className="block text-[13px] font-bold text-pico-rojo">{f.precio}</span>
                   </span>
                   <span className="grid size-6 shrink-0 place-items-center rounded-full bg-tinte-verde text-estado-abierto">
@@ -471,13 +475,16 @@ function Fila({
             />
             <div className="min-w-0 flex-1">
               {producto.marca && (
-                <p className={`${plexMono.className} truncate text-[10px] max-md:text-[11px] tracking-[0.14em] text-gris-texto uppercase`}>{producto.marca}</p>
+                <p className={`${plexMono.className} break-words md:truncate text-[10px] max-md:text-[11px] tracking-[0.14em] text-gris-texto uppercase`}>{producto.marca}</p>
               )}
-              <p className="line-clamp-2 text-[14.5px] leading-snug font-semibold text-pico-azul">{tituloProducto(producto)}</p>
+              <p className="break-words md:line-clamp-2 text-[14.5px] leading-snug font-semibold text-pico-azul">{tituloProducto(producto)}</p>
             </div>
             {quitar}
           </div>
-          <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-2">
+          {/* Teléfono: a la izquierda cantidad, estado y "Cambiar" (pueden pasar a dos líneas) y el precio siempre a la
+              derecha. Desde 768px el grupo de la izquierda no existe (`md:contents`): la fila es la de siempre. */}
+          <div className="mt-2.5 flex items-center gap-x-3 gap-y-2 max-md:items-end md:flex-wrap">
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2 md:contents">
             <div className="flex items-center rounded-full bg-arena" role="group" aria-label="Cantidad">
               <button
                 type="button"
@@ -506,7 +513,8 @@ function Fila({
                 {cambiando ? "Listo" : "Cambiar"}
               </button>
             )}
-            <Precio valor={producto.precio * linea.cantidad} tono="hereda" className="ml-auto text-[22px]! leading-none text-pico-azul" />
+            </div>
+            <Precio valor={producto.precio * linea.cantidad} tono="hereda" className="ml-auto shrink-0 text-[22px]! leading-none text-pico-azul" />
           </div>
           {cambiando && (
             <Opciones
@@ -558,15 +566,15 @@ function Fila({
 function Opciones({ opciones, alElegir, alPreguntar }: { opciones: Producto[]; alElegir: (p: Producto) => void; alPreguntar: () => void }) {
   return (
     <div className="mt-2.5">
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 max-md:flex-col">
         {opciones.map((p) => (
           <button
             key={p.id}
             type="button"
             onClick={() => alElegir(p)}
-            className="inline-flex max-w-full cursor-pointer items-center gap-2.5 rounded-[12px] bg-pico-blanco px-3 py-2 text-left text-[13.5px] font-medium text-pico-azul ring-1 ring-concreto transition hover:ring-pico-azul/40"
+            className="inline-flex max-w-full cursor-pointer items-center gap-2.5 rounded-[12px] max-md:w-full max-md:justify-between bg-pico-blanco px-3 py-2 text-left text-[13.5px] font-medium text-pico-azul ring-1 ring-concreto transition hover:ring-pico-azul/40"
           >
-            <span className="line-clamp-2">{tituloProducto(p)}</span>
+            <span className="min-w-0 break-words md:line-clamp-2">{tituloProducto(p)}</span>
             <Precio valor={p.precio} tono="hereda" className="shrink-0 text-[17px]! text-pico-rojo" />
           </button>
         ))}

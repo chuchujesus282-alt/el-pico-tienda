@@ -44,14 +44,16 @@ const NUMEROS: Record<string, number> = {
 /**
  * Unidades de venta. `producto`: además de unidad es el nombre del producto (una "cabilla", un "rollo" de manto),
  * así que se queda entre las palabras a buscar. Las demás (saco, galón…) solo suman puntos si el producto las dice.
+ * `categorias`: dónde se vende lo que viene en esa unidad (saco → Construcción, galón → Pinturas): un producto de esas
+ * categorías vale más que uno de otra, aunque no diga la unidad (ver `puntaje`). Slugs de lib/categorias.ts.
  */
-const UNIDADES: { nombre: string; alias: string[]; producto?: boolean }[] = [
-  { nombre: "saco", alias: ["saco", "sco"] },
-  { nombre: "galón", alias: ["galon", "gl", "gal", "glon"] },
-  { nombre: "cuñete", alias: ["cunete", "cunet"] },
-  { nombre: "tobo", alias: ["tobo", "cubeta"] },
-  { nombre: "cuarto", alias: ["cuarto"] },
-  { nombre: "cabilla", alias: ["cabilla"], producto: true },
+const UNIDADES: { nombre: string; alias: string[]; producto?: boolean; categorias?: string[] }[] = [
+  { nombre: "saco", alias: ["saco", "sco"], categorias: ["construccion"] },
+  { nombre: "galón", alias: ["galon", "gl", "gal", "glon"], categorias: ["pinturas"] },
+  { nombre: "cuñete", alias: ["cunete", "cunet"], categorias: ["pinturas"] },
+  { nombre: "tobo", alias: ["tobo", "cubeta"], categorias: ["pinturas"] },
+  { nombre: "cuarto", alias: ["cuarto"], categorias: ["pinturas"] },
+  { nombre: "cabilla", alias: ["cabilla"], producto: true, categorias: ["construccion"] },
   { nombre: "rollo", alias: ["rollo"] },
   { nombre: "metro", alias: ["metro", "mt", "mts", "mtr"] },
   { nombre: "kilo", alias: ["kilo", "kg", "kgs", "kilogramo"] },
@@ -59,7 +61,7 @@ const UNIDADES: { nombre: string; alias: string[]; producto?: boolean }[] = [
   { nombre: "caja", alias: ["caja"] },
   { nombre: "bolsa", alias: ["bolsa"] },
   { nombre: "litro", alias: ["litro", "lt", "lts"] },
-  { nombre: "lámina", alias: ["lamina"], producto: true },
+  { nombre: "lámina", alias: ["lamina"], producto: true, categorias: ["construccion"] },
   { nombre: "paquete", alias: ["paquete", "paq"] },
   { nombre: "tubo", alias: ["tubo"], producto: true },
 ];
@@ -151,14 +153,23 @@ const PESOS = { tipo: 2, nombre: 1, marca: 0.8, descripcion: 0.7, categoria: 0.4
 const ENVASES = UNIDADES.filter((u) => !u.producto);
 
 /**
- * Puntaje de un producto para una línea (0 a 1):
- * - cobertura (50 %): cuántas palabras clave tiene el producto; una que solo se parece por un error de tipeo
- *   ("canilla" por "cabilla") vale la mitad;
- * - unidad (20 %): el producto dice la misma unidad ("sacos" → "saco 42.5kg"); si dice OTRA ("por kilo"), cero; si no
- *   dice ninguna, la mitad;
- * - medida (15 %): todas las medidas escritas están en el producto (sin medidas escritas, 0,6);
- * - tipo (10 %): el tipo del producto (su primera palabra clave) es una de las palabras;
- * - foto (5 %): desempate.
+ * Puntaje de un producto para una línea (0 a 1). Partes:
+ * - cobertura: cuántas palabras clave tiene el producto; una que solo se parece por un error de tipeo ("canilla" por
+ *   "cabilla") vale la mitad;
+ * - medida: todas las medidas escritas están en el producto (sin medidas escritas, 0,6);
+ * - tipo: el tipo del producto (su primera palabra clave) es una de las palabras;
+ * - foto: desempate.
+ *
+ * Sin unidad escrita: cobertura 50 %, unidad 20 % (fija en 0,6), medida 15 %, tipo 10 %, foto 5 %.
+ *
+ * Con unidad ("10 SACOS de cemento gris"), la unidad pesa mucho más (2026-12-08: "Collet pintura brocal gris cemento
+ * tobo" ganaba a los sacos de Construcción porque tenía "gris" y "cemento"): cobertura 40 %, unidad 40 %, medida 10 %,
+ * tipo 7 %, foto 3 %, y la unidad vale
+ *   1     si el producto dice esa unidad ("saco cemento blanco 20kg");
+ *   0,35  si no dice ninguna y es de su categoría (`categorias` de la unidad; o la unidad no tiene categoría);
+ *   0,15  si no dice ninguna y es de OTRA categoría;
+ *   0     si dice otro envase ("por kilo", "tobo").
+ * Además, al total se le quita el 20 % si dice otro envase y el 40 % si es de otra categoría y no dice la unidad.
  */
 function puntaje(linea: LineaLeida, indice: IndiceBusqueda, r: SearchResult): number {
   const p = indice.porId.get(String(r.id));
@@ -168,14 +179,22 @@ function puntaje(linea: LineaLeida, indice: IndiceBusqueda, r: SearchResult): nu
   const cobertura = linea.palabras.length ? tiene / linea.palabras.length : 0;
   const tipo = linea.palabras.includes(p.tipo) ? 1 : 0;
   const medida = linea.medidas.length ? (linea.medidas.every((m) => p.medidas.includes(m)) ? 1 : 0) : 0.6;
-  let unidad = 0.6;
-  if (linea.unidad) {
-    const dice = (u: (typeof UNIDADES)[number]) => u.alias.some((a) => p.todas.has(raiz(a)));
-    const misma = UNIDADES.find((u) => u.nombre === linea.unidad);
-    unidad = misma && dice(misma) ? 1 : ENVASES.some((u) => u !== misma && dice(u)) ? 0 : 0.5;
-  }
   const foto = p.producto.imagen ? 1 : 0;
-  return cobertura * 0.5 + unidad * 0.2 + medida * 0.15 + tipo * 0.1 + foto * 0.05;
+
+  const misma = linea.unidad ? UNIDADES.find((u) => u.nombre === linea.unidad) : undefined;
+  if (!misma) return cobertura * 0.5 + 0.6 * 0.2 + medida * 0.15 + tipo * 0.1 + foto * 0.05;
+
+  const dice = (u: (typeof UNIDADES)[number]) => u.alias.some((a) => p.todas.has(raiz(a)));
+  const deSuCategoria = !misma.categorias || misma.categorias.includes(p.producto.categoriaSlug);
+  // Una unidad que también es el producto (cabilla, lámina) ya cuenta en la cobertura: decirla solo vale en su categoría
+  // (la "barra roscada" de Tornillería dice "cabilla" y no es una cabilla).
+  const diceLaMisma = dice(misma) && (!misma.producto || deSuCategoria);
+  const diceOtra = !diceLaMisma && ENVASES.some((u) => u !== misma && dice(u));
+  const unidad = diceLaMisma ? 1 : diceOtra ? 0 : deSuCategoria ? 0.35 : 0.15;
+  let total = cobertura * 0.4 + unidad * 0.4 + medida * 0.1 + tipo * 0.07 + foto * 0.03;
+  if (diceOtra) total *= 0.8;
+  if (!diceLaMisma && !deSuCategoria) total *= 0.6;
+  return total;
 }
 
 /** Busca una línea en el catálogo y dice si se encontró, si hay que elegir o si no está. */
