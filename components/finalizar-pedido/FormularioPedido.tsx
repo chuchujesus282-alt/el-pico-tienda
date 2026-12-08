@@ -59,10 +59,8 @@ const TEXTOS_PAGO: Record<MetodoPago, { titulo: string; detalle?: string }> = {
   cashea: { titulo: "Cashea", detalle: "Paga en cuotas" },
   combinado: { titulo: "Pago combinado", detalle: "Divide el total entre dos o más métodos" },
 };
-const GRUPOS_PAGO: { titulo: string; metodos: MetodoPago[] }[] = [
-  { titulo: "En tienda o divisas", metodos: ["divisas", "pago-movil", "transferencia"] },
-  { titulo: "Digital", metodos: ["zelle", "usdt", "cashea"] },
-];
+/** Los métodos de pago en orden, en una sola cuadrícula (sin "Pago combinado", que va a lo ancho debajo). */
+const METODOS_PAGO: MetodoPago[] = ["divisas", "pago-movil", "transferencia", "zelle", "usdt", "cashea"];
 /** Métodos en bolívares: con ellos se muestra el monto en Bs a la tasa BCV. */
 const EN_BOLIVARES: MetodoPago[] = ["pago-movil", "transferencia"];
 
@@ -373,26 +371,23 @@ export default function FormularioPedido({ itemsDirectos, volver }: Props) {
                 </small>
               }
             >
-              {GRUPOS_PAGO.map((grupo, i) => (
-                <div key={grupo.titulo}>
-                  <p className={`${plexMono.className} mb-2 text-[10px] max-md:text-[11px] tracking-[0.16em] text-gris-azulado uppercase ${i > 0 ? "mt-4" : "mt-1"}`}>{grupo.titulo}</p>
-                  <div className="grid gap-2.5 sm:auto-rows-fr sm:grid-cols-3">
-                    {grupo.metodos.map((valor) => (
-                      <Opcion
-                        key={valor}
-                        tipo="radio"
-                        nombre="pago"
-                        valor={valor}
-                        marcada={pago === valor}
-                        alCambiar={() => setPago(valor)}
-                        icono={LOGOS_PAGO[valor]}
-                        titulo={TEXTOS_PAGO[valor].titulo}
-                        detalle={TEXTOS_PAGO[valor].detalle}
-                      />
-                    ))}
-                  </div>
-                </div>
-              ))}
+              {/* Una sola cuadrícula (2026-12-08; antes dos grupos con subtítulo): 3 columnas desde 640px, una en el
+                  teléfono; Pago combinado a lo ancho debajo. */}
+              <div className="mt-1 grid gap-2.5 sm:auto-rows-fr sm:grid-cols-3">
+                {METODOS_PAGO.map((valor) => (
+                  <Opcion
+                    key={valor}
+                    tipo="radio"
+                    nombre="pago"
+                    valor={valor}
+                    marcada={pago === valor}
+                    alCambiar={() => setPago(valor)}
+                    icono={LOGOS_PAGO[valor]}
+                    titulo={TEXTOS_PAGO[valor].titulo}
+                    detalle={TEXTOS_PAGO[valor].detalle}
+                  />
+                ))}
+              </div>
               <div className="mt-2.5">
                 <Opcion
                   tipo="radio"
