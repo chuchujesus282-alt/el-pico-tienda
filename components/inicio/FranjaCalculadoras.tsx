@@ -23,7 +23,9 @@ type Tarjeta = { clave: string; href: string; imagen: string; titulo: string; de
  * Computadora: a la izquierda la etiqueta, el título y la mini calculadora de bloques; a la derecha una grilla de 3×2:
  * arriba los tres proyectos (`proyectosInicio`: foto de su calculadora, título y materiales) y abajo tres calculadoras;
  * debajo, "Ver todas las calculadoras". Teléfono: la mini calculadora arriba y las seis tarjetas en una fila que se
- * desliza, de 150px, con el título entero (sin cortarse).
+ * desliza, de 150px, con el título entero (sin cortarse). La fila se desliza DENTRO de su columna: la grilla es
+ * `minmax(0,1fr)` y sus hijos `min-w-0` (sin eso, la fila de 6×150px estiraba la sección a ~950px y en el teléfono la
+ * página se podía alejar con zoom).
  */
 export default function FranjaCalculadoras({ etiqueta }: { etiqueta?: EtiquetaSeccion }) {
   const proyectos: Tarjeta[] = proyectosInicio.flatMap((p, i) => {
@@ -48,8 +50,8 @@ export default function FranjaCalculadoras({ etiqueta }: { etiqueta?: EtiquetaSe
 
   return (
     <section aria-labelledby="franja-calculadoras" className={`${CUADRICULA_AZUL} py-6 text-pico-blanco sm:py-10 md:py-14`}>
-      <Contenedor className="grid gap-5 sm:gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-12">
-        <div>
+      <Contenedor className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-12">
+        <div className="min-w-0">
           {etiqueta && <EtiquetaPanel numero={etiqueta.numero} texto={etiqueta.texto.toUpperCase()} />}
           <h2 id="franja-calculadoras" className="mt-3 text-[24px] leading-[1.08] font-bold sm:mt-4 sm:text-[38px] lg:text-[46px]">
             ¿Cuánto material
@@ -64,7 +66,7 @@ export default function FranjaCalculadoras({ etiqueta }: { etiqueta?: EtiquetaSe
           </div>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <ul className="sin-scrollbar -mx-[var(--margen-pagina)] flex snap-x snap-mandatory scroll-px-[var(--margen-pagina)] gap-2.5 overflow-x-auto px-[var(--margen-pagina)] pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0">
             {[...proyectos, ...sueltas].map((t) => (
               <li key={t.clave} className="w-[150px] shrink-0 snap-start sm:w-auto">

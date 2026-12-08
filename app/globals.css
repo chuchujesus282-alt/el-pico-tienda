@@ -333,6 +333,10 @@
   }
   body {
     padding-bottom: var(--relleno-inferior);
+    /* Protección (2026-12-08): nada puede ensanchar la página más que la pantalla (si algo se pasa, la página se podía
+       alejar con zoom). `clip` y no `hidden`: no crea una caja con desplazamiento, así los `sticky` y los carruseles
+       (que se deslizan dentro de su propia caja) siguen igual. Lo que se pase hay que arreglarlo en su lugar. */
+    overflow-x: clip;
   }
   /* Ficha de producto y calculadoras: una sola barra de compra fija abajo (marcada con data-barra-compra), sin la
      barra de navegación; el relleno pasa a ser el de la barra de compra. */

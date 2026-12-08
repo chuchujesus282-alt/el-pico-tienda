@@ -40,7 +40,7 @@ type PropsPestana = {
   icono: ComponenteIcono;
   texto: string;
   activa: boolean;
-  /** Etiqueta amarilla arriba a la derecha del ícono (ej. "NUEVO"). */
+  /** Etiqueta amarilla centrada arriba del ícono (ej. "NUEVO"). */
   etiqueta?: string;
 };
 
@@ -51,7 +51,8 @@ function Pestana({ icono: Icono, texto, activa, etiqueta }: PropsPestana) {
       <span className={`relative flex size-7 items-center justify-center transition-colors duration-200 ${activa ? "text-pico-rojo" : "text-pico-azul"}`}>
         <Icono className="size-[26px] transition-transform duration-300 motion-safe:group-active:scale-90" />
         {etiqueta && (
-          <span className="absolute -top-2 left-[calc(50%-2px)] rounded-[6px] bg-amarillo-obra px-1.5 py-0.5 text-[11px] leading-none font-bold text-pico-azul-oscuro">
+          // Centrada sobre el ícono: arriba a la derecha se salía 5px de la pantalla en la última pestaña (390px).
+          <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-[6px] bg-amarillo-obra px-1.5 py-0.5 text-[11px] leading-none font-bold text-pico-azul-oscuro">
             {etiqueta}
           </span>
         )}
