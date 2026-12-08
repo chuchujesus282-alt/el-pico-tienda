@@ -55,7 +55,7 @@ export default function FranjaCalculadoras({ etiqueta }: { etiqueta?: EtiquetaSe
           {etiqueta && <EtiquetaPanel numero={etiqueta.numero} texto={etiqueta.texto.toUpperCase()} />}
           <h2 id="franja-calculadoras" className="mt-3 text-[24px] leading-[1.08] font-bold sm:mt-4 sm:text-[38px] lg:text-[46px]">
             ¿Cuánto material
-            <span className="block text-amarillo-obra">te hace falta?</span>
+            <span className="block text-rojo-claro">te hace falta?</span>
           </h2>
           <p className="mt-3 hidden max-w-md text-[15px] leading-relaxed text-pico-blanco/80 sm:block">
             Elige tu proyecto o pon el largo y el alto de tu pared: te decimos cuántos bloques, sacos de cemento y arena
@@ -82,15 +82,15 @@ export default function FranjaCalculadoras({ etiqueta }: { etiqueta?: EtiquetaSe
                     aria-hidden
                   />
                   {t.detalle && (
-                    // Escuadra amarilla de 16px arriba a la izquierda: marca los proyectos.
+                    // Escuadra roja de 16px arriba a la izquierda: marca los proyectos.
                     <span className="pointer-events-none absolute top-2.5 left-2.5" aria-hidden>
-                      <span className="absolute top-0 left-0 h-0.5 w-4 bg-amarillo-obra" />
-                      <span className="absolute top-0 left-0 h-4 w-0.5 bg-amarillo-obra" />
+                      <span className="absolute top-0 left-0 h-0.5 w-4 bg-rojo-claro" />
+                      <span className="absolute top-0 left-0 h-4 w-0.5 bg-rojo-claro" />
                     </span>
                   )}
                   <span className="relative p-2.5 sm:p-3.5">
                     {t.etiqueta && (
-                      <span className={`${plexMono.className} hidden truncate text-[11px] tracking-[0.12em] text-amarillo-obra uppercase lg:block`}>
+                      <span className={`${plexMono.className} hidden truncate text-[11px] tracking-[0.12em] text-rojo-claro uppercase lg:block`}>
                         {t.etiqueta}
                       </span>
                     )}
@@ -108,7 +108,7 @@ export default function FranjaCalculadoras({ etiqueta }: { etiqueta?: EtiquetaSe
           </ul>
           <Link
             href={RUTA_CALCULADORAS}
-            className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-amarillo-obra hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-blanco"
+            className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-rojo-claro hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-blanco"
           >
             Ver todas las calculadoras
             <ArrowRight className="size-4" aria-hidden />

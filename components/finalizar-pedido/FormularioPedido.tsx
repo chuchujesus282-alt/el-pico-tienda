@@ -68,7 +68,7 @@ const EN_BOLIVARES: MetodoPago[] = ["pago-movil", "transferencia"];
 
 const sinSuscripcion = () => () => {};
 
-/** Los 3 pasos en una cápsula blanca con borde (en la franja clara del encabezado): hecho en verde con ✓, el actual en amarillo, pendiente en gris. */
+/** Los 3 pasos en una cápsula blanca con borde (en la franja clara del encabezado): hecho en verde con ✓, el actual en rojo, pendiente en gris. */
 function Pasos({ estados }: { estados: [boolean, boolean, boolean] }) {
   const nombres = ["Recibir", "Pagar", "Enviar"];
   const actual = estados.findIndex((e) => !e);
@@ -89,7 +89,7 @@ function Pasos({ estados }: { estados: [boolean, boolean, boolean] }) {
                   hecho
                     ? "border-estado-abierto-claro bg-estado-abierto-claro text-pico-blanco"
                     : esActual
-                      ? "border-amarillo-obra bg-amarillo-obra text-pico-azul-oscuro"
+                      ? "border-pico-rojo bg-pico-rojo text-pico-blanco"
                       : "border-campo-borde text-gris-azulado"
                 }`}
               >
@@ -105,7 +105,7 @@ function Pasos({ estados }: { estados: [boolean, boolean, boolean] }) {
   );
 }
 
-/** Tarjeta blanca de cada sección, con el número en amarillo dentro de un cuadrito azul. */
+/** Tarjeta blanca de cada sección, con el número en rojo claro dentro de un cuadrito azul. */
 function Seccion({ numero, titulo, extra, children }: { numero: number; titulo: string; extra?: ReactNode; children: ReactNode }) {
   return (
     <fieldset
@@ -114,7 +114,7 @@ function Seccion({ numero, titulo, extra, children }: { numero: number; titulo: 
     >
       <legend className="sr-only">{titulo}</legend>
       <div className="mb-4 flex flex-wrap items-center gap-3" aria-hidden>
-        <span className={`${plexMono.className} grid size-[30px] place-items-center rounded-[10px] bg-pico-azul text-sm font-semibold text-amarillo-obra`}>
+        <span className={`${plexMono.className} grid size-[30px] place-items-center rounded-[10px] bg-pico-azul text-sm font-semibold text-rojo-claro`}>
           {numero}
         </span>
         <h2 className="text-[21px] font-bold text-pico-azul">{titulo}</h2>
@@ -432,7 +432,7 @@ export default function FormularioPedido({ itemsDirectos, volver }: Props) {
 
               {/* Método en bolívares: el monto en Bs a la tasa BCV de hoy (referencial). */}
               {enBolivares && totalBs !== null && tasa && (
-                <div className="mt-3.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 rounded-[14px] bg-amarillo-claro px-4 py-3 motion-safe:animate-aparecer">
+                <div className="mt-3.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 rounded-[14px] bg-rojo-suave px-4 py-3 motion-safe:animate-aparecer">
                   <span className="text-[13px] font-semibold text-tinte-construccion-texto">Pagarías en bolívares</span>
                   <b className="text-lg text-pico-azul tabular-nums">{formatearBs(totalBs)}</b>
                   <small className={`${plexMono.className} ml-auto text-[10.5px] max-md:text-[11px] text-tinte-construccion-texto`}>

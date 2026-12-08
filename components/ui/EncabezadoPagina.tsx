@@ -146,9 +146,7 @@ function EncabezadoClaro({
             <div className={`${ruta ? "mt-3 md:mt-4" : ""} ${derecha ? "flex flex-wrap items-end justify-between gap-x-8 gap-y-4" : ""}`}>
             <div className={derecha ? "min-w-0" : "contents"}>
               <span
-                className={`mb-3 block h-1.5 w-12 origin-left -skew-x-[18deg] rounded-[2px] motion-safe:animate-trazo print:hidden ${
-                  enFranja ? "bg-amarillo-obra" : "bg-pico-rojo"
-                }`}
+                className="mb-3 block h-1.5 w-12 origin-left -skew-x-[18deg] rounded-[2px] bg-pico-rojo motion-safe:animate-trazo print:hidden"
                 aria-hidden
               />
               <h1

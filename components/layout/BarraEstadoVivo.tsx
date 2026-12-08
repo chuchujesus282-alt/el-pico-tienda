@@ -35,7 +35,7 @@ export function EstadoBarra() {
 
 /**
  * "TASA BCV 932,09 Bs/$": la misma tasa de la píldora (useTasaBCV, una sola consulta para toda la página), con el
- * número en amarillo obra. Sin tasa, un guion. En el teléfono, sin la palabra "TASA BCV".
+ * número en rojo claro. Sin tasa, un guion. En el teléfono, sin la palabra "TASA BCV".
  */
 export function TasaBarra() {
   const { tasa } = useTasaBCV();
@@ -47,7 +47,7 @@ export function TasaBarra() {
       <span className="hidden sm:inline" aria-hidden>
         TASA BCV{" "}
       </span>
-      <span className="text-amarillo-obra" aria-hidden>
+      <span className="text-rojo-claro" aria-hidden>
         {tasa ? formatearTasa(tasa.tasa) : "—"}
       </span>
       <span aria-hidden> Bs/$</span>

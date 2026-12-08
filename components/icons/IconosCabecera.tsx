@@ -1,12 +1,12 @@
 // Íconos de línea de la CABECERA azul (2026-12-07): trazo blanco de 1.8 con puntas y uniones redondeadas, sin
-// rellenos de color y con un solo detalle en `amarillo-obra`. El carrito va todo en blanco. Solo los usa la cabecera
+// rellenos de color y con un solo detalle en `rojo-claro` (2026-12-08; antes amarillo). El carrito va todo en blanco. Solo los usa la cabecera
 // (Entregar en, Pega tu lista, Calculadoras, Favoritos, Mi cuenta, Carrito); en las páginas claras siguen los duotono de
 // IconosPico.tsx. viewBox 24×24; el tamaño lo da `className`. Decorativos: aria-hidden.
 
 type Props = { className?: string };
 
 const BLANCO = { fill: "none", stroke: "var(--color-pico-blanco)", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;
-const AMARILLO = { ...BLANCO, stroke: "var(--color-amarillo-obra)" } as const;
+const AMARILLO = { ...BLANCO, stroke: "var(--color-rojo-claro)" } as const; // el detalle (antes amarillo)
 
 function Svg({ className = "", children }: Props & { children: React.ReactNode }) {
   return (
@@ -27,7 +27,7 @@ export function IconoEntregaLinea({ className }: Props) {
   );
 }
 
-/** Pega tu lista: hoja con los renglones amarillos. */
+/** Pega tu lista: hoja con los renglones rojos. */
 export function IconoListaLinea({ className }: Props) {
   return (
     <Svg className={className}>
@@ -38,7 +38,7 @@ export function IconoListaLinea({ className }: Props) {
   );
 }
 
-/** Calculadoras: cinta métrica con el ojo amarillo. */
+/** Calculadoras: cinta métrica con el ojo rojo. */
 export function IconoCintaLinea({ className }: Props) {
   return (
     <Svg className={className}>
@@ -48,7 +48,7 @@ export function IconoCintaLinea({ className }: Props) {
   );
 }
 
-/** Favoritos: corazón con el brillo amarillo. */
+/** Favoritos: corazón con el brillo rojo. */
 export function IconoFavoritoLinea({ className }: Props) {
   return (
     <Svg className={className}>
@@ -58,7 +58,7 @@ export function IconoFavoritoLinea({ className }: Props) {
   );
 }
 
-/** Mi cuenta (sin sesión): persona con el casco amarillo. */
+/** Mi cuenta (sin sesión): persona con el casco rojo. */
 export function IconoCascoLinea({ className }: Props) {
   return (
     <Svg className={className}>

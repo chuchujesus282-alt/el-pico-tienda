@@ -1,6 +1,8 @@
 # Guía de estilo — Centro Ferretero El Pico
 
 ## Colores de marca
+**Sin amarillo (2026-12-08):** la paleta es rojo, blanco y azul. Los tokens `amarillo-obra`, `amarillo-obra-oscuro` y `amarillo-claro` ya no existen. Sobre fondos claros, `pico-rojo` (y `rojo-suave` donde era amarillo claro); sobre azul oscuro, `rojo-claro` para textos e íconos pequeños y `pico-rojo` para fondos de botones e insignias.
+
 | Token | Valor | Uso |
 |---|---|---|
 Rebranding (logo nuevo): rojo del logo y azul marino de "CENTRO FERRETERO". Aplicado a toda la tienda.
@@ -20,7 +22,7 @@ Rebranding (logo nuevo): rojo del logo y azul marino de "CENTRO FERRETERO". Apli
 | `gris-borde` | = `concreto` | Bordes de tarjetas, divisores, inputs (antes #e1e6ec) |
 | `gris-texto` | #586272 | Texto secundario (marca, código, descripciones) |
 | `texto` | #14202e | Texto principal |
-| `estrella` | #f2a516 | Estrellas de calificación |
+| `estrella` | = `pico-rojo` | Estrellas de calificación (antes #f2a516; sin amarillo desde el 2026-12-08) |
 | `estado-abierto` | #15803d | Verde SOLO para estados "abierto" (horario de la tienda). Cerrado usa `pico-rojo`. No usarlo como color de marca |
 | `estado-abierto-claro` | #22c55e | El mismo "abierto", pero sobre fondo oscuro (`pico-azul`), donde el de arriba casi no se ve. Hoy: punto de los paneles de /horario y /contacto |
 | `whatsapp` | #25d366 | Verde de WhatsApp: SOLO el botón grande de WhatsApp de /contacto |
@@ -30,7 +32,8 @@ Rebranding (logo nuevo): rojo del logo y azul marino de "CENTRO FERRETERO". Apli
 | `gris-azulado` | #6a85a3 | Cantidad de cada pastilla de subcategoría bajo el afiche; "ENTREGAR EN" del header |
 | `campo` | #f2f6fa | Fondo del buscador del header y de los cuadritos de Calculadoras, Favoritos y Mi cuenta |
 | `campo-borde` | #dbe5ef | Borde fino del buscador y de "Entregar en" |
-| `amarillo-claro` | #fff6dc | Cuadrito del camión de "Entregar en" y hover/activo de los accesos del header |
+| `rojo-suave` | #fbe7e8 | Rojo claro de fondo (antes `amarillo-claro`): cuadrito del camión de "Entregar en", opción elegida de finalizar pedido, líneas dudosas de /lista |
+| `rojo-claro` | #ff4d55 | Rojo para TEXTOS e ÍCONOS PEQUEÑOS sobre azul oscuro (cabecera, barra de categorías, calculadoras, paneles, afiches oscuros), donde `pico-rojo` no se lee. Para fondos de botones e insignias, `pico-rojo` |
 | `corazon-claro` | #fbd6d8 | Relleno del corazón duotono (Favoritos) |
 | `cat-tornilleria` | #7d8b99 | Cuadrito de Tornillería (barra de categorías y /categorias; `IconosCategoria.tsx`) |
 | `cat-pinturas` | #5b3d9a | Cuadrito de Pinturas (ídem) |
@@ -41,7 +44,7 @@ Rebranding (logo nuevo): rojo del logo y azul marino de "CENTRO FERRETERO". Apli
 | `encabezado-descripcion` | #4b6a8c | Descripción de la franja clara de título de las páginas internas (`EncabezadoPagina`) |
 | `logo-divisas` | #1f8a4c | Verde del billete del logo de Divisas en finalizar pedido (`LogosPedido.tsx`); no usarlo en otra cosa |
 
-Íconos de la cabecera azul (desde el 2026-12-07): de línea, en `components/icons/IconosCabecera.tsx` (trazo blanco de 1.8 redondeado, sin rellenos, un solo detalle `amarillo-obra`; el carrito todo blanco), en cuadritos de 40px (`claseCuadritoHeader` de `accionHeader.ts`). En las páginas claras siguen los duotono de `components/icons/IconosPico.tsx` (línea `pico-azul` de 1.8 + un relleno de color).
+Íconos de la cabecera azul (desde el 2026-12-07): de línea, en `components/icons/IconosCabecera.tsx` (trazo blanco de 1.8 redondeado, sin rellenos, un solo detalle `rojo-claro`; el carrito todo blanco), en cuadritos de 40px (`claseCuadritoHeader` de `accionHeader.ts`). En las páginas claras siguen los duotono de `components/icons/IconosPico.tsx` (línea `pico-azul` de 1.8 + un relleno de color).
 
 Sombras del afiche de categoría: `--shadow-afiche` (el bloque) y `--shadow-circulo` (el círculo blanco y sus cápsulas). Colores de cada afiche: `lib/afiches-categoria.ts`, siempre como `var(--color-…)`.
 
@@ -73,7 +76,7 @@ Rediseño visual en pasos (persona B). Base creada en `app/globals.css`; las sec
 | `tinte-tornilleria` (y por defecto) | #e7eef5 (= `pico-azul-claro`) | #dbe5ef | #0c2d4e (= `pico-azul`) |
 | `tinte-cerrajeria` | #fbe7e8 | #f7d7d9 | #9e1117 (= `pico-rojo-oscuro`) |
 | `tinte-pinturas` | #e6f0fb | #d6e5f7 | #1d4f99 |
-| `tinte-construccion` | #fdf3d6 | #fbeab8 | #9a6a00 |
+| `tinte-construccion` | #fbe7e8 | #f7d7d9 | #9e1117 (= `pico-rojo-oscuro`; sin amarillo desde el 2026-12-08) |
 
 Clases de Tailwind: `bg-tinte-pinturas`, `bg-tinte-pinturas-fuerte`, `text-tinte-pinturas-texto`, etc.
 
@@ -105,7 +108,7 @@ Ver `app/globals.css`: colores de arriba, radios (`tarjeta` 12px, `boton` 8px, `
 2. Barra de categorías (blanca, con la línea roja/amarilla/azul abajo, desde el 2026-12-05): las categorías en una fila con su cuadrito de color (`IconosCategoria`) y un menú desplegable al pasar el mouse, solo desde 768px. En el teléfono no existe: las categorías se abren desde la barra inferior.
 2b. Teléfono: barra inferior fija (degradado azul marino, 64px): Inicio, Categorías, Carrito (al centro, botón rojo redondo que sobresale), Favoritos y Entrar; ícono en una píldora (roja llena y con el filete rojo inclinado arriba en la pestaña activa), nombre en mayúsculas debajo y contador en carrito y favoritos. Reemplaza a las bolas flotantes de subir y de carrito.
 3. Banner principal: un carrusel a todo el ancho del Contenedor, dentro de un marco blanco (`marco-foto`: 4px en el teléfono, 8px desde 768px; bordes de 18px / 30px); 158px de alto en el teléfono, 360px en tableta y 470px desde 1024px. Foto a pantalla completa con el foco a la derecha, degradado azul a la izquierda, etiqueta "01 / CATEGORÍA" en mono amarilla y la cinta métrica abajo.
-3a. (Quitada del inicio el 2026-12-04; el componente sigue) Barra "¿Qué vas a hacer hoy?" (`BarraTareas`): desde 1024px, blanca y separada, debajo del carrusel, con 4 accesos y "Calcular material →" amarillo; en el teléfono, 4 botones cuadrados y una franja amarilla "¿Cuánto material te hace falta? Calcular →".
+3a. (Quitada del inicio el 2026-12-04; el componente sigue) Barra "¿Qué vas a hacer hoy?" (`BarraTareas`): desde 1024px, blanca y separada, debajo del carrusel, con 4 accesos y "Calcular material →" rojo; en el teléfono, 4 botones cuadrados y una franja roja "¿Cuánto material te hace falta? Calcular →".
 3b. Orden del inicio (desde el 2026-12-03): carrusel con la barra de tareas, 01 "Te puede interesar", 02 "Proyectos" (`ProyectosInicio`), 03 la franja de calculadoras de borde a borde (`FranjaCalculadoras`), 04 marcas en repisa (`MarcasRepisa`, también de borde a borde), 05 "Nuestros recomendados" y los departamentos (06, 07…). Las garantías (`GarantiasInicio`) y la barra de tareas se quitaron el 2026-12-04. Ya no van en el inicio los banners horizontales (`BannersPromocionales`) ni las columnas (`ColumnasCategorias`).
 4. Sección de productos "Te puede interesar": TituloSeccion + carrusel horizontal de ProductCard.
 6. Sección "Nuestros recomendados": carrusel de productos.

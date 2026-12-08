@@ -32,7 +32,7 @@ export default function PastillasSubcategorias({ todas, subcategorias }: { todas
               }`}
             >
               {p.etiqueta}
-              <span className={`${plexMono.className} text-[11px] font-normal ${p.activa ? "text-amarillo-obra" : "text-gris-azulado"}`}>
+              <span className={`${plexMono.className} text-[11px] font-normal ${p.activa ? "text-rojo-claro" : "text-gris-azulado"}`}>
                 {miles.format(p.cantidad)}
               </span>
             </Link>

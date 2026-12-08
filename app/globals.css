@@ -24,7 +24,7 @@
   --color-logo-marino: #0c2d4e;
   --color-logo-marino-oscuro: #071d33;
   --color-logo-marino-claro: #e7eef5;
-  --color-estrella: #f2a516;
+  --color-estrella: var(--color-pico-rojo); /* 2026-12-08: sin amarillo (antes #f2a516) */
   --color-estado-abierto: #15803d;
   /* El mismo "abierto" sobre fondo oscuro (el de arriba casi no se ve sobre pico-azul): punto del panel de /horario. */
   --color-estado-abierto-claro: #22c55e;
@@ -54,9 +54,10 @@
   --color-tinte-pinturas: #e6f0fb;
   --color-tinte-pinturas-fuerte: #d6e5f7;
   --color-tinte-pinturas-texto: #1d4f99;
-  --color-tinte-construccion: #fdf3d6;
-  --color-tinte-construccion-fuerte: #fbeab8;
-  --color-tinte-construccion-texto: #9a6a00;
+  /* 2026-12-08: sin amarillo; = el tinte de cerrajería (rojo suave). */
+  --color-tinte-construccion: #fbe7e8;
+  --color-tinte-construccion-fuerte: #f7d7d9;
+  --color-tinte-construccion-texto: var(--color-pico-rojo-oscuro);
   /* Verde claro (tinte del verde de WhatsApp) para fondos pequeños, con estado-abierto como texto: garantías del inicio. */
   --color-tinte-verde: #e3f6ea;
   /* Afiches de la página de categoría (lib/afiches-categoria.ts): los dos fondos que no salen de otro token. */
@@ -65,10 +66,10 @@
   /* Cantidad de productos de cada pastilla de subcategoría bajo el afiche (gris azulado, más suave que gris-texto). */
   --color-gris-azulado: #6a85a3;
   /* Cabecera (desde 768px) e íconos duotono (components/icons/IconosPico.tsx): fondo del buscador y de los cuadritos
-     de los accesos, su borde, el amarillo claro del hover y de "Entregar en", y el rosado del corazón. */
+     de los accesos, su borde, el rojo suave de "Entregar en", y el rosado del corazón. */
   --color-campo: var(--color-arena); /* antes #f2f6fa */
   --color-campo-borde: var(--color-concreto); /* antes #dbe5ef */
-  --color-amarillo-claro: #fff6dc;
+  --color-rojo-suave: #fbe7e8; /* 2026-12-08: reemplaza al amarillo claro (#fff6dc) */
   --color-corazon-claro: #fbd6d8;
   /* Logo de "Divisas" en finalizar pedido (billete verde; components/finalizar-pedido/LogosPedido.tsx). */
   --color-logo-divisas: #1f8a4c;
@@ -86,8 +87,9 @@
 
   /* Amarillo industrial (era la placa del antiguo banner de herramientas; hoy la usa la placa de "Trabaja VISIBLE"): el de la señalización de
      obra. Solo para esa placa y su franja de seguridad; el texto encima va en azul marino (≥4,5:1). */
-  --color-amarillo-obra: #f2b705;
-  --color-amarillo-obra-oscuro: #d99a00;
+  /* 2026-12-08: sin amarillo (la paleta es rojo, blanco y azul). Rojo claro para textos e íconos pequeños sobre azul
+     oscuro (sobre azul, pico-rojo casi no se lee); para fondos de botones e insignias, pico-rojo. */
+  --color-rojo-claro: #ff4d55;
   /* Colores de pintura del banner de la página de la categoría Pinturas (components/categoria/banner/banner.css). Antes
      también los usaba el banner del carrusel del inicio (la escena del rodillo, ya borrada). */
   --color-pintura-azul: #0b3fae;

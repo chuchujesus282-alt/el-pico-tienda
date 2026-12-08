@@ -14,7 +14,7 @@ import MarcaDesplazamiento from "./MarcaDesplazamiento";
 /**
  * Arriba, la barra de estado (abierto/cerrado, dirección, tasa BCV, WhatsApp), que se va con la página. Debajo, el
  * header (azul pico desde el 2026-12-06; antes blanco) con sombra-flota, fijo arriba al bajar:
- * - Desde 768px: logo, buscador (fondo `campo`, borde fino), "Entregar en" (camión en cuadrito amarillo claro), y a la
+ * - Desde 768px: logo, buscador (fondo `campo`, borde fino), "Entregar en" (camión en cuadrito rojo suave), y a la
  *   derecha Pega tu lista, Calculadoras, Favoritos y Mi cuenta (ícono en un cuadrito de 38px con el nombre debajo) y el Carrito
  *   (botón rojo con "CARRITO" y el total). Íconos duotono de components/icons/IconosPico.tsx (rediseño del
  *   2026-12-04). Mide lo mismo que antes (--alto-header: 89px).

@@ -70,10 +70,10 @@
   cursor: grab;
 }
 .control:focus-visible::-webkit-slider-thumb {
-  outline: 2px solid var(--color-amarillo-obra);
+  outline: 2px solid var(--color-pico-rojo);
   outline-offset: 2px;
 }
 .control:focus-visible::-moz-range-thumb {
-  outline: 2px solid var(--color-amarillo-obra);
+  outline: 2px solid var(--color-pico-rojo);
   outline-offset: 2px;
 }

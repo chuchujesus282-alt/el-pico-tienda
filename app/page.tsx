@@ -87,7 +87,7 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
   // Teléfono (bajo 768px), "inicio compacto" (rediseño, paso 9): todo va dentro de .inicio-compacto (globals.css:
   // márgenes de 12px, títulos de 17px, etiquetas de 9.5px), con 18px entre secciones; "Te puede interesar" en una fila
   // deslizable de tarjetas de 150px, como recomendados y departamentos (2026-12-07), con el botón
-  // amarillo "Pega tu lista" bajo el carrusel.
+  // rojo "Pega tu lista" bajo el carrusel.
   // Desde 768px, nada de esto cambia.
   return (
     <div className="inicio-compacto">

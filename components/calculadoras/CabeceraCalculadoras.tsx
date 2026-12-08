@@ -7,7 +7,7 @@ import { CALCULADORAS, obtenerCalculadora } from "@/lib/calculadoras/registro";
 
 /** Los tres pasos, con el color de su número. */
 const PASOS = [
-  { texto: "Mide tu obra", numero: "bg-amarillo-obra text-pico-azul-oscuro" },
+  { texto: "Mide tu obra", numero: "bg-pico-rojo text-pico-blanco" },
   { texto: "Ve el material", numero: "bg-pico-blanco text-pico-azul" },
   { texto: "Pide en un clic", numero: "bg-pico-rojo text-pico-blanco" },
 ];
@@ -44,7 +44,7 @@ export default function CabeceraCalculadoras() {
           </nav>
           <h1 className="mt-0 text-[34px] md:mt-4 leading-[1.04] font-bold sm:text-[44px] lg:text-[58px]">
             Calcula tu proyecto
-            <span className="block text-amarillo-obra">antes de comprar.</span>
+            <span className="block text-rojo-claro">antes de comprar.</span>
           </h1>
           <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-pico-blanco/80 md:text-base">
             Elige tu trabajo, pon las medidas y te decimos cuánto material llevar. Gratis y sin registrarte.
@@ -73,7 +73,7 @@ export default function CabeceraCalculadoras() {
             </div>
           ))}
           <span
-            className={`${plexMono.className} absolute right-6 bottom-6 rotate-[-6deg] rounded-[6px] bg-amarillo-obra px-3 py-2 text-[13px] font-semibold tracking-[0.12em] text-pico-azul-oscuro shadow-[0_12px_24px_-10px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_70%,transparent)]`}
+            className={`${plexMono.className} absolute right-6 bottom-6 rotate-[-6deg] rounded-[6px] bg-pico-rojo px-3 py-2 text-[13px] font-semibold tracking-[0.12em] text-pico-blanco shadow-[0_12px_24px_-10px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_70%,transparent)]`}
           >
             {CALCULADORAS.length} CALCULADORAS
           </span>

@@ -227,7 +227,7 @@ function Rango({ slug, estado, histograma }: { slug: string; estado: EstadoCateg
               data-sigue-abierto=""
               aria-pressed={activo}
               className={`rounded-full px-2.5 py-[5px] text-xs font-semibold text-pico-azul transition-colors ${
-                activo ? "bg-amarillo-claro ring-[1.5px] ring-amarillo-obra ring-inset" : "bg-campo hover:bg-campo-borde"
+                activo ? "bg-rojo-suave ring-[1.5px] ring-pico-rojo ring-inset" : "bg-campo hover:bg-campo-borde"
               }`}
             >
               {a.etiqueta}

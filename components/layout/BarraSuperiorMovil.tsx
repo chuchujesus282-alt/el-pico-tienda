@@ -18,7 +18,7 @@ import { RUTAS_CON_HEADER_MOVIL, RUTAS_PANTALLA_COMPLETA } from "./pantallaCompl
 //   `/buscar` ni en las de pantalla completa).
 
 const claseBoton =
-  "relative grid size-11 shrink-0 place-items-center rounded-[12px] bg-pico-blanco/8 text-pico-blanco ring-1 ring-pico-blanco/12 ring-inset transition-colors duration-200 active:bg-amarillo-obra/16 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-blanco";
+  "relative grid size-11 shrink-0 place-items-center rounded-[12px] bg-pico-blanco/8 text-pico-blanco ring-1 ring-pico-blanco/12 ring-inset transition-colors duration-200 active:bg-rojo-claro/16 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-blanco";
 
 function CarritoBarra() {
   const { cantidadTotal } = useCarrito();
@@ -26,7 +26,7 @@ function CarritoBarra() {
     <Link href="/carrito" aria-label={`Carrito (${cantidadTotal} ${cantidadTotal === 1 ? "producto" : "productos"})`} className={claseBoton} data-destino-carrito>
       <IconoCarritoLinea className="size-[22px]" />
       {cantidadTotal > 0 && (
-        <span className="absolute -top-1.5 -right-1.5 flex h-[19px] min-w-[19px] items-center justify-center rounded-chip border-2 border-pico-azul bg-amarillo-obra px-1 text-[11px] leading-none font-bold text-pico-azul-oscuro tabular-nums">
+        <span className="absolute -top-1.5 -right-1.5 flex h-[19px] min-w-[19px] items-center justify-center rounded-chip border-2 border-pico-azul bg-pico-rojo px-1 text-[11px] leading-none font-bold text-pico-azul-oscuro tabular-nums">
           {cantidadTotal > 99 ? "99+" : cantidadTotal}
         </span>
       )}

@@ -86,7 +86,7 @@ export default function SelectorDireccion({
           aria-label={nombre ? `Entregar en ${nombre}. Cambiar dirección` : "Elegir dirección de entrega"}
           className={`flex h-11 w-full cursor-pointer items-center gap-2.5 rounded-[12px] bg-pico-blanco px-2 text-left text-[14px] text-pico-azul sombra-flota focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul ${className}`}
         >
-          <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-amarillo-claro">
+          <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-rojo-suave">
             <IconoEntrega className="size-5" />
           </span>
           <span className="min-w-0 flex-1 truncate">
@@ -111,7 +111,7 @@ export default function SelectorDireccion({
           className={`area-tactil flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-chip bg-pico-azul px-3 text-[11.5px] font-semibold whitespace-nowrap text-pico-blanco focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul ${className}`}
         >
           {/* Teléfono: el mismo chip de siempre; solo cambió el ícono (el camión de IconosPico, en su cuadrito). */}
-          <span className="-ml-1.5 grid size-5 place-items-center rounded-chip bg-amarillo-claro">
+          <span className="-ml-1.5 grid size-5 place-items-center rounded-chip bg-rojo-suave">
             <IconoEntrega className="size-4" />
           </span>
           {/* Sin cortar el texto (2026-12-06): con un nombre corto, "Entregar en Casa"; si no cabe o no hay dirección,
@@ -127,12 +127,12 @@ export default function SelectorDireccion({
         aria-haspopup="dialog"
         aria-expanded={abierto}
         aria-label={nombre ? `Entregar en ${nombre}. Cambiar dirección` : "Elegir dirección de entrega"}
-        // Rediseño del 2026-12-04: blanco con borde fino, el camión (IconosPico) en un cuadrito amarillo claro y, desde
+        // Rediseño del 2026-12-04: blanco con borde fino, el camión (IconosPico) en un cuadrito rojo suave y, desde
         // 1280px, "ENTREGAR EN" en mono y la dirección con una flechita roja. Sin el punto rojo de antes.
         className={`group/dir flex h-[46px] shrink-0 cursor-pointer items-center gap-2.5 rounded-[14px] border-[1.5px] border-pico-blanco/18 bg-pico-blanco/6 p-1.5 [--icono-linea:var(--color-pico-blanco)] transition duration-200 hover:border-pico-blanco/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-blanco xl:pr-3.5 ${className}`}
       >
         {/* Ícono de línea de la cabecera (2026-12-07), en el mismo cuadrito que los accesos de la derecha. */}
-        <span className="grid size-[34px] shrink-0 place-items-center rounded-[10px] bg-pico-blanco/8 ring-1 ring-pico-blanco/12 ring-inset transition-colors duration-200 group-hover/dir:bg-amarillo-obra/16 group-hover/dir:ring-amarillo-obra/50">
+        <span className="grid size-[34px] shrink-0 place-items-center rounded-[10px] bg-pico-blanco/8 ring-1 ring-pico-blanco/12 ring-inset transition-colors duration-200 group-hover/dir:bg-rojo-claro/16 group-hover/dir:ring-rojo-claro/50">
           <IconoEntregaLinea className="size-[22px]" />
         </span>
         <span className="hidden min-w-0 flex-col items-start leading-none xl:flex" aria-hidden>

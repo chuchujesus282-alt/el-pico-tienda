@@ -136,7 +136,7 @@ export default async function PaginaBuscar({ searchParams }: PageProps<"/buscar"
                     }`}
                   >
                     {p.nombre}
-                    <span className={`${plexMono.className} text-[11px] ${activa ? "text-amarillo-obra" : "text-gris-azulado"}`}>
+                    <span className={`${plexMono.className} text-[11px] ${activa ? "text-rojo-claro" : "text-gris-azulado"}`}>
                       {p.cantidad.toLocaleString("es-VE")}
                     </span>
                   </Link>

@@ -99,7 +99,7 @@ export default function MapaTienda({ className = "" }: { className?: string }) {
       {/* En el teléfono no sale: tapaba el mapa, y la dirección ya está escrita debajo. */}
       <span className={`${clasePastilla} top-6 left-6 max-w-[calc(100%-6.5rem)] max-md:hidden`} aria-hidden>
         <span className="block">
-          <span className="text-amarillo-obra">{KM}</span> · {VIA}
+          <span className="text-rojo-claro">{KM}</span> · {VIA}
         </span>
         <span className="block">
           {SECTOR} · {ESTADO}

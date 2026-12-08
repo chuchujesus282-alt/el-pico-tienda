@@ -52,7 +52,7 @@ function Pestana({ icono: Icono, texto, activa, etiqueta }: PropsPestana) {
         <Icono className="size-[26px] transition-transform duration-300 motion-safe:group-active:scale-90" />
         {etiqueta && (
           // Centrada sobre el ícono: arriba a la derecha se salía 5px de la pantalla en la última pestaña (390px).
-          <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-[6px] bg-amarillo-obra px-1.5 py-0.5 text-[11px] leading-none font-bold text-pico-azul-oscuro">
+          <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-[6px] bg-pico-rojo px-1.5 py-0.5 text-[11px] leading-none font-bold text-pico-blanco">
             {etiqueta}
           </span>
         )}
@@ -72,7 +72,7 @@ const clasePestana =
  * Desde el 2026-12-07: Inicio, Categorías, WhatsApp (botón rojo redondo al centro, sobresale 22px), Calcular
  * (`/calculadoras`) y Mi lista (`/lista`, con "NUEVO" hasta la primera visita). La cuenta y el carrito están en la
  * cabecera (y el carrito también en la barra azul de las páginas internas). Íconos de línea `pico-azul` con un detalle
- * amarillo (components/icons/IconosMenuMovil.tsx); la activa en `pico-rojo`.
+ * rojo (components/icons/IconosMenuMovil.tsx); la activa en `pico-rojo`.
  * Su alto vive en `--alto-barra-inferior` (globals.css) y el relleno inferior del <body> lo reserva.
  */
 export default function BarraInferiorMovil() {

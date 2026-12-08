@@ -9,8 +9,9 @@ const AZUL_OSCURO = "var(--color-pico-azul-oscuro)";
 const AZUL_CLARO = "var(--color-pico-azul-claro)";
 const ROJO = "var(--color-pico-rojo)";
 const ROJO_OSCURO = "var(--color-pico-rojo-oscuro)";
-const AMARILLO = "var(--color-amarillo-obra)";
-const AMARILLO_OSCURO = "var(--color-amarillo-obra-oscuro)";
+// 2026-12-08: sin amarillo; lo que era amarillo va en rojo.
+const AMARILLO = "var(--color-pico-rojo)";
+const AMARILLO_OSCURO = "var(--color-pico-rojo-oscuro)";
 const GRIS = "var(--color-repisa-oscuro)";
 const GRIS_CLARO = "var(--color-repisa-claro)";
 const AGUA = "var(--color-tinte-pinturas-texto)";

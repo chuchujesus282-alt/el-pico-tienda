@@ -43,7 +43,7 @@ export default async function NavCategorias() {
         className="relative z-30 hidden border-t border-pico-blanco/10 bg-pico-azul-oscuro shadow-[0_10px_24px_-18px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_45%,transparent)] md:block"
       >
         <EnlacesCategorias categorias={categorias} />
-        <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-amarillo-obra" />
+        <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-pico-rojo" />
       </nav>
     </OcultarEnRutas>
   );

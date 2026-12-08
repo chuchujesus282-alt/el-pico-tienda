@@ -183,7 +183,7 @@ export default function CarruselBanners({ diapositivas, etiquetas, nombres = eti
               <span
                 key={indice}
                 ref={barra}
-                className="absolute bottom-[21px] h-[3px] origin-left rounded-full bg-amarillo-obra shadow-[0_0_8px_color-mix(in_srgb,var(--color-amarillo-obra)_70%,transparent)] motion-reduce:hidden"
+                className="absolute bottom-[21px] h-[3px] origin-left rounded-full bg-rojo-claro shadow-[0_0_8px_color-mix(in_srgb,var(--color-rojo-claro)_70%,transparent)] motion-reduce:hidden"
                 style={{ left: `${posicion(indice)}%`, width: `${finAvance - posicion(indice)}%`, transform: "scaleX(0)" }}
                 aria-hidden
               />
@@ -210,7 +210,7 @@ export default function CarruselBanners({ diapositivas, etiquetas, nombres = eti
                     } ${claseFoco}`}
                     style={{ left: `${posicion(i)}%`, maxWidth: `${96 / total}%` }}
                   >
-                    <span className={activa ? "text-amarillo-obra" : ""}>{String(i + 1).padStart(2, "0")}</span>
+                    <span className={activa ? "text-rojo-claro" : ""}>{String(i + 1).padStart(2, "0")}</span>
                     <span className="hidden truncate md:inline">&nbsp;{nombres[i] ?? ""}</span>
                   </button>
                 );

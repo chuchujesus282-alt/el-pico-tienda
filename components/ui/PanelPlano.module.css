@@ -1,6 +1,6 @@
 /*
  * Panel azul de "plano técnico" (PanelPlano): fondo pico-azul con cuadrícula blanca al 6 % cada 24px y escuadras
- * amarillo obra de 18px en dos esquinas. Colores: solo tokens de globals.css (sin hex).
+ * rojo claro de 18px en dos esquinas (2026-12-08; antes amarillo). Colores: solo tokens de globals.css (sin hex).
  */
 .panel {
   position: relative;
@@ -32,7 +32,7 @@
 .escuadra::after {
   content: "";
   position: absolute;
-  background: var(--color-amarillo-obra);
+  background: var(--color-rojo-claro);
 }
 .escuadra::before {
   width: 100%;

@@ -492,7 +492,7 @@
   }
 }
 
-/* Cinta métrica (Herramientas): se extiende bajo la etiqueta, del color activo (amarillo), con sus marcas y el gancho. */
+/* Cinta métrica (Herramientas): se extiende bajo la etiqueta, del color activo, con sus marcas y el gancho. */
 .metro {
   position: absolute;
   top: calc(100% + 6px);

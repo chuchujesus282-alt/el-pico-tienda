@@ -43,7 +43,7 @@ const GARANTIAS: Garantia[] = [
 
 /**
  * Garantías del inicio, antes del pie de página: cuatro tarjetas (sombra-flota) con su ícono en un cuadro de 44px con
- * su tinte: azul, verde, amarillo y rojo claros. En fila desde 1024px; 2×2 por debajo.
+ * su tinte: azul, verde y rojo claros. En fila desde 1024px; 2×2 por debajo.
  */
 export default function GarantiasInicio() {
   return (

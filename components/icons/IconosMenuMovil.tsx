@@ -1,11 +1,11 @@
 // Íconos del menú de abajo del teléfono (BarraInferiorMovil, 2026-12-07): línea de 1.9 con puntas redondeadas en el
-// color del texto (`currentColor`: `pico-azul`, o `pico-rojo` en la pestaña activa) y un solo detalle `amarillo-obra`.
+// color del texto (`currentColor`: `pico-azul`, o `pico-rojo` en la pestaña activa) y un solo detalle `pico-rojo` (2026-12-08; antes amarillo).
 // viewBox 24×24; el tamaño lo da `className`. Decorativos: aria-hidden.
 
 type Props = { className?: string };
 
 const LINEA = { fill: "none", stroke: "currentColor", strokeWidth: 1.9, strokeLinecap: "round", strokeLinejoin: "round" } as const;
-const AMARILLO = "var(--color-amarillo-obra)";
+const AMARILLO = "var(--color-pico-rojo)"; // el detalle (antes amarillo)
 
 function Svg({ className = "", children }: Props & { children: React.ReactNode }) {
   return (
@@ -26,7 +26,7 @@ export function IconoInicioMenu({ className }: Props) {
   );
 }
 
-/** Categorías: cuatro cuadritos, uno amarillo. */
+/** Categorías: cuatro cuadritos, uno rojo. */
 export function IconoCategoriasMenu({ className }: Props) {
   return (
     <Svg className={className}>
@@ -39,7 +39,7 @@ export function IconoCategoriasMenu({ className }: Props) {
   );
 }
 
-/** Calcular: cinta métrica con el ojo amarillo. */
+/** Calcular: cinta métrica con el ojo rojo. */
 export function IconoCalcularMenu({ className }: Props) {
   return (
     <Svg className={className}>
@@ -50,7 +50,7 @@ export function IconoCalcularMenu({ className }: Props) {
   );
 }
 
-/** Mi lista: hoja con los renglones amarillos. */
+/** Mi lista: hoja con los renglones rojos. */
 export function IconoListaMenu({ className }: Props) {
   return (
     <Svg className={className}>

@@ -43,7 +43,7 @@ export default function BotonCarrito() {
               key={cantidadTotal}
               // Fuera del ícono, en su esquina de arriba a la derecha, con un borde del color del botón: no tapa el
               // carrito (2026-12-06).
-              className={`${plexMono.className} absolute -top-3 -right-3.5 hidden h-[19px] md:flex min-w-[19px] items-center justify-center rounded-chip border-2 border-pico-rojo bg-amarillo-obra px-1 text-[10px] max-md:text-[11px] leading-none font-semibold text-pico-azul-oscuro tabular-nums motion-safe:animate-latido md:-top-2.5 md:-right-2.5`}
+              className={`${plexMono.className} absolute -top-3 -right-3.5 hidden h-[19px] md:flex min-w-[19px] items-center justify-center rounded-chip border-2 border-pico-rojo bg-pico-blanco px-1 text-[10px] max-md:text-[11px] leading-none font-semibold text-pico-rojo tabular-nums motion-safe:animate-latido md:-top-2.5 md:-right-2.5`}
             >
               <span className="numero-rodante">{cantidadTotal > 99 ? "99+" : cantidadTotal}</span>
             </span>
@@ -51,7 +51,7 @@ export default function BotonCarrito() {
         </span>
         {/* Teléfono: burbuja y total al lado del ícono (no encima). */}
         {cantidadTotal > 0 && (
-          <span key={cantidadTotal} className="grid h-5 min-w-5 place-items-center rounded-full bg-amarillo-obra px-1 text-xs leading-none font-bold text-pico-azul-oscuro tabular-nums motion-safe:animate-latido md:hidden" aria-hidden>
+          <span key={cantidadTotal} className="grid h-5 min-w-5 place-items-center rounded-full bg-pico-blanco px-1 text-xs leading-none font-bold text-pico-rojo tabular-nums motion-safe:animate-latido md:hidden" aria-hidden>
             {cantidadTotal > 99 ? "99+" : cantidadTotal}
           </span>
         )}

@@ -16,8 +16,8 @@ type Props = {
 
 /**
  * Opción seleccionable en forma de tarjeta (rediseño del 2026-12-05): el logo en su cuadrito, el título, un texto
- * pequeño y un círculo a la derecha. Elegida: borde azul pico, halo suave, el cuadrito del logo en amarillo claro y el
- * círculo amarillo con ✓. El input real (radio o checkbox) sigue ahí para el teclado y los lectores de pantalla.
+ * pequeño y un círculo a la derecha. Elegida: borde azul pico, halo suave, el cuadrito del logo en rojo suave y el
+ * círculo rojo con ✓. El input real (radio o checkbox) sigue ahí para el teclado y los lectores de pantalla.
  */
 export default function Opcion({ tipo, nombre, valor, marcada, alCambiar, icono, titulo, detalle, className = "" }: Props) {
   return (
@@ -31,7 +31,7 @@ export default function Opcion({ tipo, nombre, valor, marcada, alCambiar, icono,
       <input type={tipo} name={nombre} value={valor} checked={marcada} onChange={alCambiar} className="peer sr-only" />
       {icono && (
         <span
-          className={`grid size-[46px] shrink-0 place-items-center rounded-[13px] transition-colors duration-200 ${marcada ? "bg-amarillo-claro" : "bg-campo"}`}
+          className={`grid size-[46px] shrink-0 place-items-center rounded-[13px] transition-colors duration-200 ${marcada ? "bg-rojo-suave" : "bg-campo"}`}
           aria-hidden
         >
           {icono}
@@ -44,7 +44,7 @@ export default function Opcion({ tipo, nombre, valor, marcada, alCambiar, icono,
       <span
         className={`grid size-[22px] shrink-0 place-items-center border-[1.5px] transition-colors duration-200 ${
           tipo === "radio" ? "rounded-full" : "rounded-md"
-        } ${marcada ? "border-amarillo-obra bg-amarillo-obra text-pico-azul-oscuro" : "border-campo-borde bg-pico-blanco"}`}
+        } ${marcada ? "border-pico-rojo bg-pico-rojo text-pico-blanco" : "border-campo-borde bg-pico-blanco"}`}
         aria-hidden
       >
         {marcada && <CheckDibujado className="size-3" grosor={3.4} />}

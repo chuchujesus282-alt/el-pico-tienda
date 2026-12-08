@@ -5,7 +5,7 @@
 type Props = { className?: string };
 
 const AZUL = "var(--color-pico-azul)";
-const AMARILLO = "var(--color-amarillo-obra)";
+const AMARILLO = "var(--color-pico-rojo)"; // 2026-12-08: el relleno que era amarillo, en rojo
 const BLANCO = "var(--color-pico-blanco)";
 const AZUL_CLARO = "var(--color-pico-azul-claro)";
 const ROSADO = "var(--color-corazon-claro)";
@@ -22,7 +22,7 @@ function Svg({ className = "", children }: Props & { children: React.ReactNode }
   );
 }
 
-/** "Entregar en": camión de reparto con la caja amarilla. */
+/** "Entregar en": camión de reparto con la caja roja. */
 export function IconoEntrega({ className }: Props) {
   return (
     <Svg className={className}>
@@ -34,7 +34,7 @@ export function IconoEntrega({ className }: Props) {
   );
 }
 
-/** Calculadoras: cinta métrica amarilla. */
+/** Calculadoras: cinta métrica roja. */
 export function IconoCinta({ className }: Props) {
   return (
     <Svg className={className}>
@@ -47,7 +47,7 @@ export function IconoCinta({ className }: Props) {
   );
 }
 
-/** Pega tu lista: hoja de cuaderno blanca con renglones y un lápiz amarillo. */
+/** Pega tu lista: hoja de cuaderno blanca con renglones y un lápiz rojo. */
 export function IconoLista({ className }: Props) {
   return (
     <Svg className={className}>
@@ -70,7 +70,7 @@ export function IconoFavorito({ className }: Props) {
   );
 }
 
-/** Mi cuenta: cliente con casco de obra amarillo. */
+/** Mi cuenta: cliente con casco de obra rojo. */
 export function IconoCasco({ className }: Props) {
   return (
     <Svg className={className}>
@@ -115,7 +115,7 @@ export function IconoLupa({ className }: Props) {
   );
 }
 
-/** Carrito (cabecera del panel "Mi carrito"): la canasta amarilla. */
+/** Carrito (cabecera del panel "Mi carrito"): la canasta roja. */
 export function IconoCarritoPico({ className }: Props) {
   return (
     <Svg className={className}>
@@ -137,7 +137,7 @@ export function IconoPapelera({ className }: Props) {
   );
 }
 
-/** "No cobramos en la web": candado con el cuerpo amarillo. */
+/** "No cobramos en la web": candado con el cuerpo rojo. */
 export function IconoCandado({ className }: Props) {
   return (
     <Svg className={className}>
@@ -157,11 +157,11 @@ export function IconoPin({ className }: Props) {
   );
 }
 
-/** Horario: reloj con relleno amarillo claro. */
+/** Horario: reloj con relleno rojo suave. */
 export function IconoReloj({ className }: Props) {
   return (
     <Svg className={className}>
-      <circle cx="12" cy="12" r="8.5" fill="var(--color-amarillo-claro)" {...LINEA} />
+      <circle cx="12" cy="12" r="8.5" fill="var(--color-rojo-suave)" {...LINEA} />
       <path d="M12 7.5V12l3 2" fill="none" {...LINEA} />
     </Svg>
   );

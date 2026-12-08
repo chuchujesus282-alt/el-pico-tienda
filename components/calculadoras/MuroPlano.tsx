@@ -24,7 +24,7 @@ type Props = {
 
 /**
  * Dibujo de la pared en estilo plano para las calculadoras de paredes (panel de CalculadoraProyecto): fondo azul pico con
- * cuadrícula, la pared a escala con sus bloques amarillos (uno rojo) en hilada trabada y las cotas de largo y alto.
+ * cuadrícula, la pared a escala con sus bloques rojos (uno blanco) en hilada trabada y las cotas de largo y alto.
  * Cambia con las medidas. Solo dibuja: el cálculo es el de la calculadora (lib/calculadoras/).
  */
 export default function MuroPlano({ largo, alto, tipo = "arcilla", className = "" }: Props) {
@@ -91,7 +91,7 @@ export default function MuroPlano({ largo, alto, tipo = "arcilla", className = "
                 width={Math.max(0, b.w - junta)}
                 height={Math.max(0, bh - junta)}
                 rx={Math.min(1.5, bh * 0.1)}
-                fill={b.rojo ? "var(--color-pico-rojo)" : "var(--color-amarillo-obra)"}
+                fill={b.rojo ? "var(--color-pico-blanco)" : "var(--color-pico-rojo)"}
               />
             ))}
           </g>

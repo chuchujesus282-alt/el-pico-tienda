@@ -6,7 +6,8 @@ import type { ReactNode } from "react";
 
 const BLANCO = "var(--color-pico-blanco)";
 const AZUL_OSCURO = "var(--color-pico-azul-oscuro)";
-const AMARILLO = "var(--color-amarillo-obra)";
+const ROJO = "var(--color-pico-rojo)";
+const ROJO_CLARO = "var(--color-rojo-claro)";
 
 type Diseno = { fondo: string; linea: string; dibujo: ReactNode };
 
@@ -24,8 +25,8 @@ const DISENOS: Record<string, Diseno> = {
   },
   // Bloques y saco.
   construccion: {
-    fondo: AMARILLO,
-    linea: AZUL_OSCURO,
+    fondo: ROJO,
+    linea: BLANCO,
     dibujo: (
       <>
         <rect x="3" y="11" width="18" height="9" rx="1" />
@@ -55,10 +56,10 @@ const DISENOS: Record<string, Diseno> = {
       </>
     ),
   },
-  // Rayo amarillo.
+  // Rayo rojo claro.
   electricidad: {
     fondo: AZUL_OSCURO,
-    linea: AMARILLO,
+    linea: ROJO_CLARO,
     dibujo: <path d="M13 2 5 14h6l-1 8 8-12h-6z" />,
   },
   // Grifo con su gota.

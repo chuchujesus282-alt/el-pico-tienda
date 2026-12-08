@@ -39,7 +39,7 @@ type Props = {
 export default function ProductCard({ producto, prioritario = false, mini = false, sinCategoria = false, className = "" }: Props) {
   const titulo = tituloProducto(producto);
   const descripcion = mini ? null : descripcionProducto(producto);
-  // Todas las tarjetas con el mismo azul claro, sea cual sea la categoría (pedido de persona B: el amarillo, el rojo y
+  // Todas las tarjetas con el mismo azul claro, sea cual sea la categoría (pedido de persona B: el amarillo (ya no existe), el rojo y
   // el celeste por categoría se veían como un color difuminado).
   const tinte = TINTE_AZUL;
   const categoria = mini || sinCategoria ? undefined : categorias.find((c) => c.slug === producto.categoriaSlug)?.nombre;

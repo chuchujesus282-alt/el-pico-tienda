@@ -16,7 +16,7 @@ const sinSuscripcion = () => () => {};
 /**
  * Teléfono (2026-12-07, en la fila de la cabecera, junto al carrito): círculo de 40px.
  * - Sin sesión: la persona en línea blanca sobre `pico-blanco/10`; lleva a /iniciar-sesion.
- * - Con sesión: círculo `amarillo-obra` con la inicial en `pico-azul-oscuro`. Al tocarlo se abre un menú bajo la
+ * - Con sesión: círculo `pico-rojo` con la inicial en blanco. Al tocarlo se abre un menú bajo la
  *   cabecera: "Hola, Nombre", Mis pedidos, Favoritos (con la cantidad), Mis direcciones y Cerrar sesión. Se cierra al
  *   tocar fuera, con Escape, al elegir algo o al cambiar de página. En portal: la cabecera, con desenfoque al bajar,
  *   encerraría un "fixed".
@@ -82,7 +82,7 @@ export function EnlaceCuentaMovil() {
         aria-haspopup="menu"
         aria-expanded={abierto}
         aria-label={`Mi cuenta (${nombre})`}
-        className={`${claseCirculo} bg-amarillo-obra text-[17px] leading-none font-bold text-pico-azul-oscuro`}
+        className={`${claseCirculo} bg-pico-rojo text-[17px] leading-none font-bold text-pico-blanco`}
       >
         <span aria-hidden>{nombre.charAt(0).toUpperCase()}</span>
       </button>
@@ -125,7 +125,7 @@ export function EnlaceCuentaMovil() {
 
 /**
  * "Mi cuenta" del header (desde 768px; en el teléfono está en la barra inferior), en su cuadrito: sin sesión, la
- * persona con casco (IconosCabecera) y lleva a `/iniciar-sesion`; con la sesión abierta, un círculo `amarillo-obra`
+ * persona con casco (IconosCabecera) y lleva a `/iniciar-sesion`; con la sesión abierta, un círculo `pico-rojo`
  * con la inicial en `pico-azul-oscuro` y "Hola, María", y lleva a `/mi-cuenta`.
  */
 export default function EnlaceCuenta({ className = "" }: { className?: string }) {
@@ -138,7 +138,7 @@ export default function EnlaceCuenta({ className = "" }: { className?: string })
     >
       <span className={claseCuadritoHeader()}>
         {nombre ? (
-          <span aria-hidden className="grid size-[26px] place-items-center rounded-full bg-amarillo-obra text-[13px] leading-none font-bold text-pico-azul-oscuro">
+          <span aria-hidden className="grid size-[26px] place-items-center rounded-full bg-pico-rojo text-[13px] leading-none font-bold text-pico-blanco">
             {nombre.charAt(0).toUpperCase()}
           </span>
         ) : (

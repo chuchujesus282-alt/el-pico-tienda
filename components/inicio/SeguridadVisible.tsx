@@ -42,9 +42,9 @@ export default function SeguridadVisible({ prioritario = false }: { prioritario?
     const enlace = sb?.closest("a");
     if (!sb || !dark || !franjas || !lienzo || !enlace) return;
 
-    // Placa amarillo de seguridad con la palabra en azul oscuro (elegida por persona A: más llamativa que la blanca).
-    enlace.style.setProperty("--color-sello", "var(--color-amarillo-obra)");
-    enlace.style.setProperty("--color-sello-texto", "var(--color-pico-azul-oscuro)");
+    // Placa roja (2026-12-08: sin amarillo; antes amarillo de seguridad, elegido por persona A).
+    enlace.style.setProperty("--color-sello", "var(--color-pico-rojo)");
+    enlace.style.setProperty("--color-sello-texto", "var(--color-pico-blanco)");
     // El scroll vertical sigue funcionando en táctil; el gesto horizontal lo usa el carrusel para pasar.
     enlace.style.touchAction = "pan-y";
 

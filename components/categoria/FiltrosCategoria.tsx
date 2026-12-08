@@ -68,7 +68,7 @@ function Fila({ opcion }: { opcion: Opcion }) {
         <span className="min-w-0 flex-1 truncate">{opcion.etiqueta}</span>
         {opcion.tieneHijas && !opcion.activa && <ChevronRight className="size-3.5 shrink-0 text-gris-azulado" aria-label="Tiene subcategorías" />}
         {opcion.cantidad !== undefined && (
-          <span className={`${plexMono.className} shrink-0 text-[11px] ${opcion.activa ? "text-amarillo-obra" : "text-gris-azulado"}`}>
+          <span className={`${plexMono.className} shrink-0 text-[11px] ${opcion.activa ? "text-rojo-claro" : "text-gris-azulado"}`}>
             {miles.format(opcion.cantidad)}
           </span>
         )}

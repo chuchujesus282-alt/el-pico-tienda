@@ -335,7 +335,7 @@
 /* Lámpara de taller: un cono de luz cálida que baja desde arriba sobre el tablero (el resto queda en penumbra). */
 .bp .bh-lampara {
   background:
-    radial-gradient(ellipse 55% 75% at 52% -8%, color-mix(in srgb, var(--color-amarillo-obra) 22%, transparent), transparent 70%),
+    radial-gradient(ellipse 55% 75% at 52% -8%, color-mix(in srgb, var(--color-rojo-claro) 22%, transparent), transparent 70%),
     radial-gradient(ellipse 120% 90% at 50% 30%, transparent 45%, color-mix(in srgb, var(--color-pico-azul-oscuro) 40%, transparent) 100%);
   mix-blend-mode: soft-light;
 }
@@ -379,14 +379,14 @@
   opacity: 0.75;
 }
 .bp .bj-tubo-franja {
-  stroke: color-mix(in srgb, var(--color-amarillo-obra) 55%, var(--color-pico-rojo));
+  stroke: var(--color-rojo-claro);
   opacity: 0.85;
 }
 .bp .bj-trenza {
   stroke: color-mix(in srgb, var(--color-grama-oscuro) 40%, transparent);
 }
 .bp .bj-casquillo {
-  fill: color-mix(in srgb, var(--color-amarillo-obra) 55%, var(--color-pico-rojo));
+  fill: var(--color-rojo-claro);
 }
 .bp .bj-pico {
   fill: var(--color-pico-azul-oscuro);

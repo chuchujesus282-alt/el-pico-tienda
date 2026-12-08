@@ -8,7 +8,8 @@ import type { FormaRetiro, MetodoPago } from "./pedido";
 const AZUL = "var(--color-pico-azul)";
 const AZUL_OSCURO = "var(--color-pico-azul-oscuro)";
 const ROJO = "var(--color-pico-rojo)";
-const AMARILLO = "var(--color-amarillo-obra)";
+// 2026-12-08: sin amarillo; los detalles que eran amarillos van en rojo.
+const AMARILLO = "var(--color-pico-rojo)";
 const VERDE = "var(--color-logo-divisas)";
 const BLANCO = "var(--color-pico-blanco)";
 
@@ -29,7 +30,7 @@ const imagen = (src: string, alt: string) => (
 );
 
 export const LOGOS_RETIRO: Record<FormaRetiro, ReactNode> = {
-  // Tienda blanca con el toldo amarillo.
+  // Tienda blanca con el toldo rojo.
   pickup: (
     <Cuadro fondo={AZUL}>
       <path d="M5 11v8.5h14V11M10 19.5v-4.5h4v4.5" {...linea(BLANCO)} />
@@ -47,7 +48,7 @@ export const LOGOS_RETIRO: Record<FormaRetiro, ReactNode> = {
       <rect x="3" y="7" width="6.5" height="5.5" rx="1.2" fill={AMARILLO} stroke={AMARILLO} />
     </Cuadro>
   ),
-  // Camión azul oscuro sobre amarillo.
+  // Camión azul oscuro sobre rojo.
   flete: (
     <Cuadro fondo={AMARILLO}>
       <path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3.5 3.5v2.5h-7.5" {...linea(AZUL_OSCURO)} />
@@ -74,7 +75,7 @@ export const LOGOS_PAGO: Record<MetodoPago, ReactNode> = {
       <path d="M9.5 9.5l2 2 3.5-4" {...linea(BLANCO, 1.8)} />
     </Cuadro>
   ),
-  // Banco con el techo amarillo.
+  // Banco con el techo rojo.
   transferencia: (
     <Cuadro fondo={AZUL}>
       <path d="M3 9.5 12 4l9 5.5z" fill={AMARILLO} stroke={AMARILLO} strokeWidth={1.4} strokeLinejoin="round" />

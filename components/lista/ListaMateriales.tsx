@@ -215,11 +215,11 @@ export default function ListaMateriales({
     <div className="grid overflow-hidden rounded-[28px] bg-arena sombra-flota lg:grid-cols-[minmax(0,27rem)_minmax(0,1fr)]">
       {/* ── Izquierda: la hoja ── */}
       <section aria-labelledby="titulo-lista" className="bg-pico-azul px-5 py-7 text-pico-blanco md:px-9 md:py-10">
-        <p className={`${plexMono.className} text-[11px] leading-none tracking-[0.2em] text-amarillo-obra uppercase md:text-xs`}>
+        <p className={`${plexMono.className} text-[11px] leading-none tracking-[0.2em] text-rojo-claro uppercase md:text-xs`}>
           Nuevo · Gratis
         </p>
         <h1 id="titulo-lista" className="mt-3 text-[38px] leading-[1.02] font-bold md:text-[50px]">
-          Pega tu <span className="block text-amarillo-obra">lista</span>
+          Pega tu <span className="block text-rojo-claro">lista</span>
         </h1>
         <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-pico-blanco/80">
           Como te la pasó el maestro de obra o el arquitecto: escríbela, pégala o súbele una foto. Nosotros buscamos cada cosa.
@@ -239,9 +239,9 @@ export default function ListaMateriales({
           type="button"
           onClick={() => selector.current?.click()}
           disabled={leyendo || buscando}
-          className="mt-6 flex w-full cursor-pointer items-center gap-3 rounded-[18px] border-2 border-dashed border-pico-blanco/35 bg-pico-blanco/6 px-4 py-3.5 text-left transition-colors hover:border-amarillo-obra hover:bg-pico-blanco/12 disabled:cursor-wait disabled:opacity-80"
+          className="mt-6 flex w-full cursor-pointer items-center gap-3 rounded-[18px] border-2 border-dashed border-pico-blanco/35 bg-pico-blanco/6 px-4 py-3.5 text-left transition-colors hover:border-rojo-claro hover:bg-pico-blanco/12 disabled:cursor-wait disabled:opacity-80"
         >
-          <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-amarillo-obra text-pico-azul-oscuro">
+          <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-pico-rojo text-pico-blanco">
             {leyendo ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Camera className="size-5" aria-hidden />}
           </span>
           <span className="min-w-0">
@@ -270,9 +270,9 @@ export default function ListaMateriales({
           placeholder={EJEMPLO}
           rows={8}
           spellCheck={false}
-          className={`${plexMono.className} hoja-cuaderno mt-2 block min-h-[17rem] w-full resize-y rounded-[18px] py-[17px] pr-4 pl-11 text-[15px] leading-[34px] text-texto shadow-[0_18px_40px_-20px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_80%,transparent)] placeholder:text-gris-texto/70 focus:outline-3 focus:outline-amarillo-obra`}
+          className={`${plexMono.className} hoja-cuaderno mt-2 block min-h-[17rem] w-full resize-y rounded-[18px] py-[17px] pr-4 pl-11 text-[15px] leading-[34px] text-texto shadow-[0_18px_40px_-20px_color-mix(in_srgb,var(--color-pico-azul-oscuro)_80%,transparent)] placeholder:text-gris-texto/70 focus:outline-3 focus:outline-rojo-claro`}
         />
-        <p className={`${plexMono.className} mt-2 text-right text-[11px] ${cantidadLineas > MAXIMO_LINEAS ? "text-amarillo-obra" : "text-pico-blanco/55"}`}>
+        <p className={`${plexMono.className} mt-2 text-right text-[11px] ${cantidadLineas > MAXIMO_LINEAS ? "text-rojo-claro" : "text-pico-blanco/55"}`}>
           {cantidadLineas} / {MAXIMO_LINEAS} líneas{cantidadLineas > MAXIMO_LINEAS ? " · solo buscamos las primeras 50" : ""}
         </p>
 
@@ -280,7 +280,7 @@ export default function ListaMateriales({
           <button
             type="button"
             onClick={() => hoja.current?.focus()}
-            className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-[14px] bg-amarillo-obra text-sm font-bold whitespace-nowrap text-pico-azul-oscuro transition-colors hover:bg-amarillo-obra-oscuro"
+            className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-[14px] bg-pico-rojo text-sm font-bold whitespace-nowrap text-pico-blanco transition-colors hover:bg-pico-rojo-oscuro"
           >
             <PencilLine className="size-4" aria-hidden />
             Escribir
@@ -314,8 +314,8 @@ export default function ListaMateriales({
           </p>
         )}
         {ilegibles.length > 0 && (
-          <div role="status" className="mt-3 rounded-[12px] bg-amarillo-obra/15 px-3 py-2.5 text-sm text-pico-blanco ring-1 ring-amarillo-obra/40">
-            <p className="font-semibold text-amarillo-obra">
+          <div role="status" className="mt-3 rounded-[12px] bg-rojo-claro/15 px-3 py-2.5 text-sm text-pico-blanco ring-1 ring-rojo-claro/40">
+            <p className="font-semibold text-rojo-claro">
               {ilegibles.length === 1 ? "Esta línea no la pudimos leer bien:" : `Estas ${ilegibles.length} líneas no las pudimos leer bien:`}
             </p>
             <ul className="mt-1 list-disc pl-5 text-pico-blanco/85">
@@ -531,7 +531,7 @@ function Fila({
           )}
         </div>
       ) : linea.estado === "dudoso" ? (
-        <div className="rounded-[18px] border-[1.5px] border-dashed border-amarillo-obra bg-amarillo-claro p-3">
+        <div className="rounded-[18px] border-[1.5px] border-dashed border-pico-rojo bg-rojo-suave p-3">
           <div className="flex items-start justify-between gap-2">
             <p className="text-sm font-semibold text-pico-azul">¿Cuál de estos es?</p>
             {quitar}

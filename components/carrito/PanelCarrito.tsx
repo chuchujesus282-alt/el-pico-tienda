@@ -47,11 +47,11 @@ export default function PanelCarrito() {
           abierto ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        {/* Cabecera blanca (rediseño del 2026-12-05): carrito en un cuadrito amarillo claro, "Mi carrito", la cantidad y
+        {/* Cabecera blanca (rediseño del 2026-12-05): carrito en un cuadrito rojo suave, "Mi carrito", la cantidad y
             la ✕ en un cuadrito gris. Debajo, en verde, la dirección de retiro. */}
         <div className="bg-pico-blanco">
           <div className="flex items-center gap-3 px-[18px] pt-[18px] pb-3.5">
-            <span className="grid size-11 shrink-0 place-items-center rounded-[13px] bg-amarillo-claro">
+            <span className="grid size-11 shrink-0 place-items-center rounded-[13px] bg-rojo-suave">
               <IconoCarritoPico className="size-6" />
             </span>
             <div className="min-w-0">

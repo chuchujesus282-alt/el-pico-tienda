@@ -80,11 +80,11 @@ export default function PanelHorario() {
           <li
             key={i}
             className={`flex h-[120px] min-w-0 flex-col rounded-lg border bg-pico-blanco/6 p-1.5 sm:p-2 ${
-              dia.hoy ? "border-amarillo-obra" : "border-pico-blanco/10"
+              dia.hoy ? "border-rojo-claro" : "border-pico-blanco/10"
             }`}
             aria-current={dia.hoy ? "date" : undefined}
           >
-            <span className={`${mono} text-[10.5px] max-md:text-[11px] leading-tight font-medium ${dia.hoy ? "text-amarillo-obra" : "text-pico-blanco"}`}>
+            <span className={`${mono} text-[10.5px] max-md:text-[11px] leading-tight font-medium ${dia.hoy ? "text-rojo-claro" : "text-pico-blanco"}`}>
               {dia.corto}
             </span>
             <span className={`${mono} text-[10px] max-md:text-[11px] leading-tight whitespace-nowrap text-pico-blanco/60`}>

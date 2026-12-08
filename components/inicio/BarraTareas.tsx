@@ -37,7 +37,7 @@ export default function BarraTareas({ className = "" }: { className?: string }) 
         </ul>
         <Link
           href={RUTA_CALCULADORAS}
-          className="group flex h-[58px] shrink-0 items-center gap-2 rounded-[14px] bg-amarillo-obra px-5 text-[15px] font-bold whitespace-nowrap text-pico-azul-oscuro shadow-[0_10px_20px_-10px_color-mix(in_srgb,var(--color-amarillo-obra)_90%,transparent)] transition-colors duration-200 hover:bg-amarillo-obra-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul"
+          className="group flex h-[58px] shrink-0 items-center gap-2 rounded-[14px] bg-pico-rojo px-5 text-[15px] font-bold whitespace-nowrap text-pico-blanco shadow-[0_10px_20px_-10px_color-mix(in_srgb,var(--color-pico-rojo)_90%,transparent)] transition-colors duration-200 hover:bg-pico-rojo-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul"
         >
           Calcular material
           <ArrowRight className="size-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1" aria-hidden />
@@ -67,7 +67,7 @@ export default function BarraTareas({ className = "" }: { className?: string }) 
         </ul>
         <Link
           href={RUTA_CALCULADORAS}
-          className="mt-2 flex h-10 items-center justify-center sm:mt-3 gap-1.5 rounded-[12px] bg-amarillo-obra px-4 text-[13px] font-bold text-pico-azul-oscuro shadow-[0_10px_20px_-12px_color-mix(in_srgb,var(--color-amarillo-obra)_90%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul"
+          className="mt-2 flex h-10 items-center justify-center sm:mt-3 gap-1.5 rounded-[12px] bg-pico-rojo px-4 text-[13px] font-bold text-pico-blanco shadow-[0_10px_20px_-12px_color-mix(in_srgb,var(--color-pico-rojo)_90%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pico-azul"
         >
           ¿Cuánto material te hace falta? <span className="underline-offset-2">Calcular</span>
           <ArrowRight className="size-4" aria-hidden />

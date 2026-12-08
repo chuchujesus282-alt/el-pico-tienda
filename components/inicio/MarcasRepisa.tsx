@@ -17,7 +17,7 @@ type Props = {
 };
 
 // Franja de color de arriba de cada etiqueta, alternando (clases completas para que Tailwind las genere).
-const FRANJAS = ["bg-amarillo-obra", "bg-pico-rojo", "bg-pico-azul"];
+const FRANJAS = ["bg-pico-rojo", "bg-pico-azul", "bg-pico-azul-oscuro"];
 
 /** Código de anaquel de cada etiqueta: la fila (A, B…) de 5 y su lugar ("ANAQUEL A-01" … "B-05"). */
 function anaquel(i: number): string {

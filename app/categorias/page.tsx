@@ -43,7 +43,7 @@ export default async function PaginaCategorias() {
         {categorias.length > 0 ? (
           <>
             {/* Teléfono (2026-12-08): todas del mismo estilo, sin colores por categoría: mosaico pico-azul, ícono y
-                nombre en blanco y la cantidad en amarillo-obra; dos columnas. Sin el acceso a calculadoras (está en
+                nombre en blanco y la cantidad en rojo-claro; dos columnas. Sin el acceso a calculadoras (está en
                 "Calcular" del menú de abajo). */}
             <ul className="grid grid-cols-2 gap-2.5 md:hidden">
               {categorias.map((categoria, i) => (
@@ -59,7 +59,7 @@ export default async function PaginaCategorias() {
                     <span className="min-w-0">
                       <span className="block text-[13.5px] leading-tight font-semibold break-words">{categoria.nombre}</span>
                       {totales[i] > 0 && (
-                        <span className={`${plexMono.className} mt-1 block text-[11px] leading-none whitespace-nowrap text-amarillo-obra`}>
+                        <span className={`${plexMono.className} mt-1 block text-[11px] leading-none whitespace-nowrap text-rojo-claro`}>
                           {miles.format(totales[i])} productos
                         </span>
                       )}
