@@ -1,0 +1,1646 @@
+{
+  "3M0020": {
+    "nombre": "3M ROLLO CINTA DOBLE FAX 1\" X 3,17MTS",
+    "marca": "3M",
+    "descripcion": "34-8726-1664-3",
+    "imagen": "/productos/construccion-catalogo/3m-scotch-317.webp"
+  },
+  "3M0112": {
+    "nombre": "CINTA DOBLE FAX 3/4 POR METRO",
+    "marca": "GENERICO",
+    "descripcion": "ECONOMICA 30 MTS EL ROLLO",
+    "imagen": "/productos/construccion-catalogo/ref-doble-cara.webp"
+  },
+  "ALD0010": {
+    "nombre": "ESCALERA ALUMINIO TIJERA 4 PELD",
+    "marca": "ALADINO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/aladino-tijera-4.webp"
+  },
+  "ALD0015": {
+    "nombre": "ESCALERA ALUMINIO TIJERA 9 PELD",
+    "marca": "ALADINO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/aladino-tijera-9.webp"
+  },
+  "CBR0006": {
+    "nombre": "C.BRONCE TEE FLARE INVERTIDA 3/16\"",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-tee-invertida.webp"
+  },
+  "CBR0552": {
+    "nombre": "C.BRONCE HEMB FLRE X MACH NPT 5/16 X5/16",
+    "marca": "GENERICO",
+    "descripcion": "47W.05.06",
+    "imagen": "/productos/construccion-catalogo/ref-flare-hembra.webp"
+  },
+  "CBR0621": {
+    "nombre": "C.BRONCE CONECT COMPRESION 1/8\"X1/16",
+    "marca": "GENERICO",
+    "descripcion": "MONOCHIP B68-04C",
+    "imagen": "/productos/construccion-catalogo/ref-compresion.webp"
+  },
+  "CBR0673": {
+    "nombre": "CONECTOR HEMBRA-MACHO FLARED I.9/16X5/16",
+    "marca": "GENERICO",
+    "descripcion": "47W-09X05",
+    "imagen": "/productos/construccion-catalogo/ref-flare-hembra.webp"
+  },
+  "CBR0674": {
+    "nombre": "CONECTOR HEMBRA-MACHO FLARED I.9/16X3/8",
+    "marca": "GENERICO",
+    "descripcion": "47W-09X06",
+    "imagen": "/productos/construccion-catalogo/ref-flare-hembra.webp"
+  },
+  "CBR0787": {
+    "nombre": "CONECTOR HEMBRA-MACHO FLARED I.1/4X5/16",
+    "marca": "GENERICO",
+    "descripcion": "47W-04X05 47W-04X03",
+    "imagen": "/productos/construccion-catalogo/ref-flare-hembra.webp"
+  },
+  "CBR7083": {
+    "nombre": "CONECTOR HEMBRA-MACHO FLARED I.5/16X3/8",
+    "marca": "GENERICO",
+    "descripcion": "47W-05X06",
+    "imagen": "/productos/construccion-catalogo/ref-flare-hembra.webp"
+  },
+  "CEXP0296": {
+    "nombre": "CONEX.MACHO FLARE REDUC. P/FRENO",
+    "marca": "GENERICO",
+    "descripcion": "B158 41W 12MMX1.25X5/16",
+    "imagen": "/productos/construccion-catalogo/ref-tuerca-freno.webp"
+  },
+  "CNG0033": {
+    "nombre": "ACOPLE DE BRONCE POL A 1/2\" NPT HEMBRA",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-pol-hembra.webp"
+  },
+  "CNG0035": {
+    "nombre": "CONEXION P/GAS RABO DE COCHINO POL X POL",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-rabo.webp"
+  },
+  "CONST0083": {
+    "nombre": "BARRA REDONDA ENTORCHADA 12 MM (1/2\")",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-entorchada.webp"
+  },
+  "CONST0107": {
+    "nombre": "GRANITO BLANCO-GRIS X SACO (Nº0)",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-granito.webp"
+  },
+  "CONST0329": {
+    "nombre": "TUBO CONDUIT 1/2\"",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion/tubo-plast-elect-conduit-astm.webp"
+  },
+  "CONST0331": {
+    "nombre": "TUBO CONDUIT 1\"",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion/tubo-plast-elect-conduit-astm.webp"
+  },
+  "CONST0332": {
+    "nombre": "TUBO CONDUIT 1-1/2\"",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion/tubo-plast-elect-conduit-astm.webp"
+  },
+  "CONST0333": {
+    "nombre": "TUBO CONDUIT 2\"",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion/tubo-plast-elect-conduit-astm.webp"
+  },
+  "CONST0335": {
+    "nombre": "TUBO CONDUIT 4\"",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion/tubo-plast-elect-conduit-astm.webp"
+  },
+  "CONST0550": {
+    "nombre": "ESTRIBO (ZUNCHO) 15X10CM DE 5,2",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-estribo.webp"
+  },
+  "EMTOP0095": {
+    "nombre": "EMTOP CONECTOR MANGUERA 1/2\" PLASTICO",
+    "marca": "EMTOP",
+    "descripcion": "EQCS11211",
+    "imagen": "/productos/construccion-catalogo/emtop-eqcs11211.webp"
+  },
+  "EMTOP0102": {
+    "nombre": "EMTOP CONECTOR PLASTICO P/MANGUERA STOP",
+    "marca": "EMTOP",
+    "descripcion": "EQCS02341",
+    "imagen": "/productos/construccion-catalogo/emtop-eqcs02341.webp"
+  },
+  "ESCL0002": {
+    "nombre": "ESCALERA DIELECTRICA FIJA EXT. 20 PELDAN",
+    "marca": "GENERICO",
+    "descripcion": "6,2 MTS",
+    "imagen": "/productos/construccion-catalogo/ref-escalera-dielectrica-extension.webp"
+  },
+  "ESCL0003": {
+    "nombre": "ESCALERA DIELECTRICA FIJA EXT. 24 PELDAN",
+    "marca": "GENERICO",
+    "descripcion": "7,4 MTS",
+    "imagen": "/productos/construccion-catalogo/ref-escalera-dielectrica-extension.webp"
+  },
+  "ESCL0004": {
+    "nombre": "ESCALERA DIELECTRICA FIJA EXT. 28 PELDAN",
+    "marca": "GENERICO",
+    "descripcion": "8,6 MTS",
+    "imagen": "/productos/construccion-catalogo/ref-escalera-dielectrica-extension.webp"
+  },
+  "ESCL0005": {
+    "nombre": "ESCALERA DIELECTRICA FIJA EXT. 32 PELDAN",
+    "marca": "GENERICO",
+    "descripcion": "9,8 MTS",
+    "imagen": "/productos/construccion-catalogo/ref-escalera-dielectrica-extension.webp"
+  },
+  "ESCL0006": {
+    "nombre": "ESCALERA DIELECTRICA FIJA EXT. 36 PELDAN",
+    "marca": "GENERICO",
+    "descripcion": "11 MTS",
+    "imagen": "/productos/construccion-catalogo/ref-escalera-dielectrica-extension.webp"
+  },
+  "ESCL0007": {
+    "nombre": "ESCALERA DIELECTRICA TIJERA 3 PELDANOS",
+    "marca": "GENERICO",
+    "descripcion": "0,90 MTS",
+    "imagen": "/productos/construccion-catalogo/ref-escalera-dielectrica-tijera.webp"
+  },
+  "ESCL0008": {
+    "nombre": "ESCALERA DIELECTRICA TIJERA 4 PELDANOS",
+    "marca": "GENERICO",
+    "descripcion": "1,2 MTS",
+    "imagen": "/productos/construccion-catalogo/ref-escalera-dielectrica-tijera.webp"
+  },
+  "ESCL0009": {
+    "nombre": "ESCALERA DIELECTRICA TIJERA 5 PELDANOS",
+    "marca": "GENERICO",
+    "descripcion": "1,5 MTS",
+    "imagen": "/productos/construccion-catalogo/ref-escalera-dielectrica-tijera.webp"
+  },
+  "ESCL0010": {
+    "nombre": "ESCALERA DIELECTRICA TIJERA 6 PELDANOS",
+    "marca": "GENERICO",
+    "descripcion": "1,8 MTS",
+    "imagen": "/productos/construccion-catalogo/ref-escalera-dielectrica-tijera.webp"
+  },
+  "ESCL0011": {
+    "nombre": "ESCALERA DIELECTRICA TIJERA 7 PELDANOS",
+    "marca": "GENERICO",
+    "descripcion": "2,1 MTS",
+    "imagen": "/productos/construccion-catalogo/ref-escalera-dielectrica-tijera.webp"
+  },
+  "ESCL0012": {
+    "nombre": "ESCALERA DIELECTRICA TIJERA 8 PELDANOS",
+    "marca": "GENERICO",
+    "descripcion": "2,4 MTS",
+    "imagen": "/productos/construccion-catalogo/ref-escalera-dielectrica-tijera.webp"
+  },
+  "ESCL0013": {
+    "nombre": "ESCALERA DIELECTRICA TIJERA 10 PELDANO",
+    "marca": "GENERICO",
+    "descripcion": "3,0 MTS",
+    "imagen": "/productos/construccion-catalogo/ref-escalera-dielectrica-tijera.webp"
+  },
+  "ESCL0014": {
+    "nombre": "ESCALERA DIELECTRICA TIJERA 12 PELDANO",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-escalera-dielectrica-tijera.webp"
+  },
+  "GANCH019": {
+    "nombre": "GANCHO EXH. SENC. P/REJIL CR/BL 4\" - 6\"",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-gancho-rejilla.webp"
+  },
+  "GN00104": {
+    "nombre": "VARILLA INOX CADA UNA",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-varilla-inox.webp"
+  },
+  "GN00211": {
+    "nombre": "PAPEL PEGA P/MOSCAS PAQUETE DE 10 PEGAS",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-papel-moscas.webp"
+  },
+  "GN00241": {
+    "nombre": "RUEDA P/CARRETILLA DE CONSTRUCCION",
+    "marca": "GENERICO",
+    "descripcion": "NEUMATICA-MACIZA",
+    "imagen": "/productos/construccion-catalogo/ref-rueda-carretilla.webp"
+  },
+  "GN00356": {
+    "nombre": "ROLLO DE PAPEL P/ENMASCARAR 60CM GRANDE",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-kraft.webp"
+  },
+  "GN01025": {
+    "nombre": "LAMINA PVC BLANCO 122X244X 5.MM",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-pvc-blanco.webp"
+  },
+  "GN01037": {
+    "nombre": "MANGUERA NYLON NEGRA P/FRENO 10 MM",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-nylon-negra.webp"
+  },
+  "GN01055": {
+    "nombre": "MANGUERA C/ALUMINIO O TRANSP 6\" 20110",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-ducto-flex.webp"
+  },
+  "GN01057": {
+    "nombre": "MANGUERA C/ALUMINIO O TRANSP 4\" 20082",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-ducto-flex.webp"
+  },
+  "GN01303": {
+    "nombre": "VARILLA ALUMINIO CADA UNA",
+    "marca": "GENERICO",
+    "descripcion": "117 VARILLAS EL KILO",
+    "imagen": "/productos/construccion-catalogo/ref-varilla-aluminio.webp"
+  },
+  "GN01429": {
+    "nombre": "MANGUERA CULEBRA 1/2\" EL METRO",
+    "marca": "GENERICO",
+    "descripcion": "// POR METRO",
+    "imagen": "/productos/construccion-catalogo/ref-culebra-metro.webp"
+  },
+  "GN01431": {
+    "nombre": "MANGUERA TIPO CULEBRA 3/4 EL METRO",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-culebra-metro.webp"
+  },
+  "GN01862": {
+    "nombre": "ASPERSOR DE RIEGO TIPO BAILARINA 1/2\"",
+    "marca": "GENERICO",
+    "descripcion": "PLASTICO",
+    "imagen": "/productos/construccion-catalogo/ref-bailarina.webp"
+  },
+  "GN01876": {
+    "nombre": "MANGUERA NYLON NEGRA P/FRENO 12MM",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-nylon-negra.webp"
+  },
+  "GN02126": {
+    "nombre": "JGO CONECTORES 3/4 RAPIDOS P/MANGUERA",
+    "marca": "GENERICO",
+    "descripcion": "5 PZAS",
+    "imagen": "/productos/construccion-catalogo/ref-set-riego.webp"
+  },
+  "GN02517": {
+    "nombre": "PICO AJUSTABLE P/MANGUERA 4\" BRONCE",
+    "marca": "GENERICO",
+    "descripcion": "BL-16 / 067397",
+    "imagen": "/productos/construccion-catalogo/ref-pico-bronce.webp"
+  },
+  "GN02871": {
+    "nombre": "CINTA EMBALAR 2\" X 35 MTS ECONOMICA",
+    "marca": "GENERICO",
+    "descripcion": "MARRON Y TRANSPARENTE",
+    "imagen": "/productos/construccion-catalogo/ref-embalaje.webp"
+  },
+  "GN03079": {
+    "nombre": "REGATON INTERNO RECTANGULAR 1 1/2 X 3/4",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-regaton-rectangular.webp"
+  },
+  "GN03685": {
+    "nombre": "ROLLO DE PAPEL P/ENMASCARAR 90CM GRANDE",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-kraft.webp"
+  },
+  "GN04265": {
+    "nombre": "TAPON P/CANALON DE LLUVIA 185MM",
+    "marca": "GENERICO",
+    "descripcion": "EXTERNO // CON EMPACADURA // 154-C",
+    "imagen": "/productos/construccion-catalogo/ref-tapa-canalon.webp"
+  },
+  "GN04581": {
+    "nombre": "TUBO ALUMINIO NATURAL 3/4\"X6.10MTS",
+    "marca": "GENERICO",
+    "descripcion": "REDONDO DE 1.3MM",
+    "imagen": "/productos/construccion-catalogo/ref-tubo-aluminio.webp"
+  },
+  "GN05068": {
+    "nombre": "VIGA IPN DE 14 X 6MTS",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-viga-ipn.webp"
+  },
+  "GN05126": {
+    "nombre": "DRIZA # 3 P/YOYO DE MAQUINA // EL METRO",
+    "marca": "GENERICO",
+    "descripcion": "ROLLO DE 100MTS",
+    "imagen": "/productos/construccion-catalogo/ref-driza.webp"
+  },
+  "GN05127": {
+    "nombre": "DRIZA #4 P/YOYO DE MAQUINA MTR",
+    "marca": "GENERICO",
+    "descripcion": "CARRETE DE 400 METROS",
+    "imagen": "/productos/construccion-catalogo/ref-driza.webp"
+  },
+  "GN05128": {
+    "nombre": "DRIZA #5 P/YOYO DE MAQUINA MTR",
+    "marca": "GENERICO",
+    "descripcion": "CARRETE DE 200 METROS",
+    "imagen": "/productos/construccion-catalogo/ref-driza.webp"
+  },
+  "GN05188": {
+    "nombre": "GUAYA PARA DESTAPAR CANERIA 3/8 X 15.3MT",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-guaya-destapa.webp"
+  },
+  "GN05273": {
+    "nombre": "CURVA CONDUIT 1/2\"",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion/curva-90-conduit-astm.webp"
+  },
+  "GN05675": {
+    "nombre": "DOBLA TUBO SENCILLO EMT 3/4\"",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-dobla-tubo.webp"
+  },
+  "GN06863": {
+    "nombre": "ALCAYATA DE ARGOLLA GALVANIZADA P/HAMACA",
+    "marca": "GENERICO",
+    "descripcion": "CADA UNA",
+    "imagen": "/productos/construccion-catalogo/ref-alcayata.webp"
+  },
+  "GN07750": {
+    "nombre": "CADENA DE PEPITA 4.0 CROMADA/DORADA",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-cadena-bolas.webp"
+  },
+  "GN07824": {
+    "nombre": "NIPLE ALUMINIO 1 1/4\" PARA CERCA",
+    "marca": "GENERICO",
+    "descripcion": "ANILLO ALUMINIO",
+    "imagen": "/productos/construccion-catalogo/ref-niple-aluminio.webp"
+  },
+  "GN08027": {
+    "nombre": "METRO DE MALLA GALLINERO 2\" CALIBRE 18",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-gallinero.webp"
+  },
+  "GN08054": {
+    "nombre": "ROLLO DE MALLA GALLINERO 2\" CALIBRE 18",
+    "marca": "GENERICO",
+    "descripcion": "ROLLO DE 30 METROS",
+    "imagen": "/productos/construccion-catalogo/ref-gallinero.webp"
+  },
+  "GN08132": {
+    "nombre": "MANGUERA NYLON NEGRA P/FRENO 8MM",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-nylon-negra.webp"
+  },
+  "GN08173": {
+    "nombre": "MANGUERA NYLON NEGRA/AZUL P/FRENO 5-6 MM",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-nylon-negra.webp"
+  },
+  "GN09314": {
+    "nombre": "ROLLO CINTA PVC P/AIRE ACONDICIONADO",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-cinta-pvc.webp"
+  },
+  "GN09860": {
+    "nombre": "PERFIL RIEL 1-5/8\" DE 3.05MTS CALB.26",
+    "marca": "GENERICO",
+    "descripcion": "RIEL TECHO PRARA DRYWALL 1-5/8",
+    "imagen": "/productos/construccion-catalogo/ref-riel-drywall.webp"
+  },
+  "GN09861": {
+    "nombre": "PERFIL RIEL 2-1/2 X 3.05MTS CAL.26",
+    "marca": "GENERICO",
+    "descripcion": "RIEL 2-1/2",
+    "imagen": "/productos/construccion-catalogo/ref-riel-drywall.webp"
+  },
+  "GN10334": {
+    "nombre": "REGATON INTERNO RECTANGULAR 2 X 1\"",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-regaton-rectangular.webp"
+  },
+  "GN10335": {
+    "nombre": "REGATON INTERNO 1/2 X 1 1/2\" O 1/2 X 1\"",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-regaton-rectangular.webp"
+  },
+  "GN10339": {
+    "nombre": "REGATON INTER/EXTER REDONDO.1 1/2",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-regaton-redondo.webp"
+  },
+  "GN10705": {
+    "nombre": "TOPE DE GOMA P/MARCOS PUERTA",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-tope.webp"
+  },
+  "GN10822": {
+    "nombre": "COFLEX GOMA ESPONJOSA P/TANQUE W.C. 2\"",
+    "marca": "COFLEX",
+    "descripcion": "P-B7100",
+    "imagen": "/productos/construccion-catalogo/coflex-p-b7100.webp"
+  },
+  "GN11300": {
+    "nombre": "CURVA CONDUIT 1\"",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion/curva-90-conduit-astm.webp"
+  },
+  "GN11303": {
+    "nombre": "CURVA CONDUIT 3\"",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion/curva-90-conduit-astm.webp"
+  },
+  "GN11467": {
+    "nombre": "MANGUERA DE DESCARGA PARA LAVADORA",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-descarga-lavadora.webp"
+  },
+  "GN11486": {
+    "nombre": "PERFIL SECUNDARIO BLANCO P/CIELO RASO",
+    "marca": "GENERICO",
+    "descripcion": "1.20MTS COLOR BLANCO",
+    "imagen": "/productos/construccion-catalogo/ref-perfil-cielo.webp"
+  },
+  "GN11488": {
+    "nombre": "PERFIL PRINCIPAL BLANCO P/CIELO RASO",
+    "marca": "GENERICO",
+    "descripcion": "3.60MTS COLOR BLANCO",
+    "imagen": "/productos/construccion-catalogo/ref-perfil-cielo.webp"
+  },
+  "GN11515": {
+    "nombre": "CAJA PISO VINIL // 27 LAMINAS X CAJA",
+    "marca": "GENERICO",
+    "descripcion": "CUBRE 3,76MTS2 LA CAJA",
+    "imagen": "/productos/construccion-catalogo/ref-piso-vinil.webp"
+  },
+  "GN11866": {
+    "nombre": "MATA MOSCA PLASTICO DE COLOR",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-matamoscas.webp"
+  },
+  "GN12562": {
+    "nombre": "SELLO FLEX P/AGUAS NEGRAS 4\"",
+    "marca": "GENERICO",
+    "descripcion": "#4863",
+    "imagen": "/productos/construccion-catalogo/ref-sello-flex.webp"
+  },
+  "GN12644": {
+    "nombre": "SELLO FLEX P/AGUAS NEGRAS 3\"",
+    "marca": "GENERICO",
+    "descripcion": "#4861",
+    "imagen": "/productos/construccion-catalogo/ref-sello-flex.webp"
+  },
+  "GN12646": {
+    "nombre": "SELLO FLEX P/AGUAS NEGRAS 2\"",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-sello-flex.webp"
+  },
+  "GN12815": {
+    "nombre": "TUBO VISOR 1 METRO PVC UNIDAD",
+    "marca": "GENERICO",
+    "descripcion": "// SOLO EL TUBO SIN LLAVE",
+    "imagen": "/productos/construccion-catalogo/ref-visor.webp"
+  },
+  "GN12855": {
+    "nombre": "ALAMBRE GALVANIZADO ROLLO PEQUEÑO",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-alambre-galvanizado.webp"
+  },
+  "GN13347": {
+    "nombre": "BOTON PARA TANQUE DE W.C. PUSH BOTTON",
+    "marca": "GENERICO",
+    "descripcion": "BOT-H01 // BOT-H02 // BOT-H03",
+    "imagen": "/productos/construccion-catalogo/ref-boton-wc.webp"
+  },
+  "GN14001": {
+    "nombre": "LAMINA PVC MARMOLIZADA 280X122X3MM",
+    "marca": "GENERICO",
+    "descripcion": "CUALQUIER MODELO",
+    "imagen": "/productos/construccion-catalogo/ref-marmol.webp"
+  },
+  "GN14088": {
+    "nombre": "REDUCCION PLASTICA P/PIEDRAS DE AMOLAR",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-buje-piedra.webp"
+  },
+  "GN14462": {
+    "nombre": "MANGUERA P/GASOLINA P/DESMALEZ. TRANSP.",
+    "marca": "GENERICO",
+    "descripcion": "POR METRO",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-transparente.webp"
+  },
+  "GN14500": {
+    "nombre": "LAMINA PVC BLANCA 2,44 X 1,22 X 3MM",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-pvc-blanco.webp"
+  },
+  "GN15015": {
+    "nombre": "MANGUERA NYLON NEGRA P/FRENO 1/8",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-nylon-negra.webp"
+  },
+  "GN15016": {
+    "nombre": "MANGUERA NYLON NEGRA P/FRENO 3/16",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-nylon-negra.webp"
+  },
+  "GN15017": {
+    "nombre": "MANGUERA NYLON NEGRA P/FRENO 1/4",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-nylon-negra.webp"
+  },
+  "GN15018": {
+    "nombre": "MANGUERA NYLON NEGRA P/FRENO 5/16",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-nylon-negra.webp"
+  },
+  "GN15019": {
+    "nombre": "MANGUERA NYLON NEGRA P/FRENO 3/8",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-nylon-negra.webp"
+  },
+  "GN15020": {
+    "nombre": "MANGUERA NYLON NEGRA P/FRENO 1/2",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-nylon-negra.webp"
+  },
+  "GN15021": {
+    "nombre": "MANGUERA NYLON NEGRA P/FRENO 14 O 16MM",
+    "marca": "GENERICO",
+    "descripcion": "16MM // 5/8 /",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-nylon-negra.webp"
+  },
+  "GN15023": {
+    "nombre": "MANGUERA P/HIDRONEUMATICO CURVA 1\"",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-hidroneumatico.webp"
+  },
+  "GN15041": {
+    "nombre": "MANGUERA TIPO CULEBRA 1\" EL METRO",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-culebra-metro.webp"
+  },
+  "GN15146": {
+    "nombre": "ACOPLE DE GOMA FLEXIBLE 3\" X 2\"",
+    "marca": "GENERICO",
+    "descripcion": "#4833",
+    "imagen": "/productos/construccion-catalogo/ref-goma-reductora.webp"
+  },
+  "GN15699": {
+    "nombre": "NIPLE PVC C/ROSCA 1/2\" C/HEXAG. P/FILTRO",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-niple-filtro.webp"
+  },
+  "GN15756": {
+    "nombre": "TAPON P/PIEZAS D/CANALON DE LLUVIA185MM",
+    "marca": "GENERICO",
+    "descripcion": "P/ACCESORIOS SIN GOMA // CAN-9314",
+    "imagen": "/productos/construccion-catalogo/ref-tapa-accesorio.webp"
+  },
+  "GN15877": {
+    "nombre": "VARILLA DE HIERRO X KILO",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-varilla-hierro.webp"
+  },
+  "GN16157": {
+    "nombre": "TOLSEN CLAVO BRAD 25MM CAJA DE 5000",
+    "marca": "TOLSEN",
+    "descripcion": "73443",
+    "imagen": "/productos/construccion-catalogo/serie-tolsen-brad.webp"
+  },
+  "GN16203": {
+    "nombre": "TOLSEN BLISTER DE BARRA SILICON 12PZAS",
+    "marca": "TOLSEN",
+    "descripcion": "79110",
+    "imagen": "/productos/construccion-catalogo/tolsen-79110.webp"
+  },
+  "GN16206": {
+    "nombre": "TOLSEN CAJA DE CLAVO BRAD 50MM",
+    "marca": "TOLSEN",
+    "descripcion": "73449",
+    "imagen": "/productos/construccion-catalogo/serie-tolsen-brad.webp"
+  },
+  "GN16223": {
+    "nombre": "TOLSEN ACOPLE EMPATE P/MANGUERA DE 1/2",
+    "marca": "TOLSEN",
+    "descripcion": "57118",
+    "imagen": "/productos/construccion-catalogo/tolsen-57118.webp"
+  },
+  "GN16227": {
+    "nombre": "TOLSEN SET DE CONECTOR DE MANGUERA 4PZAS",
+    "marca": "TOLSEN",
+    "descripcion": "57125",
+    "imagen": "/productos/construccion-catalogo/tolsen-57125.webp"
+  },
+  "GN18221": {
+    "nombre": "MANGUERA NYLON NEGRA P/FRENO 4 MM",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-nylon-negra.webp"
+  },
+  "GN20123": {
+    "nombre": "TRIPA PARA RUEDA DE CARRETILLA REFRES.",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-tripa.webp"
+  },
+  "GN22109": {
+    "nombre": "MANGUERA IND. PVC TRANS. SANITARIA 1/2\"",
+    "marca": "GENERICO",
+    "descripcion": "(ROLLO 50 MTS)",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-transparente.webp"
+  },
+  "GN22112": {
+    "nombre": "TOLSEN CARRETE PARA MANGUERA HASTA 45MTS",
+    "marca": "TOLSEN",
+    "descripcion": "57221",
+    "imagen": "/productos/construccion-catalogo/tolsen-57221.webp"
+  },
+  "GN25134": {
+    "nombre": "COFLEX CESTA-MALLA PARA FREGADERO",
+    "marca": "COFLEX",
+    "descripcion": "PH-070",
+    "imagen": "/productos/construccion-catalogo/coflex-ph070.webp"
+  },
+  "GN25141": {
+    "nombre": "RODAPIE PVC TIRA CS01 2400X100X15",
+    "marca": "GENERICO",
+    "descripcion": "CADA TIRA",
+    "imagen": "/productos/construccion-catalogo/ref-rodapie.webp"
+  },
+  "GN60211": {
+    "nombre": "CINTA EMBALAR 2\" X 90 MTS ECONOMICA",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-cinta-embalar.webp"
+  },
+  "GN60330": {
+    "nombre": "MATA MOSCA EXTENSIBLE PLASTICO",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-matamoscas-extensible.webp"
+  },
+  "GN60357": {
+    "nombre": "ROLLO DE PAPEL P/ENMASCARAR 44CM PEQUEÑO",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-kraft.webp"
+  },
+  "GN60358": {
+    "nombre": "ROLLO DE PAPEL P/ENMASCARAR 60CM PEQUEÑO",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-kraft.webp"
+  },
+  "GN98037": {
+    "nombre": "ROLLO DE PAPEL P/ENMASCARAR 44CM GRANDE",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-kraft.webp"
+  },
+  "GRAF0001": {
+    "nombre": "SILIPEX/SELLASIL SILICON TRANSLUCID 70ML",
+    "marca": "SIMBI",
+    "descripcion": "CREMA DENTAL",
+    "imagen": "/productos/construccion-catalogo/silipex-translucido-70.webp"
+  },
+  "GRAF0014": {
+    "nombre": "SILIPEX SILICON GRIX OXIMICO 70ML",
+    "marca": "SIMBI",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/silipex-gris-70.webp"
+  },
+  "GRAF0038": {
+    "nombre": "SILIPEX FUNGICIDA CARTUCHO BLANCO",
+    "marca": "SIMBI",
+    "descripcion": "290 CM3",
+    "imagen": "/productos/construccion-catalogo/silipex-fungicida-290.webp"
+  },
+  "GRAF0041": {
+    "nombre": "SILIPEX SILICON GRIX OXIMICO 40ML",
+    "marca": "SIMBI",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/silipex-gris-40.webp"
+  },
+  "HOGAR0010": {
+    "nombre": "PLATO MELAMINA HONDO",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-plato.webp"
+  },
+  "HOGAR0011": {
+    "nombre": "PLATO POCILLO MELAMINA",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-pocillo.webp"
+  },
+  "HRFJ0005": {
+    "nombre": "HIERRO FORJADO VOLUTA073/1",
+    "marca": "GENERICO",
+    "descripcion": "073/1 05-055",
+    "imagen": "/productos/construccion-catalogo/ref-voluta.webp"
+  },
+  "HRFJ0122": {
+    "nombre": "HIERRO FORJADO ESFERA LISA116/F/5",
+    "marca": "GENERICO",
+    "descripcion": "116/F/5",
+    "imagen": "/productos/construccion-catalogo/ref-esfera.webp"
+  },
+  "HRFJ0201": {
+    "nombre": "HIERRO FORJADO ESFERA LISA 116/F/6",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-esfera.webp"
+  },
+  "MANG0004": {
+    "nombre": "MANGUERA RECTA RADIADOR 7/8\" X MTS",
+    "marca": "GENERICO",
+    "descripcion": "RR-087",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-radiador.webp"
+  },
+  "MANG0005": {
+    "nombre": "MANGUERA RECTA RADIADOR 1 1/4\" X MTS",
+    "marca": "GENERICO",
+    "descripcion": "RR-125",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-radiador.webp"
+  },
+  "MANG0006": {
+    "nombre": "MANGUERA RECTA RADIADOR 1 3/8\" X MTS",
+    "marca": "GENERICO",
+    "descripcion": "RR-138",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-radiador.webp"
+  },
+  "MANG0007": {
+    "nombre": "MANGUERA RECTA RADIADOR 1 1/2\" X MTS",
+    "marca": "GENERICO",
+    "descripcion": "RR-150 /10.262.038/44-130/BAL7410-1 1/22",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-radiador.webp"
+  },
+  "MANG0008": {
+    "nombre": "MANGUERA RECTA RADIADOR 1 3/4\" X MTS",
+    "marca": "GENERICO",
+    "descripcion": "RR-175",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-radiador.webp"
+  },
+  "MANG0009": {
+    "nombre": "MANGUERA RECTA RADIADOR 2\" X MTS",
+    "marca": "GENERICO",
+    "descripcion": "RR-200",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-radiador.webp"
+  },
+  "MANG0010": {
+    "nombre": "MANGUERA RECTA RADIADOR 2 1/4\" X MTS",
+    "marca": "GENERICO",
+    "descripcion": "RR-225",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-radiador.webp"
+  },
+  "MANG0012": {
+    "nombre": "MANGUERA RECTA RADIADOR 2 3/4\" X MTS",
+    "marca": "GENERICO",
+    "descripcion": "RR-275",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-radiador.webp"
+  },
+  "MANG0013": {
+    "nombre": "MANGUERA RECTA RADIADOR 3\" X MTS",
+    "marca": "GENERICO",
+    "descripcion": "RR-300",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-radiador.webp"
+  },
+  "MANG0016": {
+    "nombre": "MANGUERA RECTA RADIADOR 3-1/2\" X MTS",
+    "marca": "GENERICO",
+    "descripcion": "RR-350",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-radiador.webp"
+  },
+  "MANG0022": {
+    "nombre": "MANGUERA RECTA RADIADOR 2 1/2 X MTS",
+    "marca": "GENERICO",
+    "descripcion": "RR-250",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-radiador.webp"
+  },
+  "MANG0030": {
+    "nombre": "MANGUERA RECTA RADIADOR 2 1/8\" X MTS",
+    "marca": "GENERICO",
+    "descripcion": "RR-212",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-radiador.webp"
+  },
+  "MANG0032": {
+    "nombre": "MANGUERA RECTA RADIADOR 1 7/8\" X MTS",
+    "marca": "GENERICO",
+    "descripcion": "RR-187",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-radiador.webp"
+  },
+  "MANG0035": {
+    "nombre": "MANGUERA DESCARGA AGUA 1-1/2\"",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-descarga-agua.webp"
+  },
+  "MANG0043": {
+    "nombre": "MANGUERA DE SUCCION 1-1/4\" Y/O 1-1/2\"",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-succion.webp"
+  },
+  "MANG0044": {
+    "nombre": "MANGUERA TRANSPARENTE 1\" X MTS",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-transparente.webp"
+  },
+  "MANG0045": {
+    "nombre": "MANGUERA TRANSPARENTE 1 1/2\" X MTS",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-transparente.webp"
+  },
+  "MANG0046": {
+    "nombre": "MANGUERA TRANSPARENTE 1-1/4\" X MTS",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-transparente.webp"
+  },
+  "MANG0047": {
+    "nombre": "MANGUERA TRANSPARENTE 1/2\" X MTS",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-transparente.webp"
+  },
+  "MANG0048": {
+    "nombre": "MANGUERA TRANSPARENTE 1/4\" X MTS",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-transparente.webp"
+  },
+  "MANG0049": {
+    "nombre": "MANGUERA TRANSPARENTE 2\" X MTS",
+    "marca": "GENERICO",
+    "descripcion": "ROLLO TRAE 50 MTS",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-transparente.webp"
+  },
+  "MANG0050": {
+    "nombre": "MANGUERA TRANSPARENTE 2-1/2\" X MTS",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-transparente.webp"
+  },
+  "MANG0052": {
+    "nombre": "MANGUERA TRANSPARENTE 3/16\" X MTS",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-transparente.webp"
+  },
+  "MANG0053": {
+    "nombre": "MANGUERA TRANSPARENTE 3/4\" X MTS",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-transparente.webp"
+  },
+  "MANG0054": {
+    "nombre": "MANGUERA TRANSPARENTE 3/8\" X MTS",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-transparente.webp"
+  },
+  "MANG0055": {
+    "nombre": "MANGUERA TRANSPARENTE 5/16\" X MTS",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-transparente.webp"
+  },
+  "MANG0080": {
+    "nombre": "MANGUERA GASOLINA-ACEITE 1/4\"",
+    "marca": "GENERICO",
+    "descripcion": "GOMA NEGRA // EL METRO",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-gasolina-aceite.webp"
+  },
+  "MANG0081": {
+    "nombre": "MANGUERA GASOLINA-ACEITE 5/16\"",
+    "marca": "GENERICO",
+    "descripcion": "GOMA NEGRA // EL METRO",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-gasolina-aceite.webp"
+  },
+  "MANG0082": {
+    "nombre": "MANGUERA GASOLINA-ACEITE 3/8\"",
+    "marca": "GENERICO",
+    "descripcion": "GOMA NEGRA // EL METRO",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-gasolina-aceite.webp"
+  },
+  "MANG0083": {
+    "nombre": "MANGUERA GASOLINA-ACEITE 1/2\"",
+    "marca": "GENERICO",
+    "descripcion": "GOMA NEGRA // EL METRO",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-gasolina-aceite.webp"
+  },
+  "MANG0090": {
+    "nombre": "MANGUERA 1/4\" PARA OXICORTE // EL METRO",
+    "marca": "GENERICO",
+    "descripcion": "MOROCHA // EL METRO",
+    "imagen": "/productos/construccion-catalogo/ref-oxicorte.webp"
+  },
+  "MANG0112": {
+    "nombre": "ROLLO MANGUERA RIEGO 90MM 150PSI",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-rollo-riego.webp"
+  },
+  "MANG0304": {
+    "nombre": "MANGUERA PVC 3/4\" REFORZADA C/ALAMBRE",
+    "marca": "GENERICO",
+    "descripcion": "TRANSPARENTE // EL METRO",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-pvc-reforzada.webp"
+  },
+  "MANG0305": {
+    "nombre": "MANGUERA PVC 1\" REFORZADA C/ALAMBRE",
+    "marca": "GENERICO",
+    "descripcion": "TRANSPARENTE // EL METRO",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-pvc-reforzada.webp"
+  },
+  "MANG0306": {
+    "nombre": "MANGUERA PVC 1-1/2\" REFORZADA C/ALAMBRE",
+    "marca": "GENERICO",
+    "descripcion": "TRANSPARENTE // EL METRO",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-pvc-reforzada.webp"
+  },
+  "MANG0307": {
+    "nombre": "MANGUERA PVC 2\" REFORZADA C/ALAMBRE",
+    "marca": "GENERICO",
+    "descripcion": "TRANSPARENTE // EL METRO // TIPO RIFLE",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-pvc-reforzada.webp"
+  },
+  "MILK0002": {
+    "nombre": "MIKALOR ABRAZADERA ECONOMICA.20-32",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-economica.webp"
+  },
+  "MILK0003": {
+    "nombre": "MIKALOR ABRAZADERA ECONOMICA.140-160",
+    "marca": "MIKALOR",
+    "descripcion": "140-150",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-economica.webp"
+  },
+  "MILK0005": {
+    "nombre": "MIKALOR ABRAZADERA ECONOMICA.60-80",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-economica.webp"
+  },
+  "MILK0006": {
+    "nombre": "MIKALOR ABRAZADERA ACER INOX.16-25 12-22",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-inox.webp"
+  },
+  "MILK0007": {
+    "nombre": "MIKALOR ABRAZADERA ECONOMICA.70-90",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-economica.webp"
+  },
+  "MILK0008": {
+    "nombre": "MIKALOR ABRAZADERA EXTRA-FUERTE 51-55",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-supra.webp"
+  },
+  "MILK0011": {
+    "nombre": "MIKALOR ABRAZADERA ECONOMICA.80-100",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-economica.webp"
+  },
+  "MILK0013": {
+    "nombre": "MIKALOR ABRAZADERA ECONOMICA.100-120",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-economica.webp"
+  },
+  "MILK0017": {
+    "nombre": "MIKALOR ABRAZADERA ACERO INOX.32-50",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-inox.webp"
+  },
+  "MILK0018": {
+    "nombre": "MIKALOR ABRAZADERA ECONOMICA.120-140",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-economica.webp"
+  },
+  "MILK0019": {
+    "nombre": "MIKALOR ABRAZADERA ACERO INOX.40-60",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-inox.webp"
+  },
+  "MILK0020": {
+    "nombre": "MIKALOR ABRAZADERA ACERO INOX.50-70",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-inox.webp"
+  },
+  "MILK0021": {
+    "nombre": "MIKALOR ABRAZADERA ACERO INOX.60-80",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-inox.webp"
+  },
+  "MILK0022": {
+    "nombre": "MIKALOR ABRAZADERA ACERO INOX.70-90",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-inox.webp"
+  },
+  "MILK0024": {
+    "nombre": "MIKALOR ABRAZADERA ECONOMICA.110-130",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-economica.webp"
+  },
+  "MILK0025": {
+    "nombre": "MIKALOR ABRAZADERA ACERO INOX.130-150",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-inox.webp"
+  },
+  "MILK0027": {
+    "nombre": "MIKALOR ABRAZADERA ECONOMICA.16-27",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-economica.webp"
+  },
+  "MILK0031": {
+    "nombre": "MIKALOR ABRAZADERA ECONOMICA.32-50",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-economica.webp"
+  },
+  "MILK0032": {
+    "nombre": "MIKALOR ABRAZADERA ECONOMICA.40-60",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-economica.webp"
+  },
+  "MILK0033": {
+    "nombre": "MIKALOR ABRAZADERA ECONOMICA.25-40",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-economica.webp"
+  },
+  "MILK0035": {
+    "nombre": "MIKALOR ABRAZADERA ECONOMICA.50-70",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-economica.webp"
+  },
+  "MILK0036": {
+    "nombre": "MIKALOR ABRAZADERA ACERO INOX.8-16",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-inox.webp"
+  },
+  "MILK0040": {
+    "nombre": "MIKALOR ABRAZADERA EXTRA-FUERTE 17-19",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-supra.webp"
+  },
+  "MILK0041": {
+    "nombre": "MIKALOR ABRAZADERA EXTRA-FUERTE 19-21",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-supra.webp"
+  },
+  "MILK0042": {
+    "nombre": "MIKALOR ABRAZADERA EXTRA-FUERTE 21-23",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-supra.webp"
+  },
+  "MILK0043": {
+    "nombre": "MIKALOR ABRAZADERA EXTRA-FUERTE 23-25",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-supra.webp"
+  },
+  "MILK0044": {
+    "nombre": "MIKALOR ABRAZADERA EXTRA-FUERTE 25-27",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-supra.webp"
+  },
+  "MILK0046": {
+    "nombre": "MIKALOR ABRAZADERA EXTRA-FUERTE 29-31",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-supra.webp"
+  },
+  "MILK0047": {
+    "nombre": "MIKALOR ABRAZADERA EXTRA-FUERTE 31-34",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-supra.webp"
+  },
+  "MILK0048": {
+    "nombre": "MIKALOR ABRAZADERA EXTRA-FUERTE 34-37",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-supra.webp"
+  },
+  "MILK0049": {
+    "nombre": "MIKALOR ABRAZADERA EXTRA-FUERTE 37-40",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-supra.webp"
+  },
+  "MILK0050": {
+    "nombre": "MIKALOR ABRAZADERA EXTRA-FUERTE 40-43",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-supra.webp"
+  },
+  "MILK0052": {
+    "nombre": "MIKALOR ABRAZADERA EXTRA-FUERTE 47-51",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-supra.webp"
+  },
+  "MILK0054": {
+    "nombre": "MIKALOR ABRAZADERA EXTRA-FUERTE 59-63",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-supra.webp"
+  },
+  "MILK0055": {
+    "nombre": "MIKALOR ABRAZADERA EXTRA-FUERTE 63-68",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-supra.webp"
+  },
+  "MILK0056": {
+    "nombre": "MIKALOR ABRAZADERA EXTRA-FUERTE 68-73",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-supra.webp"
+  },
+  "MILK0057": {
+    "nombre": "MIKALOR ABRAZADERA EXTRA-FUERTE 73-79",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-supra.webp"
+  },
+  "MILK0058": {
+    "nombre": "MIKALOR ABRAZADERA EXTRA-FUERTE 79-85",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-supra.webp"
+  },
+  "MILK0059": {
+    "nombre": "MIKALOR ABRAZADERA EXTRA-FUERTE 85-91",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-supra.webp"
+  },
+  "MILK0061": {
+    "nombre": "MIKALOR ABRAZADERA EXTRA-FUERTE 97-104",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-supra.webp"
+  },
+  "MILK0064": {
+    "nombre": "MIKALOR ABRAZADERA EXTRA-FUERTE 112-121",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-supra.webp"
+  },
+  "MILK0075": {
+    "nombre": "MIKALOR ABRAZADERA ECONOMICA. 8-16 8-12",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-economica.webp"
+  },
+  "MILK0076": {
+    "nombre": "MIKALOR ABRAZADERA ECONOMICA 12-20 12-22",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-economica.webp"
+  },
+  "MILK0091": {
+    "nombre": "MIKALOR ABRAZADERA ACERO INOX.12-20",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-inox.webp"
+  },
+  "MILK0093": {
+    "nombre": "MIKALOR ABRAZADERA ACERO INOX.90-110",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-inox.webp"
+  },
+  "MILK0097": {
+    "nombre": "MIKALOR ABRAZADERA ECONOMICA 90-110",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-economica.webp"
+  },
+  "MILK0098": {
+    "nombre": "MIKALOR ABRAZADERA ECONOMICA 30-45",
+    "marca": "MIKALOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-asfa-economica.webp"
+  },
+  "MILK0109": {
+    "nombre": "MIKALOR ABRAZADERA EXTRA FUERTE 91-97",
+    "marca": "MIKALOR",
+    "descripcion": "91-97",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-supra.webp"
+  },
+  "MIND0102": {
+    "nombre": "ESPIGA P/SOLDAR 3/16\" (SALVAVIDAS)",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-espiga-soldar.webp"
+  },
+  "MIND0325": {
+    "nombre": "MANGUERA GASOLINA 5/8\"",
+    "marca": "GENERICO",
+    "descripcion": "10.1215.10 / 7095-10",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-gasolina-aceite.webp"
+  },
+  "MIND0349": {
+    "nombre": "ESPIGA P/SOLDAR 5/16\" (SALVAVIDAS)",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-espiga-soldar.webp"
+  },
+  "MIND1382": {
+    "nombre": "MANGUERA GASOLINA 3/4",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-gasolina-aceite.webp"
+  },
+  "MIND1479": {
+    "nombre": "ESPIGA P/SOLDAR 1/8\" (SALVAVIDAS)",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-espiga-soldar.webp"
+  },
+  "MIND1693": {
+    "nombre": "MANGUERA PARA GASOLINA 1\"",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-gasolina-aceite.webp"
+  },
+  "MIND1953": {
+    "nombre": "ESPIGA P/SOLDAR 1/2\" (SALVAVIDAS)",
+    "marca": "GENERICO",
+    "descripcion": "SALV-08R2A",
+    "imagen": "/productos/construccion-catalogo/ref-espiga-soldar.webp"
+  },
+  "MIND2065": {
+    "nombre": "MANGUERA 2 MALLA SAE R2AT-06 5/16\"",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-manguera-hidraulica.webp"
+  },
+  "MIND2105": {
+    "nombre": "ESPIGA P/SOLDAR 3/4\" (SALVAVIDAS)",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-espiga-soldar.webp"
+  },
+  "MIND2106": {
+    "nombre": "ESPIGA P/SOLDAR 5/8 (SALVAVIDAS)",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-espiga-soldar.webp"
+  },
+  "PET003": {
+    "nombre": "DELTRAC CE 70CM3",
+    "marca": "DELTRAC",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/deltrac-ce-70.webp"
+  },
+  "PET004": {
+    "nombre": "DELTRAC CE 300CM3",
+    "marca": "DELTRAC",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/deltrac-ce-300.webp"
+  },
+  "PET006": {
+    "nombre": "DELTRAC PLUS COMBO 630CM3",
+    "marca": "DELTRAC",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/deltrac-plus-630.webp"
+  },
+  "PET008": {
+    "nombre": "DELTRAC GEL 30GRS",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/deltrac-gel-30.webp"
+  },
+  "PET014": {
+    "nombre": "STRAYKER PELLETS 1 KILO",
+    "marca": "STRAYKER",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/strayker-1kg.webp"
+  },
+  "PET040": {
+    "nombre": "DELTRAC FORTE 500GRS",
+    "marca": "PET",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/deltrac-forte-500.webp"
+  },
+  "PIÑ0029": {
+    "nombre": "CADENA P/PINON 0,40 CAJA 3 MTS",
+    "marca": "GENERICO",
+    "descripcion": "0,40",
+    "imagen": "/productos/construccion-catalogo/ref-cadena-pinon.webp"
+  },
+  "PIÑ0030": {
+    "nombre": "CADENA P/PINON 0,50 CAJA 3 MTS",
+    "marca": "GENERICO",
+    "descripcion": "0,50",
+    "imagen": "/productos/construccion-catalogo/ref-cadena-pinon.webp"
+  },
+  "PRX0039": {
+    "nombre": "PROEXCA MANGUERA CULEBRA C/CON 1/2X20MT",
+    "marca": "PROEXCA",
+    "descripcion": "CONEXIÓN METALICA",
+    "imagen": "/productos/construccion-catalogo/proexca-metal-20.webp"
+  },
+  "PRX0041": {
+    "nombre": "PROEXCA MANGUERA CULEBRA C/CON 1/2X30MT",
+    "marca": "PROEXCA",
+    "descripcion": "CONEXIÓN METALICA",
+    "imagen": "/productos/construccion-catalogo/proexca-metal-30.webp"
+  },
+  "PRX0167": {
+    "nombre": "PROEXCA MANGUERA CULEBRA C/CON 1/2X10MT",
+    "marca": "PROEXCA",
+    "descripcion": "CONEXIÓN PLASTICA",
+    "imagen": "/productos/construccion-catalogo/proexca-plastica-10.webp"
+  },
+  "QCK0015": {
+    "nombre": "QUICK COUP. EMPATE PARA MANGUERA 3/4\"",
+    "marca": "GENERICO",
+    "descripcion": "HMI-075",
+    "imagen": "/productos/construccion-catalogo/ref-empate.webp"
+  },
+  "QCK0017": {
+    "nombre": "QUICK COUP. EMPATE PARA MANGUERA 1-1/4\"",
+    "marca": "GENERICO",
+    "descripcion": "HMI-125",
+    "imagen": "/productos/construccion-catalogo/ref-empate.webp"
+  },
+  "QCK0088": {
+    "nombre": "QUICK COUP. ALUMINIO PARTE B AB-200",
+    "marca": "GENERICO",
+    "descripcion": "2\"",
+    "imagen": "/productos/construccion-catalogo/ref-camlock-b.webp"
+  },
+  "QCK0093": {
+    "nombre": "QUICK COUP. ALUMINIO PARTE C AC-200",
+    "marca": "GENERICO",
+    "descripcion": "2\"",
+    "imagen": "/productos/construccion-catalogo/ref-camlock-c.webp"
+  },
+  "QCK0098": {
+    "nombre": "QUICK COUP. ALUMINIO PARTE DC- AD-200",
+    "marca": "GENERICO",
+    "descripcion": "2\"",
+    "imagen": "/productos/construccion-catalogo/ref-camlock-dc.webp"
+  },
+  "QCK0100": {
+    "nombre": "QUICK COUP. ALUMINIO PARTE D AD-400",
+    "marca": "GENERICO",
+    "descripcion": "4\"",
+    "imagen": "/productos/construccion-catalogo/ref-camlock-d.webp"
+  },
+  "QCK0103": {
+    "nombre": "QUICK COUP. ALUMINIO PARTE E AE-200",
+    "marca": "GENERICO",
+    "descripcion": "2\"",
+    "imagen": "/productos/construccion-catalogo/ref-camlock-e.webp"
+  },
+  "QCK0108": {
+    "nombre": "QUICK COUP. ALUMINIO PARTE F AF-200",
+    "marca": "GENERICO",
+    "descripcion": "2\"",
+    "imagen": "/productos/construccion-catalogo/ref-camlock-f.webp"
+  },
+  "QCK0109": {
+    "nombre": "QUICK COUP. ALUMINIO PARTE F AF-300",
+    "marca": "GENERICO",
+    "descripcion": "3\"",
+    "imagen": "/productos/construccion-catalogo/ref-camlock-f.webp"
+  },
+  "SIK0039": {
+    "nombre": "SIKA SIKADUR 31 ADHESIVO 2.5KG",
+    "marca": "SIKA",
+    "descripcion": "303173",
+    "imagen": "/productos/construccion-catalogo/sika-31-25kg.webp"
+  },
+  "SIK0098": {
+    "nombre": "SIKA 101 MORTERO SACO 20 KG",
+    "marca": "SIKA",
+    "descripcion": "125460",
+    "imagen": "/productos/construccion-catalogo/sika-101-20kg.webp"
+  },
+  "TRI0018": {
+    "nombre": "TRICAL METRO MALLA 1.03 MOSQUITERO",
+    "marca": "TRICAL",
+    "descripcion": "VER. BOT.",
+    "imagen": "/productos/construccion-catalogo/trical-verde-103.webp"
+  },
+  "TRI0026": {
+    "nombre": "TRICAL METRO MALLA 1.22 MOSQUITERO",
+    "marca": "TRICAL",
+    "descripcion": "VER. BOT.",
+    "imagen": "/productos/construccion-catalogo/trical-verde-122.webp"
+  },
+  "TRI0059": {
+    "nombre": "TRICAL METRO MALLA 2\" PLAST GALLINERO",
+    "marca": "TRICAL",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/trical-gallinero-2.webp"
+  },
+  "TRI0086": {
+    "nombre": "TRICAL METRO MALLA SOMBRA 80% 1.22",
+    "marca": "TRICAL",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/trical-sombra-80.webp"
+  },
+  "TRI0128": {
+    "nombre": "TRICAL ROLLO MALLA 2\" PLAST GALLINERO",
+    "marca": "TRICAL",
+    "descripcion": "ROLLO 30 MTS NEGRO",
+    "imagen": "/productos/construccion-catalogo/trical-gallinero-2.webp"
+  },
+  "TRUP0088": {
+    "nombre": "TRUPER CONEXION MANGUERA CLICK-ACC",
+    "marca": "TRUPER",
+    "descripcion": "TRU.1.2722",
+    "imagen": "/productos/construccion-catalogo/truper-click-acc.webp"
+  },
+  "TRUP0096": {
+    "nombre": "TRUPPER CONEX. D/GRIFO A MANG. CLICK-GR",
+    "marca": "TRUPER",
+    "descripcion": "TRU1.2724",
+    "imagen": "/productos/construccion-catalogo/truper-click-gr.webp"
+  },
+  "TRUP0106": {
+    "nombre": "TRUPER PICO MANGUERA BRONCE 3/4 CHMA-4\"",
+    "marca": "TRUPER",
+    "descripcion": "TRU.1.3136",
+    "imagen": "/productos/construccion-catalogo/truper-chma-4.webp"
+  },
+  "TRUP0126": {
+    "nombre": "TRUPER CONEXION GRIF MANG+MANG A ASP",
+    "marca": "TRUPER",
+    "descripcion": "CLIK-SET 12728",
+    "imagen": "/productos/construccion-catalogo/truper-click-set.webp"
+  },
+  "TRUP0231": {
+    "nombre": "TRUPER PISTOLA ELEC. 5/16 P/BARRA SILICO",
+    "marca": "TRUPER",
+    "descripcion": "TRU.1.7535 / PIPE-5/16",
+    "imagen": "/productos/construccion-catalogo/truper-pipe-5-16.webp"
+  },
+  "TRUP0232": {
+    "nombre": "TRUPER PISTOLA 1/2 P/SILICON PIPE-1/2",
+    "marca": "TRUPER",
+    "descripcion": "TRU.1.7536",
+    "imagen": "/productos/construccion-catalogo/truper-pipe-1-2.webp"
+  },
+  "TRUP0261": {
+    "nombre": "TRUPER PISTOLA DE RIEGO METALICA 2 FUNC",
+    "marca": "TRUPER",
+    "descripcion": "PR-101 17483",
+    "imagen": "/productos/construccion-catalogo/truper-pr-101.webp"
+  },
+  "TRUP0569": {
+    "nombre": "PRETUL PISTOLAS MET. P/RIEGO 5\" PIM-5",
+    "marca": "PRETUL",
+    "descripcion": "TRU.2.2756",
+    "imagen": "/productos/construccion-catalogo/pretul-pim-5.webp"
+  },
+  "TRUP0631": {
+    "nombre": "TRUPER CONEXIÓN BR MANGUERA",
+    "marca": "TRUPER",
+    "descripcion": "CFM-1/2B",
+    "imagen": "/productos/construccion-catalogo/truper-cfm-1-2b.webp"
+  },
+  "TRUP0632": {
+    "nombre": "TRUPER CONEXIÓN BR MANGUERA",
+    "marca": "TRUPER",
+    "descripcion": "CFM-3/4B",
+    "imagen": "/productos/construccion-catalogo/truper-cfm-3-4b.webp"
+  },
+  "TRUP0714": {
+    "nombre": "TRUPER ADAPTADOR \"Y\" CON LLAVE AD-2",
+    "marca": "TRUPER",
+    "descripcion": "TRU.1.0372",
+    "imagen": "/productos/construccion-catalogo/truper-ad-2.webp"
+  },
+  "TRUP0757": {
+    "nombre": "TRUPER CONECTOR LATON MACHO/HEMBRA 5/8\"",
+    "marca": "TRUPER",
+    "descripcion": "CFM-5/8B",
+    "imagen": "/productos/construccion-catalogo/truper-cfm-5-8b.webp"
+  },
+  "TRUP0790": {
+    "nombre": "TRUPER PICO MANGUERA BRONCE 3/4 CHMA-3.5",
+    "marca": "TRUPER",
+    "descripcion": "TRU.1.3133",
+    "imagen": "/productos/construccion-catalogo/truper-chma-3-5.webp"
+  },
+  "VERS0005": {
+    "nombre": "VERSACHEM SILICON MEGA GREY ORIGINAL",
+    "marca": "VERSACHEM",
+    "descripcion": "99939 GRIS 85G",
+    "imagen": "/productos/construccion-catalogo/versachem-99939.webp"
+  },
+  "VERS0008": {
+    "nombre": "VERSACHEM MEGA BLACK 998",
+    "marca": "VERSACHEM",
+    "descripcion": "99839 27309",
+    "imagen": "/productos/construccion-catalogo/versachem-99839.webp"
+  },
+  "VERS0020": {
+    "nombre": "VERSACHEM SILICON MEGA ROJO 85 GR",
+    "marca": "VERSACHEM",
+    "descripcion": "65309",
+    "imagen": "/productos/construccion-catalogo/versachem-65309.webp"
+  },
+  "VERS0022": {
+    "nombre": "VERSACHEM SILICON MEGA BRONCE 85 GR",
+    "marca": "VERSACHEM",
+    "descripcion": "88839",
+    "imagen": "/productos/construccion-catalogo/versachem-88839.webp"
+  },
+  "VERS0027": {
+    "nombre": "VERSACHEM SILICON TRANSPARENTE ALTA TEMP",
+    "marca": "VERSACHEM",
+    "descripcion": "85GR 73009",
+    "imagen": "/productos/construccion-catalogo/versachem-73009.webp"
+  }
+}

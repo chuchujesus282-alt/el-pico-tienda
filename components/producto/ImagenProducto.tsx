@@ -27,6 +27,8 @@ type Props = {
  * Mientras carga, la silueta de las montañas del logo con un brillo que pasa; luego la foto aparece suave.
  */
 export default function ImagenProducto({ src, alt, sizes, prioritario = false, className = "", categoria, subcategoria, sinFondo = false }: Props) {
+  const referencia = src?.startsWith("/productos/construccion-catalogo/") &&
+    /\/(ref-|serie-|tolsen-79110\.)/.test(src);
   const [cargada, setCargada] = useState(false);
 
   return (
