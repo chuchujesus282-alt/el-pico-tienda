@@ -52,6 +52,8 @@ Ya hecha: el dueño generó una foto por tipo de pieza (103 fotos). Viven en `pu
 
 ### Construcción
 
+Casi toda hecha: el dueño generó una foto por tipo de pieza (646 fotos). Viven en `public/productos/construccion/` y se asignan por nombre en `lib/fotosConstruccion.ts`, no por esta tabla. De la tabla siguen en uso la foto genérica de bronce (para las conexiones sin foto propia) y falta la escalera.
+
 | Archivo | Cubre | Descripción para el prompt |
 |---|---|---|
 | conexion-bronce.png | ~255 | conexiones de bronce para gas y aire: un codo de 90°, un niple hexagonal y un conector espiga para manguera, de bronce dorado pulido, con roscas visibles |
