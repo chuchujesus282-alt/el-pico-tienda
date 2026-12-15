@@ -3778,5 +3778,197 @@
     "marca": "ALADINO",
     "descripcion": "CE04",
     "imagen": "/productos/construccion-catalogo/serie-aladino-ce04.webp"
+  },
+  "GN50452": {
+    "nombre": "TOLSEN CONECTOR PLASTICO HEMBRA 3/4\"",
+    "marca": "TOLSEN",
+    "descripcion": "57371",
+    "imagen": "/productos/construccion-catalogo/serie-tolsen-57371.webp"
+  },
+  "GN09667": {
+    "nombre": "TOLSEN CONECTOR PLASTICO MACHO 3/4\"",
+    "marca": "TOLSEN",
+    "descripcion": "57372",
+    "imagen": "/productos/construccion-catalogo/serie-tolsen-57372.webp"
+  },
+  "GN02555": {
+    "nombre": "CELLUX TEIPE PLOMO 2\" CON TELA 30 METROS",
+    "marca": "CELLUX",
+    "descripcion": "DUC-TAPE",
+    "imagen": "/productos/construccion-catalogo/serie-cellux-duct-30m.webp"
+  },
+  "GN10274": {
+    "nombre": "CELLUX TEIPE PLOMO 2\" CON TELA 9 METROS",
+    "marca": "CELLUX",
+    "descripcion": "GRIS-NEGRO",
+    "imagen": "/productos/construccion-catalogo/serie-cellux-duct-9m.webp"
+  },
+  "GN10212": {
+    "nombre": "GRIDTEK TEIPE 33 ELECTRICO 19MM X 20MTS",
+    "marca": "GRIDTEK",
+    "descripcion": "TIPO 33 DE 3M ECONOMICO",
+    "imagen": "/productos/construccion-catalogo/serie-gridtek-33-20m.webp"
+  },
+  "GN10213": {
+    "nombre": "GRIDTEK TEIPE 23 ELECTRICO 19MM X 9MTS",
+    "marca": "GRIDTEK",
+    "descripcion": "TIPO 23 DE 3M ECONOMICO",
+    "imagen": "/productos/construccion-catalogo/serie-gridtek-23-9m.webp"
+  },
+  "ADERE001": {
+    "nombre": "ADERE CINTA DOBLE FAX TRANSP. 1/2X20MTS",
+    "marca": "ADERE",
+    "descripcion": "XT100",
+    "imagen": "/productos/construccion-catalogo/serie-adere-xt100-12.webp"
+  },
+  "HEN0021": {
+    "nombre": "CINTA D/ALUMINO 2\" X 10MTS MULTIUSOS",
+    "marca": "HENKEL",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-aluminio-multiuso-10.webp"
+  },
+  "GN05202": {
+    "nombre": "ADINA ROLLO DE CINTA INSULADA 2\"X30PIES",
+    "marca": "ADINA",
+    "descripcion": "DIV05-N // RI-350 // PARA TUBO AIRE ACON",
+    "imagen": "/productos/construccion-catalogo/serie-adina-insulada-30.webp"
+  },
+  "GN00660": {
+    "nombre": "MANGUERA CAN CAN 1/2\" X MTS",
+    "marca": "CAN-CAN",
+    "descripcion": "COLORES VARIOS",
+    "imagen": "/productos/construccion-catalogo/serie-can-can-colores.webp"
+  },
+  "TRI0047": {
+    "nombre": "TRICAL METRO REJA 5X5X1.0 TRICAL",
+    "marca": "TRICAL",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-trical-reja-verde-5.webp"
+  },
+  "TRI0121": {
+    "nombre": "TRICAL ROLLO MALLA 60% POLISOMBRA",
+    "marca": "TRICAL",
+    "descripcion": "ROLLO 30 MTS",
+    "imagen": "/productos/construccion-catalogo/serie-trical-polisombra-60.webp"
+  },
+  "PVC0363": {
+    "nombre": "TUBO ELECTRICIDAD 4\" EDC 6 MTS",
+    "marca": "PAVCO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-pavco-edc-4.webp"
+  },
+  "GN10978": {
+    "nombre": "ROLLO DE 100MTS MANGUERA CULEBRA 1/2\"",
+    "marca": "METRON",
+    "descripcion": "100 MTS DE 1/2\" SIN CONEXIONES",
+    "imagen": "/productos/construccion-catalogo/serie-culebra-100m.webp"
+  },
+  "SERGECA001": {
+    "nombre": "ANILLO LISO P/SOLDAR 20MM GAS/A.FRIA",
+    "marca": "SERGECA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-sergeca-anillo-20.webp"
+  },
+  "SERGECA022": {
+    "nombre": "CODO LISO 25MMX90º P/SOLDAR GAS/A.FRIA",
+    "marca": "SERGECA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-sergeca-codo-25.webp"
+  },
+  "SERGECA026": {
+    "nombre": "TEE LISA 25MM P/SOLDAR GAS/A.FRIA",
+    "marca": "SERGECA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-sergeca-tee-25.webp"
+  },
+  "MIND0255": {
+    "nombre": "MANGUERA 2 MALLA SAE R1 O R2AT-24 1 1/2\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7002024",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r2-24.webp"
+  },
+  "QCK0019": {
+    "nombre": "QUICK COUP. EMPATE PARA MANGUERA 1-1/2\"",
+    "marca": "QUICK COUPLING",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-quick-empate-38.webp"
+  },
+  "BRC0002": {
+    "nombre": "BRACE ABRAZADERA GALV DE 10-16MM",
+    "marca": "BRACE",
+    "descripcion": "11-20MM // 3/4\"",
+    "imagen": "/productos/construccion-catalogo/serie-brace-alg-pequena.webp"
+  },
+  "BRC0004": {
+    "nombre": "BRACE ABRAZADERA GALV / 19-25MM / ALG-03",
+    "marca": "BRACE",
+    "descripcion": "ALG-03 (18-29 LOBSTER)",
+    "imagen": "/productos/construccion-catalogo/serie-brace-alg-mediana.webp"
+  },
+  "BRC0005": {
+    "nombre": "BRACE ABRAZADERA GALV / 25-30MM",
+    "marca": "BRACE",
+    "descripcion": "18-32MM // 1-1/4\"",
+    "imagen": "/productos/construccion-catalogo/serie-brace-alg-mediana.webp"
+  },
+  "GN11396": {
+    "nombre": "LAMINA DE ALUMINIO NORAL 6 MTS 0.50",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-noral-6m.webp"
+  },
+  "SAV0004": {
+    "nombre": "FLANGE BRONCE 1/2\"",
+    "marca": "SAVAPLOM",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-savaplom-flange-tanque.webp"
+  },
+  "SAV0005": {
+    "nombre": "FLANGE BRONCE 3/4\"",
+    "marca": "SAVAPLOM",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-savaplom-flange-tanque.webp"
+  },
+  "SAV0074": {
+    "nombre": "UNION DRESSER GALV C/TORNILLO 2-1/2\"",
+    "marca": "SAVAPLOM",
+    "descripcion": "Y/O GALVANIZADA SIN TORNILLO 2-1/2\"",
+    "imagen": "/productos/construccion-catalogo/serie-savaplom-dresser-65.webp"
+  },
+  "GN60243": {
+    "nombre": "MANGUERA C/ALUMINIO O TRANSPARENTE 8\"",
+    "marca": "FULL FRIO",
+    "descripcion": "2.5 METROS",
+    "imagen": "/productos/construccion-catalogo/serie-manguera-transparente-8.webp"
+  },
+  "MIND0215": {
+    "nombre": "MANGUERA AIRE ROJA 1/2\" // EL METRO",
+    "marca": "",
+    "descripcion": "LINEA ECONOMICA",
+    "imagen": "/productos/construccion-catalogo/serie-aire-roja-media.webp"
+  },
+  "GN01422": {
+    "nombre": "MANGUERA PARA GAS 3/8 POR METRO",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-gas-38-metro.webp"
+  },
+  "CONST0456": {
+    "nombre": "TERRACOTA 26X26 LARA PQT 1.08MTS",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-terracota-lara-26.webp"
+  },
+  "CONST0457": {
+    "nombre": "TERRACOTA 26X26 QUIBOR PQT 1.08MTS",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-terracota-quibor-26.webp"
+  },
+  "GN16004": {
+    "nombre": "CUCHILLA REDONDA P/CORTA CERAMICA 3EN1",
+    "marca": "GENERICO",
+    "descripcion": "124511",
+    "imagen": "/productos/construccion-catalogo/serie-rodela-ceramica.webp"
   }
 }
