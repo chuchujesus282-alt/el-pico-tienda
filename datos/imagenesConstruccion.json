@@ -3004,5 +3004,233 @@
     "marca": "SAVAPLOM",
     "descripcion": "",
     "imagen": "/productos/construccion-catalogo/serie-savaplom-dresser.webp"
+  },
+  "CONST0454": {
+    "nombre": "LAMINA DE FIBROCEMENTO 11MM 1.22X2.44MTS",
+    "marca": "PROARCA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-proarca-fibrocemento.webp"
+  },
+  "CONST0472": {
+    "nombre": "LAMINA DE FIBROCEMENTO 14MM 1.22X2.44MTS",
+    "marca": "PROARCA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-proarca-fibrocemento.webp"
+  },
+  "CONST0079": {
+    "nombre": "LAMINA DE FIBROCEMENTO 8MM 1.22X2.44MTS",
+    "marca": "PROARCA",
+    "descripcion": "PLACA-PLY-8MM FIBROLIT",
+    "imagen": "/productos/construccion-catalogo/serie-proarca-fibrocemento.webp"
+  },
+  "GN25162": {
+    "nombre": "PERFIL DE PVC TIPO \"H\" PARA DRYWALL 6MTS",
+    "marca": "PROARCA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-proarca-perfil-h.webp"
+  },
+  "GN14804": {
+    "nombre": "AKI LAMINA PVC 5.80MTS X 30CM DE 8MM",
+    "marca": "AKI",
+    "descripcion": "COLOR BLANCO P/TECHO",
+    "imagen": "/productos/construccion-catalogo/serie-aki-lamina-blanca.webp"
+  },
+  "GN10371": {
+    "nombre": "AKI MINI OMEGA PARA LAMINA PVC",
+    "marca": "AKI",
+    "descripcion": "2.44MTS X 35MM",
+    "imagen": "/productos/construccion-catalogo/serie-aki-mini-omega.webp"
+  },
+  "GN00032": {
+    "nombre": "AKI PERFIL PERIMERICO PARA LAMINA PVC",
+    "marca": "AKI",
+    "descripcion": "COLOR BLANCO // 5.80MTS",
+    "imagen": "/productos/construccion-catalogo/serie-aki-perimetral.webp"
+  },
+  "HDRC0005": {
+    "nombre": "MANGUERA AIRE ROJA 1/2\" COVALCA",
+    "marca": "COVALCA",
+    "descripcion": "CALIDAD 300PSI AMERICANA // EL METRO",
+    "imagen": "/productos/construccion-catalogo/serie-covalca-aire.webp"
+  },
+  "HDRC0001": {
+    "nombre": "MANGUERA AIRE ROJA 3/8\" COVALCA",
+    "marca": "COVALCA",
+    "descripcion": "CALIDAD 300PSI AMERICANA // EL METRO",
+    "imagen": "/productos/construccion-catalogo/serie-covalca-aire.webp"
+  },
+  "LBS0026": {
+    "nombre": "PIEDRA AMOLAR OVALADA 9\"",
+    "marca": "LOBSTER",
+    "descripcion": "68833",
+    "imagen": "/productos/construccion-catalogo/serie-lobster-ovalada.webp"
+  },
+  "DSEN0134": {
+    "nombre": "DADO 20MM TERMOF",
+    "marca": "DONSEN",
+    "descripcion": "DSL014",
+    "imagen": "/productos/construccion-catalogo/serie-donsen-dados.webp"
+  },
+  "DSEN0135": {
+    "nombre": "DADO 25MM TERMOF",
+    "marca": "DONSEN",
+    "descripcion": "DSL015",
+    "imagen": "/productos/construccion-catalogo/serie-donsen-dados.webp"
+  },
+  "DSEN0136": {
+    "nombre": "DADO 32MM TERMOF",
+    "marca": "DONSEN",
+    "descripcion": "DSL016",
+    "imagen": "/productos/construccion-catalogo/serie-donsen-dados.webp"
+  },
+  "DSEN0137": {
+    "nombre": "DADO 40MM TERMOF",
+    "marca": "DONSEN",
+    "descripcion": "DSL017",
+    "imagen": "/productos/construccion-catalogo/serie-donsen-dados.webp"
+  },
+  "DSEN0148": {
+    "nombre": "DADO 50 MM TERMOF",
+    "marca": "DONSEN",
+    "descripcion": "DSL018",
+    "imagen": "/productos/construccion-catalogo/serie-donsen-dados.webp"
+  },
+  "DSEN0149": {
+    "nombre": "DADO 63 MM TERMOF",
+    "marca": "DONSEN",
+    "descripcion": "DSL019",
+    "imagen": "/productos/construccion-catalogo/serie-donsen-dados.webp"
+  },
+  "GN30018": {
+    "nombre": "DANPIN PAPEL ENMASCARAR KRAFT 45CMX45MTS",
+    "marca": "DANPIN",
+    "descripcion": "REF 09657 A3 00 00",
+    "imagen": "/productos/construccion-catalogo/serie-danpin-kraft-45.webp"
+  },
+  "GN30030": {
+    "nombre": "DANPIN PAPEL ENMASCARAR KRAFT 90CMX45MTS",
+    "marca": "DANPIN",
+    "descripcion": "REF 480002-2-90",
+    "imagen": "/productos/construccion-catalogo/serie-danpin-kraft-90.webp"
+  },
+  "TRI0039": {
+    "nombre": "TRICAL METRO GROUND COVER",
+    "marca": "TRICAL",
+    "descripcion": "// 1,92 MTS DE ANCHO",
+    "imagen": "/productos/construccion-catalogo/serie-trical-ground-cover.webp"
+  },
+  "MIND1609": {
+    "nombre": "ESPIGA P/SOLDAR 1\" (SALVAVIDAS)",
+    "marca": "CONEXTUVAL",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-conextuval-espiga.webp"
+  },
+  "MIND0169": {
+    "nombre": "FERRUL HIDR.D/ACE P/MANG R4-R9-R12 1\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7649016/2416-FE",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-ferrul-1.webp"
+  },
+  "MIND0275": {
+    "nombre": "MANGUERA 4/6 MALLA SAE R13-16 1\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7005016",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r13.webp"
+  },
+  "CNG0021": {
+    "nombre": "CONEX. D/BRON CODO P/COCINA GAS 3/8X3/8",
+    "marca": "CONGRIF",
+    "descripcion": "3/8 MANG X 3/8 NPT / 205.P.06.06",
+    "imagen": "/productos/construccion-catalogo/serie-congrif-codo-38.webp"
+  },
+  "CNG0022": {
+    "nombre": "CONEX. D/BRON. CODO P/COCINA GAS 3/8X1/2",
+    "marca": "CONGRIF",
+    "descripcion": "3/8 MANG. X 1/2 NPT / 205.P.06.08",
+    "imagen": "/productos/construccion-catalogo/serie-congrif-codo-12.webp"
+  },
+  "MCL0025": {
+    "nombre": "MAC-LUB EMBUDO GALVANIZADO MAC-1220",
+    "marca": "MAC-LUB",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mac-lub-embudo.webp"
+  },
+  "CONST0054": {
+    "nombre": "MARCO VENTANA 0.60 X 0.60 / PARED 15",
+    "marca": "INMETRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-inmetro-cuadrado-60.webp"
+  },
+  "CONST0066": {
+    "nombre": "MARCO VENTANA 1.00 X 1.00 / PARED 15",
+    "marca": "INMETRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-inmetro-cuadrado-100.webp"
+  },
+  "CONST0072": {
+    "nombre": "MARCO VENTANA 1.00 X 1.20 / PARED 15",
+    "marca": "INMETRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-inmetro-100-120.webp"
+  },
+  "CONST0068": {
+    "nombre": "MARCO VENTANA 1.00 X 1.50 / PARED 12",
+    "marca": "INMETRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-inmetro-100-150.webp"
+  },
+  "DSEN0441": {
+    "nombre": "SOBREPASO LARGO DE 25 MM",
+    "marca": "DONSEN",
+    "descripcion": "DSJ002A (LINEA AMARILLA DE GAS)",
+    "imagen": "/productos/construccion-catalogo/serie-donsen-sobrepaso.webp"
+  },
+  "CLAV0001": {
+    "nombre": "PAQ DE CLAVOS DE 1/2KG VARIADOS",
+    "marca": "ESTELLER",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-esteller-clavos.webp"
+  },
+  "GN20019": {
+    "nombre": "TACOL TACHUELA TODAS LAS MEDIDAS",
+    "marca": "TACOL",
+    "descripcion": "// LA BOLSITA",
+    "imagen": "/productos/construccion-catalogo/serie-tacol-tachuelas.webp"
+  },
+  "GN15900": {
+    "nombre": "COLUMBUS CADENA ACERADA GRADO 43 DE 3/8\"",
+    "marca": "COLUMBUS",
+    "descripcion": "POR METRO",
+    "imagen": "/productos/construccion-catalogo/serie-columbus-cadena-43.webp"
+  },
+  "VTL0034": {
+    "nombre": "CADENA VITAL PARA SEÑORITA 1-1/2 Y 3 TON",
+    "marca": "VITAL",
+    "descripcion": "EL METRO",
+    "imagen": "/productos/construccion-catalogo/serie-vital-cadena.webp"
+  },
+  "DSEN0449": {
+    "nombre": "TAPON DE PRUEBA DE 1/2\"",
+    "marca": "DONSEN",
+    "descripcion": "DSD201A (LINEA AMARILLA DE GAS)",
+    "imagen": "/productos/construccion-catalogo/serie-donsen-tapon-prueba.webp"
+  },
+  "GN08819": {
+    "nombre": "TAPA/TAPON PVC C/ROSCA NPT 3/4\"",
+    "marca": "GENERICO",
+    "descripcion": "SCHEDULE 80",
+    "imagen": "/productos/construccion-catalogo/serie-tapon-npt-34.webp"
+  },
+  "GN06982": {
+    "nombre": "TAPON/TAPA PVC C/ROSCA NPT 1\" A/BLANCA",
+    "marca": "GENERICO",
+    "descripcion": "SCHEDULE 80",
+    "imagen": "/productos/construccion-catalogo/serie-tapon-npt-1.webp"
+  },
+  "PRX0157": {
+    "nombre": "PROEXCA MANGUERA AIRE ROJA 5/16 X 5 MTS",
+    "marca": "PROEXCA",
+    "descripcion": "MPA10341",
+    "imagen": "/productos/construccion-catalogo/serie-proexca-aire.webp"
   }
 }
