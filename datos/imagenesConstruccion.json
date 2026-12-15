@@ -4156,5 +4156,197 @@
     "marca": "DISPROAGRO",
     "descripcion": "YAII-5112",
     "imagen": "/productos/construccion-catalogo/serie-disproagro-macho-50.webp"
+  },
+  "CEXP0294": {
+    "nombre": "CONEX.MACHO FLARE REDUC. P/FRENO",
+    "marca": "CONEXTUVAL",
+    "descripcion": "41W 1/4X10MMX1.25",
+    "imagen": "/productos/construccion-catalogo/serie-conextuval-41w-10.webp"
+  },
+  "CEXP0052": {
+    "nombre": "CONEX.MACHO FLARE REDUC.P/FRENO",
+    "marca": "CEXPROM",
+    "descripcion": "158B 10X1,25X3/16",
+    "imagen": "/productos/construccion-catalogo/serie-cexprom-158b-10.webp"
+  },
+  "CEXP0229": {
+    "nombre": "CEXPROM 8 MM PASO 1 CORTO PLANO",
+    "marca": "CEXPROM",
+    "descripcion": "PUR-8",
+    "imagen": "/productos/construccion-catalogo/serie-cexprom-pur-8.webp"
+  },
+  "GN25108": {
+    "nombre": "TEKBOND ESPUMA EXPANSIVA",
+    "marca": "ZASC",
+    "descripcion": "750ML",
+    "imagen": "/productos/construccion-catalogo/serie-tekbond-espuma-750.webp"
+  },
+  "CNG0023": {
+    "nombre": "PICO AUTOGAS ROSCA 1/4 NPT",
+    "marca": "CONGRIF",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-congrif-pico-autogas-14.webp"
+  },
+  "CNG0018": {
+    "nombre": "CONEXION P/GAS (RABO DE COCHINO) C01-RC",
+    "marca": "CONGRIF",
+    "descripcion": "1497-B 12285",
+    "imagen": "/productos/construccion-catalogo/serie-congrif-1497b.webp"
+  },
+  "MILK0114": {
+    "nombre": "MIKALOR KIT P/HACER ABRAZADERAS 8MMX3MTS",
+    "marca": "MIKALOR",
+    "descripcion": "8 CABEZALES",
+    "imagen": "/productos/construccion-catalogo/serie-mikalor-adapflex-8.webp"
+  },
+  "PET028": {
+    "nombre": "CIPERTRANS 200 CE LITRO",
+    "marca": "FIMASKA",
+    "descripcion": "T06410",
+    "imagen": "/productos/construccion-catalogo/serie-fimaska-cipertrans-200-ce.webp"
+  },
+  "PET029": {
+    "nombre": "CIPERTRANS LITRO",
+    "marca": "FIMASKA",
+    "descripcion": "T06410",
+    "imagen": "/productos/construccion-catalogo/serie-fimaska-cipertrans-200-ce.webp"
+  },
+  "PET020": {
+    "nombre": "CELAFLOR 70ML",
+    "marca": "CELAFLOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-celaflor-70.webp"
+  },
+  "PET023": {
+    "nombre": "FIPRONIL 240CM3",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-fipronil-240.webp"
+  },
+  "PET013": {
+    "nombre": "RATRACK PELLETS 300GRS",
+    "marca": "RATRACK",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-ratrack-300.webp"
+  },
+  "PET010": {
+    "nombre": "MAXITRACK 300CM3",
+    "marca": "MAXITRACK",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-maxitrack-300.webp"
+  },
+  "PET027": {
+    "nombre": "HERBIFAST FORTE 62% LITRO",
+    "marca": "HERBIFAST",
+    "descripcion": "T06262",
+    "imagen": "/productos/construccion-catalogo/serie-herbifast-62.webp"
+  },
+  "PET015": {
+    "nombre": "STRAYKER PELLETS 300GRS",
+    "marca": "STRAYKER",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-strayker-300.webp"
+  },
+  "GRAF0025": {
+    "nombre": "GRAFFITI MICROCARTUCHO C/FUNGICIDA",
+    "marca": "SIMBI",
+    "descripcion": "SILIPEX GF70T 70 CM",
+    "imagen": "/productos/construccion-catalogo/serie-silipex-fungicida-70.webp"
+  },
+  "CEXP0240": {
+    "nombre": "CEXPROM BUSHING RACOR TEMPERATURA 22X3/8",
+    "marca": "CEXPROM",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-cexprom-temperatura-22-38.webp"
+  },
+  "CEXP0242": {
+    "nombre": "CEXPROM RACOR DE TEMP 22MM X 3/8",
+    "marca": "CEXPROM",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-cexprom-temperatura-22-38.webp"
+  },
+  "CEXP0243": {
+    "nombre": "CEXPROM RACOR DE TEMP 22MM X 1/2",
+    "marca": "CEXPROM",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-cexprom-temperatura-22-12.webp"
+  },
+  "CEXP0257": {
+    "nombre": "CEXPROM BUSHING RACOR TEMPERAT 3/8X3/8",
+    "marca": "CEXPROM",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-cexprom-temperatura-38.webp"
+  },
+  "GN12116": {
+    "nombre": "CONEXION HEMB P/MANGUERA D/RIEGO 20X1/2\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-disproagro-hembra-20.webp"
+  },
+  "GN12117": {
+    "nombre": "CONEXION HEMB P/MANGUERA D/RIEGO 25X1/2\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-disproagro-hembra-25.webp"
+  },
+  "GN12118": {
+    "nombre": "CONEXION HEMB P/MANG D/RIEGO 32X3/4 O 1\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-disproagro-hembra-32.webp"
+  },
+  "GN12123": {
+    "nombre": "CONEXION HEMB P/MANGUE D/RIEGO 90X2 1/2\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-disproagro-hembra-90.webp"
+  },
+  "GN12126": {
+    "nombre": "CONEXION MACHO D/RIEGO 20 X1/2\"O3/4",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-disproagro-conexion-macho-20.webp"
+  },
+  "GN12128": {
+    "nombre": "CONEXION MACHO P/MANGUER D/RIEGO 32X1\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-disproagro-conexion-macho-32.webp"
+  },
+  "GN12129": {
+    "nombre": "CONEXION MACHO P/MANGU D/RIEGO 40X1 1/4\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-disproagro-conexion-macho-40.webp"
+  },
+  "GN12130": {
+    "nombre": "CONEXION MACHO P/MANGU D/RIEG 50X1 1/2\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-disproagro-conexion-macho-50.webp"
+  },
+  "GN12131": {
+    "nombre": "CONEXION MACHO P/MANGUER D/RIEGO 63X2\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-disproagro-conexion-macho-63.webp"
+  },
+  "GN12132": {
+    "nombre": "CONEXION MACHO P/MANGU D/RIEGO 75X2 1/2\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-disproagro-conexion-macho-75.webp"
+  },
+  "CBR0616": {
+    "nombre": "CONECTOR ESPIGA P/ACETILENO IZQ.1/4X5/16",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-espiga-acetileno-516.webp"
+  },
+  "CBR0601": {
+    "nombre": "CONECTOR ESPIGA P/OXIGENO 1/4X5/16",
+    "marca": "GENERICO",
+    "descripcion": "DERECHA O IZQUIERDA",
+    "imagen": "/productos/construccion-catalogo/serie-espiga-oxigeno-516.webp"
   }
 }
