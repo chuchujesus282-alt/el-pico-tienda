@@ -1642,5 +1642,29 @@
     "marca": "VERSACHEM",
     "descripcion": "85GR 73009",
     "imagen": "/productos/construccion-catalogo/versachem-73009.webp"
+  },
+  "CONST0179": {
+    "nombre": "LADRILLO PERFORADO SENCILLO 11X5.5X24",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/ref-ladrillo-perforado-sencillo.webp"
+  },
+  "QCK0083": {
+    "nombre": "QUICK COUP. ALUMINIO PARTE A AA-200",
+    "marca": "GENERICO",
+    "descripcion": "2\"",
+    "imagen": "/productos/construccion-catalogo/ref-camlock-a.webp"
+  },
+  "QCK0085": {
+    "nombre": "QUICK COUP. ALUMINIO PARTE A AA-400",
+    "marca": "GENERICO",
+    "descripcion": "4\"",
+    "imagen": "/productos/construccion-catalogo/ref-camlock-a.webp"
+  },
+  "GN06665": {
+    "nombre": "AISLANTE MEGALON 2MM BLANCO POR METRO",
+    "marca": "GENERICO",
+    "descripcion": "2MMX1500MM POLIESPUMA",
+    "imagen": "/productos/construccion-catalogo/ref-aislante-blanco-2mm.webp"
   }
 }

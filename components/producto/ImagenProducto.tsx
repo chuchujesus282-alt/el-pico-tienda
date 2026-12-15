@@ -50,6 +50,11 @@ export default function ImagenProducto({ src, alt, sizes, prioritario = false, c
             }}
             className={`object-contain p-[8%] mix-blend-multiply transition-opacity duration-500 ease-(--curva-suave) ${cargada ? "opacity-100" : "opacity-0"}`}
           />
+          {referencia && (
+            <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-pico-blanco/90 text-center text-[10px] text-pico-azul">
+              Imagen de referencia
+            </span>
+          )}
         </>
       ) : (
         <SinFoto alt={alt} categoria={categoria} subcategoria={subcategoria} />
