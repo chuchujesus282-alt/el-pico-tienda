@@ -4708,5 +4708,125 @@
     "marca": "DA HAI",
     "descripcion": "ROL-060",
     "imagen": "/productos/construccion-catalogo/serie-dahai-rol060.webp"
+  },
+  "AJZ022": {
+    "nombre": "AJZ PLANCHA SOLA 40X40 NRO 22",
+    "marca": "AJZ",
+    "descripcion": "REPUESTO",
+    "imagen": "/productos/construccion-catalogo/serie-ajz-plancha-40.webp"
+  },
+  "PWR0051": {
+    "nombre": "POWER ANGULO C/CLAVO 1\"",
+    "marca": "GENERICO",
+    "descripcion": "ANGULO DE 90* Y/O 45*",
+    "imagen": "/productos/construccion-catalogo/serie-angulo-clavo-1.webp"
+  },
+  "GN06510": {
+    "nombre": "MORROPAC CINTA P/EMBALAR 2\" X 90MTS",
+    "marca": "MORROPAC",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-morropac-transparente-90.webp"
+  },
+  "GN25105": {
+    "nombre": "COFLEX CANILLA DE ACERO P/GAS 7/16X50CMS",
+    "marca": "COFLEX",
+    "descripcion": "EAG-D60",
+    "imagen": "/productos/construccion-catalogo/serie-coflex-eag-d60-50.webp"
+  },
+  "CNG0010": {
+    "nombre": "TEE P/GAS C/VALVULA 1/4\"",
+    "marca": "CONGRIF",
+    "descripcion": "1490",
+    "imagen": "/productos/construccion-catalogo/serie-congrif-tee-1490.webp"
+  },
+  "ALD0002": {
+    "nombre": "ALADINO ESCALERA EXT. 20 TRAMOS AL.",
+    "marca": "ALADINO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-aladino-20.webp"
+  },
+  "ALD0007": {
+    "nombre": "ALADINO ESCALERA EXT. 40 TRAMOS AL.",
+    "marca": "ALADINO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-aladino-40.webp"
+  },
+  "LIMP0109": {
+    "nombre": "TRAMPA MADERA P/RATON GRANDE",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-trampa-madera-grande.webp"
+  },
+  "LIMP0026": {
+    "nombre": "TRAMPA MADERA P/RATON PEQUENA",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-trampa-madera-pequena.webp"
+  },
+  "HRFJ0049": {
+    "nombre": "HIERRO FORJADO ADORNO128/C/12",
+    "marca": "GENERICO",
+    "descripcion": "128/C/12",
+    "imagen": "/productos/construccion-catalogo/serie-adorno-128-c-12.webp"
+  },
+  "QCK0119": {
+    "nombre": "QUICK COUP. ALUMINIO PARTE W AW-300",
+    "marca": "GENERICO",
+    "descripcion": "3\"",
+    "imagen": "/productos/construccion-catalogo/serie-quick-aw-300.webp"
+  },
+  "ALD0006": {
+    "nombre": "ALADINO ESCALERA EXT. 36 TRAMOS AL.",
+    "marca": "ALADINO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-aladino-36.webp"
+  },
+  "ALD0035": {
+    "nombre": "ALADINO ESCALERA TELESCOPICA 13PELD ALUM",
+    "marca": "ALADINO",
+    "descripcion": "ETA13",
+    "imagen": "/productos/construccion-catalogo/serie-aladino-eta13.webp"
+  },
+  "GN00068": {
+    "nombre": "CANO PEGA P/TUBO CPVC 1/32GAL NARANJA",
+    "marca": "CANO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-cano-cpvc-plus-4oz.webp"
+  },
+  "GN16007": {
+    "nombre": "HIGHPOWER CINTA P/FUGAS INSTANTANEO 20CM",
+    "marca": "HIGHPOWER",
+    "descripcion": "HP1120",
+    "imagen": "/productos/construccion-catalogo/serie-highpower-hp1120.webp"
+  },
+  "GN16008": {
+    "nombre": "HIGHPOWER CINTA P/FUGAS INSTANTANEO 30CM",
+    "marca": "HIGHPOWER",
+    "descripcion": "HP1124 // HP1153",
+    "imagen": "/productos/construccion-catalogo/serie-highpower-hp1124.webp"
+  },
+  "CONST0421": {
+    "nombre": "PLETINA MET P/GAFA DE CANALON DE LLUVIA",
+    "marca": "GENERICO",
+    "descripcion": "HORIZONTAL Y/O VERTICAL // CAN-9322",
+    "imagen": "/productos/construccion-catalogo/serie-pletina-can9322.webp"
+  },
+  "REFRIT007": {
+    "nombre": "REFRITAC COMEDERO DE PERRO GRANDE",
+    "marca": "REFRITAC",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-refritac-comedero-grande.webp"
+  },
+  "GRIF0156": {
+    "nombre": "GRIVEN MANGUERA DE CARGA P/LAVADORA",
+    "marca": "GRIVEN",
+    "descripcion": "A367-WMH1.5-3/4-T / Q7-G50-8018",
+    "imagen": "/productos/construccion-catalogo/serie-griven-a367-wmh.webp"
+  },
+  "GN25077": {
+    "nombre": "HIGHPOWER ROLLO DE CINTA REFLECT 1\"X5MTS",
+    "marca": "HIGHPOWER",
+    "descripcion": "HP-1394",
+    "imagen": "/productos/construccion-catalogo/serie-highpower-hp1394-amarilla.webp"
   }
 }
