@@ -4348,5 +4348,185 @@
     "marca": "GENERICO",
     "descripcion": "DERECHA O IZQUIERDA",
     "imagen": "/productos/construccion-catalogo/serie-espiga-oxigeno-516.webp"
+  },
+  "TIGR0062": {
+    "nombre": "TIGRE TAPA PEGAR AG/BL 32MM",
+    "marca": "TIGRE",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-tigre-tapa-32.webp"
+  },
+  "PVC0228": {
+    "nombre": "PAVCO / WELD ON 1/4 AGUA CALIENTE CPVC",
+    "marca": "PAVCO",
+    "descripcion": "// PEGA PARA A.CALIENTE 1/4GAL",
+    "imagen": "/productos/construccion-catalogo/serie-pavco-cpvc-cuarto.webp"
+  },
+  "PVC0226": {
+    "nombre": "PAVCO / WELD ON 1/16 AGUA CALIENTE CPVC",
+    "marca": "PAVCO",
+    "descripcion": "// PEGA PARA A.CALIENTE 1/16GAL",
+    "imagen": "/productos/construccion-catalogo/serie-pavco-cpvc-dieciseis.webp"
+  },
+  "SIK0059": {
+    "nombre": "SIKAFLEX 1A CARTUCHO 300ML",
+    "marca": "SIKA",
+    "descripcion": "200096/CARTUCHO/0,38 KG",
+    "imagen": "/productos/construccion-catalogo/serie-sikaflex-1a-300.webp"
+  },
+  "SIK0001": {
+    "nombre": "SIKA SIKAFLEX 221 NEGR/BLAN CARTU 300ML",
+    "marca": "SIKA",
+    "descripcion": "CARTUCHO 251196 251296",
+    "imagen": "/productos/construccion-catalogo/serie-sikaflex-221-300.webp"
+  },
+  "GN00382": {
+    "nombre": "KERACOLOR BOLSA DE 4.50KG Y/O 5.00KG",
+    "marca": "KERACOLOR",
+    "descripcion": "CARETEO MAPEI // CUALQUIER COLOR",
+    "imagen": "/productos/construccion-catalogo/serie-mapei-keracolor-5.webp"
+  },
+  "GN04149": {
+    "nombre": "RUTEL CARRETILLA REFRESQUERA MOROCHA",
+    "marca": "RUTEL",
+    "descripcion": "10\" NEUMATICA O MACIZA PROA025",
+    "imagen": "/productos/construccion-catalogo/serie-rutel-proa025.webp"
+  },
+  "OTC0037": {
+    "nombre": "MANGUERA INCENDIO ROJA 2-1/2\" SNAP-TITE",
+    "marca": "OTC",
+    "descripcion": "PYROLITE // 30MTS // NITRILO",
+    "imagen": "/productos/construccion-catalogo/serie-snap-tite-nitrilo-roja.webp"
+  },
+  "OTC0016": {
+    "nombre": "OTC NIPLE ADAPTADOR P/MANGUERA D/INCEND",
+    "marca": "OTC",
+    "descripcion": "1-1/2\" Y/O 2-1/2\"",
+    "imagen": "/productos/construccion-catalogo/serie-niple-incendio-38.webp"
+  },
+  "GN04725": {
+    "nombre": "EMPACADURA DE GAS P/REGULADOR DE ROSCA",
+    "marca": "CONGRIF",
+    "descripcion": "12208",
+    "imagen": "/productos/construccion-catalogo/serie-regulador-rosca-empacadura.webp"
+  },
+  "3M0094": {
+    "nombre": "TIRRO 1\" VERDE PARA LATONERIA/AMARILLO",
+    "marca": "3M",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-3m-tirro-verde-25.webp"
+  },
+  "COB0005": {
+    "nombre": "TEIPE ELECTRICO COBRA ORIGINAL",
+    "marca": "FERMETAL",
+    "descripcion": "18MTS // COLORES - NEGRO",
+    "imagen": "/productos/construccion-catalogo/serie-cobra-negro-18.webp"
+  },
+  "EAG0009": {
+    "nombre": "CLOSTER # 718B C/CADENA MARRON O MARFIL",
+    "marca": "EAGLE",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-eagle-718b.webp"
+  },
+  "VCM0014": {
+    "nombre": "VENCERAMICA TAPA W.C. MAGNOLIA",
+    "marca": "VENCERAMICA",
+    "descripcion": "COLORES",
+    "imagen": "/productos/construccion-catalogo/serie-venceramica-magnolia.webp"
+  },
+  "VCM0219": {
+    "nombre": "VENCERAMICA TAPA/W.C. COUNTRY-MAGNOLIA",
+    "marca": "VENCERAMICA",
+    "descripcion": "ASIENTO STANDAR O ENLONGADA NEW COUNTRY",
+    "imagen": "/productos/construccion-catalogo/serie-venceramica-new-country.webp"
+  },
+  "SPL0001": {
+    "nombre": "BASE DE ANCLAJE 100 X 4\" REDONDA",
+    "marca": "SEPOL",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-sepol-anclaje-redonda-100.webp"
+  },
+  "SPL0002": {
+    "nombre": "BASE ANCLAJE CUADRADA/REDONDA 150 X 6\"",
+    "marca": "SEPOL",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-sepol-anclaje-redonda-150.webp"
+  },
+  "SPL0122": {
+    "nombre": "GARRUCHA 2 RUEDAS S-35 S/HERRAJ RIEL 2",
+    "marca": "SEPOL",
+    "descripcion": "S001-07 PARA RIEL 2",
+    "imagen": "/productos/construccion-catalogo/serie-sepol-s35.webp"
+  },
+  "SPL0123": {
+    "nombre": "GARRUCHA 4 RUEDA S-34 S/HERRAJ RIEL 2",
+    "marca": "SEPOL",
+    "descripcion": "S001-06 PARA RIEL 2",
+    "imagen": "/productos/construccion-catalogo/serie-sepol-s34.webp"
+  },
+  "SPL0022": {
+    "nombre": "CUPLON EN ALU.C/SEPARA D/GOMA 0,95",
+    "marca": "SEPOL",
+    "descripcion": "S036-02",
+    "imagen": "/productos/construccion-catalogo/serie-sepol-cuplon-095.webp"
+  },
+  "SPL0020": {
+    "nombre": "CUPLON EN ALU.C/SEPARAD.D/GOMA 110",
+    "marca": "SEPOL",
+    "descripcion": "S036-04",
+    "imagen": "/productos/construccion-catalogo/serie-sepol-cuplon-110.webp"
+  },
+  "SPL0019": {
+    "nombre": "CUPLON EN ALU.C/SEPARAD.D/GOMA 150",
+    "marca": "SEPOL",
+    "descripcion": "S036-05",
+    "imagen": "/productos/construccion-catalogo/serie-sepol-cuplon-150.webp"
+  },
+  "BRC0080": {
+    "nombre": "BRACE ABRAZADERA MOROCHA 1/2\" S/TORNIL",
+    "marca": "BRACE",
+    "descripcion": "AMG-01",
+    "imagen": "/productos/construccion-catalogo/serie-brace-amg-12.webp"
+  },
+  "BRC0088": {
+    "nombre": "BRACE ABRAZADERA MOROCHA 3/4\" S/TORNIL",
+    "marca": "BRACE",
+    "descripcion": "AMG-02",
+    "imagen": "/productos/construccion-catalogo/serie-brace-amg-34.webp"
+  },
+  "BRC0078": {
+    "nombre": "BRACE ABRAZADERA MOROCHA 1\" S/TORNILLO",
+    "marca": "BRACE",
+    "descripcion": "AMG-03",
+    "imagen": "/productos/construccion-catalogo/serie-brace-amg-1.webp"
+  },
+  "BRC0086": {
+    "nombre": "BRACE ABRAZADERA MOROCHA 2\" S/TORNIL",
+    "marca": "BRACE",
+    "descripcion": "AMG-05",
+    "imagen": "/productos/construccion-catalogo/serie-brace-amg-2.webp"
+  },
+  "BRC0087": {
+    "nombre": "BRACE ABRAZADERA MOROCHA 3\" S/TORNIL",
+    "marca": "BRACE",
+    "descripcion": "AMG-06",
+    "imagen": "/productos/construccion-catalogo/serie-brace-amg-3.webp"
+  },
+  "GN11766": {
+    "nombre": "GUIA SOPORTE PARA PORTON DOBLE 25MMX40MM",
+    "marca": "DA HAI",
+    "descripcion": "GUI-120 // SOP-010 // TIPO U",
+    "imagen": "/productos/construccion-catalogo/serie-da-hai-guia-u-25.webp"
+  },
+  "GN11777": {
+    "nombre": "GUIA SOPORTE PARA PORTON DOBLE 30MMX40MM",
+    "marca": "DA HAI",
+    "descripcion": "GUI-121 // SOP-011 // TIPO U",
+    "imagen": "/productos/construccion-catalogo/serie-da-hai-guia-u-30.webp"
+  },
+  "GN11799": {
+    "nombre": "GUIA SOPORTE PARA PORTON DOBLE 40MMX60MM",
+    "marca": "DA HAI",
+    "descripcion": "GUI-122 // SOP-012 // TIPO U",
+    "imagen": "/productos/construccion-catalogo/serie-da-hai-guia-u-40.webp"
   }
 }
