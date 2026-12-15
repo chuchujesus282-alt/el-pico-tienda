@@ -163,6 +163,7 @@ Resumen para persona B y cualquier sesión nueva. Detalle: `lib/auth.ts`, `lib/c
 
 ## Registro de cambios
 Lo más reciente arriba. Formato: fecha · rama · quién · qué cambió y qué debe saber el compañero.
+- 2026-12-15 · construccion-fotos-catalogo · Codex · **Construcción.** 30 imágenes de referencia generadas para 30 códigos de escaleras de tijera, cintas y tapones auditivos. Se muestran sin empaque y se comparten entre medidas de la misma serie.
 - 2026-12-15 · construccion-fotos-catalogo · Codex · **Construcción.** 30 imágenes de referencia generadas para 38 códigos de láminas, perfiles, marcos, cadenas, mangueras y accesorios. Se muestran sin empaque y se comparten entre medidas de la misma serie.
 - 2026-12-14 · construccion-fotos-catalogo · Codex · **Construcción.** 30 imágenes de referencia generadas para 132 códigos de riego, abrazaderas, termofusión, herrajes, conexiones y mangueras. Se muestran sin empaque y se comparten entre medidas de la misma serie.
 - 2026-12-14 · construccion-fotos-catalogo · Codex · **Construcción.** 30 imágenes de referencia generadas para 88 códigos de mallas, piedras de amolar, conexiones y mangueras. Se muestran sin empaque y se comparten entre medidas de la misma serie.

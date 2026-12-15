@@ -3232,5 +3232,185 @@
     "marca": "PROEXCA",
     "descripcion": "MPA10341",
     "imagen": "/productos/construccion-catalogo/serie-proexca-aire.webp"
+  },
+  "ALD0011": {
+    "nombre": "ESCALERA ALUMINIO TIJERA 5 PELD",
+    "marca": "ALADINO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-aladino-tijera-5.webp"
+  },
+  "ALD0009": {
+    "nombre": "ESCALERA ALUMINIO TIJERA 3 PELD",
+    "marca": "ALADINO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-aladino-tijera-3.webp"
+  },
+  "ALD0013": {
+    "nombre": "ESCALERA ALUMINIO TIJERA 7 PELD",
+    "marca": "ALADINO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-aladino-tijera-7.webp"
+  },
+  "ALD0016": {
+    "nombre": "ESCALERA ALUMINIO TIJERA 10 PELD",
+    "marca": "ALADINO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-aladino-tijera-10.webp"
+  },
+  "ALD0018": {
+    "nombre": "ESCALERA ALUMINIO TIJERA 12 PELD",
+    "marca": "ALADINO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-aladino-tijera-12.webp"
+  },
+  "ALD0012": {
+    "nombre": "ESCALERA ALUMINIO TIJERA 6 PELD",
+    "marca": "ALADINO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-aladino-tijera-6.webp"
+  },
+  "ALD0020": {
+    "nombre": "ESCALERA ALUMINIO TIJERA 14 PELD",
+    "marca": "ALADINO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-aladino-tijera-14.webp"
+  },
+  "ALD0014": {
+    "nombre": "ESCALERA ALUMINIO TIJERA 8 PELD",
+    "marca": "ALADINO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-aladino-tijera-8.webp"
+  },
+  "CELV0004": {
+    "nombre": "TIRRO PAPEL 1/2\"",
+    "marca": "CELOVEN",
+    "descripcion": "1250",
+    "imagen": "/productos/construccion-catalogo/serie-celoven-papel-12.webp"
+  },
+  "CELV0005": {
+    "nombre": "TIRRO PAPEL 3/4\"",
+    "marca": "CELOVEN",
+    "descripcion": "3450",
+    "imagen": "/productos/construccion-catalogo/serie-celoven-papel-18.webp"
+  },
+  "CELV0006": {
+    "nombre": "TIRRO PAPEL 1\"",
+    "marca": "CELOVEN",
+    "descripcion": "1150",
+    "imagen": "/productos/construccion-catalogo/serie-celoven-papel-24.webp"
+  },
+  "CELV0007": {
+    "nombre": "TIRRO PAPEL 1 1/2\"",
+    "marca": "CELOVEN",
+    "descripcion": "3250",
+    "imagen": "/productos/construccion-catalogo/serie-celoven-papel-36.webp"
+  },
+  "CELV0008": {
+    "nombre": "TIRRO PAPEL 2\"",
+    "marca": "CELOVEN",
+    "descripcion": "2150",
+    "imagen": "/productos/construccion-catalogo/serie-celoven-papel-48.webp"
+  },
+  "CELV0009": {
+    "nombre": "TIRRO PAPEL 3\"",
+    "marca": "CELOVEN",
+    "descripcion": "3150",
+    "imagen": "/productos/construccion-catalogo/serie-celoven-papel-76.webp"
+  },
+  "CELV0010": {
+    "nombre": "TIRRO PAPEL 4\"",
+    "marca": "CELOVEN",
+    "descripcion": "4150",
+    "imagen": "/productos/construccion-catalogo/serie-celoven-papel-100.webp"
+  },
+  "3M0170": {
+    "nombre": "3M TAPONESDE ESPUMA SIN CUERDA",
+    "marca": "3M",
+    "descripcion": "1100 / 70-0704-0630-4",
+    "imagen": "/productos/construccion-catalogo/serie-3m-1100.webp"
+  },
+  "3M0033": {
+    "nombre": "3M CINTA ADVERTENCIA 766 NEGRO/AMARILLA",
+    "marca": "3M",
+    "descripcion": "2\" X 32,9MTS",
+    "imagen": "/productos/construccion-catalogo/serie-3m-766.webp"
+  },
+  "3M0016": {
+    "nombre": "3M CINTA DE ALUMINIO 3311",
+    "marca": "3M",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-3m-3311.webp"
+  },
+  "3M0152": {
+    "nombre": "3M CINTA ELECTRICA SCOTCHTM 27 DE 1/2\"",
+    "marca": "3M",
+    "descripcion": "27 1/2",
+    "imagen": "/productos/construccion-catalogo/serie-3m-27-12.webp"
+  },
+  "3M0153": {
+    "nombre": "3M CINTA ELECTRICA SCOTCHTM 27 DE 3/4\"",
+    "marca": "3M",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-3m-27-19.webp"
+  },
+  "3M0367": {
+    "nombre": "3M ROLLO CINTA ANTIRRESB. 1\" X 18,3MTS",
+    "marca": "3M",
+    "descripcion": "620 // TRANSPARENTE // 70-0709-7561-3",
+    "imagen": "/productos/construccion-catalogo/serie-3m-620.webp"
+  },
+  "3M0237": {
+    "nombre": "3M CINTA P/MOLDEO ALTA RESISTENCIA 7/8\"",
+    "marca": "3M",
+    "descripcion": "03616",
+    "imagen": "/productos/construccion-catalogo/serie-3m-03616.webp"
+  },
+  "3M0059": {
+    "nombre": "TIRRO 3/4\" VERDE PARA LATONERIA/AMARILLO",
+    "marca": "3M",
+    "descripcion": "3M SCOTCH 233",
+    "imagen": "/productos/construccion-catalogo/serie-3m-233.webp"
+  },
+  "3M0150": {
+    "nombre": "3M CINTA SCOTCH 23 3/4X9MTS",
+    "marca": "3M",
+    "descripcion": "23 / VE00033518 HT-0020-0130-9",
+    "imagen": "/productos/construccion-catalogo/serie-3m-23.webp"
+  },
+  "3M0069": {
+    "nombre": "3M CINTA DOBLE FAX VERDE 1/2\" EL METRO",
+    "marca": "3M",
+    "descripcion": "4016 // 4026 SCOTCH MOUNT // ORIGINAL",
+    "imagen": "/productos/construccion-catalogo/serie-3m-mount-12.webp"
+  },
+  "3M0070": {
+    "nombre": "3M CINTA DOBLE FAX VERDE 3/4\" EL METRO",
+    "marca": "3M",
+    "descripcion": "4016 // 4026 SCOTCH MOUNT // ORIGINAL",
+    "imagen": "/productos/construccion-catalogo/serie-3m-mount-19.webp"
+  },
+  "3M0099": {
+    "nombre": "3M SCOTCH MOUNT DOBLE FAX 1/2 X 4.57MTS",
+    "marca": "3M",
+    "descripcion": "4026W",
+    "imagen": "/productos/construccion-catalogo/serie-3m-4026w.webp"
+  },
+  "CELV0002": {
+    "nombre": "CELOVEN ROLLO 3/4\" CINTA TRANSPARENTE",
+    "marca": "CELOVEN",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-celoven-18-transp.webp"
+  },
+  "GN11334": {
+    "nombre": "BUILDCO CINTA PAPEL C/REF METAL P/ESQUIN",
+    "marca": "BUILDCO",
+    "descripcion": "5 CM X 30 MTS",
+    "imagen": "/productos/construccion-catalogo/serie-buildco-esquinas.webp"
+  },
+  "GN00456": {
+    "nombre": "HIGHPOWER ROLLO CINTA REFLECT 2\" X 5MTS",
+    "marca": "HIGHPOWER",
+    "descripcion": "CIN-140 // BLANCA-ROJA",
+    "imagen": "/productos/construccion-catalogo/serie-highpower-reflectiva.webp"
   }
 }
