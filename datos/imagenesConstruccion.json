@@ -1666,5 +1666,11 @@
     "marca": "GENERICO",
     "descripcion": "2MMX1500MM POLIESPUMA",
     "imagen": "/productos/construccion-catalogo/ref-aislante-blanco-2mm.webp"
+  },
+  "GN11005": {
+    "nombre": "PERFIL TERCIARIO BLANCO P/CIELO RASO",
+    "marca": "RAPID FIX",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-rapid-fix-terciario-blanco.webp"
   }
 }
