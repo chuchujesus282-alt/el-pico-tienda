@@ -5020,5 +5020,29 @@
     "marca": "VENCERAMICA",
     "descripcion": "COD-5514 OVALIN SONNET TREBOL",
     "imagen": "/productos/construccion-catalogo/serie-vcm0021-venceramica.webp"
+  },
+  "3M0044": {
+    "nombre": "3M CINTA PARA DUCTOS 22 X 50MTS #1055",
+    "marca": "3M",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-revision-3m0044.webp"
+  },
+  "GRAF0011": {
+    "nombre": "CARTUCHO NEUTRAL SILIPEX 290 CM3",
+    "marca": "SIMBI",
+    "descripcion": "TRANSP/BLANCO/GRIS/NEGRO",
+    "imagen": "/productos/construccion-catalogo/serie-revision-graf0011.webp"
+  },
+  "MNQ0079": {
+    "nombre": "MENEQUIM MATA TERMITA LITRO",
+    "marca": "MENEQUIM",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-revision-mnq0079.webp"
+  },
+  "CONST0135": {
+    "nombre": "SACO PEGO INSTAL-CERAMIP-SUPER PEGA GRIS",
+    "marca": "GENERICO",
+    "descripcion": "SUPER COLOR 14KG",
+    "imagen": "/productos/construccion-catalogo/serie-revision-const0135.webp"
   }
 }
