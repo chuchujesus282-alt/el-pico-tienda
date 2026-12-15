@@ -163,6 +163,7 @@ Resumen para persona B y cualquier sesión nueva. Detalle: `lib/auth.ts`, `lib/c
 
 ## Registro de cambios
 Lo más reciente arriba. Formato: fecha · rama · quién · qué cambió y qué debe saber el compañero.
+- 2026-12-15 · electricidad-conexion · Codex · **Fotos de Electricidad.** 339 de 1.207 productos con imagen. Retomar por Iluminación, 194 pendientes. Guía e inventario en [docs/fotos-electricidad/README.md](docs/fotos-electricidad/README.md).
 - 2026-12-15 · electricidad-conexion · Codex · **Electricidad.** 324 códigos con imagen en seis subcategorías y 248 WebP. Las ilustraciones y fotos de serie llevan el prefijo ref-.
 - 2026-12-15 · electricidad-conexion · Codex · **Electricidad.** 43 dispositivos de conexión con 42 WebP, incluidos seis genéricos ilustrados. Se verifica código, nombre, marca y descripción antes de aplicar la imagen.
 - 2026-12-15 · revision-construccion-54 · Codex · **Construcción.** Se incorporan las imágenes de referencia de Menequim 1 L, 3M 1055, Silipex Neutral translúcido e InstalPego gris. Quedan 50 códigos sin imagen de los 2.962 revisados.

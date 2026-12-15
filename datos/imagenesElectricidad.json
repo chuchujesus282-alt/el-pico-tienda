@@ -1942,5 +1942,95 @@
     "marca": "CAMSCO",
     "descripcion": "220V AD16-22D/S",
     "imagen": "/productos/electricidad/ref-cms1196.webp"
+  },
+  "TERM0082": {
+    "nombre": "TERMINAL AZUL - HEMBRA / MACHO",
+    "marca": "GENERICO",
+    "descripcion": "1/4 - 1/8 - 3/16 - 5/16 - 5/32",
+    "imagen": "/productos/electricidad/ref-term0082.webp"
+  },
+  "TERM0063": {
+    "nombre": "TERMINAL ROJO - HEMBRA / MACHO",
+    "marca": "GENERICO",
+    "descripcion": "1/4 - 1/8 - 3/16 - 5/16 - 5/32",
+    "imagen": "/productos/electricidad/ref-term0063.webp"
+  },
+  "DGK0220": {
+    "nombre": "ROLLO CABLE UTP CAT5 DE 305MTS",
+    "marca": "GENERICO",
+    "descripcion": "70-30 // CATEGORIA NIVEL 5 // POR ROLLO",
+    "imagen": "/productos/electricidad/ref-dgk0220.webp"
+  },
+  "GN00536": {
+    "nombre": "ESPAGUETTI 2500V 20MM",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn00536.webp"
+  },
+  "GN03214": {
+    "nombre": "KIT DE TERMINALES DE BRONCE 140PZAS",
+    "marca": "GENERICO",
+    "descripcion": "C01068",
+    "imagen": "/productos/electricidad/ref-gn03214.webp"
+  },
+  "GN11712": {
+    "nombre": "KIT DE TERMINALES ELECTRICOS 280PZAS",
+    "marca": "GENERICO",
+    "descripcion": "C01060",
+    "imagen": "/productos/electricidad/ref-gn11712.webp"
+  },
+  "GN13188": {
+    "nombre": "KIT TERMOENCOGIBLE PEQUEÑO CON ESTAÑO",
+    "marca": "GENERICO",
+    "descripcion": "LD-1044",
+    "imagen": "/productos/electricidad/ref-gn13188.webp"
+  },
+  "GN02608": {
+    "nombre": "CAIMAN P/BATERIA 100AMP NB360",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn02608.webp"
+  },
+  "GN18039": {
+    "nombre": "BOTON TACTIL AZUL PARA LAMPARAS LED",
+    "marca": "GENERICO",
+    "descripcion": "12V SIN ADAPTADOR CORRIENTE",
+    "imagen": "/productos/electricidad/ref-gn18039.webp"
+  },
+  "GN03656": {
+    "nombre": "SOCATE P/TUBO SL IMPORTADO EL JUEGO",
+    "marca": "GENERICO",
+    "descripcion": "/ EL PAR",
+    "imagen": "/productos/electricidad/ref-gn03656.webp"
+  },
+  "GN00193": {
+    "nombre": "REFLECTOR INFRAROJO 250W E-27",
+    "marca": "GENERICO",
+    "descripcion": "INDUSTRIAL",
+    "imagen": "/productos/electricidad/ref-gn00193.webp"
+  },
+  "GN15120": {
+    "nombre": "TUBO LED T8 1.20MTS 18W ULTRA VIOLETA",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn15120.webp"
+  },
+  "GN02250": {
+    "nombre": "MINI INTERRUPTOR-SUICHE BOTON BLANCO 1A",
+    "marca": "GENERICO",
+    "descripcion": "SW733 INT-82 // PARA CIRCUITO ELECTRICO",
+    "imagen": "/productos/electricidad/ref-gn02250.webp"
+  },
+  "GN07589": {
+    "nombre": "PULSADOR/SWICHE BOTON CUADRADO",
+    "marca": "GENERICO",
+    "descripcion": "EC-802 SW642Y",
+    "imagen": "/productos/electricidad/ref-gn07589.webp"
+  },
+  "GN60022": {
+    "nombre": "SWICHE TABIQUE UNA VIA",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn60022.webp"
   }
 }
