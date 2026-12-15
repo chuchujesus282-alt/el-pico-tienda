@@ -163,6 +163,7 @@ Resumen para persona B y cualquier sesión nueva. Detalle: `lib/auth.ts`, `lib/c
 
 ## Registro de cambios
 Lo más reciente arriba. Formato: fecha · rama · quién · qué cambió y qué debe saber el compañero.
+- 2026-12-15 · electricidad-conexion · Codex · **Electricidad.** 43 dispositivos de conexión con 42 WebP, incluidos seis genéricos ilustrados. Se verifica código, nombre, marca y descripción antes de aplicar la imagen.
 - 2026-12-15 · revision-construccion-54 · Codex · **Construcción.** Se incorporan las imágenes de referencia de Menequim 1 L, 3M 1055, Silipex Neutral translúcido e InstalPego gris. Quedan 50 códigos sin imagen de los 2.962 revisados.
 - 2026-12-15 · construccion-86 · Codex · **Construcción.** 32 recreaciones de referencia por código y marca. Quedan 54 códigos sin foto.
 - 2026-12-15 · construccion-fotos-catalogo · Codex · **Construcción.** 20 imágenes de referencia generadas para 20 códigos de escaleras, cintas, conexiones y otros materiales. Referencias de Aladino, Congrif, Coflex, Cano, Highpower, Griven, Refritac y catálogos de distribuidores. Las imágenes son ilustrativas.

@@ -1,0 +1,260 @@
+{
+  "CMS1473": {
+    "nombre": "CAMSCO FINAL DE CARRERA AZ8108",
+    "marca": "CAMSCO",
+    "descripcion": "36-02 XCK-P145",
+    "imagen": "/productos/electricidad/cms1473.webp"
+  },
+  "CMS1435": {
+    "nombre": "CAMSCO FINAL DE CARRERA AZ8111",
+    "marca": "CAMSCO",
+    "descripcion": "36-04",
+    "imagen": "/productos/electricidad/cms1435.webp"
+  },
+  "CMS1463": {
+    "nombre": "CAMSCO FINAL DE CARRERA AZ8200",
+    "marca": "CAMSCO",
+    "descripcion": "36-07",
+    "imagen": "/productos/electricidad/cms1463.webp"
+  },
+  "CMS0839": {
+    "nombre": "CAMSCO FINALES D/CAR AZ8107 (VAR.MET.LAR",
+    "marca": "CAMSCO",
+    "descripcion": "AZ8107",
+    "imagen": "/productos/electricidad/cms0839.webp"
+  },
+  "CMS1535": {
+    "nombre": "CAMSCO INVERSOR DE GIRO C32-117 3P 32A",
+    "marca": "CAMSCO",
+    "descripcion": "63-17",
+    "imagen": "/productos/electricidad/ref-camsco-inversor.webp"
+  },
+  "CMS1532": {
+    "nombre": "CAMSCO INVERSOR DE GIRO C63-117 3P 63A",
+    "marca": "CAMSCO",
+    "descripcion": "(1-OFF-2) 63-19",
+    "imagen": "/productos/electricidad/ref-camsco-inversor.webp"
+  },
+  "CMS0848": {
+    "nombre": "CAMSCO MICRO SWIT Z-15GQ-B PUL/ALTO",
+    "marca": "CAMSCO",
+    "descripcion": "52-05 // Z-15GQ",
+    "imagen": "/productos/electricidad/cms0848.webp"
+  },
+  "CMS0850": {
+    "nombre": "CAMSCO MICRO SWIT Z-15GQ22 ROD/VERTICAL",
+    "marca": "CAMSCO",
+    "descripcion": "Z-15GQ22",
+    "imagen": "/productos/electricidad/cms0850.webp"
+  },
+  "CMS0854": {
+    "nombre": "CAMSCO MICRO SWIT Z-15GW2277",
+    "marca": "CAMSCO",
+    "descripcion": "Z-15GW2277 52-10 Z-15GW22",
+    "imagen": "/productos/electricidad/cms0854.webp"
+  },
+  "EAG0020": {
+    "nombre": "EATON ENCHUFE MACHO 3X20 AMARILLO",
+    "marca": "EATON",
+    "descripcion": "2836-BOX",
+    "imagen": "/productos/electricidad/eag0020.webp"
+  },
+  "GN10501": {
+    "nombre": "CONVERTIDOR AMERICANO A EUROPEO",
+    "marca": "GENERICO",
+    "descripcion": "P510",
+    "imagen": "/productos/electricidad/ref-gn10501.webp"
+  },
+  "CHINT007": {
+    "nombre": "CHINT PULSADOR DOBLE C/LED 1NA+1NC METAL",
+    "marca": "CHINT",
+    "descripcion": "NP2-BW8465",
+    "imagen": "/productos/electricidad/chint007.webp"
+  },
+  "CHINT006": {
+    "nombre": "CHINT PULSADOR DOBLE MANDO 1NA+1NC METAL",
+    "marca": "CHINT",
+    "descripcion": "NP2-BL8325",
+    "imagen": "/productos/electricidad/chint006.webp"
+  },
+  "CHINT004": {
+    "nombre": "CHINT SELECTOR 2 POCISIONES CON LLAVE",
+    "marca": "CHINT",
+    "descripcion": "NP2-BG21",
+    "imagen": "/productos/electricidad/chint004.webp"
+  },
+  "CHINT005": {
+    "nombre": "CHINT SELECTOR 3 POCISIONES CON LLAVE",
+    "marca": "CHINT",
+    "descripcion": "NP2-BG33",
+    "imagen": "/productos/electricidad/chint005.webp"
+  },
+  "FERM0056": {
+    "nombre": "FERMETAL SWICHE SENCILLO AGENE",
+    "marca": "FERMETAL",
+    "descripcion": "INT-87",
+    "imagen": "/productos/electricidad/ferm0056.webp"
+  },
+  "FERM0065": {
+    "nombre": "FERMETAL SWICHE TRIPLE AGENE",
+    "marca": "FERMETAL",
+    "descripcion": "INT-90",
+    "imagen": "/productos/electricidad/ferm0065.webp"
+  },
+  "GN12165": {
+    "nombre": "SOCATE BAKELITA E-14",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn12165.webp"
+  },
+  "GN10496": {
+    "nombre": "SOCATE BAKELITA E-27",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn10496.webp"
+  },
+  "GN03650": {
+    "nombre": "SOCATE CERAMICA P/LETREROS",
+    "marca": "FERMETAL",
+    "descripcion": "SOC-18",
+    "imagen": "/productos/electricidad/gn03650.webp"
+  },
+  "GN12173": {
+    "nombre": "SOCATE CERAMICA PARA NIPLE E-27",
+    "marca": "FERMETAL",
+    "descripcion": "SOC-02",
+    "imagen": "/productos/electricidad/gn12173.webp"
+  },
+  "GN12181": {
+    "nombre": "SOCATE CERAMICA TIPO ROSETA E-27",
+    "marca": "FERMETAL",
+    "descripcion": "RECEPTACULO DE PORCELANA REC-44",
+    "imagen": "/productos/electricidad/gn12181.webp"
+  },
+  "GN10495": {
+    "nombre": "SOCATE DICROICO BIPIN MR-16",
+    "marca": "GENERICO",
+    "descripcion": "MR16",
+    "imagen": "/productos/electricidad/ref-gn10495.webp"
+  },
+  "GN18011": {
+    "nombre": "SOCATE PARA PANTALLA E-27 PLASTICO",
+    "marca": "GENERICO",
+    "descripcion": "NEGRO O BLANCO",
+    "imagen": "/productos/electricidad/ref-gn18011.webp"
+  },
+  "GN10519": {
+    "nombre": "SOCATE TIPO ROSETA PLASTICO ECONOMICO",
+    "marca": "GENERICO",
+    "descripcion": "E27 RECEPTACULO",
+    "imagen": "/productos/electricidad/ref-gn10519.webp"
+  },
+  "TRUP0734": {
+    "nombre": "TRUPER PELACABLE AUTOMATICO DE PRECISION",
+    "marca": "TRUPER",
+    "descripcion": "TRU.1.7376 // PECA-X",
+    "imagen": "/productos/electricidad/trup0734.webp"
+  },
+  "TRUP0553": {
+    "nombre": "TRUPER PINZA PELACABLE AUTOMAT PEC-AUT",
+    "marca": "TRUPER",
+    "descripcion": "TRU.1.7360",
+    "imagen": "/productos/electricidad/trup0553.webp"
+  },
+  "VMR0012": {
+    "nombre": "VIMAR SWICHE TRIPLE 3 WAY BLOCK",
+    "marca": "VIMAR",
+    "descripcion": "06083",
+    "imagen": "/productos/electricidad/vmr0012.webp"
+  },
+  "VMR0014": {
+    "nombre": "VIMAR TIMBRE ZUMBADOR BLOCK",
+    "marca": "VIMAR",
+    "descripcion": "06047 // 06046",
+    "imagen": "/productos/electricidad/ref-vmr0014.webp"
+  },
+  "VMR0006": {
+    "nombre": "VIMAR TOMA CORRIENTE SENCILLO UNIV BLOCK",
+    "marca": "VIMAR",
+    "descripcion": "06020",
+    "imagen": "/productos/electricidad/vmr0006.webp"
+  },
+  "VMR0008": {
+    "nombre": "VIMAR TOMA DOBLE C/TIERRA BLOCK",
+    "marca": "VIMAR",
+    "descripcion": "06064",
+    "imagen": "/productos/electricidad/vmr0008.webp"
+  },
+  "VMR0007": {
+    "nombre": "VIMAR TOMA DOBLE UNIVERSAL BLOCK",
+    "marca": "VIMAR",
+    "descripcion": "06060",
+    "imagen": "/productos/electricidad/vmr0007.webp"
+  },
+  "VMR0015": {
+    "nombre": "VIMAR TOMA PARA T.V. COAXIAL BLOCK",
+    "marca": "VIMAR",
+    "descripcion": "06031",
+    "imagen": "/productos/electricidad/vmr0015.webp"
+  },
+  "VMR0135": {
+    "nombre": "VIMAR TOMA SENCILLA C/TIERRA BLOCK",
+    "marca": "VIMAR",
+    "descripcion": "06024",
+    "imagen": "/productos/electricidad/vmr0135.webp"
+  },
+  "VMR0016": {
+    "nombre": "VIMAR TOMA TELEFONICA BLOCK",
+    "marca": "VIMAR",
+    "descripcion": "06035",
+    "imagen": "/productos/electricidad/ref-vmr0016.webp"
+  },
+  "VMR0004": {
+    "nombre": "VIMAR PULSADOR BLOCK",
+    "marca": "VIMAR",
+    "descripcion": "06002",
+    "imagen": "/productos/electricidad/vmr0004.webp"
+  },
+  "VMR0005": {
+    "nombre": "VIMAR SWICHE CON TOMA BLOCK",
+    "marca": "VIMAR",
+    "descripcion": "06074",
+    "imagen": "/productos/electricidad/vmr0005.webp"
+  },
+  "VMR0002": {
+    "nombre": "VIMAR SWICHE DOBLE BLOCK",
+    "marca": "VIMAR",
+    "descripcion": "06050",
+    "imagen": "/productos/electricidad/vmr0002.webp"
+  },
+  "VMR0011": {
+    "nombre": "VIMAR SWICHE DOBLE 3 WAY BLOCK",
+    "marca": "VIMAR",
+    "descripcion": "06052",
+    "imagen": "/productos/electricidad/vmr0011.webp"
+  },
+  "VMR0010": {
+    "nombre": "VIMAR SWICHE SENCILLO 3WAY BLOCK",
+    "marca": "VIMAR",
+    "descripcion": "06001",
+    "imagen": "/productos/electricidad/vmr0010.webp"
+  },
+  "VMR0001": {
+    "nombre": "VIMAR SWICHE SENCILLO BLOCK",
+    "marca": "VIMAR",
+    "descripcion": "06000",
+    "imagen": "/productos/electricidad/vmr0001.webp"
+  },
+  "VMR0013": {
+    "nombre": "VIMAR SWICHE SENCILLO LUZPILOTO BLOCK",
+    "marca": "VIMAR",
+    "descripcion": "06000-L110",
+    "imagen": "/productos/electricidad/vmr0013.webp"
+  },
+  "VMR0003": {
+    "nombre": "VIMAR SWICHE TRIPLE BLOCK",
+    "marca": "VIMAR",
+    "descripcion": "06080",
+    "imagen": "/productos/electricidad/vmr0003.webp"
+  }
+}

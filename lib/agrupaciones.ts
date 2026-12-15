@@ -3,6 +3,7 @@ import { clasificarGenerico, GRUPOS_GENERICOS, ORDEN_SECCIONES } from "@/lib/agr
 import { fotoGenerica } from "@/lib/fotosGenericas";
 import { fotoCerrajeria } from "@/lib/fotosCerrajeria";
 import { imagenConstruccionPorCodigo } from "@/lib/imagenConstruccionPorCodigo";
+import { imagenElectricidadPorCodigo } from "@/lib/imagenElectricidadPorCodigo";
 import { fotoConstruccion } from "@/lib/fotosConstruccion";
 import { fotoTornilleria } from "@/lib/fotosTornilleria";
 
@@ -721,6 +722,7 @@ export function agrupar(lista: Producto[]): {
       fotoCerrajeria(p.nombre, p.categoriaSlug) ??
       fotoConstruccion(p.nombre, p.categoriaSlug, p.descripcion) ??
       imagenConstruccionPorCodigo(p) ??
+      imagenElectricidadPorCodigo(p) ??
       fotoGenerica(p.nombre, p.marca);
     return foto && !p.imagen ? { ...p, imagen: foto } : p;
   });
