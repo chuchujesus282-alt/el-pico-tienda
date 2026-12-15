@@ -4528,5 +4528,185 @@
     "marca": "DA HAI",
     "descripcion": "GUI-122 // SOP-012 // TIPO U",
     "imagen": "/productos/construccion-catalogo/serie-da-hai-guia-u-40.webp"
+  },
+  "PRX0036": {
+    "nombre": "PROEXCA MANG. CULEBRA PREMIUN 1/2X30MTS",
+    "marca": "PROEXCA",
+    "descripcion": "REFORZADA C/TEJ. RAD.CON PICO PLASTICO",
+    "imagen": "/productos/construccion-catalogo/serie-proexca-culebra-premium-30.webp"
+  },
+  "FP5025": {
+    "nombre": "F.P. MANGUERA 8 X 1 CORTA F 1/215 CMS",
+    "marca": "FUNDICION PACIFICO",
+    "descripcion": "02-R008",
+    "imagen": "/productos/construccion-catalogo/serie-fp-02-r008.webp"
+  },
+  "AQP0136": {
+    "nombre": "SALUD-VEN MANGUERA FLEXIBLE 1/2\" X 1,2MT",
+    "marca": "SALUD-VEN",
+    "descripcion": "GB-292",
+    "imagen": "/productos/construccion-catalogo/serie-saludven-gb292.webp"
+  },
+  "PRX0101": {
+    "nombre": "PROEXCA MANGUERA PREM. C/CONEX 5/8X15 MT",
+    "marca": "PROEXCA",
+    "descripcion": "CONEX. BRONCE PICO PLASTICO",
+    "imagen": "/productos/construccion-catalogo/serie-proexca-premium-58-15.webp"
+  },
+  "PRX0083": {
+    "nombre": "PROEXCA MANGUERA GOM-VIN.C/CON 1/2X15 MT",
+    "marca": "PROEXCA",
+    "descripcion": "CON PICO PLASTICO Y CONEXIONES BRONCE",
+    "imagen": "/productos/construccion-catalogo/serie-proexca-gom-vin-15.webp"
+  },
+  "PRX0086": {
+    "nombre": "PROEXCA MANGUERA GOM-VIN.C/CON 1/2X30 MT",
+    "marca": "PROEXCA",
+    "descripcion": "CON PICO PLASTICO Y CONEXIONES BRONCE",
+    "imagen": "/productos/construccion-catalogo/serie-proexca-gom-vin-30.webp"
+  },
+  "FP3650": {
+    "nombre": "FP.MANGUERA EXT.FREGADERO MONOMANDO",
+    "marca": "FUNDICION PACIFICO",
+    "descripcion": "02GF04-01",
+    "imagen": "/productos/construccion-catalogo/serie-fp-extraible-02gf04-01.webp"
+  },
+  "GN08818": {
+    "nombre": "TIGRE TAPA/TAPON PVC C/ROSCA NPT 1/2\"",
+    "marca": "TIGRE",
+    "descripcion": "SCHEDULE 80",
+    "imagen": "/productos/construccion-catalogo/serie-tigre-848-005.webp"
+  },
+  "GN11140": {
+    "nombre": "BOLA ESQ. 2 X 1 1/4\" P/CERCA",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-bola-esquinera-2.webp"
+  },
+  "TRI0049": {
+    "nombre": "TRICAL METRO REJA 20X20X1.45/1.0MT",
+    "marca": "TRICAL",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-trical-reja-20.webp"
+  },
+  "GN09073": {
+    "nombre": "TANQUE 2200 LTS SUPER LIDER/JUMBO",
+    "marca": "GENERICO",
+    "descripcion": "NEGRO",
+    "imagen": "/productos/construccion-catalogo/serie-resinca-jumbo-2200-negro.webp"
+  },
+  "GN14519": {
+    "nombre": "CRUCETA 2X1 1-1/4\" CERCA",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-cruceta-cerca-2-114.webp"
+  },
+  "PET021": {
+    "nombre": "CELAFLOR 300ML",
+    "marca": "CELAFLOR",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-celaflor-300.webp"
+  },
+  "PET025": {
+    "nombre": "DUSTRA BACHACOS 300GRS",
+    "marca": "DUSTRA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-dustra-300.webp"
+  },
+  "PET016": {
+    "nombre": "AMITRACK 50CM3 ENVASE ALUMINIO",
+    "marca": "AMITRACK",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-amitrack-50.webp"
+  },
+  "PET009": {
+    "nombre": "DELTRAC PLUS LITRO",
+    "marca": "DELTRAC",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-deltrac-plus-litro.webp"
+  },
+  "PET026": {
+    "nombre": "HERBIFAST FORTE 53% LITRO",
+    "marca": "HERBIFAST",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-herbifast-forte-53.webp"
+  },
+  "TECN0017": {
+    "nombre": "SELLOCRET FLEX SALCHICHA",
+    "marca": "SELLOCRET",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-sellocret-flex-600.webp"
+  },
+  "PET007": {
+    "nombre": "DELTRAC GEL 60GRS",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-deltrac-gel-60.webp"
+  },
+  "GN03517": {
+    "nombre": "UNIPEGA CARTUCHO URETANO USO GENERAL",
+    "marca": "UNIPEGA",
+    "descripcion": "280ML BLANCO",
+    "imagen": "/productos/construccion-catalogo/serie-unipega-flex-280-blanco.webp"
+  },
+  "SIK0058": {
+    "nombre": "SIKA FLEX 15-LM 600ML SALCHICHA",
+    "marca": "SIKA",
+    "descripcion": "REMATE",
+    "imagen": "/productos/construccion-catalogo/serie-sika-15lm-600.webp"
+  },
+  "GN14559": {
+    "nombre": "OLIMPUS CARTUCHO HEAVY DUTY 295ML CONST",
+    "marca": "TITEBOND",
+    "descripcion": "// TITEBOND",
+    "imagen": "/productos/construccion-catalogo/serie-titebond-heavy-duty-295.webp"
+  },
+  "PVC0001": {
+    "nombre": "TUBRICA/WELD ON 1/32 AGUA CALIENTE CPVC",
+    "marca": "TUBRICA",
+    "descripcion": "// PEGA PARA A.CALIENTE 1/32GAL",
+    "imagen": "/productos/construccion-catalogo/serie-tubrica-cpvc-32.webp"
+  },
+  "VERS0017": {
+    "nombre": "VERSACHEM EPOXICO ACERO PLAST.2 HRAS.JER",
+    "marca": "VERSACHEM",
+    "descripcion": "47709/47909",
+    "imagen": "/productos/construccion-catalogo/serie-versachem-47709.webp"
+  },
+  "CONST0399": {
+    "nombre": "PUERTA DECORATIVA 0.70/0.80/0.90MTS",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-puerta-decorativa-madera.webp"
+  },
+  "GN00126": {
+    "nombre": "FEMOI ROLLO DE MANGUERA 1/2X25MT CULEBRA",
+    "marca": "FEMOI",
+    "descripcion": "CONEXIONES PLASTICAS // FEMOI",
+    "imagen": "/productos/construccion-catalogo/serie-femoi-culebra-25.webp"
+  },
+  "GN18079": {
+    "nombre": "FEMOI ROLLO DE MANGUERA 1/2X30MT CULEBRA",
+    "marca": "FEMOI",
+    "descripcion": "CONEXIONES PLASTICAS // FEMOI",
+    "imagen": "/productos/construccion-catalogo/serie-femoi-culebra-30.webp"
+  },
+  "GN00369": {
+    "nombre": "STYLAM PUERTA PLEGABLE ACORDEON ELEGANT",
+    "marca": "STYLAM",
+    "descripcion": "BLANCA / CHERRY / BEECH / TEXTIL",
+    "imagen": "/productos/construccion-catalogo/serie-stylam-elegant-blanca.webp"
+  },
+  "GN60094": {
+    "nombre": "GDESEO GRIFO PVC PARA THERMO AZUL/ROJO",
+    "marca": "GDESEO",
+    "descripcion": "VPP-308 / VPP-309",
+    "imagen": "/productos/construccion-catalogo/serie-gdeseo-termo-azul.webp"
+  },
+  "GN05365": {
+    "nombre": "ROLDANA P/PORTON DE 8 RUEDAS 2.5\" 38MM",
+    "marca": "DA HAI",
+    "descripcion": "ROL-060",
+    "imagen": "/productos/construccion-catalogo/serie-dahai-rol060.webp"
   }
 }
