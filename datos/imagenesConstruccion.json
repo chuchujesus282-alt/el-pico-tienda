@@ -2212,5 +2212,797 @@
     "marca": "DONSEN",
     "descripcion": "DSE001A (LINEA AMARILLA DE GAS)",
     "imagen": "/productos/construccion-catalogo/serie-donsen-codo-20.webp"
+  },
+  "GN15427": {
+    "nombre": "UNION RAPIDA 110 P/RIEGO",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-riego-union.webp"
+  },
+  "GN15419": {
+    "nombre": "UNION RAPIDA 20 P/RIEGO",
+    "marca": "DISPROAGRO",
+    "descripcion": "YUR-20",
+    "imagen": "/productos/construccion-catalogo/serie-riego-union.webp"
+  },
+  "GN15420": {
+    "nombre": "UNION RAPIDA 25 P/RIEGO",
+    "marca": "DISPROAGRO",
+    "descripcion": "YUR-25",
+    "imagen": "/productos/construccion-catalogo/serie-riego-union.webp"
+  },
+  "GN15421": {
+    "nombre": "UNION RAPIDA 32 P/RIEGO",
+    "marca": "DISPROAGRO",
+    "descripcion": "YUR-32",
+    "imagen": "/productos/construccion-catalogo/serie-riego-union.webp"
+  },
+  "GN15422": {
+    "nombre": "UNION RAPIDA 40 P/RIEGO",
+    "marca": "DISPROAGRO",
+    "descripcion": "YUR-40",
+    "imagen": "/productos/construccion-catalogo/serie-riego-union.webp"
+  },
+  "GN15423": {
+    "nombre": "UNION RAPIDA 50 P/RIEGO",
+    "marca": "DISPROAGRO",
+    "descripcion": "YUR-50",
+    "imagen": "/productos/construccion-catalogo/serie-riego-union.webp"
+  },
+  "GN15424": {
+    "nombre": "UNION RAPIDA 63 P/RIEGO",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-riego-union.webp"
+  },
+  "GN15425": {
+    "nombre": "UNION RAPIDA 75 P/RIEGO",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-riego-union.webp"
+  },
+  "GN15426": {
+    "nombre": "UNION RAPIDA 90 P/RIEGO",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-riego-union.webp"
+  },
+  "GN15429": {
+    "nombre": "CODO RAPIDO 20 MANG P/RIEGO",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-riego-codo.webp"
+  },
+  "GN15430": {
+    "nombre": "CODO RAPIDO 25 MANG P/RIEGO",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-riego-codo.webp"
+  },
+  "GN15431": {
+    "nombre": "CODO RAPIDO 32 MANG P/RIEGO",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-riego-codo.webp"
+  },
+  "GN15433": {
+    "nombre": "CODO RAPIDO 50 MANG P/RIEGO",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-riego-codo.webp"
+  },
+  "GN15434": {
+    "nombre": "CODO RAPIDO 63 MAMG P/RIEGO",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-riego-codo.webp"
+  },
+  "GN15435": {
+    "nombre": "CODO RAPIDO 75 MANG P/RIEGO",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-riego-codo.webp"
+  },
+  "GN15436": {
+    "nombre": "CODO RAPIDO 90 MANG P/RIEGO",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-riego-codo.webp"
+  },
+  "GN15438": {
+    "nombre": "TEE RAPIDA 16 P/RIEGO",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-riego-tee.webp"
+  },
+  "GN15439": {
+    "nombre": "TEE RAPIDA 20 P/RIEGO",
+    "marca": "DISPROAGRO",
+    "descripcion": "YTR-20",
+    "imagen": "/productos/construccion-catalogo/serie-riego-tee.webp"
+  },
+  "GN15440": {
+    "nombre": "TEE RAPIDA 25 P/RIEGO",
+    "marca": "DISPROAGRO",
+    "descripcion": "YTR-25",
+    "imagen": "/productos/construccion-catalogo/serie-riego-tee.webp"
+  },
+  "GN15441": {
+    "nombre": "TEE RAPIDA 32 P/RIEGO",
+    "marca": "DISPROAGRO",
+    "descripcion": "YTR-32",
+    "imagen": "/productos/construccion-catalogo/serie-riego-tee.webp"
+  },
+  "GN15443": {
+    "nombre": "TEE RAPIDA 50 P/RIEGO",
+    "marca": "DISPROAGRO",
+    "descripcion": "YTR-50",
+    "imagen": "/productos/construccion-catalogo/serie-riego-tee.webp"
+  },
+  "GN15444": {
+    "nombre": "TEE RAPIDA 63 P/RIEGO",
+    "marca": "DISPROAGRO",
+    "descripcion": "YTR*63",
+    "imagen": "/productos/construccion-catalogo/serie-riego-tee.webp"
+  },
+  "GN18329": {
+    "nombre": "ADAP MACHO RIEGO P/MANG 25MM X 1/2-3/4\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "YAM-2504",
+    "imagen": "/productos/construccion-catalogo/serie-riego-macho.webp"
+  },
+  "GN18330": {
+    "nombre": "ADAPT MACHO P/MANGUERA RIEGO 32MM X 1\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "YAM-321",
+    "imagen": "/productos/construccion-catalogo/serie-riego-macho.webp"
+  },
+  "GN18333": {
+    "nombre": "ADAPT MACHO P/MANGUERA RIEGO 63MMX2\"11/2",
+    "marca": "DISPROAGRO",
+    "descripcion": "YAM-632",
+    "imagen": "/productos/construccion-catalogo/serie-riego-macho.webp"
+  },
+  "GN18335": {
+    "nombre": "ADAPT MACHO P/MANGUERA RIEGO 90MM X 3",
+    "marca": "DISPROAGRO",
+    "descripcion": "YAM-903",
+    "imagen": "/productos/construccion-catalogo/serie-riego-macho.webp"
+  },
+  "GN18328": {
+    "nombre": "ADAPT MACHO P/MANGUERA RIEGO20MX1/2\"-3/4",
+    "marca": "DISPROAGRO",
+    "descripcion": "YAM-2012",
+    "imagen": "/productos/construccion-catalogo/serie-riego-macho.webp"
+  },
+  "GN18334": {
+    "nombre": "ADAPT MACHO P/MANGUERA RIEGO75MMX2 1/2\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "YAM-75212",
+    "imagen": "/productos/construccion-catalogo/serie-riego-macho.webp"
+  },
+  "GN08824": {
+    "nombre": "ADAPT. MACHO P/MANGUERA RIEGO 16X1/2-3/4",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-riego-macho.webp"
+  },
+  "GN18340": {
+    "nombre": "ADAPT HEMB P/MANG RIEGO 50 O 63X 1\"/11/4",
+    "marca": "DISPROAGRO",
+    "descripcion": "YAII-63112",
+    "imagen": "/productos/construccion-catalogo/serie-riego-hembra.webp"
+  },
+  "GN18339": {
+    "nombre": "ADAPT HEMBRA P/MANGUERA RIEG 20 O 25X1/2",
+    "marca": "DISPROAGRO",
+    "descripcion": "YAII-2512",
+    "imagen": "/productos/construccion-catalogo/serie-riego-hembra.webp"
+  },
+  "GN18341": {
+    "nombre": "ADAPT HEMBRA P/MANGUERA RIEGO 75X2",
+    "marca": "DISPROAGRO",
+    "descripcion": "YAII-7114",
+    "imagen": "/productos/construccion-catalogo/serie-riego-hembra.webp"
+  },
+  "GN18338": {
+    "nombre": "ADAPT HEMBRA P/MANGUERA RIEGO 32X3/4\"-1\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "YAII-3234",
+    "imagen": "/productos/construccion-catalogo/serie-riego-hembra.webp"
+  },
+  "GN18319": {
+    "nombre": "TOMA DOMICILIARIA 32X3/4",
+    "marca": "DISPROAGRO",
+    "descripcion": "LADRON DE AGUA / ABRAZADERA SIMPLE",
+    "imagen": "/productos/construccion-catalogo/serie-riego-toma.webp"
+  },
+  "GN15456": {
+    "nombre": "TOMA DOMICILIARIA 110 X 2\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "ABRAZADERA SIMPLE / LADRON DE AGUA",
+    "imagen": "/productos/construccion-catalogo/serie-riego-toma.webp"
+  },
+  "GN17454": {
+    "nombre": "TOMA DOMICILIARIA 110 X 3/4 O 1/2",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-riego-toma.webp"
+  },
+  "GN18325": {
+    "nombre": "TOMA DOMICILIARIA 110X1 O 1 1/2",
+    "marca": "DISPROAGRO",
+    "descripcion": "LADRON DE AGUA ABRAZADERA SIMPLE",
+    "imagen": "/productos/construccion-catalogo/serie-riego-toma.webp"
+  },
+  "GN03416": {
+    "nombre": "TOMA DOMICILIARIA 160 X 1\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "ABRAZADERA SIMPLE / LADRON DE AGUA",
+    "imagen": "/productos/construccion-catalogo/serie-riego-toma.webp"
+  },
+  "GN15448": {
+    "nombre": "TOMA DOMICILIARIA 20 X 1/2\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "ABRAZADERA SIMPLE / LADRON DE AGUA",
+    "imagen": "/productos/construccion-catalogo/serie-riego-toma.webp"
+  },
+  "GN15449": {
+    "nombre": "TOMA DOMICILIARIA 25 X 1/2\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "ABRAZADERA SIMPLE / LADRON DE AGUA",
+    "imagen": "/productos/construccion-catalogo/serie-riego-toma.webp"
+  },
+  "GN18318": {
+    "nombre": "TOMA DOMICILIARIA 25 X3/4\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "ABRAZADERA SIMPLE LADRON DE AGUA",
+    "imagen": "/productos/construccion-catalogo/serie-riego-toma.webp"
+  },
+  "GN08825": {
+    "nombre": "TOMA DOMICILIARIA 32 X 1\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "ABRAZ-SIMPLE",
+    "imagen": "/productos/construccion-catalogo/serie-riego-toma.webp"
+  },
+  "GN15450": {
+    "nombre": "TOMA DOMICILIARIA 32 X 1/2\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "ABRAZADERA SIMPLE / LADRON DE AGUA",
+    "imagen": "/productos/construccion-catalogo/serie-riego-toma.webp"
+  },
+  "GN15451": {
+    "nombre": "TOMA DOMICILIARIA 40 X 1/2\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "ABRAZADERA SIMPLE / LADRON DE AGUA",
+    "imagen": "/productos/construccion-catalogo/serie-riego-toma.webp"
+  },
+  "GN15452": {
+    "nombre": "TOMA DOMICILIARIA 50 X 1/2\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "ABRAZADERA SIMPLE /LADRON DE AGUA",
+    "imagen": "/productos/construccion-catalogo/serie-riego-toma.webp"
+  },
+  "GN08827": {
+    "nombre": "TOMA DOMICILIARIA 50 X 3/4\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "ABRAZ.SIMPLE",
+    "imagen": "/productos/construccion-catalogo/serie-riego-toma.webp"
+  },
+  "GN18321": {
+    "nombre": "TOMA DOMICILIARIA 50X1",
+    "marca": "DISPROAGRO",
+    "descripcion": "LADRON DE AGUA / ABRAZADERA SIMPLE",
+    "imagen": "/productos/construccion-catalogo/serie-riego-toma.webp"
+  },
+  "GN01113": {
+    "nombre": "TOMA DOMICILIARIA 63 X 1\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "ABRAZADERA SIMPLE / LADRON DE AGUA",
+    "imagen": "/productos/construccion-catalogo/serie-riego-toma.webp"
+  },
+  "GN15453": {
+    "nombre": "TOMA DOMICILIARIA 63 X 1/2\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "ABRAZADERA SIMPLE / LADRON DE AGUA",
+    "imagen": "/productos/construccion-catalogo/serie-riego-toma.webp"
+  },
+  "GN08830": {
+    "nombre": "TOMA DOMICILIARIA 63 X 2\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "ABRAZ-SIMPLE",
+    "imagen": "/productos/construccion-catalogo/serie-riego-toma.webp"
+  },
+  "GN08828": {
+    "nombre": "TOMA DOMICILIARIA 63 X 3/4\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "ABRAZ-SIMPLE",
+    "imagen": "/productos/construccion-catalogo/serie-riego-toma.webp"
+  },
+  "GN01059": {
+    "nombre": "TOMA DOMICILIARIA 75 X 1\" O 1 1/2 O 2\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "ABRAZADERA SIMPLE / LADRON DE AGUA",
+    "imagen": "/productos/construccion-catalogo/serie-riego-toma.webp"
+  },
+  "GN08831": {
+    "nombre": "TOMA DOMICILIARIA 90 X 1/2\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "ABRAZ-SIMPLE",
+    "imagen": "/productos/construccion-catalogo/serie-riego-toma.webp"
+  },
+  "GN08834": {
+    "nombre": "TOMA DOMICILIARIA 90 X 3/4\" O 1\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "ABRAZ-SIMPLE",
+    "imagen": "/productos/construccion-catalogo/serie-riego-toma.webp"
+  },
+  "BRC0015": {
+    "nombre": "BRACE ABRAZAD ACERO INOX 19-25MM/ ALI-03",
+    "marca": "BRACE",
+    "descripcion": "ALI-03",
+    "imagen": "/productos/construccion-catalogo/serie-brace-inox.webp"
+  },
+  "BRC0016": {
+    "nombre": "BRACE ABRAZAD ACERO INOX 25-30MM/ ALI-04",
+    "marca": "BRACE",
+    "descripcion": "ALI-04",
+    "imagen": "/productos/construccion-catalogo/serie-brace-inox.webp"
+  },
+  "BRC0017": {
+    "nombre": "BRACE ABRAZAD ACERO INOX 30-40MM/ ALI-05",
+    "marca": "BRACE",
+    "descripcion": "ALI-05",
+    "imagen": "/productos/construccion-catalogo/serie-brace-inox.webp"
+  },
+  "BRC0012": {
+    "nombre": "BRACE ABRAZAD ACERO INOX 6-12MM/ ALI-00",
+    "marca": "BRACE",
+    "descripcion": "ALI-00",
+    "imagen": "/productos/construccion-catalogo/serie-brace-inox.webp"
+  },
+  "BRC0003": {
+    "nombre": "BRACE ABRAZADERA GALV / 15-20MM",
+    "marca": "BRACE",
+    "descripcion": "15-20MM // 1\"",
+    "imagen": "/productos/construccion-catalogo/serie-brace-galvanizada.webp"
+  },
+  "BRC0006": {
+    "nombre": "BRACE ABRAZADERA GALV / 30-40MM / ALG-05",
+    "marca": "BRACE",
+    "descripcion": "ALG-05",
+    "imagen": "/productos/construccion-catalogo/serie-brace-galvanizada.webp"
+  },
+  "BRC0007": {
+    "nombre": "BRACE ABRAZADERA GALV / 35-45MM / ALG-06",
+    "marca": "BRACE",
+    "descripcion": "ALG-06",
+    "imagen": "/productos/construccion-catalogo/serie-brace-galvanizada.webp"
+  },
+  "BRC0008": {
+    "nombre": "BRACE ABRAZADERA GALV / 40-50MM / ALG-07",
+    "marca": "BRACE",
+    "descripcion": "ALG-07",
+    "imagen": "/productos/construccion-catalogo/serie-brace-galvanizada.webp"
+  },
+  "BRC0009": {
+    "nombre": "BRACE ABRAZADERA GALV / 50-60MM / ALG-08",
+    "marca": "BRACE",
+    "descripcion": "ALG-08",
+    "imagen": "/productos/construccion-catalogo/serie-brace-galvanizada.webp"
+  },
+  "BRC0010": {
+    "nombre": "BRACE ABRAZADERA GALV / 55-65MM / ALG-09",
+    "marca": "BRACE",
+    "descripcion": "ALG-09",
+    "imagen": "/productos/construccion-catalogo/serie-brace-galvanizada.webp"
+  },
+  "BRC0001": {
+    "nombre": "BRACE ABRAZADERA GALV / 6-12MM / ALG-00",
+    "marca": "BRACE",
+    "descripcion": "ALG-00",
+    "imagen": "/productos/construccion-catalogo/serie-brace-galvanizada.webp"
+  },
+  "BRC0051": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 104-112MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-21",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0052": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 113-121MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-22",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0053": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 122-130MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-23",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0054": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 131-139MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-24",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0055": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 140-148MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-25",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0056": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 149-161MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-26",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0057": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 162-174MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-27",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0031": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 17-19MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-01",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0061": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 214-226MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-31",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0033": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 23-25MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-03",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0034": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 26-28MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-04",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0035": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 29-31MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-05",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0036": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 32-35MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-06",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0037": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 36-39MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-07",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0038": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 40-43MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-08",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0040": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 48-51MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-10",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0041": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 52-55MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-11",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0042": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 56-59MM",
+    "marca": "BRACE",
+    "descripcion": "56-59",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0043": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 60-63MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-13",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0044": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 64-67MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-14",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0045": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 68-73MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-15",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0046": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 74-79MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-16",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0047": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 80-85MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-17",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0049": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 92-97MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-19",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "BRC0050": {
+    "nombre": "BRACE ABRAZADERA EXTRA FUERTE 98-103MM",
+    "marca": "BRACE",
+    "descripcion": "AEF-20",
+    "imagen": "/productos/construccion-catalogo/serie-brace-extra-fuerte.webp"
+  },
+  "DSEN0444": {
+    "nombre": "TAPÓN LISO DE 20 MM",
+    "marca": "DONSEN",
+    "descripcion": "DSD001A (LINEA AMARILLA DE GAS)",
+    "imagen": "/productos/construccion-catalogo/serie-donsen-tapon.webp"
+  },
+  "DSEN0477": {
+    "nombre": "UNIÓN CON ROSCA HEMBRA DE 25 MM X 3/4\"",
+    "marca": "DONSEN",
+    "descripcion": "DSI002A (LINEA AMARILLA DE GAS)",
+    "imagen": "/productos/construccion-catalogo/serie-donsen-hembra.webp"
+  },
+  "DSEN0478": {
+    "nombre": "UNIÓN CON ROSCA MACHO DE 20 MM X 1/2\"",
+    "marca": "DONSEN",
+    "descripcion": "DSI201A (LINEA AMARILLA DE GAS)",
+    "imagen": "/productos/construccion-catalogo/serie-donsen-macho.webp"
+  },
+  "MIND0246": {
+    "nombre": "MANGUERA FRENO DE AIRE 3/8 J1402 X METRO",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-freno-aire.webp"
+  },
+  "GN15037": {
+    "nombre": "MANGUERA GASOLINA MALLA 3/16",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-gasolina-malla.webp"
+  },
+  "MANG0253": {
+    "nombre": "MANGUERA VACCUM 3/16\"",
+    "marca": "GENERICO",
+    "descripcion": "TVI-500",
+    "imagen": "/productos/construccion-catalogo/serie-vacio.webp"
+  },
+  "MIND1775": {
+    "nombre": "ADAPT UNION FLARED RECTO NPT 1/2 X 3/8",
+    "marca": "HIDROCA",
+    "descripcion": "848FS-08X06",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-adaptador-flare.webp"
+  },
+  "MIND1784": {
+    "nombre": "ADAPT UNION FLARED RECTO NPT 3/4 X 1/2",
+    "marca": "HIDROCA",
+    "descripcion": "848FS-12X08",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-adaptador-flare.webp"
+  },
+  "MIND1769": {
+    "nombre": "ADAPT UNION FLARED RECTO NPT 3/8 X 1/4",
+    "marca": "HIDROCA",
+    "descripcion": "848FS06X04",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-adaptador-flare.webp"
+  },
+  "MIND2045": {
+    "nombre": "CODO MACHO 90 X HEMB. GIRA.FLARE 5/8 X 5",
+    "marca": "HIDROCA",
+    "descripcion": "879FS-10X10",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-codo-flare.webp"
+  },
+  "MIND2075": {
+    "nombre": "ESPIGA P/SOLDAR 1/4 (SALVAVIDAS)",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-espiga-soldar.webp"
+  },
+  "MIND1463": {
+    "nombre": "ESPIGA P/SOLDAR 3/8\" (SALVAVIDAS)",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-espiga-soldar.webp"
+  },
+  "MIND0112": {
+    "nombre": "CONEX H.GIR.90ºASTO PLN 3/8X3/8",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7696326",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-codo-plano.webp"
+  },
+  "MIND1576": {
+    "nombre": "CONEX. HEMBRA GIRAT. REC BSPF 1/4\"X1/4\"",
+    "marca": "HIDROCA",
+    "descripcion": "1GU43-4-4",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-bspf.webp"
+  },
+  "MIND0185": {
+    "nombre": "FERRUL HIDR.D/ACER P/MANG R1-R2 1/8\"",
+    "marca": "CONEXTUVAL",
+    "descripcion": "FERH-02",
+    "imagen": "/productos/construccion-catalogo/serie-conextuval-ferrul.webp"
+  },
+  "CEXP0090": {
+    "nombre": "CEXPROM TORNILLO RACOR 12 MM",
+    "marca": "CEXPROM",
+    "descripcion": "RAC1941/ RA1942",
+    "imagen": "/productos/construccion-catalogo/serie-cexprom-racor.webp"
+  },
+  "CEXP0255": {
+    "nombre": "CEXPROM TORNILLO RACOR 13MM",
+    "marca": "CEXPROM",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-cexprom-racor.webp"
+  },
+  "CEXP0091": {
+    "nombre": "CEXPROM TORNILLO RACOR 14 MM",
+    "marca": "CEXPROM",
+    "descripcion": "RAC1954",
+    "imagen": "/productos/construccion-catalogo/serie-cexprom-racor.webp"
+  },
+  "CEXP0093": {
+    "nombre": "CEXPROM TORNILLO RACOR 16 MM",
+    "marca": "CEXPROM",
+    "descripcion": "RAC1967",
+    "imagen": "/productos/construccion-catalogo/serie-cexprom-racor.webp"
+  },
+  "CEXP0253": {
+    "nombre": "CEXPROM TORNILLO RACOR 6MM",
+    "marca": "CEXPROM",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-cexprom-racor.webp"
+  },
+  "CEXP0227": {
+    "nombre": "CEXPROM SANGRAD HIERRO 10MM PASO 1 LARG",
+    "marca": "CEXPROM",
+    "descripcion": "PUR-10-02",
+    "imagen": "/productos/construccion-catalogo/serie-cexprom-sangrador.webp"
+  },
+  "GN13647": {
+    "nombre": "ASA PARA BAUL GALVANIZADA",
+    "marca": "JOFICRU",
+    "descripcion": "LA UNIDAD",
+    "imagen": "/productos/construccion-catalogo/serie-joficru-asa.webp"
+  },
+  "MIND0268": {
+    "nombre": "MANGUERA 4 MALLA SAE R12-08 1/2\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7004008",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r12-reforzada.webp"
+  },
+  "MIND0269": {
+    "nombre": "MANGUERA 4 MALLA SAE R12-12 3/4\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7004012",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r12-reforzada.webp"
+  },
+  "MIND0270": {
+    "nombre": "MANGUERA 4 MALLA SAE R12-16 1\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7004016",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r12-reforzada.webp"
+  },
+  "MIND1667": {
+    "nombre": "MANGUERA HIDRA MALLA SAE 100 R1 5/8\"",
+    "marca": "HIDROCA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r1-58.webp"
+  },
+  "MIND1396": {
+    "nombre": "MANGUERA FRENO HIDRAULICO SAE J14.1/8",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "10.4050.02",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-freno.webp"
+  },
+  "MANG0301": {
+    "nombre": "ROLLO MANGUERA RIEGO 110MM 150PSI",
+    "marca": "DISPROAGRO",
+    "descripcion": "4\" X 150 PSI",
+    "imagen": "/productos/construccion-catalogo/serie-disproagro-riego.webp"
+  },
+  "MANG0072": {
+    "nombre": "ROLLO MANGUERA RIEGO 20MM 150PSI",
+    "marca": "DISPROAGRO",
+    "descripcion": "1/2\" X 150 PSI",
+    "imagen": "/productos/construccion-catalogo/serie-disproagro-riego.webp"
+  },
+  "MANG0106": {
+    "nombre": "ROLLO MANGUERA RIEGO 20MM 90PSI",
+    "marca": "DISPROAGRO",
+    "descripcion": "1/2\" X 90 PSI",
+    "imagen": "/productos/construccion-catalogo/serie-disproagro-riego.webp"
+  },
+  "MANG0057": {
+    "nombre": "ROLLO MANGUERA RIEGO 25MM 150PSI",
+    "marca": "DISPROAGRO",
+    "descripcion": "3/4\" X 150 PSI",
+    "imagen": "/productos/construccion-catalogo/serie-disproagro-riego.webp"
+  },
+  "MANG0107": {
+    "nombre": "ROLLO MANGUERA RIEGO 25MM 90PSI",
+    "marca": "DISPROAGRO",
+    "descripcion": "3/4\" X 90 PSI",
+    "imagen": "/productos/construccion-catalogo/serie-disproagro-riego.webp"
+  },
+  "MANG0302": {
+    "nombre": "ROLLO MANGUERA RIEGO 32MM 150PSI",
+    "marca": "DISPROAGRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-disproagro-riego.webp"
+  },
+  "MANG0108": {
+    "nombre": "ROLLO MANGUERA RIEGO 32MM 90PSI",
+    "marca": "DISPROAGRO",
+    "descripcion": "1\" X 90 PSI",
+    "imagen": "/productos/construccion-catalogo/serie-disproagro-riego.webp"
+  },
+  "MANG0109": {
+    "nombre": "ROLLO MANGUERA RIEGO 40MM 90PSI",
+    "marca": "DISPROAGRO",
+    "descripcion": "1-1/4\" X 90 PSI",
+    "imagen": "/productos/construccion-catalogo/serie-disproagro-riego.webp"
+  },
+  "MANG0110": {
+    "nombre": "ROLLO MANGUERA RIEGO 50MM 150PSI",
+    "marca": "DISPROAGRO",
+    "descripcion": "1-1/2\" X 150 PSI",
+    "imagen": "/productos/construccion-catalogo/serie-disproagro-riego.webp"
+  },
+  "MANG0300": {
+    "nombre": "ROLLO MANGUERA RIEGO 63MM 150PSI",
+    "marca": "DISPROAGRO",
+    "descripcion": "2\" X 150 PSI",
+    "imagen": "/productos/construccion-catalogo/serie-disproagro-riego.webp"
+  },
+  "MANG0063": {
+    "nombre": "ROLLO MANGUERA RIEGO 63MM 90PSI",
+    "marca": "DISPROAGRO",
+    "descripcion": "2\" X 90 PSI",
+    "imagen": "/productos/construccion-catalogo/serie-disproagro-riego.webp"
+  },
+  "BRC0029": {
+    "nombre": "BRACE ABRAZADERA LIG INOX TOTAL 46-70MM",
+    "marca": "BRACE",
+    "descripcion": "AII-07",
+    "imagen": "/productos/construccion-catalogo/serie-brace-ligera-inox.webp"
+  },
+  "SAV0075": {
+    "nombre": "UNION DRESSER GALV C/TORNILLO 3\"",
+    "marca": "SAVAPLOM",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-savaplom-dresser.webp"
+  },
+  "SAV0076": {
+    "nombre": "UNION DRESSER GALV C/TORNILLO 4\"",
+    "marca": "SAVAPLOM",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-savaplom-dresser.webp"
+  },
+  "SAV0077": {
+    "nombre": "UNION DRESSER GALV C/TORNILLO 6\"",
+    "marca": "SAVAPLOM",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-savaplom-dresser.webp"
   }
 }

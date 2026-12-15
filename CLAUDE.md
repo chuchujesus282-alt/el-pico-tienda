@@ -163,6 +163,7 @@ Resumen para persona B y cualquier sesión nueva. Detalle: `lib/auth.ts`, `lib/c
 
 ## Registro de cambios
 Lo más reciente arriba. Formato: fecha · rama · quién · qué cambió y qué debe saber el compañero.
+- 2026-12-14 · construccion-fotos-catalogo · Codex · **Construcción.** 30 imágenes de referencia generadas para 132 códigos de riego, abrazaderas, termofusión, herrajes, conexiones y mangueras. Se muestran sin empaque y se comparten entre medidas de la misma serie.
 - 2026-12-14 · construccion-fotos-catalogo · Codex · **Construcción.** 30 imágenes de referencia generadas para 88 códigos de mallas, piedras de amolar, conexiones y mangueras. Se muestran sin empaque y se comparten entre medidas de la misma serie.
 - 2026-12-14 · construccion-fotos-catalogo · Codex · **Alambres. Galvanizado de 50 kg y grueso sin empaque.** Referencias generadas para CLAV0110, GN12332.
 - 2026-12-14 · construccion-fotos-catalogo · Codex · **Drywall. Perfil terciario blanco basado en la variante de aluminio.** Referencias generadas para GN11005.
