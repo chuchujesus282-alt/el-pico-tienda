@@ -163,6 +163,7 @@ Resumen para persona B y cualquier sesión nueva. Detalle: `lib/auth.ts`, `lib/c
 
 ## Registro de cambios
 Lo más reciente arriba. Formato: fecha · rama · quién · qué cambió y qué debe saber el compañero.
+- 2026-12-15 · construccion-fotos-catalogo · Codex · **Construcción.** 30 imágenes de referencia generadas para 31 códigos de selladores, cintas, conexiones, escaleras y riego. Se usaron referencias de los catálogos de VersaChem, Sika Store COS, ABRO, Donsen, Dremel, Herragro y TuMayorFerretero. Las presentaciones recreadas llevan aviso de referencia.
 - 2026-12-15 · construccion-fotos-catalogo · Codex · **Construcción.** 30 imágenes de referencia generadas para 30 códigos de mangueras, mallas y accesorios de riego y plomería. Se muestran sin empaque y se comparten entre medidas de la misma serie.
 - 2026-12-15 · construccion-fotos-catalogo · Codex · **Construcción.** 30 imágenes de referencia generadas para 30 códigos de escaleras de tijera, cintas y tapones auditivos. Se muestran sin empaque y se comparten entre medidas de la misma serie.
 - 2026-12-15 · construccion-fotos-catalogo · Codex · **Construcción.** 30 imágenes de referencia generadas para 38 códigos de láminas, perfiles, marcos, cadenas, mangueras y accesorios. Se muestran sin empaque y se comparten entre medidas de la misma serie.

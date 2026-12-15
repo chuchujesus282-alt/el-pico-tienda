@@ -3592,5 +3592,191 @@
     "marca": "PROEXCA",
     "descripcion": "CONEXIÓN METALICA",
     "imagen": "/productos/construccion-catalogo/serie-proexca-metal-34-25.webp"
+  },
+  "VERS0039": {
+    "nombre": "VERSACHEM SILICON MEGA GREY 43GRS",
+    "marca": "VERSACHEM",
+    "descripcion": "99942",
+    "imagen": "/productos/construccion-catalogo/serie-versachem-mega-grey-99942.webp"
+  },
+  "GN15879": {
+    "nombre": "EVERWELL CINTA AISLANTE AMAFLEX 2\"X10MTS",
+    "marca": "EVERWELL",
+    "descripcion": "EWLL39 // FPT-210",
+    "imagen": "/productos/construccion-catalogo/serie-everwell-fpt-210.webp"
+  },
+  "GN00101": {
+    "nombre": "ABRO CINTA ANTI-RESBALANTE 48MM X 5 YARD",
+    "marca": "ABRO",
+    "descripcion": "4.57MTS",
+    "imagen": "/productos/construccion-catalogo/serie-abro-48-5.webp"
+  },
+  "SIK0128": {
+    "nombre": "SIKA BOOM 300ML ESPUMA EXPANSIVA",
+    "marca": "SIKA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-boom300.webp"
+  },
+  "SIK0012": {
+    "nombre": "SIKA SELLO MULTIUSOS BLANCO CARTUCHO",
+    "marca": "SIKA",
+    "descripcion": "258298",
+    "imagen": "/productos/construccion-catalogo/serie-sika-sello-multiusos.webp"
+  },
+  "SIK0160": {
+    "nombre": "SIKA GROUT GR-104 / 20 KG / 1 SACO",
+    "marca": "SIKA",
+    "descripcion": "122460",
+    "imagen": "/productos/construccion-catalogo/serie-sikagrout-gr-104.webp"
+  },
+  "SIK0003": {
+    "nombre": "SIKA SACO DE 20KGS DE SIKALISTO #22",
+    "marca": "SIKA",
+    "descripcion": "MENOS DE 5MM",
+    "imagen": "/productos/construccion-catalogo/serie-sikalisto-22.webp"
+  },
+  "SIK0002": {
+    "nombre": "SIKA SACO DE 20KGS DE SIKALISTO #24",
+    "marca": "SIKA",
+    "descripcion": "MAS DE 5MM",
+    "imagen": "/productos/construccion-catalogo/serie-sikalisto-24.webp"
+  },
+  "QCK0203": {
+    "nombre": "KING SHANK CONEXIONES KS-400",
+    "marca": "KING",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-king-ks400.webp"
+  },
+  "GN60359": {
+    "nombre": "ROLLO DE PAPEL P/ENMASCARAR 90CM PEQUEÑO",
+    "marca": "EMPAPEL",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-empapel-90.webp"
+  },
+  "GN06798": {
+    "nombre": "EXXEL/GDESEO CINTA IMPERM BUTILO 4\"X5MTS",
+    "marca": "EXXEL",
+    "descripcion": "09-018-050 // PN230843/LK-2704",
+    "imagen": "/productos/construccion-catalogo/serie-exxel-butilo.webp"
+  },
+  "DSEN0495": {
+    "nombre": "TAPON DE PRUEBA DE 3/4\"",
+    "marca": "DONSEN",
+    "descripcion": "DSD202",
+    "imagen": "/productos/construccion-catalogo/serie-donsen-dsd202.webp"
+  },
+  "DSEN0243": {
+    "nombre": "UNION LISA C/ROSCA 32MM TERMOF",
+    "marca": "DONSEN",
+    "descripcion": "DSI403",
+    "imagen": "/productos/construccion-catalogo/serie-donsen-dsi403.webp"
+  },
+  "GN07880": {
+    "nombre": "PERRO DE CADENA TIPO T RACHET 1/2-5/8",
+    "marca": "CROSBY",
+    "descripcion": "L140-03",
+    "imagen": "/productos/construccion-catalogo/serie-crosby-l140.webp"
+  },
+  "GN01873": {
+    "nombre": "PERRO DE CADENA TIPO T RACHET 3/8-1/2",
+    "marca": "CROSBY",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-crosby-l140.webp"
+  },
+  "CEXP0246": {
+    "nombre": "CEXPROM CONECTOR 5/16 LARGO ACERO",
+    "marca": "CEXPROM",
+    "descripcion": "41W-05L",
+    "imagen": "/productos/construccion-catalogo/serie-cexprom-41w05l.webp"
+  },
+  "CEXP0256": {
+    "nombre": "CEXPROM CONECTOR 3/16 LAR. Y CORT. ACERO",
+    "marca": "CEXPROM",
+    "descripcion": "41W 3/16",
+    "imagen": "/productos/construccion-catalogo/serie-cexprom-41w03.webp"
+  },
+  "CEXP0023": {
+    "nombre": "OJO SENCILLO 16 MM X 3/8",
+    "marca": "CEXPROM",
+    "descripcion": "RAC1746",
+    "imagen": "/productos/construccion-catalogo/serie-cexprom-ojo.webp"
+  },
+  "DRM0018": {
+    "nombre": "DREMEL PIEDRAS CARB. SILICIO 1/8\"",
+    "marca": "DREMEL",
+    "descripcion": "83322",
+    "imagen": "/productos/construccion-catalogo/serie-dremel-83322.webp"
+  },
+  "ALD0021": {
+    "nombre": "ALADINO ESCALERA PLATAFORMA DOMESTICA 2T",
+    "marca": "ALADINO",
+    "descripcion": "EE02",
+    "imagen": "/productos/construccion-catalogo/serie-aladino-ee02.webp"
+  },
+  "ALD0030": {
+    "nombre": "ALADINO ESCALERA PLATAFORMA DOMESTICA 3T",
+    "marca": "ALADINO",
+    "descripcion": "EE03",
+    "imagen": "/productos/construccion-catalogo/serie-aladino-ee03.webp"
+  },
+  "ALD0033": {
+    "nombre": "ALADINO ESCALERA PLATAFORMA DOMESTICA 5T",
+    "marca": "ALADINO",
+    "descripcion": "EE05",
+    "imagen": "/productos/construccion-catalogo/serie-aladino-ee05.webp"
+  },
+  "BELL0002": {
+    "nombre": "BELL POWER MANGUERA CULEBRA 1/2X15MTS",
+    "marca": "BELL POWER",
+    "descripcion": "CONEXION METALICA",
+    "imagen": "/productos/construccion-catalogo/serie-bell-power-15.webp"
+  },
+  "BELL0003": {
+    "nombre": "BELL POWER MANGUERA CULEBRA 1/2X20MTS",
+    "marca": "BELL POWER",
+    "descripcion": "CONEXION METALICA",
+    "imagen": "/productos/construccion-catalogo/serie-bell-power-20.webp"
+  },
+  "BELL0004": {
+    "nombre": "BELL POWER MANGUERA CULEBRA 1/2X25MTS",
+    "marca": "BELL POWER",
+    "descripcion": "CONEXION METALICA",
+    "imagen": "/productos/construccion-catalogo/serie-bell-power-25.webp"
+  },
+  "3M0001": {
+    "nombre": "3M CINTA ELECTRICA SCOTCH 33 DE 3/4\"",
+    "marca": "3M",
+    "descripcion": "// SUPER 3/4 GRANDE",
+    "imagen": "/productos/construccion-catalogo/serie-3m-scotch-super33.webp"
+  },
+  "GN00509": {
+    "nombre": "ABRO CINTA ANTI-RESBALANTE 24MM X 5 YARD",
+    "marca": "ABRO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-abro-24-5.webp"
+  },
+  "GN00508": {
+    "nombre": "ABRO CINTA ANTI-RESBALANTE 24MM X 20YARD",
+    "marca": "ABRO",
+    "descripcion": "18.3MTS",
+    "imagen": "/productos/construccion-catalogo/serie-abro-24-20.webp"
+  },
+  "GN11736": {
+    "nombre": "ABRO CINTA ANTI-RESBALANTE 48MM X 20YARD",
+    "marca": "ABRO",
+    "descripcion": "18.3MTS",
+    "imagen": "/productos/construccion-catalogo/serie-abro-48-20.webp"
+  },
+  "HERRA0010": {
+    "nombre": "HERRAGRO CARRETILLA 65 LTS",
+    "marca": "HERRAGRO",
+    "descripcion": "NEGRA // METALICA // ANTIPINCHAZO",
+    "imagen": "/productos/construccion-catalogo/serie-herragro-metal-65.webp"
+  },
+  "ALD0038": {
+    "nombre": "ALADINO CINTA EMBALAR 35MTS \"FRAGIL\"",
+    "marca": "ALADINO",
+    "descripcion": "CE04",
+    "imagen": "/productos/construccion-catalogo/serie-aladino-ce04.webp"
   }
 }
