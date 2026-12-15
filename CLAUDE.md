@@ -163,6 +163,7 @@ Resumen para persona B y cualquier sesión nueva. Detalle: `lib/auth.ts`, `lib/c
 
 ## Registro de cambios
 Lo más reciente arriba. Formato: fecha · rama · quién · qué cambió y qué debe saber el compañero.
+- 2026-12-14 · construccion-fotos-catalogo · Codex · **Construcción.** 30 imágenes de referencia generadas para 88 códigos de mallas, piedras de amolar, conexiones y mangueras. Se muestran sin empaque y se comparten entre medidas de la misma serie.
 - 2026-12-14 · construccion-fotos-catalogo · Codex · **Alambres. Galvanizado de 50 kg y grueso sin empaque.** Referencias generadas para CLAV0110, GN12332.
 - 2026-12-14 · construccion-fotos-catalogo · Codex · **Drywall. Perfil terciario blanco basado en la variante de aluminio.** Referencias generadas para GN11005.
 - 2026-12-14 · `construccion-fotos-catalogo` · Codex · **Construcción.** Referencias generadas para ladrillo perforado sencillo, aislante blanco de 2 mm y Camlock A de 2 y 4 pulgadas. ImagenProducto muestra el aviso de referencia.

@@ -1684,5 +1684,533 @@
     "marca": "ESTELLER",
     "descripcion": "CALIBRE 10 - 12 - 14 - 16",
     "imagen": "/productos/construccion-catalogo/serie-esteller-grueso.webp"
+  },
+  "TRI0093": {
+    "nombre": "MALLA 0.90 MOSQUITERO ALUMINIO EL METRO",
+    "marca": "TRICAL",
+    "descripcion": "ROLLO 25 MTS ALUM. BRIL // 36\"",
+    "imagen": "/productos/construccion-catalogo/serie-trical-aluminio.webp"
+  },
+  "TRI0094": {
+    "nombre": "MALLA 1.05 MOSQUITERO ALUMINIO EL METRO",
+    "marca": "TRICAL",
+    "descripcion": "ROLLO 25 MTS ALUM. BRIL // 42\"",
+    "imagen": "/productos/construccion-catalogo/serie-trical-aluminio.webp"
+  },
+  "TRI0095": {
+    "nombre": "MALLA 1.20 MOSQUITERO ALUMINIO EL METRO",
+    "marca": "TRICAL",
+    "descripcion": "ROLLO 25 MTS ALUM. BRIL // 48\"",
+    "imagen": "/productos/construccion-catalogo/serie-trical-aluminio.webp"
+  },
+  "TRI0006": {
+    "nombre": "TRICAL METRO MALLA 0.90 MOSQUITERO",
+    "marca": "TRICAL",
+    "descripcion": "AMARILLO",
+    "imagen": "/productos/construccion-catalogo/serie-trical-mosquitero-amarillo.webp"
+  },
+  "TRI0008": {
+    "nombre": "TRICAL METRO MALLA 0.90 MOSQUITERO",
+    "marca": "TRICAL",
+    "descripcion": "AZUL FUET.",
+    "imagen": "/productos/construccion-catalogo/serie-trical-mosquitero-azul.webp"
+  },
+  "TRI0024": {
+    "nombre": "TRICAL METRO MALLA 1.22 MOSQUITERO",
+    "marca": "TRICAL",
+    "descripcion": "AZUL FUERTE.",
+    "imagen": "/productos/construccion-catalogo/serie-trical-mosquitero-azul.webp"
+  },
+  "TRI0152": {
+    "nombre": "TRICAL METRO MALLA 1.22 MOSQUITERO",
+    "marca": "TRICAL",
+    "descripcion": "BLANCA",
+    "imagen": "/productos/construccion-catalogo/serie-trical-mosquitero-blanco.webp"
+  },
+  "TRI0118": {
+    "nombre": "TRICAL ROLLO MALLA 1.22 MOSQUITERO",
+    "marca": "TRICAL",
+    "descripcion": "ROLLO 30 MTS VER. BOT.",
+    "imagen": "/productos/construccion-catalogo/serie-trical-mosquitero-verde.webp"
+  },
+  "RMS0155": {
+    "nombre": "PIEDRA 12\"X1\" COLOR GRIS",
+    "marca": "RAMSA",
+    "descripcion": "PARA AMOLAR // AA",
+    "imagen": "/productos/construccion-catalogo/serie-ramsa-rms0155.webp"
+  },
+  "RMS0090": {
+    "nombre": "PIEDRA 4\"X1\" COLOR GRIS",
+    "marca": "RAMSA",
+    "descripcion": "PARA AMOLAR // AA",
+    "imagen": "/productos/construccion-catalogo/serie-ramsa-rms0090.webp"
+  },
+  "RMS0149": {
+    "nombre": "PIEDRA 6\"X1\" COLOR GRIS",
+    "marca": "RAMSA",
+    "descripcion": "PARA AMOLAR // AA",
+    "imagen": "/productos/construccion-catalogo/serie-ramsa-rms0149.webp"
+  },
+  "RMS0183": {
+    "nombre": "PIEDRA 6\"X1\" COLOR BLANCA",
+    "marca": "RAMSA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-ramsa-rms0183.webp"
+  },
+  "RMS0102": {
+    "nombre": "PIEDRA 6\"X1\" COLOR VERDE",
+    "marca": "RAMSA",
+    "descripcion": "WIDIA // CV // CG",
+    "imagen": "/productos/construccion-catalogo/serie-ramsa-rms0102.webp"
+  },
+  "PVC0156": {
+    "nombre": "ANILLO 1/2\" AGUA CALIENTE PLASTICO",
+    "marca": "PAVCO",
+    "descripcion": "CONEXION PLASTICA P/PEGAR",
+    "imagen": "/productos/construccion-catalogo/serie-pavco-anillo-cpvc.webp"
+  },
+  "PVC0157": {
+    "nombre": "ANILLO 3/4\" AGUA CALIENTE PLASTICO",
+    "marca": "PAVCO",
+    "descripcion": "CONEXION PLASTICA P/PEGAR",
+    "imagen": "/productos/construccion-catalogo/serie-pavco-anillo-cpvc.webp"
+  },
+  "PVC0172": {
+    "nombre": "REDUC. SOLD.3/4X1/2 PLAST.AGUA.CALIENTE",
+    "marca": "PAVCO",
+    "descripcion": "CONEXION PLASTICA P/PEGAR",
+    "imagen": "/productos/construccion-catalogo/serie-pavco-reduccion-cpvc.webp"
+  },
+  "MANG0062": {
+    "nombre": "MANGUERA ESPIRAL 1-1/2\" RIFLEX /EL METRO",
+    "marca": "RIFLEX",
+    "descripcion": "LIVIANA // AZUL-VERDE",
+    "imagen": "/productos/construccion-catalogo/serie-riflex-espiral.webp"
+  },
+  "MANG0061": {
+    "nombre": "MANGUERA ESPIRAL 1-1/4\" RIFLEX /EL METRO",
+    "marca": "RIFLEX",
+    "descripcion": "LIVIANA // AZUL-VERDE",
+    "imagen": "/productos/construccion-catalogo/serie-riflex-espiral.webp"
+  },
+  "MANG0064": {
+    "nombre": "MANGUERA ESPIRAL 2\" RIFLEX // EL METRO",
+    "marca": "RIFLEX",
+    "descripcion": "LIVIANA // AZUL-VERDE",
+    "imagen": "/productos/construccion-catalogo/serie-riflex-espiral.webp"
+  },
+  "MANG0069": {
+    "nombre": "MANGUERA ESPIRAL 3\" RIFLEX // EL METRO",
+    "marca": "RIFLEX",
+    "descripcion": "LIVIANA // AZUL-VERDE",
+    "imagen": "/productos/construccion-catalogo/serie-riflex-espiral.webp"
+  },
+  "MANG0079": {
+    "nombre": "MANGUERA ESPIRAL 4\" RIFLEX // EL METRO",
+    "marca": "RIFLEX",
+    "descripcion": "LIVIANA // AZUL-VERDE",
+    "imagen": "/productos/construccion-catalogo/serie-riflex-espiral.webp"
+  },
+  "MANG0065": {
+    "nombre": "MANGUERA ESPIRAL/RIFLEX 2 1/2\"X VDR/AZL",
+    "marca": "RIFLEX",
+    "descripcion": "7000140 / 464KL-40",
+    "imagen": "/productos/construccion-catalogo/serie-riflex-espiral.webp"
+  },
+  "HDR0004": {
+    "nombre": "CONEXION P/MANGUERA 1/2\" BRONCE MACHO",
+    "marca": "HIDROFLEX",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-hidroflex-macho.webp"
+  },
+  "HDR0003": {
+    "nombre": "CONEXION P/MANGUERA 3/4 BRONCE MACHO",
+    "marca": "HIDROFLEX",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-hidroflex-macho.webp"
+  },
+  "HDR0016": {
+    "nombre": "CONEXION P/MANGUERA 1/2\" LATON HEMBRA",
+    "marca": "HIDROFLEX",
+    "descripcion": "18C007 CON-03",
+    "imagen": "/productos/construccion-catalogo/serie-hidroflex-hembra.webp"
+  },
+  "HDR0017": {
+    "nombre": "CONEXION P/MANGUERA 3/4\" LATON HEMBRA",
+    "marca": "HIDROFLEX",
+    "descripcion": "18C003",
+    "imagen": "/productos/construccion-catalogo/serie-hidroflex-hembra.webp"
+  },
+  "HDR0014": {
+    "nombre": "CONEXION COMPLETA P/MANGUERA LATON 1/2\"",
+    "marca": "HIDROFLEX",
+    "descripcion": "18C009 CON-02 // JGO MACHO-HEMBRA",
+    "imagen": "/productos/construccion-catalogo/serie-hidroflex-juego.webp"
+  },
+  "HDR0015": {
+    "nombre": "CONEXION COMPLETA P/MANGUERA LATON 3/4\"",
+    "marca": "HIDROFLEX",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-hidroflex-juego.webp"
+  },
+  "MIND0218": {
+    "nombre": "MANGUERA AIRE ROJA 1\" // EL METRO",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7101116",
+    "imagen": "/productos/construccion-catalogo/serie-aire-rojo.webp"
+  },
+  "MIND0348": {
+    "nombre": "MANGUERA AIRE ROJA 1/4\" // EL METRO",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-aire-rojo.webp"
+  },
+  "MIND0217": {
+    "nombre": "MANGUERA AIRE ROJA 3/4\" // EL METRO",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7101112",
+    "imagen": "/productos/construccion-catalogo/serie-aire-rojo.webp"
+  },
+  "MIND0347": {
+    "nombre": "MANGUERA AIRE ROJA 3/8\" // EL METRO",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "LINEA ECONOMICA",
+    "imagen": "/productos/construccion-catalogo/serie-aire-rojo.webp"
+  },
+  "MIND0346": {
+    "nombre": "MANGUERA AIRE ROJA 5/16\" // EL METRO",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-aire-rojo.webp"
+  },
+  "MIND0216": {
+    "nombre": "MANGUERA AIRE ROJA 5/8\" // EL METRO",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7101110",
+    "imagen": "/productos/construccion-catalogo/serie-aire-rojo.webp"
+  },
+  "MIND0350": {
+    "nombre": "MANGUERA AIRE VERDE 1/4\" // EL METRO",
+    "marca": "CONEXTUVAL",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-aire-verde.webp"
+  },
+  "MIND0351": {
+    "nombre": "MANGUERA AIRE VERDE 3/8\" // EL METRO",
+    "marca": "CONEXTUVAL",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-aire-verde.webp"
+  },
+  "GN16241": {
+    "nombre": "WADFOW MANGUERA PLANA AZUL 2\" DE 50MTS",
+    "marca": "WADFOW",
+    "descripcion": "WPFH0205",
+    "imagen": "/productos/construccion-catalogo/serie-wadfow-descarga-azul.webp"
+  },
+  "MIND0344": {
+    "nombre": "MANGUERA 1 MALLA SAE R1AT 3/16",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r1.webp"
+  },
+  "MIND0343": {
+    "nombre": "MANGUERA 1 MALLA SAE R1AT 5/16",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r1.webp"
+  },
+  "MIND0236": {
+    "nombre": "MANGUERA 1 MALLA SAE R1AT-04 1/4\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7001004",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r1.webp"
+  },
+  "MIND0237": {
+    "nombre": "MANGUERA 1 MALLA SAE R1AT-06 3/8\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7001006",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r1.webp"
+  },
+  "MIND0238": {
+    "nombre": "MANGUERA 1 MALLA SAE R1AT-08 1/2\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7001008",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r1.webp"
+  },
+  "MIND0239": {
+    "nombre": "MANGUERA 1 MALLA SAE R1AT-12 3/4\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7001012",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r1.webp"
+  },
+  "MIND0240": {
+    "nombre": "MANGUERA 1 MALLA SAE R1AT-16 1\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7001016",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r1.webp"
+  },
+  "MIND0248": {
+    "nombre": "MANGUERA 2 MALLA SAE R2AT-04 1/4\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7002004",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r2.webp"
+  },
+  "MIND0249": {
+    "nombre": "MANGUERA 2 MALLA SAE R2AT-06 3/8\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7002006",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r2.webp"
+  },
+  "MIND0250": {
+    "nombre": "MANGUERA 2 MALLA SAE R2AT-08 1/2\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7002008",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r2.webp"
+  },
+  "MIND0252": {
+    "nombre": "MANGUERA 2 MALLA SAE R2AT-12 3/4\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7002012",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r2.webp"
+  },
+  "MIND0253": {
+    "nombre": "MANGUERA 2 MALLA SAE R2AT-16 1\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7002016",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r2.webp"
+  },
+  "MIND0256": {
+    "nombre": "MANGUERA 2 MALLA SAE R2AT-32 2\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7002032",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r2.webp"
+  },
+  "MIND0258": {
+    "nombre": "MANGUERA 1 MALLA SAE R5-05 1/4\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7003005",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r5.webp"
+  },
+  "MIND0259": {
+    "nombre": "MANGUERA 1 MALLA SAE R5-06 5/16\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7003006",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r5.webp"
+  },
+  "MIND0260": {
+    "nombre": "MANGUERA 1 MALLA SAE R5-08 13/32\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7003008",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r5.webp"
+  },
+  "MIND0261": {
+    "nombre": "MANGUERA 1 MALLA SAE R5-10 1/2\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7003010",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r5.webp"
+  },
+  "MIND0262": {
+    "nombre": "MANGUERA 1 MALLA SAE R5-12 5/8\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7003012",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-r5.webp"
+  },
+  "MIND0146": {
+    "nombre": "FERRUL HIDR.D/ACER P/MANG R1- R2 1/4",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7648004 / 2204-FE",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-ferrul-r1-r2.webp"
+  },
+  "MIND0151": {
+    "nombre": "FERRUL HIDR.D/ACER P/MANG R1-R2 .3/4",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7648012/2212-FE",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-ferrul-r1-r2.webp"
+  },
+  "MIND0149": {
+    "nombre": "FERRUL HIDR.D/ACER P/MANG R1-R2 1/2",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7648008/2208-FE",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-ferrul-r1-r2.webp"
+  },
+  "MIND0148": {
+    "nombre": "FERRUL HIDR.D/ACER P/MANG R1-R2 3/8",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7648006/2206-FE",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-ferrul-r1-r2.webp"
+  },
+  "MIND0150": {
+    "nombre": "FERRUL HIDR.D/ACER P/MANG R1-R2 5/8",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7648010/2210-FE",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-ferrul-r1-r2.webp"
+  },
+  "MIND0152": {
+    "nombre": "FERRUL HIDR.D/ACERO P/MANG R1-R2 1\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7648016/2216-FE",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-ferrul-r1-r2.webp"
+  },
+  "MIND0157": {
+    "nombre": "FERRUL HIDR.D/ACERO P/MANG R1-R2 5/16",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7648005/2205-FE",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-ferrul-r1-r2.webp"
+  },
+  "MIND0171": {
+    "nombre": "FERRUL HIDR.D/ACERO P/MANG R9-R12 1 1/2",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7649024/2424-FE",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-ferrul-r9-r12.webp"
+  },
+  "MIND0167": {
+    "nombre": "FERRUL HIDR.D/ACERO P/MANG R9-R12 1/2",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7649008/2408-FE",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-ferrul-r9-r12.webp"
+  },
+  "MIND0161": {
+    "nombre": "FERRUL HIDR.D/ACERO P/MANG R9-R12 3/4",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7649012/2212-FE",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-ferrul-r9-r12.webp"
+  },
+  "MIND2086": {
+    "nombre": "UNION (R2) ESPIGA 1/2X1/2 HIDRAULICA",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-union-r2.webp"
+  },
+  "MIND2087": {
+    "nombre": "UNION (R2) ESPIGA 1/4X1/4 HIDRAULICA",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-union-r2.webp"
+  },
+  "MIND2089": {
+    "nombre": "UNION (R2) ESPIGA 3/8X3/8 HIDRAULICA",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-union-r2.webp"
+  },
+  "MIND2090": {
+    "nombre": "UNION (R2) ESPIGA 5/16X5/16 HIDRAULICA",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-union-r2.webp"
+  },
+  "MIND2091": {
+    "nombre": "UNION (R2) ESPIGA 5/8X5/8 HIDRAULICA",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-union-r2.webp"
+  },
+  "MIND0008": {
+    "nombre": "CONEX MACHO RCT.FJ R/NPT 1/2X1/2",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7603108",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-macho-npt.webp"
+  },
+  "MIND0003": {
+    "nombre": "CONEX MACHO RCT.FJ R/NPT 1/4X3/8",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7601106",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-macho-npt.webp"
+  },
+  "MIND0015": {
+    "nombre": "CONEX MACHO RCT.FJ R/NPT 1X1",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7606116",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-macho-npt.webp"
+  },
+  "MIND0010": {
+    "nombre": "CONEX MACHO RCT.FJ R/NPT 3/4X3/4",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7612112",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-macho-npt.webp"
+  },
+  "MIND0005": {
+    "nombre": "CONEX MACHO RCT.FJ R/NPT 3/8X3/8",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7602106",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-macho-npt.webp"
+  },
+  "MIND0001": {
+    "nombre": "CONEX MACHO RECTO.FIJO ROSCA/NPT 1/4X1/8",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7601102",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-macho-npt.webp"
+  },
+  "MIND0047": {
+    "nombre": "CONEX M.RCT.JIC 37º3/4X3/4",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7613512",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-macho-jic.webp"
+  },
+  "MIND0033": {
+    "nombre": "CONEX MACHO.RCT.JIC 37º3/8X3/8",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7614608",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-macho-jic.webp"
+  },
+  "MIND0028": {
+    "nombre": "CONEX H.GIR.RCT.JIC 37º1/2X3/4",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7612612",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-hembra-jic.webp"
+  },
+  "MIND0019": {
+    "nombre": "CONEX H.GIR.RCT.JIC 37º1/4X1/4",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7610604",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-hembra-jic.webp"
+  },
+  "MIND0020": {
+    "nombre": "CONEX H.GIR.RCT.JIC 37º1/4X5/16",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7610605",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-hembra-jic.webp"
+  },
+  "MIND0023": {
+    "nombre": "CONEX H.GIR.RCT.JIC 37º3/8X1/2",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7611608",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-hembra-jic.webp"
+  },
+  "MIND0022": {
+    "nombre": "CONEX H.GIR.RCT.JIC 37º3/8X3/8",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7611606",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-hembra-jic.webp"
+  },
+  "MIND0025": {
+    "nombre": "CONEX HEMBRA GIR.RCT.JIC 37º1/2X1/2",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7612608 / 10643-8-8",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-hembra-jic.webp"
+  },
+  "MIND0080": {
+    "nombre": "CONEX H.GIR.RCT.ASTO PLN 1/2X1/2",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7695068",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-asiento-plano.webp"
+  },
+  "MIND0078": {
+    "nombre": "CONEX H.GIR.RCT.ASTO PLN 3/8X3/8",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7695066",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-asiento-plano.webp"
+  },
+  "MIND2082": {
+    "nombre": "CONEX.HIDRA.HEMB.GIRAT.RECT.5/8X5/8",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "2110570 ASIENTO PLANO",
+    "imagen": "/productos/construccion-catalogo/serie-hidroca-asiento-plano.webp"
+  },
+  "DSEN0419": {
+    "nombre": "CODO DE 90 GRADOS LISO DE 20 MM",
+    "marca": "DONSEN",
+    "descripcion": "DSE001A (LINEA AMARILLA DE GAS)",
+    "imagen": "/productos/construccion-catalogo/serie-donsen-codo-20.webp"
   }
 }
