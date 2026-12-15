@@ -1672,5 +1672,17 @@
     "marca": "RAPID FIX",
     "descripcion": "",
     "imagen": "/productos/construccion-catalogo/serie-rapid-fix-terciario-blanco.webp"
+  },
+  "CLAV0110": {
+    "nombre": "ALAMBRE ROLLO 50 KG GALV CALIB 17.5",
+    "marca": "ESTELLER",
+    "descripcion": "ROLLO 50 KILOS",
+    "imagen": "/productos/construccion-catalogo/serie-esteller-50kg.webp"
+  },
+  "GN12332": {
+    "nombre": "ALAMBRE GALVANIZADO GRUESO (10 AL 16)",
+    "marca": "ESTELLER",
+    "descripcion": "CALIBRE 10 - 12 - 14 - 16",
+    "imagen": "/productos/construccion-catalogo/serie-esteller-grueso.webp"
   }
 }

@@ -163,6 +163,7 @@ Resumen para persona B y cualquier sesión nueva. Detalle: `lib/auth.ts`, `lib/c
 
 ## Registro de cambios
 Lo más reciente arriba. Formato: fecha · rama · quién · qué cambió y qué debe saber el compañero.
+- 2026-12-14 · construccion-fotos-catalogo · Codex · **Alambres. Galvanizado de 50 kg y grueso sin empaque.** Referencias generadas para CLAV0110, GN12332.
 - 2026-12-14 · construccion-fotos-catalogo · Codex · **Drywall. Perfil terciario blanco basado en la variante de aluminio.** Referencias generadas para GN11005.
 - 2026-12-14 · `construccion-fotos-catalogo` · Codex · **Construcción.** Referencias generadas para ladrillo perforado sencillo, aislante blanco de 2 mm y Camlock A de 2 y 4 pulgadas. ImagenProducto muestra el aviso de referencia.
 - 2026-12-14 · `construccion-etiquetas` · Codex · **Construcción en revisión.** 274 códigos en datos/imagenesConstruccion.json. lib/agrupaciones.ts consulta imagenConstruccionPorCodigo tras las fotos existentes. ImagenProducto marca como referencia las series, recreaciones y fotos generadas. Validar permisos de catálogo y presentación antes de publicar.
