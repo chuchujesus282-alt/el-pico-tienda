@@ -163,6 +163,7 @@ Resumen para persona B y cualquier sesión nueva. Detalle: `lib/auth.ts`, `lib/c
 
 ## Registro de cambios
 Lo más reciente arriba. Formato: fecha · rama · quién · qué cambió y qué debe saber el compañero.
+- 2026-12-15 · construccion-fotos-catalogo · Codex · **Construcción.** 30 imágenes de referencia generadas para 31 códigos de selladores, cintas, escaleras, mangueras y otros materiales. Empaques según fichas y fotos de fabricantes o distribuidores, entre ellos Sika, 212global, Manaplas, DCP, Intaco y Farmatodo. Las imágenes son ilustrativas, con letra pequeña difuminada.
 - 2026-12-15 · construccion-fotos-catalogo · Codex · **Construcción.** 30 imágenes de referencia generadas para 32 códigos de cintas, conexiones, mangueras, mallas y materiales de construcción. Se muestran sin empaque y se comparten entre medidas de la misma serie.
 - 2026-12-15 · construccion-fotos-catalogo · Codex · **Construcción.** 30 imágenes de referencia generadas para 31 códigos de selladores, cintas, conexiones, escaleras y riego. Se usaron referencias de los catálogos de VersaChem, Sika Store COS, ABRO, Donsen, Dremel, Herragro y TuMayorFerretero. Las presentaciones recreadas llevan aviso de referencia.
 - 2026-12-15 · construccion-fotos-catalogo · Codex · **Construcción.** 30 imágenes de referencia generadas para 30 códigos de mangueras, mallas y accesorios de riego y plomería. Se muestran sin empaque y se comparten entre medidas de la misma serie.

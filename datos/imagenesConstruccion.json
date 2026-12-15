@@ -3970,5 +3970,191 @@
     "marca": "GENERICO",
     "descripcion": "124511",
     "imagen": "/productos/construccion-catalogo/serie-rodela-ceramica.webp"
+  },
+  "SIK0104": {
+    "nombre": "SIKA GROUT ES- 101 / 20 KG / 1 SACO",
+    "marca": "SIKA",
+    "descripcion": "122560",
+    "imagen": "/productos/construccion-catalogo/serie-sikagrout-es-101-20.webp"
+  },
+  "SIK0109": {
+    "nombre": "SIKA SIKADUR 32 PRIMER L 7,20 KG",
+    "marca": "SIKA",
+    "descripcion": "303775",
+    "imagen": "/productos/construccion-catalogo/serie-sikadur-32-primer-72.webp"
+  },
+  "VERS0042": {
+    "nombre": "V-TECH MASILLA EPOXICA RAPID STEEL",
+    "marca": "V-TECH",
+    "descripcion": "VT-138",
+    "imagen": "/productos/construccion-catalogo/serie-vtech-vt138.webp"
+  },
+  "GN04601": {
+    "nombre": "HOTECHE ESCALERA PLATAFORMA 3 EN 1 ALUM.",
+    "marca": "HOTECHE",
+    "descripcion": "480203",
+    "imagen": "/productos/construccion-catalogo/serie-hoteche-480203.webp"
+  },
+  "MAN0020": {
+    "nombre": "MANAPLAS ESCALEBANCO 2 PELDAÑOS",
+    "marca": "MANAPLAS",
+    "descripcion": "6815",
+    "imagen": "/productos/construccion-catalogo/serie-manaplas-6815.webp"
+  },
+  "MAN0068": {
+    "nombre": "MANAPLAS ESCALEBANCO 1 PELDAÑO 6817",
+    "marca": "MANAPLAS",
+    "descripcion": "6817",
+    "imagen": "/productos/construccion-catalogo/serie-manaplas-6817.webp"
+  },
+  "ALD0017": {
+    "nombre": "ESCALERA ALUMINIO TIJERA 11 PELD",
+    "marca": "ALADINO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-aladino-tijera-11.webp"
+  },
+  "3M0073": {
+    "nombre": "3M CARTUCHO 4200 295ML ADHESIVE SEALANT",
+    "marca": "3M",
+    "descripcion": "BLANCO 06560 Y/O NEGRO 06564",
+    "imagen": "/productos/construccion-catalogo/serie-3m-4200-06560.webp"
+  },
+  "3M0358": {
+    "nombre": "3M TEIPE DE COLORES 1400 // 165",
+    "marca": "3M",
+    "descripcion": "TIPO COBRA",
+    "imagen": "/productos/construccion-catalogo/serie-3m-temflex-165-red.webp"
+  },
+  "3M0339": {
+    "nombre": "3M TEIPE NEGRO 1400 // 165",
+    "marca": "3M",
+    "descripcion": "TIPO COBRA",
+    "imagen": "/productos/construccion-catalogo/serie-3m-temflex-165-black.webp"
+  },
+  "GN13079": {
+    "nombre": "DONSEAL SELLADOR Y ADHESIVO POLIURETANO",
+    "marca": "DONSEAL",
+    "descripcion": "SALCHICHA PU440",
+    "imagen": "/productos/construccion-catalogo/serie-donseal-pu440.webp"
+  },
+  "INTACO001": {
+    "nombre": "INTACO MAXIFLEX HIGH POWER CARTUCHO",
+    "marca": "INTACO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-intaco-maxiflex-high-power.webp"
+  },
+  "GN10221": {
+    "nombre": "GONHER SUPER OCTANO PARA GASOLINA 250ML",
+    "marca": "GONHER",
+    "descripcion": "1022652",
+    "imagen": "/productos/construccion-catalogo/serie-gonher-super-octano.webp"
+  },
+  "PET001": {
+    "nombre": "DELTRAC FORTE 150GRS",
+    "marca": "DELTRAC",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-deltrac-forte-150.webp"
+  },
+  "PET005": {
+    "nombre": "DELTRAC CE LITRO",
+    "marca": "DELTRAC",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-deltrac-ce-litro.webp"
+  },
+  "PET012": {
+    "nombre": "RATRACK PELLETS 1 KILO",
+    "marca": "RATRACK",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-ratrack-pellets-1kg.webp"
+  },
+  "VCM0023": {
+    "nombre": "VENCERAMICA WC ONE PIECE DIADEMA BLANCO",
+    "marca": "VENCERAMICA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-venceramica-diadema.webp"
+  },
+  "VCM0315": {
+    "nombre": "VENCERAMICA BOTON CROMADO SUPERIOR P/W.C",
+    "marca": "VENCERAMICA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-venceramica-boton-superior.webp"
+  },
+  "IMPEX004": {
+    "nombre": "FOLLAJE 3D ARTIFICIAL CADA LAMINA",
+    "marca": "SCHULZ",
+    "descripcion": "1.00MT X 1.00MT // LA LAMINA",
+    "imagen": "/productos/construccion-catalogo/serie-schulz-follaje-3d.webp"
+  },
+  "QUME123": {
+    "nombre": "Q.M. MANGUERA 1/2\" X 1/2\" 60 CM.",
+    "marca": "QUALITY METAL",
+    "descripcion": "QM 14.600.002",
+    "imagen": "/productos/construccion-catalogo/serie-qm-14600002.webp"
+  },
+  "QUME175": {
+    "nombre": "Q.M. MANGUERA P/CALENT 1/2X1/2 40CM",
+    "marca": "QUALITY METAL",
+    "descripcion": "QM 14.600.013",
+    "imagen": "/productos/construccion-catalogo/serie-qm-14600013.webp"
+  },
+  "3M0090": {
+    "nombre": "3M CINTA DOBLE FAX 1/2 AUTOMOTRIZ METRO",
+    "marca": "3M",
+    "descripcion": "ROLLO TRAE (33MTS)",
+    "imagen": "/productos/construccion-catalogo/serie-3m-automotriz-metro.webp"
+  },
+  "3M0082": {
+    "nombre": "3M SCOTCH MOUNT AUTOMOTRIZ 1/2\" EL METRO",
+    "marca": "3M",
+    "descripcion": "1/2\" SUPER STRONG (33 MTS EL ROLLO)",
+    "imagen": "/productos/construccion-catalogo/serie-3m-automotriz-metro.webp"
+  },
+  "GRIF0221": {
+    "nombre": "GRIVEN MANGUERA UNIVERSAL P/LAVADORA",
+    "marca": "GRIVEN",
+    "descripcion": "1-1/4 X 1,7MTS / A367-WHM1737",
+    "imagen": "/productos/construccion-catalogo/serie-griven-descarga-17.webp"
+  },
+  "CELV0001": {
+    "nombre": "CELOVEN ROLLO 1/2\" CINTA TRANSPARENTE",
+    "marca": "CELOVEN",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-celoven-transparente-12.webp"
+  },
+  "CELV0003": {
+    "nombre": "CELOVEN ROLLO 1\" CINTA TRANSPARENTE",
+    "marca": "CELOVEN",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-celoven-transparente-25.webp"
+  },
+  "GN07133": {
+    "nombre": "LAMINA ZEN ZEN 0.50 X 2 MTS",
+    "marca": "GENERICO",
+    "descripcion": "MALLA ZEN ZEN / SEN SEN",
+    "imagen": "/productos/construccion-catalogo/serie-malla-zen-zen.webp"
+  },
+  "GN11063": {
+    "nombre": "HERRA-VEN TIRRO PAPEL 1\" ECONOMICO",
+    "marca": "HERRA-VEN",
+    "descripcion": "HR-98",
+    "imagen": "/productos/construccion-catalogo/serie-herra-ven-tirro-25.webp"
+  },
+  "GN11049": {
+    "nombre": "HIGHPOWER CINTA ANTI-RESBALANTE 25MMX5MT",
+    "marca": "HIGHPOWER",
+    "descripcion": "HR-96/HP-1225",
+    "imagen": "/productos/construccion-catalogo/serie-highpower-antideslizante-25.webp"
+  },
+  "GN10211": {
+    "nombre": "GRIDTEK TEIPE ELECTRICO TIPO COBRA",
+    "marca": "GRIDTEK",
+    "descripcion": "19MM X 18.3MT / TIPO 165 DE 3M ECONOMICO",
+    "imagen": "/productos/construccion-catalogo/serie-gridtek-cobra-183.webp"
+  },
+  "GN15112": {
+    "nombre": "ADAPT MACHO P/MANGUERA RIEGO 50X 11/2\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "YAII-5112",
+    "imagen": "/productos/construccion-catalogo/serie-disproagro-macho-50.webp"
   }
 }
