@@ -256,5 +256,1691 @@
     "marca": "VIMAR",
     "descripcion": "06080",
     "imagen": "/productos/electricidad/vmr0003.webp"
+  },
+  "EAG0030": {
+    "nombre": "EATON ENCHUFE MACHO 15AMP AMARILLO/METAL",
+    "marca": "EATON",
+    "descripcion": "2867-BOX",
+    "imagen": "/productos/electricidad/eag0030.webp"
+  },
+  "EAG0047": {
+    "nombre": "EATON TOMA HEMBRA 15AMP AMARILLO/METAL",
+    "marca": "EATON",
+    "descripcion": "2887-BOX",
+    "imagen": "/productos/electricidad/eag0047.webp"
+  },
+  "MERCURY011": {
+    "nombre": "MERCURY INTERRUPTOR DOBLE SILVER",
+    "marca": "MERCURY",
+    "descripcion": "ETI114 // PLATEADO",
+    "imagen": "/productos/electricidad/mercury011.webp"
+  },
+  "MERCURY010": {
+    "nombre": "MERCURY INTERRUPTOR SENCILLO SILVER",
+    "marca": "MERCURY",
+    "descripcion": "ETI113 // PLATEADO",
+    "imagen": "/productos/electricidad/mercury010.webp"
+  },
+  "MERCURY014": {
+    "nombre": "MERCURY TOMA + INT SILVER LUXURY",
+    "marca": "MERCURY",
+    "descripcion": "ETI117 // PLATEADO",
+    "imagen": "/productos/electricidad/mercury014.webp"
+  },
+  "MERCURY028": {
+    "nombre": "MERCURY TOMA DOBLE POLO TIERRA BLACK",
+    "marca": "MERCURY",
+    "descripcion": "ETI55 // NEGRO",
+    "imagen": "/productos/electricidad/mercury028.webp"
+  },
+  "PICKENS024": {
+    "nombre": "PICKENS SWICHE + TOMA CHAMPAGNE",
+    "marca": "PICKENS",
+    "descripcion": "CH-118K-07",
+    "imagen": "/productos/electricidad/pickens024.webp"
+  },
+  "PICKENS021": {
+    "nombre": "PICKENS SWICHE DOBLE CHAMPAGNE",
+    "marca": "PICKENS",
+    "descripcion": "CH-118K-02",
+    "imagen": "/productos/electricidad/pickens021.webp"
+  },
+  "PICKENS032": {
+    "nombre": "PICKENS SWICHE DOBLE PLATEADO",
+    "marca": "PICKENS",
+    "descripcion": "PL-118K-02",
+    "imagen": "/productos/electricidad/pickens032.webp"
+  },
+  "PICKENS019": {
+    "nombre": "PICKENS SWICHE SENCILLO CHAMPAGNE",
+    "marca": "PICKENS",
+    "descripcion": "CH-118K-01",
+    "imagen": "/productos/electricidad/pickens019.webp"
+  },
+  "PICKENS030": {
+    "nombre": "PICKENS SWICHE SENCILLO PLATEADO",
+    "marca": "PICKENS",
+    "descripcion": "PL-118K-01",
+    "imagen": "/productos/electricidad/pickens030.webp"
+  },
+  "PICKENS023": {
+    "nombre": "PICKENS SWICHE TRIPLE CHAMPAGNE",
+    "marca": "PICKENS",
+    "descripcion": "CH-118K-03",
+    "imagen": "/productos/electricidad/pickens023.webp"
+  },
+  "PICKENS049": {
+    "nombre": "PICKENS TOMA DOBLE NEGRO",
+    "marca": "PICKENS",
+    "descripcion": "NG-118K-06",
+    "imagen": "/productos/electricidad/pickens049.webp"
+  },
+  "PICKENS036": {
+    "nombre": "PICKENS TOMA DOBLE PLATEADO",
+    "marca": "PICKENS",
+    "descripcion": "PL-118K-06",
+    "imagen": "/productos/electricidad/pickens036.webp"
+  },
+  "GN60316": {
+    "nombre": "TROEN EXTENSION ELECTRICA 15MTS 16AWG",
+    "marca": "TROEN",
+    "descripcion": "E0701-50FT",
+    "imagen": "/productos/electricidad/gn60316.webp"
+  },
+  "GN03156": {
+    "nombre": "TROEN EXTENSION ELECTRICA 2X16AWG 30MTS",
+    "marca": "TROEN",
+    "descripcion": "E0701-100FT",
+    "imagen": "/productos/electricidad/gn03156.webp"
+  },
+  "TERM0075": {
+    "nombre": "TERMINAL AZUL - ANILLO",
+    "marca": "GENERICO",
+    "descripcion": "1/4 - 1/8 - 3/16 - 5/16 - 5/32",
+    "imagen": "/productos/electricidad/ref-term0075.webp"
+  },
+  "TERM0077": {
+    "nombre": "TERMINAL AZUL - HORQUILLA",
+    "marca": "GENERICO",
+    "descripcion": "1/4 - 1/8 - 3/16 - 5/16 - 5/32",
+    "imagen": "/productos/electricidad/ref-term0077.webp"
+  },
+  "TERM0080": {
+    "nombre": "TERMINAL AZUL - MACHO",
+    "marca": "GENERICO",
+    "descripcion": "1/4 - 1/8 - 3/16 - 5/16 - 5/32",
+    "imagen": "/productos/electricidad/ref-term0080.webp"
+  },
+  "TERM0079": {
+    "nombre": "TERMINAL AZUL - HEMBRA",
+    "marca": "GENERICO",
+    "descripcion": "1/4 - 1/8 - 3/16 - 5/16 - 5/32",
+    "imagen": "/productos/electricidad/ref-term0079.webp"
+  },
+  "TERM0065": {
+    "nombre": "TERMINAL AMARILLO - ANILLO",
+    "marca": "GENERICO",
+    "descripcion": "1/4 - 1/8 - 3/16 - 5/16 - 5/32",
+    "imagen": "/productos/electricidad/ref-term0065.webp"
+  },
+  "TERM0068": {
+    "nombre": "TERMINAL AMARILLO - HORQUILLA",
+    "marca": "GENERICO",
+    "descripcion": "1/4 - 1/8 - 3/16 - 5/16 - 5/32",
+    "imagen": "/productos/electricidad/ref-term0068.webp"
+  },
+  "TERM0071": {
+    "nombre": "TERMINAL AMARILLO - MACHO",
+    "marca": "GENERICO",
+    "descripcion": "1/4 - 1/8 - 3/16 - 5/16 - 5/32",
+    "imagen": "/productos/electricidad/ref-term0071.webp"
+  },
+  "TERM0070": {
+    "nombre": "TERMINAL AMARILLO - HEMBRA",
+    "marca": "GENERICO",
+    "descripcion": "1/4 - 1/8 - 3/16 - 5/16 - 5/32",
+    "imagen": "/productos/electricidad/ref-term0070.webp"
+  },
+  "TERM0057": {
+    "nombre": "TERMINAL ROJO - ANILLO",
+    "marca": "GENERICO",
+    "descripcion": "1/4 - 1/8 - 3/16 - 5/16 - 5/32",
+    "imagen": "/productos/electricidad/ref-term0057.webp"
+  },
+  "TERM0058": {
+    "nombre": "TERMINAL ROJO - HORQUILLA",
+    "marca": "GENERICO",
+    "descripcion": "1/4 - 1/8 - 3/16 - 5/16 - 5/32",
+    "imagen": "/productos/electricidad/ref-term0058.webp"
+  },
+  "TERM0061": {
+    "nombre": "TERMINAL ROJO - MACHO",
+    "marca": "GENERICO",
+    "descripcion": "1/4 - 1/8 - 3/16 - 5/16 - 5/32",
+    "imagen": "/productos/electricidad/ref-term0061.webp"
+  },
+  "TERM0060": {
+    "nombre": "TERMINAL ROJO - HEMBRA",
+    "marca": "GENERICO",
+    "descripcion": "1/4 - 1/8 - 3/16 - 5/16 - 5/32",
+    "imagen": "/productos/electricidad/ref-term0060.webp"
+  },
+  "TERM0013": {
+    "nombre": "TERMINAL ANILLO DESN. ESTN.O 3/8",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 14 CABLE 10/12",
+    "imagen": "/productos/electricidad/ref-term0013.webp"
+  },
+  "TERM0012": {
+    "nombre": "TERMINAL ANILLO DESN. ESTN.O 5/16",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 13 CABLE 10/12",
+    "imagen": "/productos/electricidad/ref-term0013.webp"
+  },
+  "TERM0001": {
+    "nombre": "TERMINAL ANILLO DESN. ESTN 1/4",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 01 CABLE 16/18",
+    "imagen": "/productos/electricidad/ref-term0013.webp"
+  },
+  "TERM0002": {
+    "nombre": "TERMINAL ANILLO DESN. ESTN. O 5/16",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 02 CABLE 16/18",
+    "imagen": "/productos/electricidad/ref-term0013.webp"
+  },
+  "TERM0015": {
+    "nombre": "TERMINAL ANILLO DESN. ESTN.O 1/2",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 16 CABLE 10/12",
+    "imagen": "/productos/electricidad/ref-term0013.webp"
+  },
+  "TERM0011": {
+    "nombre": "TERMINAL ANILLO DESN. ESTN.O 1/4",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 12 CABLE 10/12",
+    "imagen": "/productos/electricidad/ref-term0013.webp"
+  },
+  "TERM0003": {
+    "nombre": "TERMINAL ANILLO DESN. ESTN.O 3/8",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 03 CABLE 16/18",
+    "imagen": "/productos/electricidad/ref-term0013.webp"
+  },
+  "TERM0037": {
+    "nombre": "TERMINAL ANILLO DESN. ESTN.O 3/8",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 38 CABLE 2",
+    "imagen": "/productos/electricidad/ref-term0037.webp"
+  },
+  "TERM0034": {
+    "nombre": "TERMINAL ANILLO DESN. ESTN.O 3/8",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 35 CABLE 4 CABLE 6",
+    "imagen": "/productos/electricidad/ref-term0037.webp"
+  },
+  "TERM0047": {
+    "nombre": "TERMINAL ANILLO DESN. ESTN.O 3/8",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 50 CABLE 2/0 1/0",
+    "imagen": "/productos/electricidad/ref-term0037.webp"
+  },
+  "TERM0050": {
+    "nombre": "TERMINAL ANILLO DESN. ESTN.O 3/8",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 53 CABLE 3/0 O 4/0",
+    "imagen": "/productos/electricidad/ref-term0037.webp"
+  },
+  "TERM0036": {
+    "nombre": "TERMINAL ANILLO DESN. ESTN.O 5/16",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 37 CABLE 2 ST132312",
+    "imagen": "/productos/electricidad/ref-term0037.webp"
+  },
+  "TERM0026": {
+    "nombre": "TERMINAL ANILLO DESN. ESTN.O 5/16",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 27 CABLE 6 CABLE4",
+    "imagen": "/productos/electricidad/ref-term0037.webp"
+  },
+  "TERM0029": {
+    "nombre": "TERMINAL ANILLO DESNUDO ESTN.A 1/2",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 30 CABLE 6",
+    "imagen": "/productos/electricidad/ref-term0037.webp"
+  },
+  "TERM0017": {
+    "nombre": "TERMINAL ANILLO DESNUDO ESTN.A 1/4",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 18 CABLE 8 CABLE 4",
+    "imagen": "/productos/electricidad/ref-term0037.webp"
+  },
+  "TERM0048": {
+    "nombre": "TERMINAL ANILLO ESTN.O 1/2",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 51 CABLE 2/0",
+    "imagen": "/productos/electricidad/ref-term0037.webp"
+  },
+  "TERM0019": {
+    "nombre": "TERMINAL ANILLO ESTN.A 3/8 O 1/2",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 20 CABLE 8",
+    "imagen": "/productos/electricidad/ref-term0037.webp"
+  },
+  "TERM0041": {
+    "nombre": "TERMINAL ESTN.O 3/8",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 43 CABLE 1/0",
+    "imagen": "/productos/electricidad/ref-term0037.webp"
+  },
+  "TERM0040": {
+    "nombre": "TERMINAL ANILLO DESN. ESTN.O 5/16",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 42 CABLE 1/0",
+    "imagen": "/productos/electricidad/ref-term0037.webp"
+  },
+  "TERM0018": {
+    "nombre": "TERMINAL ANILLO DESNUDO ESTN.A 5/16",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 19 CABLE 8",
+    "imagen": "/productos/electricidad/ref-term0037.webp"
+  },
+  "TERM0055": {
+    "nombre": "TERMINAL ANILLO ESTN.O 5/8",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 58 CABLE 4/0 O 3/0",
+    "imagen": "/productos/electricidad/ref-term0037.webp"
+  },
+  "TERM0043": {
+    "nombre": "TERMINAL ANILLO DESN. ESTN.O 1/2",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 45 CABLE 1/0",
+    "imagen": "/productos/electricidad/ref-term0037.webp"
+  },
+  "TERM0038": {
+    "nombre": "TERMINAL ANILLO DESN. ESTN.O 1/2",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 39 CABLE 2",
+    "imagen": "/productos/electricidad/ref-term0037.webp"
+  },
+  "TERM0051": {
+    "nombre": "TERMINAL ANILLO DESN. ESTN.O 1/2",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 54 CABLE 3/0",
+    "imagen": "/productos/electricidad/ref-term0037.webp"
+  },
+  "TERM0025": {
+    "nombre": "TERMINAL ANILLO DESN. ESTN.O 1/4",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 26 CABLE 6",
+    "imagen": "/productos/electricidad/ref-term0037.webp"
+  },
+  "TERM0209": {
+    "nombre": "TERMINAL ANILLO COBRE 3/16 AWG 8 AUTOMOT",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-term0209.webp"
+  },
+  "TERM0137": {
+    "nombre": "TERMINAL ANILLO COBRE 5/16 AWG 8 AUTOMOT",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-term0209.webp"
+  },
+  "TERM0005": {
+    "nombre": "TERMINAL EMPALME",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 05 CABLE 16/18",
+    "imagen": "/productos/electricidad/ref-term0005.webp"
+  },
+  "TERM0006": {
+    "nombre": "TERMINAL EMPALME ESTN.A",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 06 CABLE 10/12",
+    "imagen": "/productos/electricidad/ref-term0005.webp"
+  },
+  "TERM0030": {
+    "nombre": "TERMINAL EMPALME DESNUDO ESTN.A",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 31 CABLE 4",
+    "imagen": "/productos/electricidad/ref-term0005.webp"
+  },
+  "TERM0023": {
+    "nombre": "TERMINAL EMPALME ESTN.O",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 24 CABLE 10-8-6",
+    "imagen": "/productos/electricidad/ref-term0005.webp"
+  },
+  "TERM0049": {
+    "nombre": "TERMINAL EMPALME ESTN.O",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 52 CABLE 2/0 1/0",
+    "imagen": "/productos/electricidad/ref-term0005.webp"
+  },
+  "TERM0031": {
+    "nombre": "TERMINAL EMPALME DESNUDO ESTN.A",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 32 CABLE 4-2",
+    "imagen": "/productos/electricidad/ref-term0005.webp"
+  },
+  "TERM0084": {
+    "nombre": "TERMINAL CONECTOR TOPE AZUL AISL.",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 170",
+    "imagen": "/productos/electricidad/ref-term0084.webp"
+  },
+  "TERM0085": {
+    "nombre": "TERMINAL CONECTOR TOPE AMARILLO AISL.",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 182",
+    "imagen": "/productos/electricidad/ref-term0085.webp"
+  },
+  "TERM0076": {
+    "nombre": "TERMINAL CONECTOR TOPE ROJO AISL.",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 159",
+    "imagen": "/productos/electricidad/ref-term0076.webp"
+  },
+  "TERM0062": {
+    "nombre": "TERMINAL ROJO - EMPALME",
+    "marca": "GENERICO",
+    "descripcion": "1/4 - 1/8 - 3/16 - 5/16 - 5/32",
+    "imagen": "/productos/electricidad/ref-term0076.webp"
+  },
+  "TERM0144": {
+    "nombre": "TERMINAL EMPATE CABLE C/ESTAÑO ROJO",
+    "marca": "GENERICO",
+    "descripcion": "TERMOENCOGIBLE / CAL 18",
+    "imagen": "/productos/electricidad/ref-term0144.webp"
+  },
+  "TERM0083": {
+    "nombre": "TERMINAL AZUL - HEMBRA AISLADA",
+    "marca": "GENERICO",
+    "descripcion": "1/4 - 1/8 - 3/16 - 5/16 - 5/32",
+    "imagen": "/productos/electricidad/ref-term0083.webp"
+  },
+  "TERM0074": {
+    "nombre": "TERMINAL AMARILLO - HEMBRA AISLADA",
+    "marca": "GENERICO",
+    "descripcion": "1/4 - 1/8 - 3/16 - 5/16 - 5/32",
+    "imagen": "/productos/electricidad/ref-term0074.webp"
+  },
+  "TERM0064": {
+    "nombre": "TERMINAL ROJO - HEMBRA AISLADA",
+    "marca": "GENERICO",
+    "descripcion": "1/4 - 1/8 - 3/16 - 5/16 - 5/32",
+    "imagen": "/productos/electricidad/ref-term0064.webp"
+  },
+  "TERM0118": {
+    "nombre": "TERMINAL HEMBRA LATON",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL- HEMBRA",
+    "imagen": "/productos/electricidad/ref-term0118.webp"
+  },
+  "TERM0078": {
+    "nombre": "TERMINAL AZUL - PUNTA CABLE",
+    "marca": "GENERICO",
+    "descripcion": "1/4 - 1/8 - 3/16 - 5/16 - 5/32",
+    "imagen": "/productos/electricidad/ref-term0078.webp"
+  },
+  "TERM0069": {
+    "nombre": "TERMINAL AMARILLO - PUNTA CABLE",
+    "marca": "GENERICO",
+    "descripcion": "1/4 - 1/8 - 3/16 - 5/16 - 5/32",
+    "imagen": "/productos/electricidad/ref-term0069.webp"
+  },
+  "TERM0059": {
+    "nombre": "TERMINAL ROJO - PUNTA CABLE",
+    "marca": "GENERICO",
+    "descripcion": "1/4 - 1/8 - 3/16 - 5/16 - 5/32",
+    "imagen": "/productos/electricidad/ref-term0059.webp"
+  },
+  "TERM0007": {
+    "nombre": "TERMINAL HORQUILLA DESNUDA ESTN.A 1/4",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 08 CABLE 10/12",
+    "imagen": "/productos/electricidad/ref-term0007.webp"
+  },
+  "TERM0109": {
+    "nombre": "TERMINAL CAPUCHON ROSCA AMARILLO",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 259",
+    "imagen": "/productos/electricidad/ref-term0109.webp"
+  },
+  "TERM0108": {
+    "nombre": "TERMINAL CAPUCHON ROSCA NARANJA",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 258",
+    "imagen": "/productos/electricidad/ref-term0108.webp"
+  },
+  "TERM0127": {
+    "nombre": "TERMINAL HORQUILLA LATON",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL-LATON",
+    "imagen": "/productos/electricidad/ref-term0127.webp"
+  },
+  "TERM0120": {
+    "nombre": "TERMINAL HEM O MACHO. RED. LATON 3.96",
+    "marca": "GENERICO",
+    "descripcion": "TERMINAL 612",
+    "imagen": "/productos/electricidad/ref-term0120.webp"
+  },
+  "GYAY0001": {
+    "nombre": "GUAYA PASA CABLE DE NYLON 10 MTS",
+    "marca": "GENERICO",
+    "descripcion": "10 MTS",
+    "imagen": "/productos/electricidad/ref-gyay0001.webp"
+  },
+  "GN01531": {
+    "nombre": "GUAYA PASA CABLE DE NYLON 15 MTS",
+    "marca": "GENERICO",
+    "descripcion": "15 MTS",
+    "imagen": "/productos/electricidad/ref-gyay0001.webp"
+  },
+  "GYAY0005": {
+    "nombre": "GUAYA PASA CABLE DE NYLON 25 MTS.",
+    "marca": "GENERICO",
+    "descripcion": "25 MTS.",
+    "imagen": "/productos/electricidad/ref-gyay0001.webp"
+  },
+  "GYAY0004": {
+    "nombre": "GUAYA PASA CABLE DE NYLON 30 MTS",
+    "marca": "GENERICO",
+    "descripcion": "30 MTS",
+    "imagen": "/productos/electricidad/ref-gyay0001.webp"
+  },
+  "GYAY0002": {
+    "nombre": "GUAYA PASA CABLE DE NYLON 5 MTS",
+    "marca": "GENERICO",
+    "descripcion": "5 MTS",
+    "imagen": "/productos/electricidad/ref-gyay0001.webp"
+  },
+  "GN01599": {
+    "nombre": "GUAYA PASA CABLE DE METAL 1/8 X 15MTS",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn01599.webp"
+  },
+  "GN16818": {
+    "nombre": "GUAYA PASA CABLE DE METAL 1/8 X 10 MTS",
+    "marca": "GENERICO",
+    "descripcion": "3.2MM / 340230",
+    "imagen": "/productos/electricidad/ref-gn01599.webp"
+  },
+  "GN16814": {
+    "nombre": "GUAYA PASA CABLE METAL 1/8 X 25 MTS",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn01599.webp"
+  },
+  "GN17172": {
+    "nombre": "GUAYA PASA CABLE METAL 1/8 X 30 MTS",
+    "marca": "GENERICO",
+    "descripcion": "3.2MM",
+    "imagen": "/productos/electricidad/ref-gn01599.webp"
+  },
+  "GN07670": {
+    "nombre": "CABLE #10 DE TEMPERATURA-AMIANTO X METRO",
+    "marca": "GENERICO",
+    "descripcion": "EL METRO",
+    "imagen": "/productos/electricidad/ref-gn07670.webp"
+  },
+  "GN07669": {
+    "nombre": "CABLE #12 DE TEMPERATURA-AMIANTO X METRO",
+    "marca": "GENERICO",
+    "descripcion": "EL METRO",
+    "imagen": "/productos/electricidad/ref-gn07670.webp"
+  },
+  "GN07668": {
+    "nombre": "CABLE #14 DE TEMPERATURA-AMIANTO X METRO",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn07670.webp"
+  },
+  "GN02279": {
+    "nombre": "BEJAMIN TELEFONICO 1 ENT. 2 SALIDAS",
+    "marca": "GENERICO",
+    "descripcion": "1 ENTRADA 2 SALIDAS KR-202",
+    "imagen": "/productos/electricidad/ref-gn02279.webp"
+  },
+  "GN11038": {
+    "nombre": "PINZA PARA CABLE AUXILIAR 300AMP EL PAR",
+    "marca": "GENERICO",
+    "descripcion": "PIN-300A",
+    "imagen": "/productos/electricidad/ref-gn11038.webp"
+  },
+  "GN02280": {
+    "nombre": "CONECTOR 4 HILOS RJ-11",
+    "marca": "GENERICO",
+    "descripcion": "KR204S",
+    "imagen": "/productos/electricidad/ref-gn02280.webp"
+  },
+  "GN04954": {
+    "nombre": "MANGUERA TERMOENCOGIBLE 52 O 60MM",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn04954.webp"
+  },
+  "GN13145": {
+    "nombre": "CONDENSADOR DE CONSU 40MF 45MF ALUMINIO",
+    "marca": "GENERICO",
+    "descripcion": "ELECTRICIDAD",
+    "imagen": "/productos/electricidad/ref-gn13145.webp"
+  },
+  "GN13143": {
+    "nombre": "CONDENSADOR DE CONSUMO 20 O 25MFD ALUMIN",
+    "marca": "GENERICO",
+    "descripcion": "ELECTRICIDAD",
+    "imagen": "/productos/electricidad/ref-gn13145.webp"
+  },
+  "GN13144": {
+    "nombre": "CONDENSADOR DE CONSUMO 30MFD ALUMINIO",
+    "marca": "GENERICO",
+    "descripcion": "ELECTRICIDAD",
+    "imagen": "/productos/electricidad/ref-gn13145.webp"
+  },
+  "GN13142": {
+    "nombre": "CONDENSADOR DE CONSUMO 35MFD ALUMINIO",
+    "marca": "GENERICO",
+    "descripcion": "ELECTRICIDAD",
+    "imagen": "/productos/electricidad/ref-gn13145.webp"
+  },
+  "GN07977": {
+    "nombre": "CONDENSADOR DE CONSUMO 50 A 75MFD ALUM",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn13145.webp"
+  },
+  "GN00298": {
+    "nombre": "FUSIBLE DE VIDRIO",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn00298.webp"
+  },
+  "GN00165": {
+    "nombre": "PORTA FUSIBLE AEREO NEGRO",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn00165.webp"
+  },
+  "GN02274": {
+    "nombre": "PORTA FUSIBLE EMPOTRAR PEQUENO",
+    "marca": "GENERICO",
+    "descripcion": "6X15",
+    "imagen": "/productos/electricidad/ref-gn02274.webp"
+  },
+  "GN01533": {
+    "nombre": "BARRA COPPERWERL 5/8 SIN PERRO",
+    "marca": "GENERICO",
+    "descripcion": "SIN TERMINAL // PARA TIERRA",
+    "imagen": "/productos/electricidad/ref-gn01533.webp"
+  },
+  "GN50004": {
+    "nombre": "PERRO/TERMINAL PARA BARRA COPPERWELLD",
+    "marca": "GENERICO",
+    "descripcion": "SIN BARRA // PARA TIERRA",
+    "imagen": "/productos/electricidad/ref-gn50004.webp"
+  },
+  "GN14017": {
+    "nombre": "AISLANTE 10MM TERMICO C/ALUMINIO EL METR",
+    "marca": "GENERICO",
+    "descripcion": "POLITHERMO // EL METRO",
+    "imagen": "/productos/electricidad/ref-gn14017.webp"
+  },
+  "GN14014": {
+    "nombre": "AISLANTE 6MM TERMICO C/ALUMINIO EL METRO",
+    "marca": "GENERICO",
+    "descripcion": "POLITHERMO // EL METRO",
+    "imagen": "/productos/electricidad/ref-gn14017.webp"
+  },
+  "GN11043": {
+    "nombre": "AISLANTE 8MM TERMICO C/ALUMINIO EL METRO",
+    "marca": "GENERICO",
+    "descripcion": "1.4MTS DE ANCHO (EL ROLLO TRAE 30 MTS)",
+    "imagen": "/productos/electricidad/ref-gn14017.webp"
+  },
+  "GN09040": {
+    "nombre": "PROTECTOR TOMACORRIENTE PLASTICO",
+    "marca": "GENERICO",
+    "descripcion": "// LA UNIDAD",
+    "imagen": "/productos/electricidad/ref-gn09040.webp"
+  },
+  "BMB0012": {
+    "nombre": "BOMBILLO 12V 24V TIPO INCANDESCENTE",
+    "marca": "GENERICO",
+    "descripcion": "E27",
+    "imagen": "/productos/electricidad/ref-bmb0012.webp"
+  },
+  "BMB0099": {
+    "nombre": "BOMBILLO MULTIUSO 25W 40W 60W E-27",
+    "marca": "GENERICO",
+    "descripcion": "E27",
+    "imagen": "/productos/electricidad/ref-bmb0012.webp"
+  },
+  "BMB0129": {
+    "nombre": "BOMBILLO 6S6 6W E-12",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-bmb0129.webp"
+  },
+  "GN60126": {
+    "nombre": "BOMBILLO AHORRADOR 14W TRIPLE U",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn60126.webp"
+  },
+  "GN18090": {
+    "nombre": "BOMBILLO AHORRADOR 18W TRIPLE U",
+    "marca": "GENERICO",
+    "descripcion": "KMP-102",
+    "imagen": "/productos/electricidad/ref-gn60126.webp"
+  },
+  "BMB0133": {
+    "nombre": "BOMBILLO AHORRADOR 26W TRIPLE U",
+    "marca": "GENERICO",
+    "descripcion": "E27/ 25W",
+    "imagen": "/productos/electricidad/ref-gn60126.webp"
+  },
+  "EVERG0029": {
+    "nombre": "BOMBILLO ALTA POTENCIA 100W BULBO 6500K",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-everg0029.webp"
+  },
+  "EVERG0027": {
+    "nombre": "BOMBILLO ALTA POTENCIA 15W // 23W",
+    "marca": "GENERICO",
+    "descripcion": "LD-716 // LD-1231",
+    "imagen": "/productos/electricidad/ref-everg0029.webp"
+  },
+  "EVERG0028": {
+    "nombre": "BOMBILLO ALTA POTENCIA 30W",
+    "marca": "GENERICO",
+    "descripcion": "E-27",
+    "imagen": "/productos/electricidad/ref-everg0029.webp"
+  },
+  "BMB0002": {
+    "nombre": "BOMBILLO ARANA 60W E-14 CLARO / LECHE",
+    "marca": "GENERICO",
+    "descripcion": "BOM-47",
+    "imagen": "/productos/electricidad/ref-bmb0002.webp"
+  },
+  "BMB0005": {
+    "nombre": "BOMBILLO TIPO VELA 25W, 40W, 60W E-14",
+    "marca": "GENERICO",
+    "descripcion": "E-12",
+    "imagen": "/productos/electricidad/ref-bmb0002.webp"
+  },
+  "BMB0004": {
+    "nombre": "BOMBILLO ARANA 60W E-27 CLARO / LECHE",
+    "marca": "GENERICO",
+    "descripcion": "200092",
+    "imagen": "/productos/electricidad/ref-bmb0004.webp"
+  },
+  "BMB0073": {
+    "nombre": "BOMBILLO TIPO VELA 25W, 40W, 60W E-27",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-bmb0004.webp"
+  },
+  "GN07541": {
+    "nombre": "BOMBILLO BIPIN 12V",
+    "marca": "GENERICO",
+    "descripcion": "1250 1267 G4 20W 12V",
+    "imagen": "/productos/electricidad/ref-gn07541.webp"
+  },
+  "BMB0087": {
+    "nombre": "BOMBILLO HALOGENO 1000W 120V",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-bmb0087.webp"
+  },
+  "BMB0037": {
+    "nombre": "BOMBILLO HALOGENO 100W 150W 120V",
+    "marca": "GENERICO",
+    "descripcion": "TUB-51 200222 12117",
+    "imagen": "/productos/electricidad/ref-bmb0087.webp"
+  },
+  "BMB0090": {
+    "nombre": "BOMBILLO HALOGENO 1500W 220V 110V",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-bmb0087.webp"
+  },
+  "BMB0055": {
+    "nombre": "BOMBILLO HALOGENO 200/250W 120V",
+    "marca": "GENERICO",
+    "descripcion": "TUB-53",
+    "imagen": "/productos/electricidad/ref-bmb0087.webp"
+  },
+  "OBR0020": {
+    "nombre": "BOMBILLO HALOGENO 200W 120V",
+    "marca": "GENERICO",
+    "descripcion": "R7S-15 120V TUB-52",
+    "imagen": "/productos/electricidad/ref-bmb0087.webp"
+  },
+  "BMB0086": {
+    "nombre": "BOMBILLO HALOGENO 500 W 220 UNID",
+    "marca": "GENERICO",
+    "descripcion": "TUB-61",
+    "imagen": "/productos/electricidad/ref-bmb0087.webp"
+  },
+  "BMB0085": {
+    "nombre": "BOMBILLO HALOGENO 500W 120V",
+    "marca": "GENERICO",
+    "descripcion": "TUB-60",
+    "imagen": "/productos/electricidad/ref-bmb0087.webp"
+  },
+  "OBR0048": {
+    "nombre": "BOMBILLO LUZ MIXTA 160W 120V E27",
+    "marca": "GENERICO",
+    "descripcion": "200012",
+    "imagen": "/productos/electricidad/ref-obr0048.webp"
+  },
+  "OBR0050": {
+    "nombre": "BOMBILLO LUZ MIXTA 250W 220V E40",
+    "marca": "GENERICO",
+    "descripcion": "200182 200100",
+    "imagen": "/productos/electricidad/ref-obr0050.webp"
+  },
+  "OBR0062": {
+    "nombre": "BOMBILLO METAL HALIDE 400W OVOIDE",
+    "marca": "GENERICO",
+    "descripcion": "E40 200045/328/046/053/410/203",
+    "imagen": "/productos/electricidad/ref-obr0062.webp"
+  },
+  "OBR0044": {
+    "nombre": "BOMBILLO METAL HALIDE 400W TUBULAR",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-obr0044.webp"
+  },
+  "OBR0042": {
+    "nombre": "BOMBILLO PL LINEAL PL-S 9W 41 2P",
+    "marca": "GENERICO",
+    "descripcion": "200247 200174 200266",
+    "imagen": "/productos/electricidad/ref-obr0042.webp"
+  },
+  "GN10369": {
+    "nombre": "BOMBILLO LED VELA E-14 O E-27",
+    "marca": "GENERICO",
+    "descripcion": "BLANCO NORMAL O VINTAGE",
+    "imagen": "/productos/electricidad/ref-gn10369.webp"
+  },
+  "GN08136": {
+    "nombre": "REFLECTOR INFRAROJO 250W E-27",
+    "marca": "GENERICO",
+    "descripcion": "MEDICINAL",
+    "imagen": "/productos/electricidad/ref-gn08136.webp"
+  },
+  "GN10580": {
+    "nombre": "STARTER FS-2 22W",
+    "marca": "GENERICO",
+    "descripcion": "FS-2 22",
+    "imagen": "/productos/electricidad/ref-gn10580.webp"
+  },
+  "GN03669": {
+    "nombre": "STARTER FS-4 32W",
+    "marca": "GENERICO",
+    "descripcion": "FS-4 32 W",
+    "imagen": "/productos/electricidad/ref-gn10580.webp"
+  },
+  "OBR0026": {
+    "nombre": "TUBO FLUORESCENTE F17-T8",
+    "marca": "GENERICO",
+    "descripcion": "F17 // T8 // 17W // 60CM",
+    "imagen": "/productos/electricidad/ref-obr0026.webp"
+  },
+  "OBR0107": {
+    "nombre": "TUBO FLUORESCENTE T8 F32 // T8 F36",
+    "marca": "GENERICO",
+    "descripcion": "1.20MTS // 32W - 36W",
+    "imagen": "/productos/electricidad/ref-obr0026.webp"
+  },
+  "OBR0028": {
+    "nombre": "TUBO FLUORESCENTE F20-T12 RS",
+    "marca": "GENERICO",
+    "descripcion": "200411",
+    "imagen": "/productos/electricidad/ref-obr0028.webp"
+  },
+  "OBR0035": {
+    "nombre": "TUBO FLUORESCENTE CIRCULAR 22W",
+    "marca": "GENERICO",
+    "descripcion": "200408 200405-",
+    "imagen": "/productos/electricidad/ref-obr0035.webp"
+  },
+  "OBR0036": {
+    "nombre": "TUBO FLUORESCENTE CIRCULAR 32W",
+    "marca": "GENERICO",
+    "descripcion": "TUB-65",
+    "imagen": "/productos/electricidad/ref-obr0035.webp"
+  },
+  "BMB0033": {
+    "nombre": "TUBO DE LUZ NEGRA F6T5 8W",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-bmb0033.webp"
+  },
+  "GN90037": {
+    "nombre": "BOMBILLO TUBO LINEAL LED 0,90MTS T8 12W",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn90037.webp"
+  },
+  "GN20068": {
+    "nombre": "FIXTURE LAMPARA LED 12W T5 0,90MTS",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn20068.webp"
+  },
+  "GN08336": {
+    "nombre": "MARCO PARA PANEL LED 120X60CM",
+    "marca": "GENERICO",
+    "descripcion": "SIN LAMPARA",
+    "imagen": "/productos/electricidad/ref-gn08336.webp"
+  },
+  "GN13848": {
+    "nombre": "MARCO PARA PANEL LED 60X60CM",
+    "marca": "GENERICO",
+    "descripcion": "SIN LAMPARA",
+    "imagen": "/productos/electricidad/ref-gn13848.webp"
+  },
+  "LUXO023": {
+    "nombre": "PANEL LAMPARA 6W LED SUPERFICIAL/SOBREP",
+    "marca": "GENERICO",
+    "descripcion": "REDONDA-CUADRADA // 6500K 4000K 3500K",
+    "imagen": "/productos/electricidad/ref-luxo023.webp"
+  },
+  "GNE0045": {
+    "nombre": "JGO DE GUAYA DE SUSPENSION P/PANEL LED",
+    "marca": "GENERICO",
+    "descripcion": "KIT // SET",
+    "imagen": "/productos/electricidad/ref-gne0045.webp"
+  },
+  "LUXO025": {
+    "nombre": "BALASTO PARA PANEL LED 36W",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-luxo025.webp"
+  },
+  "LUXO024": {
+    "nombre": "BALASTO PARA PANEL LED 48W",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-luxo025.webp"
+  },
+  "LUXO028": {
+    "nombre": "BALASTO PARA PANEL LED 8W A 24W(DRIVER)",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-luxo025.webp"
+  },
+  "GN20111": {
+    "nombre": "TRANSFORMADOR DE 5A O 10A PARA CINTA LED",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn20111.webp"
+  },
+  "GN14022": {
+    "nombre": "PERFIL DE ALUMINIO PARA CINTA LED",
+    "marca": "GENERICO",
+    "descripcion": "EMPOTRAR LD1091 // SUPERFICIAL LD1092",
+    "imagen": "/productos/electricidad/ref-gn14022.webp"
+  },
+  "GN14023": {
+    "nombre": "PERFIL DE ALUMINIO PARA CINTA LED",
+    "marca": "GENERICO",
+    "descripcion": "ESQUINERO LD1093",
+    "imagen": "/productos/electricidad/ref-gn14023.webp"
+  },
+  "GN18228": {
+    "nombre": "TUERCA P/NIPLE 3/8 LAMPARA DECORATIVA",
+    "marca": "GENERICO",
+    "descripcion": "042608",
+    "imagen": "/productos/electricidad/ref-gn18228.webp"
+  },
+  "ARRG0055": {
+    "nombre": "LAMPARA AUXILIAR MECANICO METALICA",
+    "marca": "GENERICO",
+    "descripcion": "48378 / LD-1009 FY-5M",
+    "imagen": "/productos/electricidad/ref-arrg0055.webp"
+  },
+  "GN60001": {
+    "nombre": "INTERRUPTOR SENCILLO TIPO DOMINO",
+    "marca": "GENERICO",
+    "descripcion": "SW-01 // SUICHE",
+    "imagen": "/productos/electricidad/ref-gn60001.webp"
+  },
+  "GN60002": {
+    "nombre": "INTERRUCTOR DOBLE TIPO DOMINO",
+    "marca": "GENERICO",
+    "descripcion": "SW-02 // SUICHE",
+    "imagen": "/productos/electricidad/ref-gn60002.webp"
+  },
+  "GN60020": {
+    "nombre": "SWICHE AEREO CHINO 62",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn60020.webp"
+  },
+  "GN00988": {
+    "nombre": "SWITCH ROCKER C/LUZ 20A",
+    "marca": "GENERICO",
+    "descripcion": "SW110G SW110R",
+    "imagen": "/productos/electricidad/ref-gn00988.webp"
+  },
+  "GN09942": {
+    "nombre": "NIPLE PARA LAMPARA 3\" O 4\"",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn09942.webp"
+  },
+  "GN12785": {
+    "nombre": "JUEGO DE NIPLE PARA LAMPARA",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn12785.webp"
+  },
+  "GN13483": {
+    "nombre": "EXTENSION ELECT NARANJA 5.00 METROS",
+    "marca": "GENERICO",
+    "descripcion": "E01042 // EX6-2 // 3 TOMAS",
+    "imagen": "/productos/electricidad/ref-gn13483.webp"
+  },
+  "GN03643": {
+    "nombre": "TOMA HEMBRA DE GOMA NEGRO",
+    "marca": "GENERICO",
+    "descripcion": "TOM-18",
+    "imagen": "/productos/electricidad/ref-gn03643.webp"
+  },
+  "GN03665": {
+    "nombre": "SOCATE MINI TIPO ROSETA E-12 // E-14",
+    "marca": "GENERICO",
+    "descripcion": "CERAMICA",
+    "imagen": "/productos/electricidad/ref-gn03665.webp"
+  },
+  "GN03646": {
+    "nombre": "SOCATE TIPO ROSETA BAKELITA E27",
+    "marca": "GENERICO",
+    "descripcion": "370700 REC-43 RECEPTACULO",
+    "imagen": "/productos/electricidad/ref-gn03646.webp"
+  },
+  "GN12168": {
+    "nombre": "SOCATE PLASTICO E-10 (ESCUELITA)",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn12168.webp"
+  },
+  "GN00245": {
+    "nombre": "PULSADOR SUPERFICIAL PUL-01",
+    "marca": "GENERICO",
+    "descripcion": "SW732WH",
+    "imagen": "/productos/electricidad/ref-gn00245.webp"
+  },
+  "GN02429": {
+    "nombre": "SELECTOR 22 MM 2 POSICIONES",
+    "marca": "GENERICO",
+    "descripcion": "2 POSICIONES 2 ELEMENTOS",
+    "imagen": "/productos/electricidad/ref-gn02429.webp"
+  },
+  "GN03657": {
+    "nombre": "SOCATE P/TUBO FLUORESCENTE DE SEGURIDAD",
+    "marca": "GENERICO",
+    "descripcion": "LA UNIDAD",
+    "imagen": "/productos/electricidad/ref-gn03657.webp"
+  },
+  "GN02248": {
+    "nombre": "INTERRUPTOR DE HALAR",
+    "marca": "GENERICO",
+    "descripcion": "SW661",
+    "imagen": "/productos/electricidad/ref-gn02248.webp"
+  },
+  "GN02193": {
+    "nombre": "CONDULET \"C\" 1/2\"",
+    "marca": "GENERICO",
+    "descripcion": "\"C\" / 1/2\"",
+    "imagen": "/productos/electricidad/ref-gn02193.webp"
+  },
+  "GN02194": {
+    "nombre": "CONDULET \"C\" 3/4\"",
+    "marca": "GENERICO",
+    "descripcion": "\"C\" / 3/4\"",
+    "imagen": "/productos/electricidad/ref-gn02193.webp"
+  },
+  "GN02189": {
+    "nombre": "CONDULET \"T\" 3/4\"",
+    "marca": "GENERICO",
+    "descripcion": "\"T / 3/4\"",
+    "imagen": "/productos/electricidad/ref-gn02189.webp"
+  },
+  "GN02211": {
+    "nombre": "CONDULET \"LB\" 2\"",
+    "marca": "GENERICO",
+    "descripcion": "\"LB\" / 2\"",
+    "imagen": "/productos/electricidad/ref-gn02211.webp"
+  },
+  "GN03610": {
+    "nombre": "CAJETIN TELEFONICO UNA SALIDA",
+    "marca": "GENERICO",
+    "descripcion": "CAJ-01",
+    "imagen": "/productos/electricidad/ref-gn03610.webp"
+  },
+  "GN02185": {
+    "nombre": "CAJA CONDULET FS 1/2\"",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn02185.webp"
+  },
+  "GN02135": {
+    "nombre": "CAJA CONDULET FSC 1/2\"",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn02135.webp"
+  },
+  "GN60354": {
+    "nombre": "TAPA PLASTICA 270 COLOR BLANCO O BEIGE",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn60354.webp"
+  },
+  "GN15004": {
+    "nombre": "BASE PARA FOTOCELULA",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn15004.webp"
+  },
+  "OBR0004": {
+    "nombre": "BOMBILLO INCANDES BLANCO Y COLOR E27",
+    "marca": "GENERICO",
+    "descripcion": "E27 100W-75W-40W-25W",
+    "imagen": "/productos/electricidad/ref-obr0004.webp"
+  },
+  "BMB0016": {
+    "nombre": "BOMBILLO AHORRADOR 105W E-27 O E-40",
+    "marca": "GENERICO",
+    "descripcion": "110V O 220V",
+    "imagen": "/productos/electricidad/ref-bmb0016.webp"
+  },
+  "BMB0031": {
+    "nombre": "BOMBILLO AHORRADOR 85W-110 O 220V",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-bmb0016.webp"
+  },
+  "BMB0030": {
+    "nombre": "BOMBILLO TIPO AJI E-12",
+    "marca": "GENERICO",
+    "descripcion": "ROJO-VERDE-CLARO-AMARILLO-AZUL-NARANJA",
+    "imagen": "/productos/electricidad/ref-bmb0030.webp"
+  },
+  "OBR0071": {
+    "nombre": "BALASTO ARRANQUE RAPIDO 2X20W R.S.",
+    "marca": "GENERICO",
+    "descripcion": "300110",
+    "imagen": "/productos/electricidad/ref-obr0071.webp"
+  },
+  "OBR0067": {
+    "nombre": "LAMPARA PARALUX 3 LED SIN BALASTO 1.20MT",
+    "marca": "GENERICO",
+    "descripcion": "S/BOMBILLOS P/TUBO LED DE 18W 1.20X0.60",
+    "imagen": "/productos/electricidad/ref-obr0067.webp"
+  },
+  "GN02653": {
+    "nombre": "LAMPARA 1.20MTS 2X18 LED ANTIPOLVO",
+    "marca": "GENERICO",
+    "descripcion": "SIN BALASTO // PARA TUBO LED // SIN TUBO",
+    "imagen": "/productos/electricidad/ref-gn02653.webp"
+  },
+  "PINAR005": {
+    "nombre": "TABLERO DE PINO 120 X 60",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-pinar005.webp"
+  },
+  "MAR0704": {
+    "nombre": "EXCELINE PROTECTOR REFRIG MONOF 208-220V",
+    "marca": "EXCELINE",
+    "descripcion": "GSM-RE-220/ ENCHUFABLE, CONTROL",
+    "imagen": "/productos/electricidad/mar0704.webp"
+  },
+  "MAR0378": {
+    "nombre": "EXCELINE RELOJ PROGRAMABLE MV120/220 VAC",
+    "marca": "EXCELINE",
+    "descripcion": "GTC-B1CMV",
+    "imagen": "/productos/electricidad/mar0378.webp"
+  },
+  "MAR0698": {
+    "nombre": "EXCELINE PROTEC. FIJO PARA NEVERA 117V",
+    "marca": "EXCELINE",
+    "descripcion": "GSM-N-120/ 117N /",
+    "imagen": "/productos/electricidad/mar0698.webp"
+  },
+  "MAR0703": {
+    "nombre": "EXCELINE PROTEC.A/ACON-REFRIG. 110V",
+    "marca": "EXCELINE",
+    "descripcion": "GSM-RE-120 / 117 / ENCHUFABLE CONTROL",
+    "imagen": "/productos/electricidad/mar0703.webp"
+  },
+  "MAR0379": {
+    "nombre": "EXCELINE PROTECTOR DE NEVERA 3 POLOS",
+    "marca": "EXCELINE",
+    "descripcion": "SUPRESOR DE PICO GSM-NP120",
+    "imagen": "/productos/electricidad/mar0379.webp"
+  },
+  "MAR0982": {
+    "nombre": "EXCELINE PROTECTOR EQUIPO REFRIGERACION",
+    "marca": "EXCELINE",
+    "descripcion": "GSM-R120B 120V",
+    "imagen": "/productos/electricidad/mar0982.webp"
+  },
+  "GN03268": {
+    "nombre": "LUCERNA 18W 6\" HL SUP CUAD CRI90+ 3TONE+",
+    "marca": "LUCERNA",
+    "descripcion": "618 SC HL 3T+",
+    "imagen": "/productos/electricidad/gn03268.webp"
+  },
+  "GN03212": {
+    "nombre": "LUCERNA 18W 6\" HL SUP RED CRI90+ 3TONE+",
+    "marca": "LUCERNA",
+    "descripcion": "618 S HL 3T+",
+    "imagen": "/productos/electricidad/gn03212.webp"
+  },
+  "GN03269": {
+    "nombre": "LUCERNA 22W 8\" HL SUP CUAD CRI90+ 3TONE+",
+    "marca": "LUCERNA",
+    "descripcion": "822 SC HL 3T+",
+    "imagen": "/productos/electricidad/gn03269.webp"
+  },
+  "GN03215": {
+    "nombre": "LUCERNA 22W 8\" HL SUP RED CRI90+ 3TONE+",
+    "marca": "LUCERNA",
+    "descripcion": "822 S HL 3T+",
+    "imagen": "/productos/electricidad/gn03215.webp"
+  },
+  "GN03412": {
+    "nombre": "LUCERNA APLIQ 10W 300X80X25MM ALUM",
+    "marca": "LUCERNA",
+    "descripcion": "LP5530",
+    "imagen": "/productos/electricidad/gn03412.webp"
+  },
+  "GN25159": {
+    "nombre": "LUCERNA PLAFON REDONDO 8\" DE 24W 6000K",
+    "marca": "LUCERNA",
+    "descripcion": "VP824",
+    "imagen": "/productos/electricidad/gn25159.webp"
+  },
+  "GN18009": {
+    "nombre": "LUCERNA REFLECTOR LED 100W NEGRO",
+    "marca": "LUCERNA",
+    "descripcion": "RP100CV // 6.5K 3K",
+    "imagen": "/productos/electricidad/gn18009.webp"
+  },
+  "GN18008": {
+    "nombre": "LUCERNA REFLECTOR LED 200W NEGRO",
+    "marca": "LUCERNA",
+    "descripcion": "RP200CV // 6.5K 3K",
+    "imagen": "/productos/electricidad/gn18008.webp"
+  },
+  "GN00677": {
+    "nombre": "LUCERNA REFLECTOR LED 300W BLANCO",
+    "marca": "LUCERNA",
+    "descripcion": "RP300B // 6.5K",
+    "imagen": "/productos/electricidad/gn00677.webp"
+  },
+  "GN30016": {
+    "nombre": "LUCERNA BOMBILLO DOMO 40W 6000K E-27",
+    "marca": "LUCERNA",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/gn30016.webp"
+  },
+  "GN25143": {
+    "nombre": "LUCERNA BOMBILLO DOMO 50W 6000K E-27",
+    "marca": "LUCERNA",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/gn25143.webp"
+  },
+  "GN03291": {
+    "nombre": "LUCERNA EMB CUAD COMP. 8\" 20W 3TONE",
+    "marca": "LUCERNA",
+    "descripcion": "820 C CL 3T",
+    "imagen": "/productos/electricidad/gn03291.webp"
+  },
+  "GN03283": {
+    "nombre": "LUCERNA EMPOTRADA CUAD. 4\" 6W 3TONE",
+    "marca": "LUCERNA",
+    "descripcion": "406 C CL 3T",
+    "imagen": "/productos/electricidad/gn03283.webp"
+  },
+  "GN03377": {
+    "nombre": "LUCERNA LAMP EMERG 3W BAT 4V 1.6AH",
+    "marca": "LUCERNA",
+    "descripcion": "L6630",
+    "imagen": "/productos/electricidad/gn03377.webp"
+  },
+  "GN03207": {
+    "nombre": "LUCERNA LAMP. LINEAL LED FRIA 36W 120CM",
+    "marca": "LUCERNA",
+    "descripcion": "36W 120L",
+    "imagen": "/productos/electricidad/gn03207.webp"
+  },
+  "GN11228": {
+    "nombre": "LUCERNA LAMPARA EMERGENCIA 2X3W 1800MAH",
+    "marca": "LUCERNA",
+    "descripcion": "L5006LI",
+    "imagen": "/productos/electricidad/gn11228.webp"
+  },
+  "GN05356": {
+    "nombre": "LUCERNA LAMPARA EMERGENCIA RECARGABLE",
+    "marca": "LUCERNA",
+    "descripcion": "L8318",
+    "imagen": "/productos/electricidad/gn05356.webp"
+  },
+  "GN60104": {
+    "nombre": "LUCERNA REFLECTOR LED 30W NEGRO",
+    "marca": "LUCERNA",
+    "descripcion": "RP30CV // 6.5K 3K",
+    "imagen": "/productos/electricidad/gn60104.webp"
+  },
+  "GNE0038": {
+    "nombre": "LUCERNA ROLLO 50MTS CINTA LED DELGADA",
+    "marca": "LUCERNA",
+    "descripcion": "6.5K Y/O 3K // CON 10 CONECTOR // 110V",
+    "imagen": "/productos/electricidad/gne0038.webp"
+  },
+  "GNE0071": {
+    "nombre": "LUCERNA ROLLO CINTA LED TIPO COB",
+    "marca": "LUCERNA",
+    "descripcion": "50MTS COB // 3000K 4000K 6500K",
+    "imagen": "/productos/electricidad/gne0071.webp"
+  },
+  "GN03304": {
+    "nombre": "LUCERNA SUPERF CUAD COMP. 6\" 12W 3TONE",
+    "marca": "LUCERNA",
+    "descripcion": "612 SC CL 3T",
+    "imagen": "/productos/electricidad/gn03304.webp"
+  },
+  "GN03311": {
+    "nombre": "LUCERNA SUPERF CUAD COMP., 8\" 18W 3TONE",
+    "marca": "LUCERNA",
+    "descripcion": "818 SC CL 3T",
+    "imagen": "/productos/electricidad/gn03311.webp"
+  },
+  "GN13198": {
+    "nombre": "LUCERNA VAPOLETA 12W 170X70X50MM",
+    "marca": "LUCERNA",
+    "descripcion": "VP610 OV // VP612 OV 3K",
+    "imagen": "/productos/electricidad/gn13198.webp"
+  },
+  "ICNL0061": {
+    "nombre": "CABLE POR METRO 2X10 NM SEMI-PLOMO",
+    "marca": "ICONEL",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/icnl0061.webp"
+  },
+  "ICNL0050": {
+    "nombre": "CABLE POR METRO 2X10 SPT PARALELO",
+    "marca": "ICONEL",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/icnl0050.webp"
+  },
+  "ICNL0060": {
+    "nombre": "CABLE POR METRO 2X12 NM SEMI-PLOMO",
+    "marca": "ICONEL",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/icnl0060.webp"
+  },
+  "ICNL0049": {
+    "nombre": "CABLE POR METRO 2X12 SPT PARALELO",
+    "marca": "ICONEL",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/icnl0049.webp"
+  },
+  "ICNL0059": {
+    "nombre": "CABLE POR METRO 2X14 NM SEMI-PLOMO",
+    "marca": "ICONEL",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/icnl0059.webp"
+  },
+  "ICNL0048": {
+    "nombre": "CABLE POR METRO 2X14 SPT PARALELO",
+    "marca": "ICONEL",
+    "descripcion": "ICONEL",
+    "imagen": "/productos/electricidad/icnl0048.webp"
+  },
+  "ICNL0058": {
+    "nombre": "CABLE POR METRO 2X16 NM SEMI-PLOMO",
+    "marca": "ICONEL",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/icnl0058.webp"
+  },
+  "ICNL0047": {
+    "nombre": "CABLE POR METRO 2X16 SPT PARALELO",
+    "marca": "ICONEL",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/icnl0047.webp"
+  },
+  "ICNL0046": {
+    "nombre": "CABLE POR METRO 2X18 SPT PARALELO",
+    "marca": "ICONEL",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/icnl0046.webp"
+  },
+  "ICNL0045": {
+    "nombre": "CABLE POR METRO 2X20 SPT PARALELO",
+    "marca": "ICONEL",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/icnl0045.webp"
+  },
+  "MAR1772": {
+    "nombre": "EXCELINE PROTECTOR MICROONDAS",
+    "marca": "EXCELINE",
+    "descripcion": "GSM-MW-120",
+    "imagen": "/productos/electricidad/mar1772.webp"
+  },
+  "MAR1774": {
+    "nombre": "EXCELINE PROTECTOR MULTITOMA 6 TOMAS",
+    "marca": "EXCELINE",
+    "descripcion": "GSM-MT-120S",
+    "imagen": "/productos/electricidad/mar1774.webp"
+  },
+  "MAR0977": {
+    "nombre": "EXCELINE PROTECTOR P/COMPUTADORAS 120V",
+    "marca": "EXCELINE",
+    "descripcion": "GSM-PC120",
+    "imagen": "/productos/electricidad/mar0977.webp"
+  },
+  "MAR1773": {
+    "nombre": "EXCELINE PROTECTOR P/LAVADORAS DOMESTICA",
+    "marca": "EXCELINE",
+    "descripcion": "GSM-LV-120",
+    "imagen": "/productos/electricidad/mar1773.webp"
+  },
+  "MAR0182": {
+    "nombre": "EXCELINE PROTECTOR PARA TELEVISION 120V",
+    "marca": "EXCELINE",
+    "descripcion": "GSM-TV",
+    "imagen": "/productos/electricidad/mar0182.webp"
+  },
+  "MAR0984": {
+    "nombre": "EXCELINE PROTECTOR VOLTAJE PROF. 120V",
+    "marca": "EXCELINE",
+    "descripcion": "GSM-EP120",
+    "imagen": "/productos/electricidad/mar0984.webp"
+  },
+  "MAR1776": {
+    "nombre": "EXCELINE REGLETA SUPRESOR DE PICO",
+    "marca": "EXCELINE",
+    "descripcion": "NEGRA-BLANCA / GMT-6 / MULTITOMA 6 TOMAS",
+    "imagen": "/productos/electricidad/ref-mar1776.webp"
+  },
+  "MAR0734": {
+    "nombre": "EXCELINE RELE NIVEL P/LIQUIDOS CONDUCTOR",
+    "marca": "EXCELINE",
+    "descripcion": "GRN-MV",
+    "imagen": "/productos/electricidad/mar0734.webp"
+  },
+  "MAR0988": {
+    "nombre": "EXCELINE SUPERVISOR D/VOLTAJE MONOF 220V",
+    "marca": "EXCELINE",
+    "descripcion": "GSM-L220",
+    "imagen": "/productos/electricidad/mar0988.webp"
+  },
+  "MAR0449": {
+    "nombre": "EXCELINE SUPERVISOR GSM-L120 MONOF 120V",
+    "marca": "EXCELINE",
+    "descripcion": "120V",
+    "imagen": "/productos/electricidad/mar0449.webp"
+  },
+  "MAR0993": {
+    "nombre": "EXCELINE SUPERVISOR MONOF. REFRIGERACION",
+    "marca": "EXCELINE",
+    "descripcion": "GSM-C220",
+    "imagen": "/productos/electricidad/mar0993.webp"
+  },
+  "MAR1638": {
+    "nombre": "EXCELINE TEMPORIZADOR MULTIRANG 0.05S-3H",
+    "marca": "EXCELINE",
+    "descripcion": "GTC-MR3",
+    "imagen": "/productos/electricidad/mar1638.webp"
+  },
+  "MAR0384": {
+    "nombre": "EXCELINE TEMPORIZADOR MULTIRANGO 0,1S-6H",
+    "marca": "EXCELINE",
+    "descripcion": "GTC-MR6",
+    "imagen": "/productos/electricidad/mar0384.webp"
+  },
+  "MAR0987": {
+    "nombre": "EXCELINE FOTOCELULA ELECTRONICA 110-220V",
+    "marca": "EXCELINE",
+    "descripcion": "GFR-MV-NC-SDS",
+    "imagen": "/productos/electricidad/mar0987.webp"
+  },
+  "MAR0699": {
+    "nombre": "EXCELINE PROTEC. FIJO MULTIPROP/ELECTR",
+    "marca": "EXCELINE",
+    "descripcion": "GSM-MP-120/ 117V / 1 TOMA",
+    "imagen": "/productos/electricidad/mar0699.webp"
+  },
+  "MAR0700": {
+    "nombre": "EXCELINE PROTEC. FIJO P/EQUI ELEC 117V",
+    "marca": "EXCELINE",
+    "descripcion": "GSM-E-120 3 TOMAS PIN A TIERRA 120 V",
+    "imagen": "/productos/electricidad/mar0700.webp"
+  },
+  "MAR0979": {
+    "nombre": "EXCELINE PROTECTOR DE LAPTOP/INTERNET",
+    "marca": "EXCELINE",
+    "descripcion": "GSM-LP120 GSM-LPM",
+    "imagen": "/productos/electricidad/ref-mar0979.webp"
+  },
+  "ICNL0079": {
+    "nombre": "ROLLO DE CABLE NM 2X12 SEMI-PLOMO",
+    "marca": "ICONEL",
+    "descripcion": "ROLLO DE 100MTS",
+    "imagen": "/productos/electricidad/ref-icnl0079.webp"
+  },
+  "ICNL0077": {
+    "nombre": "ROLLO DE CABLE NM 2X16 SEMI-PLOMO",
+    "marca": "ICONEL",
+    "descripcion": "ROLLO DE 100MTS",
+    "imagen": "/productos/electricidad/ref-icnl0077.webp"
+  },
+  "ICNL0074": {
+    "nombre": "ROLLO DE CABLE SPT 2X12 PARALELO",
+    "marca": "ICONEL",
+    "descripcion": "ROLLO DE 100MTS",
+    "imagen": "/productos/electricidad/ref-icnl0074.webp"
+  },
+  "ICNL0073": {
+    "nombre": "ROLLO DE CABLE SPT 2X14 PARALELO",
+    "marca": "ICONEL",
+    "descripcion": "ROLLO DE 100MTS",
+    "imagen": "/productos/electricidad/ref-icnl0073.webp"
+  },
+  "CMS0142": {
+    "nombre": "CAMSCO CONTACTOR C1-D0910 9A 110V NA/NC",
+    "marca": "CAMSCO",
+    "descripcion": "C1-D0910",
+    "imagen": "/productos/electricidad/ref-cms0142.webp"
+  },
+  "CMS0140": {
+    "nombre": "CAMSCO CONTACTORES C1-D0910 9A 220V 1N/",
+    "marca": "CAMSCO",
+    "descripcion": "C1-D0910 N/C",
+    "imagen": "/productos/electricidad/ref-cms0142.webp"
+  },
+  "CMS0143": {
+    "nombre": "CAMSCO CONTACTORES C1-D1210 12A 220V 1N/",
+    "marca": "CAMSCO",
+    "descripcion": "C1-D1210 N/C",
+    "imagen": "/productos/electricidad/ref-cms0142.webp"
+  },
+  "CMS0146": {
+    "nombre": "CAMSCO CONTACTORES C1-D1810 18A 220V 1N/",
+    "marca": "CAMSCO",
+    "descripcion": "C1-D1810",
+    "imagen": "/productos/electricidad/ref-cms0142.webp"
+  },
+  "CMS0151": {
+    "nombre": "CAMSCO CONTACTORES C1-D2510 25A 110V 1N/",
+    "marca": "CAMSCO",
+    "descripcion": "C-1D2510",
+    "imagen": "/productos/electricidad/ref-cms0142.webp"
+  },
+  "CMS0150": {
+    "nombre": "CAMSCO CONTACTORES C1-D3210 32A 110V 1N/",
+    "marca": "CAMSCO",
+    "descripcion": "C1-D3210",
+    "imagen": "/productos/electricidad/ref-cms0142.webp"
+  },
+  "CMS0152": {
+    "nombre": "CAMSCO CONTACTORES C1-D3210 32A 220V 1N/",
+    "marca": "CAMSCO",
+    "descripcion": "C1-D3210",
+    "imagen": "/productos/electricidad/ref-cms0142.webp"
+  },
+  "CMS0155": {
+    "nombre": "CAMSCO CONTACTORES C1-D40 40A 110V",
+    "marca": "CAMSCO",
+    "descripcion": "C1-D40 110V",
+    "imagen": "/productos/electricidad/ref-cms0155.webp"
+  },
+  "CMS0156": {
+    "nombre": "CAMSCO CONTACTORES C1-D50 50A 220V-110V",
+    "marca": "CAMSCO",
+    "descripcion": "C1-D50",
+    "imagen": "/productos/electricidad/ref-cms0155.webp"
+  },
+  "CMS0157": {
+    "nombre": "CAMSCO CONTACTORES C1-D65 65A 110V/220V",
+    "marca": "CAMSCO",
+    "descripcion": "C1-D65",
+    "imagen": "/productos/electricidad/ref-cms0155.webp"
+  },
+  "CMS1232": {
+    "nombre": "CAMSCO TERMICO (30 A 40A) R2-D-3355",
+    "marca": "CAMSCO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-cms1232.webp"
+  },
+  "CMS1456": {
+    "nombre": "CAMSCO BOBINA C1-D40 AL C1-D95",
+    "marca": "CAMSCO",
+    "descripcion": "10-06 / 110V O 24V",
+    "imagen": "/productos/electricidad/ref-cms1456.webp"
+  },
+  "CMS1062": {
+    "nombre": "CAMSCO RELES MK2P-1 8 PINES 12V DC",
+    "marca": "CAMSCO",
+    "descripcion": "MK2P-1 61-10",
+    "imagen": "/productos/electricidad/ref-cms1062.webp"
+  },
+  "CMS1063": {
+    "nombre": "CAMSCO RELES MK2P-1 8 PINES 24V DC O AC",
+    "marca": "CAMSCO",
+    "descripcion": "MK2P-1",
+    "imagen": "/productos/electricidad/ref-cms1062.webp"
+  },
+  "ICNL0033": {
+    "nombre": "CABLE POR METRO #12 THHN THW TW",
+    "marca": "ICONEL",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-icnl0033.webp"
+  },
+  "ICNL0032": {
+    "nombre": "CABLE POR METRO #14 THHN THW TW",
+    "marca": "ICONEL",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-icnl0032.webp"
+  },
+  "ICNL0011": {
+    "nombre": "CABLE POR METRO #16 AUTOMOTRIZ",
+    "marca": "ICONEL",
+    "descripcion": "TF // INSTALACION",
+    "imagen": "/productos/electricidad/ref-icnl0011.webp"
+  },
+  "ICNL0101": {
+    "nombre": "CABLE POR METRO #18 AUTOMOTRIZ",
+    "marca": "ICONEL",
+    "descripcion": "TF // INSTALACION",
+    "imagen": "/productos/electricidad/ref-icnl0101.webp"
+  },
+  "ICNL0036": {
+    "nombre": "CABLE POR METRO #6 THHN THW TW",
+    "marca": "ICONEL",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-icnl0036.webp"
+  },
+  "ICNL0035": {
+    "nombre": "CABLE POR METRO #8 THHN THW TW",
+    "marca": "ICONEL",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-icnl0035.webp"
+  },
+  "ICNL0004": {
+    "nombre": "CABLE POR ROLLO # 12 THHN THW TW",
+    "marca": "ICONEL",
+    "descripcion": "ROLLO DE 100MTS",
+    "imagen": "/productos/electricidad/ref-icnl0004.webp"
+  },
+  "ICNL0003": {
+    "nombre": "CABLE POR ROLLO # 14 THHN THW TW",
+    "marca": "ICONEL",
+    "descripcion": "ROLLO DE 100MTS",
+    "imagen": "/productos/electricidad/ref-icnl0003.webp"
+  },
+  "VMR0017": {
+    "nombre": "VIMAR TAPA CIEGA BLOCK",
+    "marca": "VIMAR",
+    "descripcion": "06099",
+    "imagen": "/productos/electricidad/vmr0017.webp"
+  },
+  "CMS0769": {
+    "nombre": "CAMSCO CAJA P/BOT 1 HUECO 22MM. CABX1",
+    "marca": "CAMSCO",
+    "descripcion": "CA-BX1",
+    "imagen": "/productos/electricidad/ref-cms0769.webp"
+  },
+  "CMS0770": {
+    "nombre": "CAMSCO CAJA P/BOT 2 HUECOS 22MM. CABX2",
+    "marca": "CAMSCO",
+    "descripcion": "CA-BX2",
+    "imagen": "/productos/electricidad/ref-cms0770.webp"
+  },
+  "CMS0772": {
+    "nombre": "CAMSCO CAJA P/BOT 4 HUECOS 22MM. CABX4",
+    "marca": "CAMSCO",
+    "descripcion": "CA-BX4",
+    "imagen": "/productos/electricidad/ref-cms0772.webp"
+  },
+  "CMS0773": {
+    "nombre": "CAMSCO CAJA C/2 PUL INC 15A PWN-15A",
+    "marca": "CAMSCO",
+    "descripcion": "PWN-15A/ BS216B",
+    "imagen": "/productos/electricidad/ref-cms0773.webp"
+  },
+  "CMS0774": {
+    "nombre": "CAMSCO CAJA C/2 PUL INC 30A PWN-30A",
+    "marca": "CAMSCO",
+    "descripcion": "PWN-30A/ BS230",
+    "imagen": "/productos/electricidad/ref-cms0773.webp"
+  },
+  "CMS0218": {
+    "nombre": "CAMSCO PULSADOR SWITCH/PEDAL C/PROTEC.",
+    "marca": "CAMSCO",
+    "descripcion": "57-08 / FS-5",
+    "imagen": "/productos/electricidad/ref-cms0218.webp"
+  },
+  "CMS1197": {
+    "nombre": "CAMSCO LAMP.PILOTO LED AMARILLA 22MM 220",
+    "marca": "CAMSCO",
+    "descripcion": "AD16-22D/S",
+    "imagen": "/productos/electricidad/ref-cms1197.webp"
+  },
+  "CMS1196": {
+    "nombre": "CAMSCO LAMP.PILOTO LED VERDE/AZUL 22MM",
+    "marca": "CAMSCO",
+    "descripcion": "220V AD16-22D/S",
+    "imagen": "/productos/electricidad/ref-cms1196.webp"
   }
 }
