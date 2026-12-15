@@ -4828,5 +4828,197 @@
     "marca": "HIGHPOWER",
     "descripcion": "HP-1394",
     "imagen": "/productos/construccion-catalogo/serie-highpower-hp1394-amarilla.webp"
+  },
+  "MIND0307": {
+    "nombre": "ADAPT UNION FLARED RECTO 9/16-18-5/16",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "BAL842-FS06X06",
+    "imagen": "/productos/construccion-catalogo/serie-mind0307-douglas-hidroca.webp"
+  },
+  "MIND1804": {
+    "nombre": "ADAPT UNION FLARED RECTO NPT 1-1/2X 1-1",
+    "marca": "HIDROCA",
+    "descripcion": "848FS-24X20",
+    "imagen": "/productos/construccion-catalogo/serie-mind1804-hidroca.webp"
+  },
+  "SERGECA038": {
+    "nombre": "ADAP 25X1/2 HEMB P/SOLDAR GAS/A.FRIA",
+    "marca": "SERGECA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-sergeca038-sergeca.webp"
+  },
+  "GN18336": {
+    "nombre": "ADAP MACHO P/MAN RIEGO 110MMX4\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "YAM-1104 // 110X3\"",
+    "imagen": "/productos/construccion-catalogo/serie-gn18336-disproagro.webp"
+  },
+  "GN00197": {
+    "nombre": "CANO PEGA P/TUBO CPVC 1/8GAL NARANJA",
+    "marca": "CANO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-gn00197-cano.webp"
+  },
+  "SERGECA058": {
+    "nombre": "CODO ROSC 25X1/2 MACH SOLDAR GAS/A.FRIA",
+    "marca": "SERGECA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-sergeca058-sergeca.webp"
+  },
+  "MIND0040": {
+    "nombre": "CONEX H.GIR.RCT.JIC 37º1 1/4-11/2",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "7619610/11/4-11/4//11/2X11/2",
+    "imagen": "/productos/construccion-catalogo/serie-mind0040-douglas-hidroca.webp"
+  },
+  "CNG0005": {
+    "nombre": "CONEXION DE BRONCE PICO AUTOGAS",
+    "marca": "CONGRIF",
+    "descripcion": "ROSCA DE 1/2 IZQ. 12309",
+    "imagen": "/productos/construccion-catalogo/serie-cng0005-congrif.webp"
+  },
+  "GN12127": {
+    "nombre": "CONEXION MACHO P/MANGUER D/RIEGO 25X3/4\"",
+    "marca": "DISPROAGRO",
+    "descripcion": "25 X 1/2",
+    "imagen": "/productos/construccion-catalogo/serie-gn12127-disproagro.webp"
+  },
+  "GN17101": {
+    "nombre": "GREEN LEAF POLVO P/CHIRIPAS SOBRE VERDE",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-gn17101-generico.webp"
+  },
+  "GRIF0252": {
+    "nombre": "GRIMAX MANGUERA P/LAVADORA 1,5MTS DE 3/4",
+    "marca": "GRIMAX",
+    "descripcion": "PH-150241",
+    "imagen": "/productos/construccion-catalogo/serie-grif0252-grimax.webp"
+  },
+  "GN12041": {
+    "nombre": "HIGHPOWER SELLADOR-REPARADOR DE FUGAS",
+    "marca": "HIGHPOWER",
+    "descripcion": "HP1681 // HP1683 // HP1684",
+    "imagen": "/productos/construccion-catalogo/serie-gn12041-highpower.webp"
+  },
+  "GN11459": {
+    "nombre": "LLAVE PARA PERRO DE CONSTRUCCION",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-gn11459-generico.webp"
+  },
+  "MK0007": {
+    "nombre": "MAKITA AMARRA CABILLAS INALAMBRICA 18V",
+    "marca": "MAKITA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mk0007-makita.webp"
+  },
+  "MIND0271": {
+    "nombre": "MANGUERA 4 MALLA SAE R12-20 5/8\"",
+    "marca": "DOUGLAS-HIDROCA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-mind0271-douglas-hidroca.webp"
+  },
+  "MANG0039": {
+    "nombre": "MANGUERA PARA DESCARGA AGUA 4\"",
+    "marca": "GENERICO",
+    "descripcion": "150PSI // MOD.353HD // EL METRO",
+    "imagen": "/productos/construccion-catalogo/serie-mang0039-generico.webp"
+  },
+  "GN01181": {
+    "nombre": "MORROPAC CINTA EMBALAR 2X35 MTS",
+    "marca": "HP",
+    "descripcion": "KBF1422PN ORIGINAL//CALIDAD",
+    "imagen": "/productos/construccion-catalogo/serie-gn01181-hp.webp"
+  },
+  "GN06661": {
+    "nombre": "NUSAC CUÑAS DE NIVELACION BOLSA 100UND",
+    "marca": "NUSAC",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-gn06661-nusac.webp"
+  },
+  "GN20082": {
+    "nombre": "OSI REPELENTE DE INSECTOS FAMILIA 90GRS",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-gn20082-generico.webp"
+  },
+  "GN11503": {
+    "nombre": "PERRO PARA CONSTRUCCION",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-gn11503-generico.webp"
+  },
+  "GN20110": {
+    "nombre": "RATAX SOBRE P/EXTERMINAR RATAS Y RATONES",
+    "marca": "RATAX",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-gn20110-ratax.webp"
+  },
+  "REFRIT008": {
+    "nombre": "REFRITAC COMEDERO DE PERRO PEQUEÑO",
+    "marca": "REFRITAC",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-refrit008-refritac.webp"
+  },
+  "SERGECA063": {
+    "nombre": "UNION ROSC 25X3/4 HEMB SOLD. GAS/A.FRIA",
+    "marca": "SERGECA",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-sergeca063-sergeca.webp"
+  },
+  "CNG0009": {
+    "nombre": "YEE P/GAS 3/8\"",
+    "marca": "CONGRIF",
+    "descripcion": "50-B 12280",
+    "imagen": "/productos/construccion-catalogo/serie-cng0009-congrif.webp"
+  },
+  "GN02018": {
+    "nombre": "ZASC SELLADOR DE POLIURETANO CARTUCHO",
+    "marca": "ZASC",
+    "descripcion": "Z-PS310",
+    "imagen": "/productos/construccion-catalogo/serie-gn02018-zasc.webp"
+  },
+  "BASIC003": {
+    "nombre": "BASIC JUEGO DE MANGUERA EXPANSIBLE 30MTS",
+    "marca": "BASIC",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-basic003-basic.webp"
+  },
+  "GN25157": {
+    "nombre": "CANO CARTUCHO URETHANO 300ML NEGRO",
+    "marca": "CANO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-gn25157-cano.webp"
+  },
+  "RIMAX002": {
+    "nombre": "RIMAX CASA PERRO RAZAS MEDIANAS",
+    "marca": "RIMAX",
+    "descripcion": "4010956",
+    "imagen": "/productos/construccion-catalogo/serie-rimax002-rimax.webp"
+  },
+  "CONST0109": {
+    "nombre": "SACO PEGO GRIS ECONOMICO 13KG",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/construccion-catalogo/serie-const0109-generico.webp"
+  },
+  "CELV0015": {
+    "nombre": "TIRRO PAPEL AZUL 1\" PARA PARED",
+    "marca": "CELOVEN",
+    "descripcion": "CELLUX",
+    "imagen": "/productos/construccion-catalogo/serie-celv0015-celoven.webp"
+  },
+  "GN16123": {
+    "nombre": "TOLSEN CLAVO BRAD 30MM CAJA DE 50000",
+    "marca": "TOLSEN",
+    "descripcion": "73444",
+    "imagen": "/productos/construccion-catalogo/serie-gn16123-tolsen.webp"
+  },
+  "VCM0021": {
+    "nombre": "VENCERAMICA LAVA.OAKBROOK 8\"Y 4\" P/EMP",
+    "marca": "VENCERAMICA",
+    "descripcion": "COD-5514 OVALIN SONNET TREBOL",
+    "imagen": "/productos/construccion-catalogo/serie-vcm0021-venceramica.webp"
   }
 }
