@@ -3412,5 +3412,185 @@
     "marca": "HIGHPOWER",
     "descripcion": "CIN-140 // BLANCA-ROJA",
     "imagen": "/productos/construccion-catalogo/serie-highpower-reflectiva.webp"
+  },
+  "PRX0037": {
+    "nombre": "PROEXCA MANGUERA CULEBRA C/CON 1/2X10MT",
+    "marca": "PROEXCA",
+    "descripcion": "CONEXIÓN METALICA",
+    "imagen": "/productos/construccion-catalogo/serie-proexca-metal-10.webp"
+  },
+  "PRX0038": {
+    "nombre": "PROEXCA MANGUERA CULEBRA C/CON 1/2X15MT",
+    "marca": "PROEXCA",
+    "descripcion": "CONEXIÓN METALICA",
+    "imagen": "/productos/construccion-catalogo/serie-proexca-metal-15.webp"
+  },
+  "PRX0040": {
+    "nombre": "PROEXCA MANGUERA CULEBRA C/CON 1/2X25MT",
+    "marca": "PROEXCA",
+    "descripcion": "CONEXIÓN METALICA",
+    "imagen": "/productos/construccion-catalogo/serie-proexca-metal-25.webp"
+  },
+  "PRX0169": {
+    "nombre": "PROEXCA MANGUERA CULEBRA C/CON 1/2X20MT",
+    "marca": "PROEXCA",
+    "descripcion": "CONEXIÓN PLASTICA",
+    "imagen": "/productos/construccion-catalogo/serie-proexca-plastica-20.webp"
+  },
+  "PRX0170": {
+    "nombre": "PROEXCA MANGUERA CULEBRA C/CON 1/2X25MT",
+    "marca": "PROEXCA",
+    "descripcion": "CONEXIÓN PLASTICA",
+    "imagen": "/productos/construccion-catalogo/serie-proexca-plastica-25.webp"
+  },
+  "GOOD016": {
+    "nombre": "GOODYEAR MANG. REF DE 3 CAPAS 1/2X7,6MT",
+    "marca": "GOODYEAR",
+    "descripcion": "GY12253GHS",
+    "imagen": "/productos/construccion-catalogo/serie-goodyear-good016.webp"
+  },
+  "GOOD013": {
+    "nombre": "GOODYEAR MANG. REF DE 3 CAPAS 1/2X15,2MT",
+    "marca": "GOODYEAR",
+    "descripcion": "GY12503GHS",
+    "imagen": "/productos/construccion-catalogo/serie-goodyear-good013.webp"
+  },
+  "GOOD014": {
+    "nombre": "GOODYEAR MANG. REF DE 3 CAPAS 1/2X22,9MT",
+    "marca": "GOODYEAR",
+    "descripcion": "GY12753GHS",
+    "imagen": "/productos/construccion-catalogo/serie-goodyear-good014.webp"
+  },
+  "GOOD018": {
+    "nombre": "GOODYEAR MANG. REF DE 3 CAPAS 1/2X30,5MT",
+    "marca": "GOODYEAR",
+    "descripcion": "GY121003GHS",
+    "imagen": "/productos/construccion-catalogo/serie-goodyear-good018.webp"
+  },
+  "GOOD015": {
+    "nombre": "GOODYEAR MANG. REF DE 3 CAPAS 1/2X45,7MT",
+    "marca": "GOODYEAR",
+    "descripcion": "GY121503GHS",
+    "imagen": "/productos/construccion-catalogo/serie-goodyear-good015.webp"
+  },
+  "GOOD017": {
+    "nombre": "GOODYEAR MANG. REF DE 3 CAPAS 1/2X61MT",
+    "marca": "GOODYEAR",
+    "descripcion": "GY122003GHS",
+    "imagen": "/productos/construccion-catalogo/serie-goodyear-good017.webp"
+  },
+  "GOOD019": {
+    "nombre": "GOODYEAR MANG. REF DE 3 CAPAS 3/4X15,2MT",
+    "marca": "GOODYEAR",
+    "descripcion": "GY34503GHS",
+    "imagen": "/productos/construccion-catalogo/serie-goodyear-good019.webp"
+  },
+  "GOOD021": {
+    "nombre": "GOODYEAR MANG. REF DE 3 CAPAS 3/4X30,5MT",
+    "marca": "GOODYEAR",
+    "descripcion": "GY341003GHS",
+    "imagen": "/productos/construccion-catalogo/serie-goodyear-good021.webp"
+  },
+  "GOOD033": {
+    "nombre": "GOODYEAR MANG. REF DE 3 CAPAS 3/4X61MT",
+    "marca": "GOODYEAR",
+    "descripcion": "GY342003GHS",
+    "imagen": "/productos/construccion-catalogo/serie-goodyear-good033.webp"
+  },
+  "GN09375": {
+    "nombre": "TOLSEN ACOPLE P/MANGUERA 2 SALIDAS",
+    "marca": "TOLSEN",
+    "descripcion": "57116",
+    "imagen": "/productos/construccion-catalogo/serie-tolsen-57116.webp"
+  },
+  "GN16225": {
+    "nombre": "TOLSEN ACOPLE CONECTOR P/MANGUERA DE 1/2",
+    "marca": "TOLSEN",
+    "descripcion": "57117 (CON CHECK)",
+    "imagen": "/productos/construccion-catalogo/serie-tolsen-57117.webp"
+  },
+  "GN16224": {
+    "nombre": "TOLSEN ACOPLE CONECTOR P/MANGUERA DE 1/2",
+    "marca": "TOLSEN",
+    "descripcion": "57119",
+    "imagen": "/productos/construccion-catalogo/serie-tolsen-57119.webp"
+  },
+  "GN06670": {
+    "nombre": "TOLSEN DISPENSADOR DE CINTA EMBALAR",
+    "marca": "TOLSEN",
+    "descripcion": "50000",
+    "imagen": "/productos/construccion-catalogo/serie-tolsen-50000.webp"
+  },
+  "TRI0139": {
+    "nombre": "TRICAL ROLLO CERCA 0.90 VERDE BOT",
+    "marca": "TRICAL",
+    "descripcion": "ROLLO 25 MTSVERDE BOTELLA",
+    "imagen": "/productos/construccion-catalogo/serie-trical-cerca-90.webp"
+  },
+  "TRI0138": {
+    "nombre": "TRICAL ROLLO CERCA 1.83 VERDE BOT",
+    "marca": "TRICAL",
+    "descripcion": "ROLLO 25 MTS VERDE BOTELLA",
+    "imagen": "/productos/construccion-catalogo/serie-trical-cerca-183.webp"
+  },
+  "TRI0157": {
+    "nombre": "TRICAL ROLLO MALLA RASCHEL 80% 4MT ANCHO",
+    "marca": "TRICAL",
+    "descripcion": "EL ROLLO TRAE 100MTS",
+    "imagen": "/productos/construccion-catalogo/serie-trical-raschel-80.webp"
+  },
+  "FP4725": {
+    "nombre": "F.P. MANGUERA 10 X 1 CORTA F 1/2 40 CMS",
+    "marca": "FUNDICION PACIFICO",
+    "descripcion": "02-R004 // 02R004",
+    "imagen": "/productos/construccion-catalogo/serie-fp-02-r004.webp"
+  },
+  "GN08208": {
+    "nombre": "COFLEX MANGUERA LAVADORA P/ CARGA",
+    "marca": "COFLEX",
+    "descripcion": "VWB-A120",
+    "imagen": "/productos/construccion-catalogo/serie-coflex-vwb-a120.webp"
+  },
+  "GN01915": {
+    "nombre": "SALUD VEN MANGUERA FLEXIBLE 1/2\" 1,5MTS",
+    "marca": "GENERICO",
+    "descripcion": "GB-117",
+    "imagen": "/productos/construccion-catalogo/serie-saludven-gb117.webp"
+  },
+  "GN10892": {
+    "nombre": "COFLEX JUEGO DE TORNILLOS P/TANQUE W.C.",
+    "marca": "COFLEX",
+    "descripcion": "P-B2040",
+    "imagen": "/productos/construccion-catalogo/serie-coflex-p-b2040.webp"
+  },
+  "GN10827": {
+    "nombre": "COFLEX JUEGO DE TORNILLOS P/TANQUE W.C.",
+    "marca": "COFLEX",
+    "descripcion": "P-B2045",
+    "imagen": "/productos/construccion-catalogo/serie-coflex-p-b2045.webp"
+  },
+  "GN10823": {
+    "nombre": "COFLEX GOMA ESPONJOSA P/TANQUE W.C. 3\"",
+    "marca": "COFLEX",
+    "descripcion": "P-B7002",
+    "imagen": "/productos/construccion-catalogo/serie-coflex-p-b7002.webp"
+  },
+  "GN10897": {
+    "nombre": "COFLEX LLAVE CONTROL P/GAS 1/2X3/8",
+    "marca": "COFLEX",
+    "descripcion": "IP-200P",
+    "imagen": "/productos/construccion-catalogo/serie-coflex-ip-200p.webp"
+  },
+  "GN10796": {
+    "nombre": "COFLEX DESTAPA CAÑERIA CINTA PLASTICA",
+    "marca": "COFLEX",
+    "descripcion": "PD-104",
+    "imagen": "/productos/construccion-catalogo/serie-coflex-pd-104.webp"
+  },
+  "PRX0048": {
+    "nombre": "PROEXCA MANGUERA CULEBRA C/CON 3/4X25MT",
+    "marca": "PROEXCA",
+    "descripcion": "CONEXIÓN METALICA",
+    "imagen": "/productos/construccion-catalogo/serie-proexca-metal-34-25.webp"
   }
 }
