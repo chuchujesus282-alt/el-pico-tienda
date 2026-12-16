@@ -2032,5 +2032,185 @@
     "marca": "GENERICO",
     "descripcion": "",
     "imagen": "/productos/electricidad/ref-gn60022.webp"
+  },
+  "LUXO015": {
+    "nombre": "BOMBILLO ESPIRAL/TRIPLE \"U\" LED 12W E-27",
+    "marca": "GENERICO",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-luxo015.webp"
+  },
+  "OBR0061": {
+    "nombre": "BOMBILLO METAL HALIDE HPI 250W",
+    "marca": "GENERICO",
+    "descripcion": "E40 200043/200033/200041",
+    "imagen": "/productos/electricidad/ref-obr0061.webp"
+  },
+  "GN03426": {
+    "nombre": "LUCERNA TUBO LED 18W 120CM 6500K",
+    "marca": "LUCERNA",
+    "descripcion": "18W T8",
+    "imagen": "/productos/electricidad/ref-gn03426.webp"
+  },
+  "GN03427": {
+    "nombre": "LUCERNA TUBO LED 24W 120CM 6500K",
+    "marca": "LUCERNA",
+    "descripcion": "24W T8",
+    "imagen": "/productos/electricidad/ref-gn03427.webp"
+  },
+  "GN03425": {
+    "nombre": "LUCERNA APLIQUE SOLAR 180LM PC N IP44",
+    "marca": "LUCERNA",
+    "descripcion": "LPS1803",
+    "imagen": "/productos/electricidad/ref-gn03425.webp"
+  },
+  "GN03392": {
+    "nombre": "LUCERNA PLAFON 18W POLICARBONATO 6K",
+    "marca": "LUCERNA",
+    "descripcion": "VP818 RED",
+    "imagen": "/productos/electricidad/ref-gn03392.webp"
+  },
+  "GN03359": {
+    "nombre": "LUCERNA BANDA LED DOBLE FUNCION",
+    "marca": "LUCERNA",
+    "descripcion": "L5230",
+    "imagen": "/productos/electricidad/ref-gn03359.webp"
+  },
+  "GN03297": {
+    "nombre": "LUCERNA SUPERF COMPACTA, 12\" 24W 3TONE",
+    "marca": "LUCERNA",
+    "descripcion": "1224 S CL 3T",
+    "imagen": "/productos/electricidad/ref-gn03297.webp"
+  },
+  "GN03313": {
+    "nombre": "LUCERNA SUPERF CUAD COMP. 12\" 24W 3TONE",
+    "marca": "LUCERNA",
+    "descripcion": "1224 SC CL 3T",
+    "imagen": "/productos/electricidad/ref-gn03313.webp"
+  },
+  "GN03203": {
+    "nombre": "LUCERNA REFLECTOR LED 400W NEGRO",
+    "marca": "LUCERNA",
+    "descripcion": "RP400CV // 6.5K",
+    "imagen": "/productos/electricidad/ref-gn03203.webp"
+  },
+  "GN03193": {
+    "nombre": "LUCERNA REFLECTOR LED 50W RGB",
+    "marca": "LUCERNA",
+    "descripcion": "RP50RGB // COLORES",
+    "imagen": "/productos/electricidad/ref-gn03193.webp"
+  },
+  "GN03380": {
+    "nombre": "LUCERNA 12W 4\" HL REDONDA 1200LM",
+    "marca": "LUCERNA",
+    "descripcion": "412 HL 3T+",
+    "imagen": "/productos/electricidad/ref-gn03380.webp"
+  },
+  "GN09210": {
+    "nombre": "EXXEL LAMPARA LED 40W RECARGAB. P/TALLER",
+    "marca": "EXXEL",
+    "descripcion": "03-015-142",
+    "imagen": "/productos/electricidad/ref-gn09210.webp"
+  },
+  "GN52037": {
+    "nombre": "VERT BOMBILLO VINTAGE AMBAR 6W LED",
+    "marca": "VERT",
+    "descripcion": "BVW-A60 // FILAMENTO 2700K",
+    "imagen": "/productos/electricidad/ref-gn52037.webp"
+  },
+  "GN52038": {
+    "nombre": "VERT BOMBILLO VINTAGE GLOBO 6W LED",
+    "marca": "VERT",
+    "descripcion": "BVW-G95 // FILAMENTO 2700K",
+    "imagen": "/productos/electricidad/ref-gn52038.webp"
+  },
+  "GN05052": {
+    "nombre": "VAPOLETA OVALADA LED 12W 6500K 85-265V",
+    "marca": "PROLIGHT",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn05052.webp"
+  },
+  "GN00786": {
+    "nombre": "LUCERNA PANEL LED 1.20X0.30 RECTANGULAR",
+    "marca": "LUCERNA",
+    "descripcion": "120X30 // EMPOTRAR-EMBUTIR",
+    "imagen": "/productos/electricidad/ref-gn00786.webp"
+  },
+  "GN03197": {
+    "nombre": "LUCERNA PANEL LED 1.20X0.60 RECTANGULAR",
+    "marca": "LUCERNA",
+    "descripcion": "120X60CM // EMPOTRAR-EMBUTIR",
+    "imagen": "/productos/electricidad/ref-gn03197.webp"
+  },
+  "GN25144": {
+    "nombre": "LUCERNA BOMBILLO BULBO LED 100W E-40",
+    "marca": "LUCERNA",
+    "descripcion": "ULTRA LUMEN",
+    "imagen": "/productos/electricidad/ref-gn25144.webp"
+  },
+  "GN25145": {
+    "nombre": "LUCERNA BOMBILLO BULBO LED 50W E-40",
+    "marca": "LUCERNA",
+    "descripcion": "ULTRA LUMEN",
+    "imagen": "/productos/electricidad/ref-gn25145.webp"
+  },
+  "GN03206": {
+    "nombre": "LUCERNA LAMP. LINEAL LED FRIA 18W 60CM",
+    "marca": "LUCERNA",
+    "descripcion": "18W 60L",
+    "imagen": "/productos/electricidad/ref-gn03206.webp"
+  },
+  "GN02020": {
+    "nombre": "LUCERNA LAMP. LINEAL LED FRIA 9W 30CM",
+    "marca": "LUCERNA",
+    "descripcion": "9W 30L",
+    "imagen": "/productos/electricidad/ref-gn02020.webp"
+  },
+  "GN30052": {
+    "nombre": "LUCERNA OJO DE BUEY LED DIRIGIBLE 7W",
+    "marca": "LUCERNA",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn30052.webp"
+  },
+  "GN90032": {
+    "nombre": "LUCERNA PANEL LED 4\" 6W 6000K",
+    "marca": "LUCERNA",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn90032.webp"
+  },
+  "GN25065": {
+    "nombre": "BOMBILLO LED 9W RECARGABLE-EMERGENCIA",
+    "marca": "LUCERNA",
+    "descripcion": "E27 // LUCERNA",
+    "imagen": "/productos/electricidad/ref-gn25065.webp"
+  },
+  "GN15079": {
+    "nombre": "LUCERNA PANEL LED 0.60X0.60 CUADRADA",
+    "marca": "LUCERNA",
+    "descripcion": "60X60CM // EMPOTRAR-EMBUTIR",
+    "imagen": "/productos/electricidad/ref-gn15079.webp"
+  },
+  "GN25140": {
+    "nombre": "LUCERNA BOMBILLO DOMO 30W 6000K E-27",
+    "marca": "LUCERNA",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn25140.webp"
+  },
+  "GN15836": {
+    "nombre": "LUCERNA REFLECTOR LED 20W NEGRO",
+    "marca": "LUCERNA",
+    "descripcion": "RP20CV // 6.5K 3K",
+    "imagen": "/productos/electricidad/ref-gn15836.webp"
+  },
+  "GN18007": {
+    "nombre": "LUCERNA REFLECTOR LED 50W NEGRO",
+    "marca": "LUCERNA",
+    "descripcion": "RP50CV // 6.5K 3K",
+    "imagen": "/productos/electricidad/ref-gn18007.webp"
+  },
+  "GN03196": {
+    "nombre": "LUCERNA REFLECTOR LED 300W NEGRO",
+    "marca": "LUCERNA",
+    "descripcion": "RP300CV // 6.5K",
+    "imagen": "/productos/electricidad/ref-gn03196.webp"
   }
 }

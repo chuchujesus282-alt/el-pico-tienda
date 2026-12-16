@@ -163,6 +163,7 @@ Resumen para persona B y cualquier sesión nueva. Detalle: `lib/auth.ts`, `lib/c
 
 ## Registro de cambios
 Lo más reciente arriba. Formato: fecha · rama · quién · qué cambió y qué debe saber el compañero.
+- 2026-12-15 · iluminacion-catalogo · Codex · **Iluminación.** 30 imágenes de referencia para bombillos, lámparas, paneles y reflectores. 107 de 271 productos con imagen. Referencias de Lumitek, ElectriCaracas, Elecsa, Onprotec y TuMayorFerretero.
 - 2026-12-15 · electricidad-conexion · Codex · **Fotos de Electricidad.** 339 de 1.207 productos con imagen. Retomar por Iluminación, 194 pendientes. Guía e inventario en [docs/fotos-electricidad/README.md](docs/fotos-electricidad/README.md).
 - 2026-12-15 · electricidad-conexion · Codex · **Electricidad.** 324 códigos con imagen en seis subcategorías y 248 WebP. Las ilustraciones y fotos de serie llevan el prefijo ref-.
 - 2026-12-15 · electricidad-conexion · Codex · **Electricidad.** 43 dispositivos de conexión con 42 WebP, incluidos seis genéricos ilustrados. Se verifica código, nombre, marca y descripción antes de aplicar la imagen.

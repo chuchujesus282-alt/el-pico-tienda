@@ -592,5 +592,38 @@
     "motivo": "06022 figura 2P+T. Confirmar descripción trifásico.",
     "referenciaParcial": "https://www.vimar.com/irj/go/km/docs/z_catalogo/DOCUMENT/B.30696.C12039.pdf",
     "estado": "Pendiente de referencia"
+  },
+  {
+    "categoria": "Electricidad",
+    "subcategoria": "Iluminación",
+    "codigo": "GN03287",
+    "producto": "LUCERNA EMB CUAD COMP. 6\" 15W 3TONE",
+    "marca": "LUCERNA",
+    "detalle": "615 C CL 3T",
+    "motivo": "La foto de 615C-CL-3CCT muestra un empaque de 9 W y 5 pulgadas. Se requiere 15 W y 6 pulgadas.",
+    "referenciaParcial": "https://lumitek.com.ve/product/615c-cl-3cct/",
+    "estado": "Pendiente de referencia"
+  },
+  {
+    "categoria": "Electricidad",
+    "subcategoria": "Iluminación",
+    "codigo": "GN60175",
+    "producto": "LUCERNA PLAFON REDONDO 6\" DE 18W 6000K",
+    "marca": "LUCERNA",
+    "detalle": "VP618 3K",
+    "motivo": "El nombre indica 6000 K y el detalle 3K. Confirmar temperatura de color.",
+    "referenciaParcial": "",
+    "estado": "Pendiente de referencia"
+  },
+  {
+    "categoria": "Electricidad",
+    "subcategoria": "Iluminación",
+    "codigo": "EVERG0004",
+    "producto": "BOMBILLO ALTA POTENCIA 80W BULBO/DOMO",
+    "marca": "EVERGREEN",
+    "detalle": "E40 o E27 // EBELI 80W // BILIGHT 85W",
+    "motivo": "La ficha T140 de 80 W muestra un bulbo de otra forma. Verificar foto y casquillo.",
+    "referenciaParcial": "https://evergreenvzla.com/producto/bombilla-led-industrial-alta-potencia-t140-80w-e40-5099.html",
+    "estado": "Pendiente de referencia"
   }
 ]
