@@ -2392,5 +2392,149 @@
     "marca": "RAYO",
     "descripcion": "MERCURY 18W // HAMMER 20W - 32W",
     "imagen": "/productos/electricidad/ref-gn05106.webp"
+  },
+  "GN03804": {
+    "nombre": "INFINITY PANEL LED SIN BORDE 18W 6500 K",
+    "marca": "INFINITY",
+    "descripcion": "LP-0LI-18W",
+    "imagen": "/productos/electricidad/ref-gn03804.webp"
+  },
+  "GNE0077": {
+    "nombre": "MERCURY LAMPARA PLANA FIXTURE 100W 1,20M",
+    "marca": "MERCURY",
+    "descripcion": "ITL50",
+    "imagen": "/productos/electricidad/ref-gne0077.webp"
+  },
+  "GN00055": {
+    "nombre": "NANUM PANEL LED 1.20X0.60",
+    "marca": "NANUM",
+    "descripcion": "120X60CM // EMPOTRAR-EMBUTIR // RECTANG",
+    "imagen": "/productos/electricidad/ref-gn00055.webp"
+  },
+  "GN05355": {
+    "nombre": "LUCERNA LAMPARA TIPO CAMPING RECARGABLE",
+    "marca": "LUCERNA",
+    "descripcion": "L6841",
+    "imagen": "/productos/electricidad/ref-gn05355.webp"
+  },
+  "GN11250": {
+    "nombre": "LUCERNA LAMPARA DE EMERGENCIA RECARGABLE",
+    "marca": "LUCERNA",
+    "descripcion": "L5005",
+    "imagen": "/productos/electricidad/ref-gn11250.webp"
+  },
+  "GN17029": {
+    "nombre": "LUCERNA LAMPARA EMERG. DOBLE 6V 4.5AH",
+    "marca": "LUCERNA",
+    "descripcion": "L5038 // L5038-LI",
+    "imagen": "/productos/electricidad/ref-gn17029.webp"
+  },
+  "EVERG0014": {
+    "nombre": "BOMBILLO LED 5W LUZ HD BRILLANTE",
+    "marca": "EVERGREEN",
+    "descripcion": "LUCERNA // 3K 65K",
+    "imagen": "/productos/electricidad/ref-everg0014.webp"
+  },
+  "EVERG0008": {
+    "nombre": "BOMBILLO LED 15W-16W LUZ HD BRILLANTE",
+    "marca": "EVERGREEN",
+    "descripcion": "FGM // HOMELIGHT // LUCERNA",
+    "imagen": "/productos/electricidad/ref-everg0008.webp"
+  },
+  "GN17136": {
+    "nombre": "ILUM-VEN BOMBILLO LED 10W E-27",
+    "marca": "ILUM-VEN",
+    "descripcion": "LD-712",
+    "imagen": "/productos/electricidad/ref-gn17136.webp"
+  },
+  "GN13067": {
+    "nombre": "ILUM-VEN BOMBILLO LED 7W LD-719",
+    "marca": "ILUM-VEN",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn13067.webp"
+  },
+  "GN03287": {
+    "nombre": "LUCERNA EMB CUAD COMP. 6\" 15W 3TONE",
+    "marca": "LUCERNA",
+    "descripcion": "615 C CL 3T",
+    "imagen": "/productos/electricidad/ref-gn03287.webp"
+  },
+  "GN00028": {
+    "nombre": "MERCURY SUSTITUTO LED 50W",
+    "marca": "MERCURY",
+    "descripcion": "PARA LAMPARA // 50W",
+    "imagen": "/productos/electricidad/ref-gn00028.webp"
+  },
+  "GN00351": {
+    "nombre": "MERCURY SUSTITUTO LED 100W",
+    "marca": "MERCURY",
+    "descripcion": "PARA LAMPARA // 100W",
+    "imagen": "/productos/electricidad/ref-gn00351.webp"
+  },
+  "GNE0047": {
+    "nombre": "REFLECTOR TIPO TABLET/ESPEJO 100W LED",
+    "marca": "DISTELVENCA",
+    "descripcion": "DISTELVENCA // MERCURY",
+    "imagen": "/productos/electricidad/ref-gne0047.webp"
+  },
+  "GN09016": {
+    "nombre": "TUBO LINEAL LED 0.60MTS",
+    "marca": "GENERICO",
+    "descripcion": "MERCURY 9W",
+    "imagen": "/productos/electricidad/ref-gn09016.webp"
+  },
+  "LUXO020": {
+    "nombre": "BOMBILLO LED 9W ECONOMICO E27",
+    "marca": "GENERICO",
+    "descripcion": "SOF LUX/POLARIS/HIGH POWER/ANGELLIGHT",
+    "imagen": "/productos/electricidad/ref-luxo020.webp"
+  },
+  "GN20145": {
+    "nombre": "ILUM-VEN BOMBILLO LED 18W TUBULAR",
+    "marca": "ILUM-VEN",
+    "descripcion": "LD-1109 // MERCURY TORPEDO",
+    "imagen": "/productos/electricidad/ref-gn20145.webp"
+  },
+  "GN20146": {
+    "nombre": "ILUM-VEN BOMBILO LED 12W TUBULAR",
+    "marca": "ILUM-VEN",
+    "descripcion": "LD-1108",
+    "imagen": "/productos/electricidad/ref-gn20146.webp"
+  },
+  "KODAK002": {
+    "nombre": "KODAK LINTERNA FSL9/6062-63-64 ROJ/AZ/NE",
+    "marca": "KODAK",
+    "descripcion": "FSL9/6062-63-64 ROJ/NEG/AZUL",
+    "imagen": "/productos/electricidad/ref-kodak002.webp"
+  },
+  "GN51224": {
+    "nombre": "NANUM PANEL LED 0.60X0.60",
+    "marca": "NANUM",
+    "descripcion": "60X60CM // EMPOTRAR-EMBUTIR // CUADRADA",
+    "imagen": "/productos/electricidad/ref-gn51224.webp"
+  },
+  "GN03224": {
+    "nombre": "EBELI/NANUM PANEL LED 1.20X0.30",
+    "marca": "EBELI",
+    "descripcion": "120X30CM // EMPOTRAR-EMBUTIR // RECTANG",
+    "imagen": "/productos/electricidad/ref-gn03224.webp"
+  },
+  "GNE0007": {
+    "nombre": "CONECTOR PARA CINTA LED CON CONTROL",
+    "marca": "HAMMER",
+    "descripcion": "PARA CINTA RGB CON LA H DOBLE P/INSTALAR",
+    "imagen": "/productos/electricidad/ref-gne0007.webp"
+  },
+  "GN03434": {
+    "nombre": "LUCERNA BOMBILLO ALTA POT. 30W E27 6K",
+    "marca": "LUCERNA",
+    "descripcion": "30W E27",
+    "imagen": "/productos/electricidad/ref-gn25140.webp"
+  },
+  "GN25166": {
+    "nombre": "LUCERNA BOMBILLO DOMO 20W 6000K E-27",
+    "marca": "LUCERNA",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn03433.webp"
   }
 }

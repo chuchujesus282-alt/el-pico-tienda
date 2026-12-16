@@ -163,6 +163,7 @@ Resumen para persona B y cualquier sesión nueva. Detalle: `lib/auth.ts`, `lib/c
 
 ## Registro de cambios
 Lo más reciente arriba. Formato: fecha · rama · quién · qué cambió y qué debe saber el compañero.
+- 2026-12-16 · iluminacion-catalogo · Codex · **Iluminación.** 22 imágenes de referencia para bombillos, linternas, paneles, accesorios y reflectores. 161 de 271 productos con imagen. Se reutilizaron dos imágenes de Lucerna para códigos equivalentes. GN03287 verificado en SISAS. GN20145 y GN20146 usan la serie tubular de FerrePlanet con medidas de ILUM-VEN. Los paneles GN03224 y GN51224 usan la referencia de serie de Nanum. GNE0047 ilustra la variante Mercury. Se documentaron los 110 casos sin foto de Iluminación.
 - 2026-12-15 · iluminacion-catalogo · Codex · **Iluminación.** 30 imágenes de referencia para bombillos, linternas, paneles, accesorios y reflectores. 137 de 271 productos con imagen. Referencias de Lumitek, ElectriCaracas, Grupo De Biase y Grupo Plus, entre otras. GNE0046, GNE0070 y GN05106 ilustran la variante Hammer indicada en el detalle del catálogo.
 - 2026-12-15 · iluminacion-catalogo · Codex · **Iluminación.** 30 imágenes de referencia para bombillos, lámparas, paneles y reflectores. 107 de 271 productos con imagen. Referencias de Lumitek, ElectriCaracas, Elecsa, Onprotec y TuMayorFerretero.
 - 2026-12-15 · electricidad-conexion · Codex · **Fotos de Electricidad.** 339 de 1.207 productos con imagen. Retomar por Iluminación, 194 pendientes. Guía e inventario en [docs/fotos-electricidad/README.md](docs/fotos-electricidad/README.md).
