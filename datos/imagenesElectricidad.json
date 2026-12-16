@@ -2536,5 +2536,23 @@
     "marca": "LUCERNA",
     "descripcion": "",
     "imagen": "/productos/electricidad/ref-gn03433.webp"
+  },
+  "GN30053": {
+    "nombre": "LUCERNA OJO DE BUEY LED DIRIGIBLE 3W",
+    "marca": "LUCERNA",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn30053.webp"
+  },
+  "GN00035": {
+    "nombre": "LUCERNA LAMPARA DE EMERGENCIA 13W 2HRS",
+    "marca": "LUCERNA",
+    "descripcion": "L116",
+    "imagen": "/productos/electricidad/ref-gn00035.webp"
+  },
+  "GN03204": {
+    "nombre": "LUCERNA LAMPARA UFO LED 200W 5700K",
+    "marca": "LUCERNA",
+    "descripcion": "UFO 200W",
+    "imagen": "/productos/electricidad/ref-gn03204.webp"
   }
 }

@@ -600,7 +600,7 @@
     "producto": "LUCERNA PLAFON REDONDO 6\" DE 18W 6000K",
     "marca": "LUCERNA",
     "detalle": "VP618 3K",
-    "motivo": "El nombre indica 6000 K y el detalle 3K. Confirmar temperatura de color.",
+    "motivo": "El nombre indica 6000 K y el detalle VP618 3K. El catálogo Lucerna 2026 (p. 34) muestra la misma carcasa para 3000 y 6500 K. Confirmar temperatura antes de asignar la imagen.",
     "referenciaParcial": "",
     "estado": "Pendiente de referencia"
   },
@@ -712,17 +712,6 @@
     "detalle": "",
     "motivo": "La imagen encontrada corresponde a L9018 en lugar de L4214S.",
     "referenciaParcial": "https://electricaracas.com/producto/linterna-recargable-doble-funcion-lucerna/",
-    "estado": "Pendiente de referencia"
-  },
-  {
-    "categoria": "Electricidad",
-    "subcategoria": "Iluminación",
-    "codigo": "GN00035",
-    "producto": "LUCERNA LAMPARA DE EMERGENCIA 13W 2HRS",
-    "marca": "LUCERNA",
-    "detalle": "L116",
-    "motivo": "La lámpara encontrada es L8318. Falta el modelo L116 de 13 W y dos horas.",
-    "referenciaParcial": "https://electricaracas.com/producto/lampara-de-emergencia-recargable-nivel-luminico-regulable-lucerna/",
     "estado": "Pendiente de referencia"
   },
   {
@@ -1680,28 +1669,6 @@
     "detalle": "VP8B",
     "motivo": "La referencia ovalada de 8 W localizada es VP408. Falta confirmar la equivalencia con VP8B.",
     "referenciaParcial": "https://electricaracas.com/producto/2-pack-vapoleta-ovalada-16x8-9cm-8w-6500k-lucerna/",
-    "estado": "Pendiente de referencia"
-  },
-  {
-    "categoria": "Electricidad",
-    "subcategoria": "Iluminación",
-    "codigo": "GN03204",
-    "producto": "LUCERNA LAMPARA UFO LED 200W 5700K",
-    "marca": "LUCERNA",
-    "detalle": "UFO 200W",
-    "motivo": "La foto identificada de Lucerna corresponde a UFO200DOB de 6500 K. Falta verificar la versión de 5700 K.",
-    "referenciaParcial": "https://electricaracas.com/producto/luminaria-industrial-colgante-highbay-ufo-200w-6500k-lucerna/",
-    "estado": "Pendiente de referencia"
-  },
-  {
-    "categoria": "Electricidad",
-    "subcategoria": "Iluminación",
-    "codigo": "GN30053",
-    "producto": "LUCERNA OJO DE BUEY LED DIRIGIBLE 3W",
-    "marca": "LUCERNA",
-    "detalle": "",
-    "motivo": "La ficha de 3 W no confirma el modelo dirigible de Lucerna. Los paneles fijos no son equivalentes.",
-    "referenciaParcial": "https://articulo.mercadolibre.com.ve/MLV-815331870-lampara-spot-dirigible-led-3w-3000k-y-6500k-ojo-de-buey-55mm-_JM",
     "estado": "Pendiente de referencia"
   },
   {
