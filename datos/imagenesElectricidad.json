@@ -2212,5 +2212,185 @@
     "marca": "LUCERNA",
     "descripcion": "RP300CV // 6.5K",
     "imagen": "/productos/electricidad/ref-gn03196.webp"
+  },
+  "GNE0031": {
+    "nombre": "REFLECTOR TIPO TABLET/ESPEJO 600W LED",
+    "marca": "HAMMER",
+    "descripcion": "HAMMER",
+    "imagen": "/productos/electricidad/ref-gne0031.webp"
+  },
+  "GNE0056": {
+    "nombre": "REFLECTOR TIPO TABLET/ESPEJO 200W LED",
+    "marca": "DISTELVENCA",
+    "descripcion": "MERCURY",
+    "imagen": "/productos/electricidad/ref-gne0056.webp"
+  },
+  "DGK0014": {
+    "nombre": "LUDGER LINTERNA RECARGABLE 5 LED",
+    "marca": "LUDGER",
+    "descripcion": "EL-7005L",
+    "imagen": "/productos/electricidad/ref-dgk0014.webp"
+  },
+  "RCA002": {
+    "nombre": "BOMBILLO LED 12W RECARGABLE-EMERGENCIA",
+    "marca": "RCA",
+    "descripcion": "E27 // RCA // RLA60DEM12W",
+    "imagen": "/productos/electricidad/ref-rca002.webp"
+  },
+  "EVER009": {
+    "nombre": "KODAK LINTERNA FRONTAL CON 3AAA",
+    "marca": "KODAK",
+    "descripcion": "FRONTAL",
+    "imagen": "/productos/electricidad/ref-ever009.webp"
+  },
+  "LUXO017": {
+    "nombre": "PANEL LAMPARA 18W LED EMPOTRAR",
+    "marca": "HAMMER",
+    "descripcion": "REDONDA-CUADRADA // 6500K 4000K 3500K",
+    "imagen": "/productos/electricidad/ref-luxo017.webp"
+  },
+  "LUXO018": {
+    "nombre": "PANEL LAMPARA 9W LED EMPOTRAR",
+    "marca": "HAMMER",
+    "descripcion": "REDONDA-CUADRADA // 6500K 4000K 3500K",
+    "imagen": "/productos/electricidad/ref-luxo018.webp"
+  },
+  "LUXO019": {
+    "nombre": "PANEL LAMPARA 6W LED EMPOTRAR",
+    "marca": "HAMMER",
+    "descripcion": "REDONDA-CUADRADA // 6500K 4000K 3500K",
+    "imagen": "/productos/electricidad/ref-luxo019.webp"
+  },
+  "GN60212": {
+    "nombre": "BILIGHT/LUCERNA BOMBILLO DICROICO LED 5W",
+    "marca": "BILIGHT",
+    "descripcion": "85/265 VOLT MR16 O GU10",
+    "imagen": "/productos/electricidad/ref-gn60212.webp"
+  },
+  "GN13353": {
+    "nombre": "BILIGHT LINTERNA GOMA/ALUMINIO GRANDE",
+    "marca": "BILIGHT",
+    "descripcion": "",
+    "imagen": "/productos/electricidad/ref-gn13353.webp"
+  },
+  "HRFJ0100": {
+    "nombre": "HIERRO FORJADO PANEL 049/3",
+    "marca": "GENERICO",
+    "descripcion": "049/3 10-087 10-091 10-088",
+    "imagen": "/productos/electricidad/ref-hrfj0100.webp"
+  },
+  "OBR0008": {
+    "nombre": "REFLECTOR R-15 METAL HALIDE SIN EQUIPO",
+    "marca": "OBRALUX",
+    "descripcion": "CON BOMBILLO //-REF-MH250-400 // DIRECTO",
+    "imagen": "/productos/electricidad/ref-obr0008.webp"
+  },
+  "EVERG0009": {
+    "nombre": "BOMBILLO LED 12W LUZ HD BRILLANTE",
+    "marca": "EVERGREEN",
+    "descripcion": "12WLB FGM /HOMELIGHT // LUCERNA",
+    "imagen": "/productos/electricidad/ref-everg0009.webp"
+  },
+  "EVERG0010": {
+    "nombre": "BOMBILLO LED 9W LUZ HD BRILLANTE",
+    "marca": "EVERGREEN",
+    "descripcion": "MERCURY // LUCERNA 6.5K 3K",
+    "imagen": "/productos/electricidad/ref-everg0010.webp"
+  },
+  "EVERG0011": {
+    "nombre": "BOMBILLO LED 7W LUZ HD BRILLANTE",
+    "marca": "EVERGREEN",
+    "descripcion": "FGM // HOMELIGHT // LUCERNA",
+    "imagen": "/productos/electricidad/ref-everg0011.webp"
+  },
+  "GN03194": {
+    "nombre": "LUCERNA REFLECTOR LED 100W RGB",
+    "marca": "LUCERNA",
+    "descripcion": "RP100RGB // COLORES",
+    "imagen": "/productos/electricidad/ref-gn03194.webp"
+  },
+  "GN30128": {
+    "nombre": "LUCERNA REFLECTOR LED 200W BLANCO",
+    "marca": "LUCERNA",
+    "descripcion": "RP200B // 6.5K",
+    "imagen": "/productos/electricidad/ref-gn30128.webp"
+  },
+  "GN00576": {
+    "nombre": "LUCERNA LAMPARA UFO LED 100W 6500K",
+    "marca": "LUCERNA",
+    "descripcion": "UFO100",
+    "imagen": "/productos/electricidad/ref-gn00576.webp"
+  },
+  "GN00708": {
+    "nombre": "HEADLAMP LINTERNA DE FRENTE LED RECARG.",
+    "marca": "GENERICO",
+    "descripcion": "XST-211 // V01121",
+    "imagen": "/productos/electricidad/ref-gn00708.webp"
+  },
+  "GN90016": {
+    "nombre": "LUCERNA PANEL LED 8\" 18W-22W 6000K",
+    "marca": "LUCERNA",
+    "descripcion": "3108L / 4108L / 7148L / 7108L",
+    "imagen": "/productos/electricidad/ref-gn90016.webp"
+  },
+  "GN90017": {
+    "nombre": "LUCERNA PANEL LED 6\" 12W O 18W 6000K",
+    "marca": "LUCERNA",
+    "descripcion": "4105L / 7145L / 7105L",
+    "imagen": "/productos/electricidad/ref-gn90017.webp"
+  },
+  "GN03430": {
+    "nombre": "LUCERNA BOMBILLO LED 12W A60 25000 HRS",
+    "marca": "LUCERNA",
+    "descripcion": "12W A60 6K",
+    "imagen": "/productos/electricidad/ref-gn03430.webp"
+  },
+  "GN03432": {
+    "nombre": "LUCERNA BOMBILLO LED 15W A60 25000 HRS",
+    "marca": "LUCERNA",
+    "descripcion": "15W A60 6K",
+    "imagen": "/productos/electricidad/ref-gn03432.webp"
+  },
+  "GN03433": {
+    "nombre": "LUCERNA BOMBILLO ALTA POT. 20W E27 6K",
+    "marca": "LUCERNA",
+    "descripcion": "20W E27",
+    "imagen": "/productos/electricidad/ref-gn03433.webp"
+  },
+  "GNE0046": {
+    "nombre": "REFLECTOR TIPO TABLET/ESPEJO 300W LED",
+    "marca": "DISTELVENCA",
+    "descripcion": "HAMMER // MERCURY // EBELI // TITANIUM",
+    "imagen": "/productos/electricidad/ref-gne0046.webp"
+  },
+  "GNE0070": {
+    "nombre": "REFLECTOR TIPO TABLET/ESPEJO 400W LED",
+    "marca": "MERCURY",
+    "descripcion": "HAMMER // MERCURY // EBELI // TITANIUM",
+    "imagen": "/productos/electricidad/ref-gne0070.webp"
+  },
+  "GNE0013": {
+    "nombre": "CONECTOR PARA CINTA LED SIN CONTROL",
+    "marca": "GENERICO",
+    "descripcion": "SOLO EL CONECTOR CON LA H P/INSTALAR",
+    "imagen": "/productos/electricidad/ref-gne0013.webp"
+  },
+  "GN05353": {
+    "nombre": "LUCERNA LINTERNA L8111S RECARGABLE",
+    "marca": "LUCERNA",
+    "descripcion": "PANEL SOLAR",
+    "imagen": "/productos/electricidad/ref-gn05353.webp"
+  },
+  "GNE0035": {
+    "nombre": "REFLECTOR TIPO TABLET/ESPEJO 150W LED",
+    "marca": "HAMMER",
+    "descripcion": "TITANIUM",
+    "imagen": "/productos/electricidad/ref-gne0035.webp"
+  },
+  "GN05106": {
+    "nombre": "TUBO LINEAL LED 1.20MTS T8",
+    "marca": "RAYO",
+    "descripcion": "MERCURY 18W // HAMMER 20W - 32W",
+    "imagen": "/productos/electricidad/ref-gn05106.webp"
   }
 }

@@ -625,5 +625,16 @@
     "motivo": "La ficha T140 de 80 W muestra un bulbo de otra forma. Verificar foto y casquillo.",
     "referenciaParcial": "https://evergreenvzla.com/producto/bombilla-led-industrial-alta-potencia-t140-80w-e40-5099.html",
     "estado": "Pendiente de referencia"
+  },
+  {
+    "categoria": "Electricidad",
+    "subcategoria": "Iluminación",
+    "codigo": "GNE0024",
+    "producto": "REFLECTOR TIPO TABLET/ESPEJO 500W LED",
+    "marca": "HAMMER",
+    "detalle": "HAMMER",
+    "motivo": "La foto del reflector anunciado como 500 W indica 400 W. Confirmar potencia.",
+    "referenciaParcial": "https://electricaracas.com/producto/reflector-led-tg09-2-0-500w-6500k-hammer/",
+    "estado": "Pendiente de referencia"
   }
 ]
