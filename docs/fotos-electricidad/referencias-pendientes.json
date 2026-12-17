@@ -1498,17 +1498,6 @@
   {
     "categoria": "Electricidad",
     "subcategoria": "Iluminación",
-    "codigo": "GN00400",
-    "producto": "HEADLIGHT LINTERNA FRENTE A BATERIA",
-    "marca": "GENERICO",
-    "detalle": "8228B",
-    "motivo": "La referencia frontal recargable no identifica el modelo 8228B a batería ni su portapilas.",
-    "referenciaParcial": "https://articulo.mercadolibre.com.ve/MLV-942185808-linterna-recargable-frontal-headlamp-_JM",
-    "estado": "Pendiente de referencia"
-  },
-  {
-    "categoria": "Electricidad",
-    "subcategoria": "Iluminación",
     "codigo": "GNE0009",
     "producto": "JGO DE 4 GANCHOS EMPOTRAR P/PANEL LED",
     "marca": "DINSE",
@@ -1548,17 +1537,6 @@
     "detalle": "S/BOMBILLOS P/TUBO LED DE 9W 0.60X0.60",
     "motivo": "El catálogo consultado muestra una luminaria fluorescente con balasto. Se requiere la versión sin balasto para tres tubos LED de 9 W.",
     "referenciaParcial": "https://www.obralux.com/pdf/catalogo.pdf#page=20",
-    "estado": "Pendiente de referencia"
-  },
-  {
-    "categoria": "Electricidad",
-    "subcategoria": "Iluminación",
-    "codigo": "GN13348",
-    "producto": "LINTERNA CASCO LED RECARGABLE JS-917",
-    "marca": "GENERICO",
-    "detalle": "MINERA LIN-050 // LIN-052",
-    "motivo": "Falta confirmar si la linterna de casco JS-917 corresponde a LIN-050 o LIN-052 y cómo es su fijación.",
-    "referenciaParcial": "https://articulo.mercadolibre.com.ve/MLV-929458606-linterna-minera-led-para-casco-recargable-profesional-negro-_JM",
     "estado": "Pendiente de referencia"
   },
   {

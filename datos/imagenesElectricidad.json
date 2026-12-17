@@ -2614,5 +2614,17 @@
     "marca": "EVERGREEN",
     "descripcion": "E-27 6400K // EBELI BILIGHT",
     "imagen": "/productos/electricidad/ref-everg0001.webp"
+  },
+  "GN00400": {
+    "nombre": "HEADLIGHT LINTERNA FRENTE A BATERIA",
+    "marca": "GENERICO",
+    "descripcion": "8228B",
+    "imagen": "/productos/electricidad/ref-gn00400.webp"
+  },
+  "GN13348": {
+    "nombre": "LINTERNA CASCO LED RECARGABLE JS-917",
+    "marca": "GENERICO",
+    "descripcion": "MINERA LIN-050 // LIN-052",
+    "imagen": "/productos/electricidad/ref-gn13348.webp"
   }
 }
