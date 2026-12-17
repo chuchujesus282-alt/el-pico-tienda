@@ -1,16 +1,16 @@
 # Fotos de Electricidad
 
-El registro del 16 de diciembre de 2026 cubre 426 productos con 348 archivos WebP. Una imagen de referencia puede ilustrar varias medidas. Para retomar Iluminación desde otra PC, actualizar desde main y consultar los 107 casos sin foto en [referencias-pendientes.json](referencias-pendientes.json).
+El registro del 16 de diciembre de 2026 cubre 436 productos con 358 archivos WebP. Una imagen de referencia puede ilustrar varias medidas. Para retomar Iluminación desde otra PC, actualizar desde main y consultar los 97 casos sin foto en [referencias-pendientes.json](referencias-pendientes.json).
 
 | Subcategoría | Con imagen | Pendientes | Total |
 | --- | ---: | ---: | ---: |
-| Iluminación | 164 | 107 | 271 |
+| Iluminación | 174 | 97 | 271 |
 | Cableado | 108 | 138 | 246 |
 | Dispositivos de conexión | 79 | 262 | 341 |
 | Protección | 24 | 49 | 73 |
 | Control de motores | 36 | 71 | 107 |
 | Instalación y montaje | 15 | 154 | 169 |
-| Total | 426 | 781 | 1207 |
+| Total | 436 | 771 | 1207 |
 
 ## Cómo obtener la lista actual
 
@@ -27,7 +27,7 @@ node -e "const a=require('./docs/fotos-electricidad/inventario.json'),d=require(
 - Continuar por lotes sin esperar confirmaciones rutinarias. Publicar cuando lo autorice el usuario.
 - Buscar referencias reales en internet por marca, serie y código. Comparar envase, etiqueta, forma, voltaje, potencia, color, casquillo y medidas. En luminarias distinguir empotradas y superficiales, redondas y cuadradas, y verificar temperatura de color.
 - Para marcas, respetar los detalles del modelo. Evitar inventar etiquetas o sustituir el producto por uno genérico. En genéricos comprobar también si la descripción menciona una marca. Revisar visualmente cada archivo individual.
-- Ante una variante dudosa dejarla sin foto y registrar el motivo y la fuente parcial en [referencias-pendientes.json](referencias-pendientes.json). Conservar los 50 casos de Construcción y los 111 de Electricidad mientras sigan sin resolver. Esta lista es acumulativa para el cierre de todas las categorías.
+- Ante una variante dudosa dejarla sin foto y registrar el motivo y la fuente parcial en [referencias-pendientes.json](referencias-pendientes.json). Conservar los 50 casos de Construcción y los 101 de Electricidad mientras sigan sin resolver. Esta lista es acumulativa para el cierre de todas las categorías.
 - Guardar los WebP cuadrados de 1080 píxeles sobre blanco en public/productos/electricidad/. Usar el prefijo ref- para las ilustraciones y fotos de serie a fin de activar el aviso de referencia.
 - Registrar cada código en datos/imagenesElectricidad.json con nombre, marca y descripción normalizados en mayúsculas, sin espacios repetidos ni extremos, y la ruta pública. Respetar las fotos previas de Saint y las reglas de lib/imagenElectricidadPorCodigo.ts. Evitar cambios en precios, existencias o diseño.
 - Verificar existencia, dimensiones y correspondencia de cada archivo. Ejecutar las pruebas indicadas en AGENTS.md, incluida lib/__tests__/imagenElectricidadPorCodigo.test.ts. Actualizar esta tabla y el registro de CLAUDE.md al cerrar cada lote.

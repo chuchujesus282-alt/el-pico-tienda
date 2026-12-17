@@ -2554,5 +2554,65 @@
     "marca": "LUCERNA",
     "descripcion": "UFO 200W",
     "imagen": "/productos/electricidad/ref-gn03204.webp"
+  },
+  "LUXO013": {
+    "nombre": "PANEL LAMPARA 18W LED SUPERFICIAL/SOBREP",
+    "marca": "NANUM",
+    "descripcion": "REDONDA-CUADRADA // 6500K 4000K 3500K",
+    "imagen": "/productos/electricidad/ref-luxo013.webp"
+  },
+  "EVER0011": {
+    "nombre": "EVEREADY LINTERNA LED PLASTI ROJA S/PILA",
+    "marca": "EVEREADY",
+    "descripcion": "949165",
+    "imagen": "/productos/electricidad/ref-ever0011.webp"
+  },
+  "CMS0126": {
+    "nombre": "CAMSCO LAMPARA COCTELERA VGM",
+    "marca": "CAMSCO",
+    "descripcion": "51-06 ROJA / AMARILLA / VERDE",
+    "imagen": "/productos/electricidad/ref-cms0126.webp"
+  },
+  "GNE0006": {
+    "nombre": "PANEL LAMPARA 3W LED EMPOTRAR",
+    "marca": "HAMMER",
+    "descripcion": "REDONDA-CUADRADA // 6500K 4000K 3500K",
+    "imagen": "/productos/electricidad/ref-gne0006.webp"
+  },
+  "GNE0033": {
+    "nombre": "PANEL LAMPARA 24W LED EMPOTRAR",
+    "marca": "HAMMER",
+    "descripcion": "REDONDA-CUADRADA // 6500K 4000K 3500K",
+    "imagen": "/productos/electricidad/ref-gne0033.webp"
+  },
+  "GNE0032": {
+    "nombre": "HAMMER TRAMO DE CINTA LED 10MTS COLORES",
+    "marca": "HAMMER",
+    "descripcion": "AMARILLO/AZUL/ROJO/VERDE",
+    "imagen": "/productos/electricidad/ref-gne0032.webp"
+  },
+  "GNE0016": {
+    "nombre": "REFLECTOR TIPO TABLET/ESPEJO 10W LED",
+    "marca": "LUXOLAR",
+    "descripcion": "EBELI // HAMMER",
+    "imagen": "/productos/electricidad/ref-gne0016.webp"
+  },
+  "GN60068": {
+    "nombre": "LAMPARA TACTIL LED DE MESA RECARGABLE",
+    "marca": "GENERICO",
+    "descripcion": "LML-C02 / LML-D01 / LML-P03",
+    "imagen": "/productos/electricidad/ref-gn60068.webp"
+  },
+  "GN50959": {
+    "nombre": "VERT LAMPARA MODERNA LED 24W 85-265V",
+    "marca": "VERT",
+    "descripcion": "ALV-032",
+    "imagen": "/productos/electricidad/ref-gn50959.webp"
+  },
+  "EVERG0001": {
+    "nombre": "BOMBILLO ALTA POTENCIA 20W BULBO",
+    "marca": "EVERGREEN",
+    "descripcion": "E-27 6400K // EBELI BILIGHT",
+    "imagen": "/productos/electricidad/ref-everg0001.webp"
   }
 }

@@ -673,17 +673,6 @@
   {
     "categoria": "Electricidad",
     "subcategoria": "Iluminación",
-    "codigo": "EVERG0001",
-    "producto": "BOMBILLO ALTA POTENCIA 20W BULBO",
-    "marca": "EVERGREEN",
-    "detalle": "E-27 6400K // EBELI BILIGHT",
-    "motivo": "La foto de Evergreen no muestra un T80. El catálogo Bilight indica 6500 K y la tienda especifica 6400 K.",
-    "referenciaParcial": "https://evergreenvzla.com/producto/bombilla-led-industrial-alta-potencia-t80-20w-e27-4939.html",
-    "estado": "Pendiente de referencia"
-  },
-  {
-    "categoria": "Electricidad",
-    "subcategoria": "Iluminación",
     "codigo": "EVERG0002",
     "producto": "BOMBILLO ALTA POTENCIA 40W BULBO",
     "marca": "EVERGREEN",
@@ -833,17 +822,6 @@
     "detalle": "",
     "motivo": "Las imágenes de la serie con marco no confirman la variante Infinita indicada en la tienda.",
     "referenciaParcial": "https://www.grupo-plus.com/shop/ebe-5212322018-panel-led-cuadra-super-18w-3000k-ebeli-35911",
-    "estado": "Pendiente de referencia"
-  },
-  {
-    "categoria": "Electricidad",
-    "subcategoria": "Iluminación",
-    "codigo": "CMS0126",
-    "producto": "CAMSCO LAMPARA COCTELERA VGM",
-    "marca": "CAMSCO",
-    "detalle": "51-06 ROJA / AMARILLA / VERDE",
-    "motivo": "El catálogo muestra la familia LTE. No se identificó VGM 51-06 en ninguno de los tres colores.",
-    "referenciaParcial": "https://www.ajm.ec/web/content/77228#page=26",
     "estado": "Pendiente de referencia"
   },
   {
@@ -1135,17 +1113,6 @@
   {
     "categoria": "Electricidad",
     "subcategoria": "Iluminación",
-    "codigo": "EVER0011",
-    "producto": "EVEREADY LINTERNA LED PLASTI ROJA S/PILA",
-    "marca": "EVEREADY",
-    "detalle": "949165",
-    "motivo": "Falta confirmar la versión plástica roja 949165 sin pilas. La versión con una pila D incluida tiene otra presentación.",
-    "referenciaParcial": "https://texsalvenezuela.com/wp-content/uploads/2026/08/CATALOGO-TEXSAL-07-08-2026C.pdf#page=6",
-    "estado": "Pendiente de referencia"
-  },
-  {
-    "categoria": "Electricidad",
-    "subcategoria": "Iluminación",
     "codigo": "GN25090",
     "producto": "LAMPARA NORDICA LED 6W PLAST. 6000K",
     "marca": "VERT",
@@ -1163,17 +1130,6 @@
     "detalle": "ALV-015 // LIB-808 / LIB-810 6k-4k-RGB",
     "motivo": "LIB-808 figura en blanco y LIB-810 en negro, ambos de 4 W y 6500 K. Falta confirmar su equivalencia con ALV-015 y la variante de color.",
     "referenciaParcial": "https://grifostachira.sitio24x.com/pdf_inventario.php#page=62",
-    "estado": "Pendiente de referencia"
-  },
-  {
-    "categoria": "Electricidad",
-    "subcategoria": "Iluminación",
-    "codigo": "GN50959",
-    "producto": "VERT LAMPARA MODERNA LED 24W 85-265V",
-    "marca": "VERT",
-    "detalle": "ALV-032",
-    "motivo": "La referencia UGS-906 es de 90 W. Se requiere ALV-032 de 24 W.",
-    "referenciaParcial": "https://www.laferreteria.com.ve/shop/ugs-906-lampara-led-ornamental-aluminio-6500k-90w-vert-47632",
     "estado": "Pendiente de referencia"
   },
   {
@@ -1251,39 +1207,6 @@
     "detalle": "REDONDA-CUADRADA // 6500K 4000K 3500K",
     "motivo": "La página de TeraLed no confirma un panel de 12 W de superficie con la temperatura requerida.",
     "referenciaParcial": "https://electricaracas.com/marca/teraled/",
-    "estado": "Pendiente de referencia"
-  },
-  {
-    "categoria": "Electricidad",
-    "subcategoria": "Iluminación",
-    "codigo": "LUXO013",
-    "producto": "PANEL LAMPARA 18W LED SUPERFICIAL/SOBREP",
-    "marca": "NANUM",
-    "detalle": "REDONDA-CUADRADA // 6500K 4000K 3500K",
-    "motivo": "La publicación agrupa varias potencias de Nanum y no se pudo aislar la foto de 18 W para sobreponer.",
-    "referenciaParcial": "https://articulo.mercadolibre.com.ve/MLV-580839624-panel-led-redondo-superficial-6w-12w-18w-24w-_JM",
-    "estado": "Pendiente de referencia"
-  },
-  {
-    "categoria": "Electricidad",
-    "subcategoria": "Iluminación",
-    "codigo": "GNE0033",
-    "producto": "PANEL LAMPARA 24W LED EMPOTRAR",
-    "marca": "HAMMER",
-    "detalle": "REDONDA-CUADRADA // 6500K 4000K 3500K",
-    "motivo": "La imagen asociada al panel Hammer de 24 W exhibe una carcasa de superficie. La ficha indica 3200 K y no corresponde a las temperaturas del catálogo.",
-    "referenciaParcial": "https://www.grupodebiase.com/lamparas-y-luminarias/10494-lamparas-y-luminarias-luminaria-led-panel-24w-circular-emb-85-265v-32k-hammer.html",
-    "estado": "Pendiente de referencia"
-  },
-  {
-    "categoria": "Electricidad",
-    "subcategoria": "Iluminación",
-    "codigo": "GNE0006",
-    "producto": "PANEL LAMPARA 3W LED EMPOTRAR",
-    "marca": "HAMMER",
-    "detalle": "REDONDA-CUADRADA // 6500K 4000K 3500K",
-    "motivo": "No se confirmó una imagen del panel Hammer empotrable de 3 W. La referencia Ébeli es de otra marca.",
-    "referenciaParcial": "https://www.grupo-plus.com/shop/ebe-5212311003-panel-led-cuadra-empot-3w-6500k-ebeli-35906",
     "estado": "Pendiente de referencia"
   },
   {
@@ -1575,17 +1498,6 @@
   {
     "categoria": "Electricidad",
     "subcategoria": "Iluminación",
-    "codigo": "GNE0032",
-    "producto": "HAMMER TRAMO DE CINTA LED 10MTS COLORES",
-    "marca": "HAMMER",
-    "detalle": "AMARILLO/AZUL/ROJO/VERDE",
-    "motivo": "La referencia Hammer disponible es blanca de 6500 K y se vende por metro. Se requieren 10 m en uno de los cuatro colores indicados.",
-    "referenciaParcial": "https://www.grupodebiase.com/iluminacion/14884-iluminacion-cinta-led-wp-110v-10w-p-m-3528-6500k-hammer-metros.html",
-    "estado": "Pendiente de referencia"
-  },
-  {
-    "categoria": "Electricidad",
-    "subcategoria": "Iluminación",
     "codigo": "GN00400",
     "producto": "HEADLIGHT LINTERNA FRENTE A BATERIA",
     "marca": "GENERICO",
@@ -1636,17 +1548,6 @@
     "detalle": "S/BOMBILLOS P/TUBO LED DE 9W 0.60X0.60",
     "motivo": "El catálogo consultado muestra una luminaria fluorescente con balasto. Se requiere la versión sin balasto para tres tubos LED de 9 W.",
     "referenciaParcial": "https://www.obralux.com/pdf/catalogo.pdf#page=20",
-    "estado": "Pendiente de referencia"
-  },
-  {
-    "categoria": "Electricidad",
-    "subcategoria": "Iluminación",
-    "codigo": "GN60068",
-    "producto": "LAMPARA TACTIL LED DE MESA RECARGABLE",
-    "marca": "GENERICO",
-    "detalle": "LML-C02 / LML-D01 / LML-P03",
-    "motivo": "No se identificó en la foto ninguno de los modelos táctiles LML-C02, LML-D01 o LML-P03.",
-    "referenciaParcial": "https://articulo.mercadolibre.com.ve/MLV-762896997-lampara-de-mesa-recargable-led-inalambrica-con-sensor-tactil-_JM",
     "estado": "Pendiente de referencia"
   },
   {
@@ -1713,17 +1614,6 @@
     "detalle": "",
     "motivo": "Falta confirmar el color del PAR38 y si 120 W es la potencia LED real o la equivalencia indicada en el empaque.",
     "referenciaParcial": "https://listado.mercadolibre.com.ve/iluminacion-hogar/bombillos-reflectores-de-colores",
-    "estado": "Pendiente de referencia"
-  },
-  {
-    "categoria": "Electricidad",
-    "subcategoria": "Iluminación",
-    "codigo": "GNE0016",
-    "producto": "REFLECTOR TIPO TABLET/ESPEJO 10W LED",
-    "marca": "LUXOLAR",
-    "detalle": "EBELI // HAMMER",
-    "motivo": "La ficha de 10 W corresponde a Evergreen. No se verificó una variante Luxolar, Ébeli o Hammer.",
-    "referenciaParcial": "https://evergreenvzla.com/producto/reflector-led-tipo-tablet-10w-6400k-2058.html",
     "estado": "Pendiente de referencia"
   },
   {
